@@ -14,7 +14,6 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8fafc;color:#0f172a;padding-bottom:90px}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none}
-/* TOP HEADER - LIKE SCREENSHOT */
 .topHeader{position:sticky;top:0;z-index:100;background:#fff;padding:10px 14px 8px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
 .topRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .logo{font-size:22px;font-weight:900;letter-spacing:-.5px}
@@ -31,12 +30,10 @@ button{font-family:inherit;cursor:pointer;border:none}
 .badge.yellow{background:#fef9c3;color:#854d0e}
 .userChip{font-size:12px;color:#64748b;display:flex;align-items:center;gap:6px}
 .userChip img{width:26px;height:26px;border-radius:50%;object-fit:cover}
-/* SEARCH */
 .searchWrap{padding:10px 14px 0;background:#fff}
 .searchBox{display:flex;align-items:center;gap:8px;background:#f1f5f9;border-radius:12px;padding:12px 12px}
 .searchBox input{flex:1;border:none;outline:none;background:transparent;font-size:14px}
 .searchBox span{font-size:18px}
-/* BANNER */
 .banner{margin:12px 14px 0;background:linear-gradient(135deg,#0f5132,#16a34a,#22c55e);border-radius:16px;padding:16px;color:#fff;position:relative;overflow:hidden}
 .banner small{font-size:11px;letter-spacing:1px;opacity:.9;font-weight:700}
 .banner h2{font-size:22px;line-height:1.1;margin:4px 0 2px;font-weight:900}
@@ -44,17 +41,14 @@ button{font-family:inherit;cursor:pointer;border:none}
 .banner p{font-size:12px;opacity:.95}
 .bannerBtn{background:#fff;color:#166534;font-weight:800;padding:8px 14px;border-radius:20px;font-size:12px;margin-top:10px}
 .bannerRight{position:absolute;right:10px;bottom:0;font-size:70px;opacity:.25}
-/* CATEGORIES PILLS */
 .catRow{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none}
 .catRow::-webkit-scrollbar{display:none}
 .catPill{white-space:nowrap;padding:8px 16px;border-radius:20px;background:#fff;border:1px solid #e2e8f0;font-size:13px;font-weight:700;color:#334155}
 .catPill.active{background:#0f172a;color:#fff;border-color:#0f172a}
 .catPill.green{background:#dcfce7;color:#166534;border-color:#bbf7d0}
-/* SECTION */
 .secHead{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 8px}
 .secHead h3{font-size:16px;font-weight:800}
 .secHead a{font-size:12px;color:#16a34a;font-weight:700}
-/* PRODUCT GRID - LIKE SCREENSHOT */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
 .product{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05);position:relative}
 .product img{width:100%;height:150px;object-fit:cover;display:block}
@@ -69,13 +63,11 @@ button{font-family:inherit;cursor:pointer;border:none}
 .btnAdd{flex:1;background:#16a34a;color:#fff;padding:8px;border-radius:10px;font-size:11px;font-weight:800}
 .btnChat{flex:1;background:#f1f5f9;color:#0f172a;padding:8px;border-radius:10px;font-size:11px;font-weight:700}
 .btnBuy{flex:1;background:#0f172a;color:#fff;padding:8px;border-radius:10px;font-size:11px;font-weight:800}
-/* BOTTOM NAV - LIKE SCREENSHOT */
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:200}
 .navItem{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;color:#94a3b8;background:none;padding:4px 8px;min-width:52px;position:relative}
 .navItem.active{color:#16a34a}
 .navItem span{font-size:20px}
 .navItem .dot{position:absolute;top:2px;right:8px;width:8px;height:8px;background:#dc2626;border-radius:50%}
-/* GENERIC */
 .page{padding:14px}
 .card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.05);margin-bottom:12px}
 .card h3{font-size:15px;margin-bottom:8px}
@@ -105,11 +97,11 @@ button{font-family:inherit;cursor:pointer;border:none}
 </head>
 <body>
 
-<!-- TOP HEADER -->
 <header class="topHeader">
   <div class="topRow">
     <div class="logo">Gam<span>Market</span></div>
     <div class="topIcons">
+      <button class="iconBtn" onclick="openNotifications()">🔔<span class="cartCount" id="bellCount" style="display:none">0</span></button>
       <button class="iconBtn" onclick="showSection('cart')">🛒<span class="cartCount" id="cartCount" style="display:none">0</span></button>
       <button class="walletBtn" onclick="showSection('wallet')">💳 Wallet<br><small id="topWallet">D0</small></button>
       <button class="iconBtn" onclick="toggleMenu()">☰</button>
@@ -121,15 +113,12 @@ button{font-family:inherit;cursor:pointer;border:none}
   </div>
 </header>
 
-<!-- SEARCH -->
 <div class="searchWrap" id="searchWrap">
   <div class="searchBox"><span>🔍</span><input id="searchInput" placeholder="Search for products, shops..." oninput="renderProducts()"><span onclick="document.getElementById('searchInput').value='';renderProducts()">✕</span></div>
 </div>
 
-<!-- INSTALL -->
 <div class="installBanner" id="installBanner"><div><b>Install GamMarket App</b><div class="small" style="color:#cbd5e1">Fast, offline, full screen</div></div><button class="btn" style="width:auto;padding:9px 16px" onclick="installApp()">Install</button></div>
 
-<!-- HOME SECTION -->
 <div id="homeSection">
   <div class="banner">
     <small>ESSENTIALS OFF • YEAR-END</small>
@@ -138,7 +127,6 @@ button{font-family:inherit;cursor:pointer;border:none}
     <button class="bannerBtn" onclick="showDiscount()">Shop Discounts →</button>
     <div class="bannerRight">🛍️</div>
   </div>
-
   <div class="catRow" id="catRow">
     <button class="catPill active" onclick="setCat('All',this)">All</button>
     <button class="catPill" onclick="setCat('Men',this)">Men</button>
@@ -149,23 +137,19 @@ button{font-family:inherit;cursor:pointer;border:none}
     <button class="catPill" onclick="setCat('House',this)">House</button>
     <button class="catPill green" onclick="setCat('Discount',this)">🔥 Discount</button>
   </div>
-
   <div class="secHead"><h3>Popular Products</h3><a href="#" onclick="setCat('All');return false">View all →</a></div>
   <div class="grid" id="productGrid"></div>
   <p id="noProducts" class="center small" style="padding:20px;display:none">No products yet. Be first to sell!</p>
-
   <div class="secHead"><h3>Nearby Shops on Map</h3><a href="#" onclick="showSection('mapSec');return false">Open Map →</a></div>
   <div class="card" style="margin:0 14px"><div id="mapList" class="small">Loading shops...</div></div>
 </div>
 
-<!-- MAP -->
 <div id="mapSec" class="page hidden">
   <h3>📍 Shops Near You</h3><p class="small" style="margin:6px 0 10px">Tap a pin to chat or view shop.</p>
   <div id="map"></div>
   <div class="card" style="margin-top:12px"><div id="mapList2" class="small"></div></div>
 </div>
 
-<!-- SELL -->
 <div id="sellSection" class="page hidden">
   <h3>💼 Sell on GamMarket</h3>
   <div class="card" style="background:#fffbeb;border:1px solid #fde68a"><b id="sellBizName">🏪 My Store</b><br><span class="small">Status: <b id="sellSubStatus">Checking...</b></span><br><span class="small">Next Due: <b id="sellNextDue">-</b> • Wallet: D<span id="sellWallet">0</span> • Fee: D<span id="sellDue">300</span></span><br><button class="btn" style="margin-top:10px" onclick="simulatePay()">💰 Pay Fee - Activate 31 Days</button></div>
@@ -188,20 +172,17 @@ button{font-family:inherit;cursor:pointer;border:none}
   </div>
 </div>
 
-<!-- CART -->
 <div id="cartSection" class="page hidden">
   <h3>🛒 My Cart</h3>
   <div id="cartList"></div>
   <div class="card"><b>Total: D<span id="cartTotal">0</span></b><br><span class="small">Checkout uses Escrow - money held until you tap Received.</span><br><button class="btn" style="margin-top:10px" onclick="checkoutCart()">✅ Checkout with Escrow</button></div>
 </div>
 
-<!-- ORDERS -->
 <div id="ordersSection" class="page hidden">
   <h3>📦 My Orders</h3><div id="ordersList"></div>
   <div class="card"><h3>🔒 Escrow</h3><div id="escrowList" class="small"></div></div>
 </div>
 
-<!-- CHATS -->
 <div id="chatsSection" class="page hidden">
   <h3>💬 Chats</h3>
   <div style="display:flex;gap:8px;margin:10px 0"><button id="tabAll" class="catPill active" onclick="setChatTab('all')">All</button><button id="tabActive" class="catPill" onclick="setChatTab('active')">Active</button><button id="tabReq" class="catPill" onclick="setChatTab('req')">Shops</button></div>
@@ -214,7 +195,6 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div id="merchantProfileView" class="hidden"><button class="btnGray btn" style="margin-bottom:10px" onclick="backToChatList()">← Back</button><div id="merchantProfileBox"></div></div>
 </div>
 
-<!-- WALLET -->
 <div id="walletSection" class="page hidden">
   <h3>💳 Wallet</h3>
   <div class="card" style="background:linear-gradient(135deg,#0f5132,#16a34a);color:#fff"><small style="color:#dcfce7">Balance</small><div style="font-size:32px;font-weight:900">D<span id="wBalance">0</span></div><div class="small" style="color:#dcfce7">Subscription: <span id="wSubStatus">-</span> • Next: <span id="wNextDue">-</span></div></div>
@@ -224,7 +204,6 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div class="card"><div class="small">Last Paid: <span id="wLastPaid">Never</span> • Total Paid: D<span id="wTotal">0</span> • Due: D<span id="wDue">300</span> • Escrow Held: D<span id="wEscrow">0</span> • Status: <span id="wStatus">-</span></div></div>
 </div>
 
-<!-- PROFILE -->
 <div id="profileSection" class="page hidden">
   <div class="card center"><div class="profile-pic-wrap"><img id="profilePicPreview" src="https://via.placeholder.com/100"></div><br><label class="btnGray btn" style="display:block;padding:10px;border-radius:10px;margin-top:8px">📸 Change Photo<input type="file" accept="image/*" hidden onchange="uploadProfilePic(event)"></label><h3 id="pName" style="margin-top:10px">User</h3><p class="small" id="pPhone"></p><p class="small">🏪 <b id="pBiz"></b></p><p class="small">Status: <b id="pStatus"></b> • Joined: <span id="pJoined"></span></p></div>
   <div class="card"><h3>Edit Profile</h3><input id="fullNameInput" class="input" placeholder="Full Name"><input id="bizNameInput" class="input" placeholder="Business Name e.g. Alpha Store"><button class="btn" onclick="updateProfile()">Save Profile</button></div>
@@ -233,17 +212,14 @@ button{font-family:inherit;cursor:pointer;border:none}
   <button class="btnRed btn" onclick="doLogout()">Logout</button>
 </div>
 
-<!-- SUPPORT -->
 <div id="supportChatSection" class="page hidden">
   <h3>🆘 Support</h3><div class="card"><div class="small">Started: <span id="supportStarted"></span></div><div class="chatBox" id="supportChatBox" style="height:280px"></div><div style="display:flex;gap:8px;margin-top:10px"><input id="supportMsg" class="input" style="margin:0" placeholder="Type..." maxlength="400" oninput="document.getElementById('supportCount').innerText=this.value.length+'/400'"><button class="btn" style="width:70px" onclick="sendSupportChat()">Send</button></div><div class="small"><span id="supportCount">0/400</span> • <span onclick="supportQuick('I need help with my order')" style="color:#16a34a;font-weight:700">Order Help</span> • <span onclick="supportQuick('My deposit is not showing')" style="color:#16a34a;font-weight:700">Deposit</span></div></div>
 </div>
 
-<!-- FINANCE / HELP / PRIVACY -->
 <div id="financeSection" class="page hidden"><h3>Finance</h3><div class="card"><div id="escrowList2" class="small"></div></div></div>
 <div id="helpSection" class="page hidden"><h3>Help</h3><div class="card small">1. Verify ID to sell/buy<br>2. Deposit via Wave to Wallet<br>3. Pay D300 first month, then D1000 monthly (auto-deduct after 31 days)<br>4. Buy with Escrow - tap Received to release money<br>5. Support is in Chats → Support</div></div>
 <div id="privacySection" class="page hidden"><h3>Privacy</h3><div class="card small">Your ID photos are only for verification. We never share your password. Escrow protects both buyer & seller.</div></div>
 
-<!-- SIDE MENU -->
 <div id="overlay" onclick="toggleMenu()" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:299;display:none"></div>
 <div id="sideMenu" style="position:fixed;top:0;left:-280px;width:270px;height:100%;background:#fff;z-index:300;transition:.3s;padding:20px;overflow-y:auto">
   <div style="display:flex;align-items:center;gap:10px"><img id="menuPic" src="https://via.placeholder.com/100" style="width:50px;height:50px;border-radius:50%;object-fit:cover"><div><b id="mName">User</b><br><small id="mPhone"></small><br><small id="mBiz"></small></div></div>
@@ -259,7 +235,13 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div onclick="doLogout()" style="padding:12px;font-weight:700;color:#dc2626">🚪 Logout</div>
 </div>
 
-<!-- BOTTOM NAV -->
+<!-- NOTIFICATIONS POPUP - NEW -->
+<div class="modal" id="notifModal"><div class="modalBox">
+<h3>🔔 Notifications</h3>
+<div id="notifList" style="margin:12px 0">Loading...</div>
+<button class="btnGray btn" onclick="closeNotifications()">Close</button>
+</div></div>
+
 <nav class="bottomNav">
   <button class="navItem active" onclick="navTo('home',this)"> <span>🏠</span>Home</button>
   <button class="navItem" onclick="navTo('mapSec',this)"> <span>📍</span>Map</button>
@@ -269,7 +251,6 @@ button{font-family:inherit;cursor:pointer;border:none}
   <button class="navItem" onclick="navTo('profile',this)"> <span>👤</span>Profile</button>
 </nav>
 
-<!-- VERIFY MODAL -->
 <div class="modal" id="verifyModal"><div class="modalBox"><h3>Verify Your ID</h3><p class="small" style="margin:8px 0">Upload front + back of ID. Admin approves in 24h.</p><label class="small">ID Front</label><input type="file" id="idFront" accept="image/*" class="input"><label class="small">ID Back</label><input type="file" id="idBack" accept="image/*" class="input"><div id="verifyMsg" class="small"></div><button class="btn" onclick="submitVerification()">Submit for Approval</button><button class="btnGray btn" style="margin-top:8px" onclick="closeVerifyModal()">Cancel</button></div></div>
 <script>
 const SUPABASE_URL = "https://tfnhgzblgtmlsejukebw.supabase.co";
@@ -280,7 +261,6 @@ const MIN_DEPOSIT = 400, MIN_WITHDRAW = 400, FIRST_MONTH_FEE = 300, MONTHLY_FEE 
 const SESSION_TIMEOUT = 48*60*60*1000;
 let activeCat = 'All';
 let tempProductImageBase64 = null;
-
 function getUsers(){ try{ return JSON.parse(localStorage.getItem('gm_users')||'[]'); }catch(e){ return []; } }
 function setUsers(u){ try{ localStorage.setItem('gm_users', JSON.stringify(u)); }catch(e){} }
 function getCurrent(){ try{ return JSON.parse(localStorage.getItem('gm_currentUser')||'null'); }catch(e){ return null; } }
@@ -290,7 +270,6 @@ function getBiz(u){ if(!u) return ""; return (u.businessName || u.business_name 
 function getBizDisplay(u){ let b=getBiz(u); return b || (u ? (u.name||u.phone) : "Store"); }
 function touchSession(){ try{ localStorage.setItem('gm_lastActivity', Date.now().toString()); }catch(e){} }
 ['click','keydown','touchstart','scroll'].forEach(ev=>{ document.addEventListener(ev, touchSession, {passive:true}); });
-
 function requireVerified(action){
   let cur = getCurrent();
   if(!cur){ alert('Login first!'); return false; }
@@ -416,7 +395,6 @@ async function renderProducts(){
     return `<div class="product">${disc?`<span class="discTag">-${disc}%</span>`:''}<img src="${p.image}" onclick="openMerchantProfile('${p.sellerPhone}')"><div class="prodBody"><b>${p.name}</b><div class="biz">🏪 ${biz}</div><div class="priceRow"><span class="price">D${p.price}</span>${p.oldPrice&&Number(p.oldPrice)>Number(p.price)?`<span class="oldPrice">D${p.oldPrice}</span>`:''}</div><div class="prodBtns"><button class="btnAdd" onclick="addToCart('${p.id}','${String(p.name||'').replace(/'/g,"\\'")}',${p.price},'${p.sellerPhone}','${String(p.image||'').replace(/'/g,"")}')">Add to Cart</button><button class="btnChat" onclick="startChatWith('${p.sellerPhone}')">Chat Seller</button></div><button class="btnBuy" style="width:100%;margin-top:6px" onclick="buyProduct('${p.sellerPhone}','${String(p.name||'').replace(/'/g,"\\'")}',${p.price})">Buy Now - Escrow</button></div></div>`;
   }).join('');
 }
-/* CART */
 function getCart(){ try{ return JSON.parse(localStorage.getItem('gm_cart')||'[]'); }catch(e){ return []; } }
 function setCart(c){ localStorage.setItem('gm_cart', JSON.stringify(c)); renderCartCount(); }
 function renderCartCount(){
@@ -457,7 +435,6 @@ function checkoutCart(){
   localStorage.setItem('gm_escrow', JSON.stringify(escrows));
   setCart([]); alert('✅ Checkout done! Go to Orders → Tap Received.'); renderWallet(); showSection('orders');
 }
-/* MAP */
 function initMap(){
   setTimeout(()=>{
     let mapEl=document.getElementById('map');
@@ -481,7 +458,7 @@ function handleProductPhoto(e){
 }
 function viewUser(phone){ openMerchantProfile(phone); }
 function viewProduct(phone){ openMerchantProfile(phone); }
-  function renderSell(){
+function renderSell(){
   let cur=syncCurrent()||getCurrent(); if(!cur) return;
   checkAutoDeduct(); cur=getCurrent();
   let biz=getBiz(cur);
@@ -715,7 +692,7 @@ function renderEscrowList(){
   let d1=document.getElementById('escrowList'); if(d1) d1.innerHTML=html;
   let d2=document.getElementById('escrowList2'); if(d2) d2.innerHTML=html;
 }
-  function getChats(){ try{ return JSON.parse(localStorage.getItem('gm_chats')||'[]'); }catch(e){ return []; } }
+function getChats(){ try{ return JSON.parse(localStorage.getItem('gm_chats')||'[]'); }catch(e){ return []; } }
 function setChats(c){ try{ localStorage.setItem('gm_chats', JSON.stringify(c)); }catch(e){ localStorage.setItem('gm_chats', JSON.stringify(c.slice(-20))); } }
 let currentChatPhone=null, chatTab='all';
 function setChatTab(t){
@@ -885,6 +862,44 @@ async function submitVerification(){
     setTimeout(closeVerifyModal,1200);
   }catch(e){ msg.textContent='Failed: '+e.message.slice(0,150); msg.style.color='red'; }
 }
+// --- GAMMARKET NOTIFICATIONS - NEW ---
+const WELCOME_MSG = "Welcome to GamMarket - The Gambia's trusted and leading marketplace. Thank you for joining us! Shop safely, sell easily, and enjoy fast delivery across Gambia. 🇬🇲";
+async function fetchNotifications(){
+  let cur = getCurrent(); if(!cur) return [];
+  try{
+    let r = await fetch(SUPABASE_URL+"/rest/v1/support_messages?select=*&order=created_at.desc&limit=50",{headers:SUPA_H});
+    let rows = await r.json(); if(!Array.isArray(rows)) return [];
+    return rows.filter(m => m.phone==="ALL_USERS" || m.phone===cur.phone);
+  }catch(e){ return []; }
+}
+async function updateBell(){
+  let notifs = await fetchNotifications();
+  let seen = parseInt(localStorage.getItem('gm_notif_seen')||'0');
+  let unread = notifs.length - seen;
+  let el = document.getElementById('bellCount');
+  if(el){ el.textContent = unread>0?unread:''; el.style.display = unread>0?'flex':'none'; }
+  return notifs;
+}
+async function openNotifications(){
+  let notifs = await fetchNotifications();
+  let list = document.getElementById('notifList');
+  let welcomeHtml = `<div style="background:#dcfce7;border:1px solid #16a34a;padding:12px;border-radius:12px;margin-bottom:10px"><b>🎉 Welcome!</b><br>${WELCOME_MSG}</div>`;
+  if(notifs.length===0){
+    list.innerHTML = welcomeHtml + '<p class="small">No other notifications yet.</p>';
+  } else {
+    list.innerHTML = welcomeHtml + notifs.map(m=>{
+      let txt = m.reply || m.message || '';
+      let isBroadcast = m.phone==="ALL_USERS";
+      return `<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>${isBroadcast?'📣 GamMarket Announcement':'💬 Support'}</b><br>${txt}<br><small class="small">${m.created_at?new Date(m.created_at).toLocaleString():''}</small></div>`;
+    }).join('');
+  }
+  localStorage.setItem('gm_notif_seen', notifs.length.toString());
+  updateBell();
+  document.getElementById('notifModal').classList.add('open');
+}
+function closeNotifications(){ document.getElementById('notifModal').classList.remove('open'); }
+setInterval(()=>{ let cur=getCurrent(); if(cur) updateBell(); }, 10000);
+setTimeout(()=>{ updateBell(); }, 1500);
 (function init(){
   let _lastActive=parseInt(localStorage.getItem('gm_lastActivity')||localStorage.getItem('gm_loginTime')||'0');
   if(_lastActive&&(Date.now()-_lastActive)>SESSION_TIMEOUT){
