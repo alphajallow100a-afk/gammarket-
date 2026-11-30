@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GamMarket - Delivery</title>
+<meta name="theme-color" content="#16a34a">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+body{background:#f8fafc;color:#0f172a;padding:12px}
+.top{background:#fff;padding:14px;border-radius:16px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.top b{font-size:20px}.top span{color:#16a34a}
+.card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+#map{height:420px;border-radius:14px;margin-top:12px}
+.btn{border:0;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin-top:10px;font-size:15px}
+.btn-green{background:#16a34a;color:#fff}
+.btn-dark{background:#0f172a;color:#fff}
+.btn-blue{background:#2563eb;color:#fff}
+input{padding:11px;border-radius:10px;border:1px solid #e2e8f0;width:100%;margin-top:8px}
+.small{font-size:13px;color:#64748b;line-height:1.6}
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#dcfce7;color:#166534}
+</style></head><body>
+
+<div class="top">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><b>🛒 Gam<span style="color:#16a34a">Market</span></b><br><span style="font-size:13px;color:#64748b">Delivery Navigation</span></div>
+<span class="pill" id="statusPill">● Ready to Deliver</span>
+</div>
+</div>
+
+<div class="card">
+<b id="custName">🏠 Customer</b>
+<p class="small" id="custInfo">Loading order...</p>
+<p class="small" id="distanceInfo" style="color:#16a34a;font-weight:700;margin-top:6px"></p>
+<div style="display:flex;gap:8px">
+<button class="btn btn-blue" style="flex:1" id="callBtn" onclick="callCustomer()">📞 Call Customer</button>
+<button class="btn btn-dark" style="flex:1" onclick="openGoogleMaps()">🧭 Google Maps</button>
+</div>
+</div>
+
+<div class="card">
+<b>🗺️ Follow Green Line to Customer</b>
+<p class="small">Green line = Road from <b>YOUR location</b> to customer house. If line doesn't show, tap "My Location" below.</p>
+<div id="map"></div>
+<button class="btn btn-green" onclick="locateMe()">📍 My Location - Update Green Line</button>
+<button class="btn btn-dark" onclick="markDelivered()">✅ Mark as Delivered</button>
+<p class="small" style="margin-top:8px">Tip: If customer is hard to find, tap Call Customer. If map is blank, allow Location permission in your browser.</p>
+</div>
+
+<div class="card" id="manualBox">
+<b>Manual - If link has no location</b>
+<p class="small">Paste customer Lat / Lng from merchant WhatsApp</p>
+<input id="mLat" placeholder="Customer Lat e.g. 13.4622">
+<input id="mLng" placeholder="Customer Lng e.g. -16.5891">
+<button class="btn btn-dark" onclick="useManual()">Show Green Line</button>
+</div>
+
+<script>
+function getParam(n){ return new URLSearchParams(location.search).get(n) || ''; }
+let custLat = parseFloat(getParam('lat'));
+let custLng = parseFloat(getParam('lng'));
+let custName = getParam('name') || 'Customer';
+let custPhone = getParam('phone') || '';
+let custAddress = getParam('address') || getParam('note') || '';
+let orderId = getParam('order') || getParam('id') || '';
+
+document.getElementById('custName').textContent = '🏠 ' + decodeURIComponent(custName) + (orderId ? ' • Order #' + decodeURIComponent(orderId) : '');
+document.getElementById('custInfo').innerHTML = 
+  (custPhone ? '📞 <b>' + decodeURIComponent(custPhone) + '</b><br>' : '') +
+  (custAddress ? '📍 ' + decodeURIComponent(custAddress) + '<br>' : 'No address note from merchant.') +
+  (custLat && custLng ? '<br>GPS: ' + custLat + ', ' + custLng : '<br><span style="color:#dc2626">No GPS in link - ask merchant to send location</span>');
+
+let callBtn = document.getElementById('callBtn');
+if(!custPhone){ callBtn.style.opacity = 0.5; callBtn.textContent = 'No Phone'; }
+function callCustomer(){ if(custPhone) window.location.href = 'tel:' + custPhone; }
+
+let map = L.map('map').setView([13.4167, -16.7167], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+let myMarker = null;
+let custMarker = null;
+let routeLayer = null;
+let myLat = null, myLng = null;
+
+function drawCustomer(){
+  if(!custLat || !custLng) return;
+  if(custMarker) map.removeLayer(custMarker);
+  custMarker = L.marker([custLat, custLng]).addTo(map).bindPopup('🏠 ' + decodeURIComponent(custName)).openPopup();
+}
+function drawRoute(){
+  if(!custLat || !custLng || !myLat || !myLng) return;
+  if(routeLayer) map.removeLayer(routeLayer);
+  if(myMarker) map.removeLayer(myMarker);
+  myMarker = L.marker([myLat, myLng]).addTo(map).bindPopup('📍 You - Delivery Man').openPopup();
+  fetch(`https://router.project-osrm.org/route/v1/driving/${myLng},${myLat};${custLng},${custLat}?overview=full&geometries=geojson`)
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.routes && d.routes[0]){
+      routeLayer = L.geoJSON(d.routes[0].geometry, {style:{color:'green', weight:6, opacity:0.95}}).addTo(map);
+      map.fitBounds([[myLat,myLng],[custLat,custLng]], {padding:[30,30]});
+      let km = (d.routes[0].distance/1000).toFixed(1);
+      let mins = Math.round(d.routes[0].duration/60);
+      document.getElementById('distanceInfo').textContent = `🟢 ${km} km • ~${mins} min to customer • Follow green line`;
+      document.getElementById('statusPill').textContent = '● ' + km + ' km away';
+    } else {
+      routeLayer = L.polyline([[myLat,myLng],[custLat,custLng]], {color:'green', weight:5}).addTo(map);
+      map.fitBounds([[myLat,myLng],[custLat,custLng]]);
+    }
+  })
+  .catch(()=>{
+    routeLayer = L.polyline([[myLat,myLng],[custLat,custLng]], {color:'green', weight:5}).addTo(map);
+    map.fitBounds([[myLat,myLng],[custLat,custLng]]);
+  });
+}
+function locateMe(){
+  if(!navigator.geolocation){ alert('Your phone does not support location. Ask merchant to send Google Maps link.'); return; }
+  document.getElementById('statusPill').textContent = '● Locating you...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    myLat = pos.coords.latitude; myLng = pos.coords.longitude;
+    drawRoute();
+  }, err=>{
+    alert('Please allow Location permission, then tap again. Or tap on map to set your start point.');
+  }, {enableHighAccuracy:true, timeout:10000});
+}
+function useManual(){
+  let la = parseFloat(document.getElementById('mLat').value);
+  let ln = parseFloat(document.getElementById('mLng').value);
+  if(isNaN(la) || isNaN(ln)) return alert('Enter Lat and Lng');
+  custLat = la; custLng = ln;
+  drawCustomer();
+  if(myLat) drawRoute(); else locateMe();
+}
+function openGoogleMaps(){
+  if(!custLat || !custLng) return alert('No customer location in link');
+  if(myLat && myLng) window.open(`https://www.google.com/maps/dir/${myLat},${myLng}/${custLat},${custLng}`);
+  else window.open(`https://www.google.com/maps/dir/?api=1&destination=${custLat},${custLng}`);
+}
+function markDelivered(){
+  if(!confirm('Have you delivered to ' + decodeURIComponent(custName) + '?')) return;
+  document.getElementById('statusPill').textContent = '● ✅ Delivered';
+  document.getElementById('statusPill').style.background = '#dcfce7';
+  alert('✅ Marked as Delivered! Tell merchant on WhatsApp that you delivered Order ' + (orderId||''));
+}
+// Tap map to set your start if GPS fails
+map.on('click', function(e){
+  if(!myLat){ myLat = e.latlng.lat; myLng = e.latlng.lng; drawRoute(); }
+});
+drawCustomer();
+if(custLat && custLng){
+  map.setView([custLat, custLng], 14);
+  locateMe();
+  // Auto-update every 20 sec while moving
+  setInterval(()=>{ if(myLat && custLat) { navigator.geolocation.getCurrentPosition(p=>{ myLat=p.coords.latitude; myLng=p.coords.longitude; drawRoute(); }, ()=>{}); } }, 20000);
+} else {
+  document.getElementById('manualBox').style.display = 'block';
+}
+</script></body></html>
