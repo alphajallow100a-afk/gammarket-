@@ -2,8 +2,6 @@
 <title>GamMarket - Admin Portal</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png.jpg">
 <meta name="theme-color" content="#16a34a">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}body{background:#f8fafc;color:#0f172a;display:flex;min-height:100vh}
 aside{width:230px;background:#fff;padding:16px;flex-shrink:0;display:flex;flex-direction:column;position:fixed;left:0;top:0;height:100vh;z-index:100;transition:.3s;box-shadow:2px 0 10px rgba(0,0,0,.06);border-right:1px solid #e2e8f0}
@@ -28,10 +26,6 @@ input:focus{border-color:#16a34a;background:#fff}
 .gate-box{background:#fff;padding:28px;border-radius:18px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08);border:1px solid #e2e8f0}.gate-box input{margin:14px 0}.gate-box button{width:100%;padding:13px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
 #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
 #notif{position:fixed;top:60px;right:16px;width:300px;max-width:90vw;background:#fff;border-radius:14px;padding:14px;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,.12);border:1px solid #e2e8f0;color:#0f172a}
-#deliveryModal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:none;align-items:center;justify-content:center;padding:12px}
-#deliveryModal.show{display:flex}
-.delivery-box{background:#fff;width:100%;max-width:600px;border-radius:16px;padding:16px;max-height:92vh;overflow:auto}
-#deliveryMap{height:380px;border-radius:12px;margin:10px 0}
 @media(max-width:800px){aside{transform:translateX(-110%)}aside.open{transform:none}#overlay.show{display:block}main{margin-left:0;padding:14px}.menuBtn{display:block}.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
 </style></head><body>
 <div id="gate"><div class="gate-box"><div style="font-size:36px">🛒</div><h2>GamMarket</h2><p style="color:#64748b">Admin Portal • Locked</p><input type="password" id="pw" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter')unlock()"><button onclick="unlock()">Unlock</button><p id="pwErr" style="color:#dc2626;margin-top:10px;display:none">Wrong password.</p><p style="font-size:12px;color:#94a3b8;margin-top:10px">New Strong Password Active • White + Green Theme</p></div></div>
@@ -70,9 +64,7 @@ input:focus{border-color:#16a34a;background:#fff}
 <div id="page-escrow" class="page"><div class="card"><b>Escrow - Money Held</b><p style="color:#64748b;font-size:13px">Money is held until buyer confirms. Release pays 100% to merchant. GamMarket takes 0% from escrow.</p><div id="escrowList"></div></div></div>
 <div id="page-analytics" class="page"><div class="card"><b>Analytics</b><p>Total Orders: <b id="aOrders">0</b> • Total Products: <b id="aProds">0</b> • Avg Order: <b id="aAvg">GMD 0</b></p><p style="margin-top:8px">Subscription Earned: <b id="aSub">GMD 0</b> • Withdrawal Fees: <b id="aWdFee">GMD 0</b> • Total Earnings: <b id="aTotalEarn">GMD 0</b></p><canvas id="chart2" width="600" height="200" style="width:100%;margin-top:12px"></canvas></div></div>
 <div id="page-settings" class="page"><div class="card"><b>Settings - GamMarket Earning Rules (Fixed)</b><p style="color:#64748b;line-height:1.7;margin-top:8px">Monthly Subscription: First 2 months <b style="color:#0f172a">D300 / month</b>, then <b style="color:#0f172a">D1000 / month</b> afterwards - Auto-deducted from merchant wallet.<br>Min Deposit: <b style="color:#0f172a">D400 via Wave +220877859091</b> - Admin must approve Transaction ID before wallet increases.<br>Min Withdraw: <b style="color:#0f172a">D400</b><br>Withdrawal Fee: <b style="color:#0f172a">1%</b> - D4 per D400 - Auto-deducted from withdrawal.<br>Escrow: <b style="color:#0f172a">100% to merchant, 0% to platform.</b><br><br>To change Wave number later: Edit ONE line at top of code: <b style="color:#0f172a">const WAVE_NUMBER = "+220877859091"</b></p><label style="color:#64748b">New Admin Password</label><input id="newPw" placeholder="Leave empty to keep current"><button class="btn btn-orange" onclick="saveSettings()">Save Settings</button><p id="setMsg" style="color:#16a34a;margin-top:10px"></p></div></div>
-<div id="page-help" class="page"><div class="card"><b>Help & Docs</b><p style="margin-top:10px;line-height:1.7">1. <b>Approve Merchant:</b> Go to Merchants → Approve.<br>2. <b>Release Escrow:</b> Go to Escrow → Release. Pays 100% to merchant.<br>3. <b>Payout:</b> Go to Payouts → Enter amount → Send.<br>4. <b>Delete Product:</b> Marketplace → Delete.<br>5. <b>Change Order Status:</b> Orders → Mark Shipped / Completed.<br>6. <b>Auto-Deduct:</b> Subscription D300 first 2 months, then D1000 auto-deducts from merchant wallet when due. Withdrawal 1% auto-deducts on every withdrawal. Tap "Run Auto-Deduct Now" to force it.<br>7. <b>Confirm Deposit (NEW):</b> Go to Deposits → Check your Wave app for money to +220877859091 → Match Tx ID → Tap ✅ Approve. Wallet increases only after you approve. Min D400.<br>8. <b>Confirm Withdrawal (NEW):</b> Go to Withdrawals → Send (Amount - 1% fee) via Wave to user's phone → Tap ✅ Paid via Wave. Wallet deducted on Paid. Example: Request D400 → Send D396. Min D400.<br>9. <b>Delivery Map (NEW):</b> Orders → 🗺️ Delivery Map → Green line from Store to Customer. Tap map to set customer location. Tap Navigate to open Google Maps.<br><br>Support: GamMarket Support in app</p></div></div>
-<!-- DELIVERY MAP MODAL -->
-<div id="deliveryModal"><div class="delivery-box"><div style="display:flex;justify-content:space-between"><b id="deliveryTitle">🗺️ Delivery Map</b><button onclick="closeDelivery()" style="border:0;background:none;font-size:22px">✕</button></div><p id="deliveryInfo" style="font-size:13px;color:#64748b;margin-top:6px"></p><div id="deliveryMap"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="custLat" placeholder="Customer Lat e.g. 13.4622" style="flex:1"><input id="custLng" placeholder="Customer Lng e.g. -16.5891" style="flex:1"><button class="btn btn-dark" onclick="updateDeliveryRoute()">Update Green Line</button></div><button class="btn btn-green" style="width:100%;margin-top:10px" onclick="navigateCustomer()">🧭 Navigate in Google Maps</button><p style="font-size:12px;color:#94a3b8;margin-top:8px">Tip: Tap on the map to set customer location. Or ask customer to send WhatsApp location.</p></div></div>
+<div id="page-help" class="page"><div class="card"><b>Help & Docs</b><p style="margin-top:10px;line-height:1.7">1. <b>Approve Merchant:</b> Go to Merchants → Approve.<br>2. <b>Release Escrow:</b> Go to Escrow → Release. Pays 100% to merchant.<br>3. <b>Payout:</b> Go to Payouts → Enter amount → Send.<br>4. <b>Delete Product:</b> Marketplace → Delete.<br>5. <b>Change Order Status:</b> Orders → Mark Shipped / Completed.<br>6. <b>Auto-Deduct:</b> Subscription D300 first 2 months, then D1000 auto-deducts from merchant wallet when due. Withdrawal 1% auto-deducts on every withdrawal. Tap "Run Auto-Deduct Now" to force it.<br>7. <b>Confirm Deposit (NEW):</b> Go to Deposits → Check your Wave app for money to +220877859091 → Match Tx ID → Tap ✅ Approve. Wallet increases only after you approve. Min D400.<br>8. <b>Confirm Withdrawal (NEW):</b> Go to Withdrawals → Send (Amount - 1% fee) via Wave to user's phone → Tap ✅ Paid via Wave. Wallet deducted on Paid. Example: Request D400 → Send D396. Min D400.<br>9. <b>Delivery (NEW):</b> Merchant → Orders → Share Delivery → Sends WhatsApp link to delivery man → Delivery man opens delivery.html → Green line to customer.<br><br>Support: GamMarket Support in app</p></div></div>
 </main>
 <script>
 // NEW STRONG ADMIN PASSWORD - DO NOT SHARE
@@ -86,74 +78,6 @@ const WAVE_NUMBER="+220877859091";
 const MIN_DEPOSIT=400;
 const MIN_WITHDRAW=400;
 const FIRST_FEE=300, MONTHLY_FEE=1000;
-// --- DELIVERY MAP CONFIG - CHANGE TO YOUR SHOP ---
-const STORE_LAT = 13.4167;
-const STORE_LNG = -16.7167;
-const STORE_NAME = "GamMarket Store - Sukuta";
-let deliveryMap = null;
-let deliveryRouteLayer = null;
-let currentDeliveryOrder = null;
-function openDelivery(i){
-  let orders = get('gm_orders',[]);
-  let o = orders[i];
-  if(!o) return;
-  currentDeliveryOrder = o;
-  document.getElementById('deliveryModal').classList.add('show');
-  document.getElementById('deliveryTitle').textContent = "🗺️ Delivery - " + (o.id||'Order');
-  document.getElementById('deliveryInfo').textContent = (o.buyerName||o.buyer||'Customer') + " → " + (o.sellerName||o.seller||'Shop') + " • " + fmt(o.amount||o.price||0);
-  document.getElementById('custLat').value = o.customerLat || o.lat || '';
-  document.getElementById('custLng').value = o.customerLng || o.lng || '';
-  setTimeout(()=>{
-    if(deliveryMap) deliveryMap.remove();
-    deliveryMap = L.map('deliveryMap').setView([STORE_LAT, STORE_LNG], 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(deliveryMap);
-    L.marker([STORE_LAT, STORE_LNG]).addTo(deliveryMap).bindPopup("🏪 "+STORE_NAME).openPopup();
-    updateDeliveryRoute();
-    deliveryMap.on('click', function(e){
-      document.getElementById('custLat').value = e.latlng.lat.toFixed(5);
-      document.getElementById('custLng').value = e.latlng.lng.toFixed(5);
-      updateDeliveryRoute();
-    });
-  }, 100);
-}
-function closeDelivery(){ document.getElementById('deliveryModal').classList.remove('show'); }
-function updateDeliveryRoute(){
-  if(!deliveryMap) return;
-  let lat = parseFloat(document.getElementById('custLat').value);
-  let lng = parseFloat(document.getElementById('custLng').value);
-  if(isNaN(lat) || isNaN(lng)){ deliveryMap.setView([STORE_LAT, STORE_LNG], 13); return; }
-  if(currentDeliveryOrder){
-    let orders = get('gm_orders',[]);
-    let idx = orders.findIndex(x=>x.id===currentDeliveryOrder.id);
-    if(idx>=0){ orders[idx].customerLat = lat; orders[idx].customerLng = lng; set('gm_orders',orders); }
-  }
-  if(deliveryRouteLayer) deliveryMap.removeLayer(deliveryRouteLayer);
-  L.marker([lat,lng]).addTo(deliveryMap).bindPopup("🏠 Customer").openPopup();
-  fetch(`https://router.project-osrm.org/route/v1/driving/${STORE_LNG},${STORE_LAT};${lng},${lat}?overview=full&geometries=geojson`)
-  .then(r=>r.json())
-  .then(data=>{
-    if(data.routes && data.routes[0]){
-      deliveryRouteLayer = L.geoJSON(data.routes[0].geometry, {style:{color:'green', weight:6, opacity:0.9}}).addTo(deliveryMap);
-      deliveryMap.fitBounds([[STORE_LAT,STORE_LNG],[lat,lng]], {padding:[30,30]});
-      let km = (data.routes[0].distance/1000).toFixed(1);
-      let mins = Math.round(data.routes[0].duration/60);
-      document.getElementById('deliveryInfo').textContent = (currentDeliveryOrder.buyerName||currentDeliveryOrder.buyer||'Customer') + " • " + km + " km • ~" + mins + " min";
-    } else {
-      deliveryRouteLayer = L.polyline([[STORE_LAT,STORE_LNG],[lat,lng]], {color:'green', weight:5}).addTo(deliveryMap);
-      deliveryMap.fitBounds([[STORE_LAT,STORE_LNG],[lat,lng]]);
-    }
-  })
-  .catch(()=>{
-    deliveryRouteLayer = L.polyline([[STORE_LAT,STORE_LNG],[lat,lng]], {color:'green', weight:5}).addTo(deliveryMap);
-    deliveryMap.fitBounds([[STORE_LAT,STORE_LNG],[lat,lng]]);
-  });
-}
-function navigateCustomer(){
-  let lat = document.getElementById('custLat').value;
-  let lng = document.getElementById('custLng').value;
-  if(!lat || !lng) return alert("Enter customer location first");
-  window.open(`https://www.google.com/maps/dir/${STORE_LAT},${STORE_LNG}/${lat},${lng}`);
-}
 function get(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
 function set(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function toggleMenu(o){document.getElementById('sidebar').classList.toggle('open',o);document.getElementById('overlay').classList.toggle('show',o)}
@@ -287,7 +211,7 @@ function renderAll(){
   document.getElementById('approvals').innerHTML=pend.slice(0,3).map((u,i)=>`<div class="item"><div><b>${u.name||u.phone}</b><br><span style="color:#64748b;font-size:12px">${u.cat||u.phone||"General"}</span></div><div><button style="border:1px solid #16a34a;color:#16a34a" onclick="approveMerchant('${u.phone||u.name}')">Approve</button><button style="border:1px solid #dc2626;color:#dc2626" onclick="rejectMerchant('${u.phone||u.name}')">Reject</button></div></div>`).join("")||"No pending";
   document.getElementById('tx').innerHTML=orders.slice(-4).map(t=>`<tr><td>${t.id||''}</td><td>${t.buyerName||t.buyer||''}</td><td>${t.sellerName||t.merchant||t.seller||''}</td><td>${fmt(t.amount||t.price||0)}</td><td><span class="pill ${String(t.status).includes("Completed")||String(t.status).includes("completed")?"ok":String(t.status).includes("Escrow")?"pend":"proc"}">${t.status}</span></td><td>${t.created?new Date(t.created).toLocaleDateString():new Date().toLocaleDateString()}</td></tr>`).join("")||"<tr><td colspan='6'>No real orders yet</td></tr>";
   document.getElementById('prodList').innerHTML=products.map((p,i)=>`<div class="item"><div><b>${p.name||p.title||"Product"}</b><br><span style="color:#64748b">${fmt(p.price)}</span></div><div><button onclick="featureProd(${i})">⭐ Feature</button><button style="border-color:#dc2626;color:#dc2626" onclick="deleteProd(${i})">Delete</button></div></div>`).join("")||"No products";
-  document.getElementById('orderList').innerHTML=orders.map((o,i)=>`<div class="item"><div><b>${o.id}</b> - ${o.buyerName||o.buyer} → ${o.sellerName||o.seller||o.merchant}<br>${fmt(o.amount||o.price)} • <span class="pill ${String(o.status).includes("Completed")||String(o.status).includes("completed")?"ok":String(o.status).includes("Escrow")?"pend":"proc"}">${o.status}</span></div><div><button style="border-color:#16a34a;color:#16a34a" onclick="openDelivery(${i})">🗺️ Delivery Map</button><button onclick="setOrder(${i},'Processing')">Processing</button><button onclick="setOrder(${i},'Shipped')">Shipped</button><button style="border-color:#16a34a;color:#16a34a" onclick="setOrder(${i},'Completed')">Completed</button></div></div>`).join("")||"No orders yet";
+  document.getElementById('orderList').innerHTML=orders.map((o,i)=>`<div class="item"><div><b>${o.id}</b> - ${o.buyerName||o.buyer} → ${o.sellerName||o.seller||o.merchant}<br>${fmt(o.amount||o.price)} • <span class="pill ${String(o.status).includes("Completed")||String(o.status).includes("completed")?"ok":String(o.status).includes("Escrow")?"pend":"proc"}">${o.status}</span></div><div><button onclick="setOrder(${i},'Processing')">Processing</button><button onclick="setOrder(${i},'Shipped')">Shipped</button><button style="border-color:#16a34a;color:#16a34a" onclick="setOrder(${i},'Completed')">Completed</button></div></div>`).join("")||"No orders yet";
   document.getElementById('merchList').innerHTML=users.map((u,i)=>`<div class="item"><div><b>${u.name||u.phone}</b><br>${(u.verified||u.is_verified)?"✅ Verified":"⏳ Pending"} • ${u.cat||u.phone||""} • Wallet ${fmt(u.wallet||0)} • Due ${fmt(getDueFee(u))}</div><div>${(u.verified||u.is_verified)?`<button onclick="blockMerchant(${i})">Block</button>`:`<button style="border-color:#16a34a;color:#16a34a" onclick="approveMerchant('${u.phone||u.name}')">Approve</button>`}<button style="border-color:#dc2626;color:#dc2626" onclick="rejectMerchant('${u.phone||u.name}')">Remove</button></div></div>`).join("")||"No merchants yet";
   document.getElementById('escrowList').innerHTML=esc.map((o,i)=>`<div class="item"><div><b>${o.id}</b> - ${o.buyerName||o.buyer} → ${o.sellerName||o.seller||o.merchant}<br>${fmt(o.amount||o.price)} • Held for buyer confirmation - 100% to merchant on release</div><button style="border-color:#16a34a;color:#16a34a" onclick="releaseEscrow('${o.id}')">Release to Merchant (100%)</button></div>`).join("")||"No escrow held";
   document.getElementById('payoutList').innerHTML=payouts.map(p=>`<div class="item"><div><b>${p.name}</b> - ${fmt(p.amount)} • ${p.method} • ${p.date}</div><span class="pill ok">Sent</span></div>`).join("")||"No payouts yet";
