@@ -25,9 +25,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .walletBtn small{font-weight:600;opacity:.9}
 .walletBalanceRow{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px}
 .walletBalanceRow .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.countryRow{display:flex;gap:6px;margin-top:10px}
-.countryBtn{flex:1;padding:8px;border-radius:20px;background:#f1f5f9;font-weight:800;font-size:12px;color:#0f172a;min-width:0;white-space:nowrap}
-.countryBtn.active{background:#16a34a;color:#fff}
+.langRow{display:flex;gap:6px;margin-top:10px;justify-content:flex-end}
 .langBtn{padding:8px 10px;border-radius:20px;background:#f1f5f9;font-weight:800;font-size:12px;color:#0f172a;flex-shrink:0}
 .langBtn.active{background:#0f172a;color:#fff}
 .verifyRow{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -42,20 +40,29 @@ button{font-family:inherit;cursor:pointer;border:none}
 .searchBox{display:flex;align-items:center;gap:8px;background:#f1f5f9;border-radius:12px;padding:12px 12px}
 .searchBox input{flex:1;border:none;outline:none;background:transparent;font-size:14px;min-width:0}
 .searchBox span{font-size:18px}
-.banner{margin:12px 14px 0;background:linear-gradient(135deg,#0f5132,#16a34a,#22c55e);border-radius:16px;padding:16px;color:#fff;position:relative;overflow:hidden}
-.banner small{font-size:11px;letter-spacing:1px;opacity:.9;font-weight:700}
-.banner h2{font-size:22px;line-height:1.1;margin:4px 0 2px;font-weight:900}
-.banner h2 em{font-style:normal;color:#fde047}
-.banner p{font-size:12px;opacity:.95}
+/* --- BANNER CAROUSEL - slides every 4s --- */
+.bannerCarousel{margin:12px 14px 0;position:relative;overflow:hidden;border-radius:16px}
+.bannerTrack{display:flex;transition:transform .5s ease}
+.bannerSlide{min-width:100%;background:linear-gradient(135deg,#0f5132,#16a34a,#22c55e);border-radius:16px;padding:16px;color:#fff;position:relative;overflow:hidden;cursor:pointer}
+.bannerSlide.slide2{background:linear-gradient(135deg,#7c2d12,#ea580c,#f97316)}
+.bannerSlide.slide3{background:linear-gradient(135deg,#1e3a8a,#2563eb,#0ea5e9)}
+.bannerSlide small{font-size:11px;letter-spacing:1px;opacity:.9;font-weight:700}
+.bannerSlide h2{font-size:22px;line-height:1.1;margin:4px 0 2px;font-weight:900}
+.bannerSlide h2 em{font-style:normal;color:#fde047}
+.bannerSlide p{font-size:12px;opacity:.95}
 .bannerBtn{background:#fff;color:#166534;font-weight:800;padding:8px 14px;border-radius:20px;font-size:12px;margin-top:10px}
 .bannerRight{position:absolute;right:10px;bottom:0;font-size:70px;opacity:.25}
+.bannerDots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.bannerDot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;border:none;padding:0}
+.bannerDot.active{background:#16a34a;width:22px;border-radius:10px}
 .countryBanner{margin:12px 14px 0;background:#dcfce7;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;color:#166534;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .countryBanner.sn{background:#dbeafe;border-color:#bfdbfe;color:#1e40af}
-.catRow{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none}
+.catRow{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none;align-items:center}
 .catRow::-webkit-scrollbar{display:none}
-.catPill{white-space:nowrap;padding:8px 16px;border-radius:20px;background:#fff;border:1px solid #e2e8f0;font-size:13px;font-weight:700;color:#334155}
+.catPill{white-space:nowrap;padding:8px 16px;border-radius:20px;background:#fff;border:1px solid #e2e8f0;font-size:13px;font-weight:700;color:#334155;flex-shrink:0}
 .catPill.active{background:#0f172a;color:#fff;border-color:#0f172a}
 .catPill.green{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.locPill{white-space:nowrap;padding:8px 12px;border-radius:20px;background:#eff6ff;border:1px solid #bfdbfe;font-size:13px;font-weight:800;color:#1e40af;flex-shrink:0;max-width:180px;overflow:hidden;text-overflow:ellipsis}
 .secHead{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 8px}
 .secHead h3{font-size:16px;font-weight:800}
 .secHead a{font-size:12px;color:#16a34a;font-weight:700}
@@ -103,6 +110,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .modalBox{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow-y:auto}
 .installBanner{margin:12px 14px 0;background:#0f172a;color:#fff;border-radius:14px;padding:12px;display:none;align-items:center;justify-content:space-between;gap:10px}
 .installBanner b{font-size:13px}
+.locItem{padding:12px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.locItem b{font-size:14px}
 </style>
 </head>
 <body>
@@ -120,9 +129,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     <span class="small">💳 <span id="walletLabel">Wallet</span>: <b id="topWallet">••••••</b> <span id="walletEye" onclick="toggleWalletEye()" style="cursor:pointer">🙈</span></span>
     <span class="small" style="color:#16a34a;font-weight:700" onclick="showSection('wallet')">View Wallet →</span>
   </div>
-  <div class="countryRow">
-    <button id="btnGM" class="countryBtn active" onclick="setCountry('GM')">🇬🇲 Gambia</button>
-    <button id="btnSN" class="countryBtn" onclick="setCountry('SN')">🇸🇳 Senegal</button>
+  <div class="langRow">
     <button id="btnEN" class="langBtn active" onclick="setLang('en')">EN</button>
     <button id="btnFR" class="langBtn" onclick="setLang('fr')">FR</button>
   </div>
@@ -136,13 +143,15 @@ button{font-family:inherit;cursor:pointer;border:none}
 </div>
 <div class="installBanner" id="installBanner"><div><b>Install GamMarket App</b><div class="small" style="color:#cbd5e1">Fast, offline, full screen</div></div><button class="btn" style="width:auto;padding:9px 16px" onclick="installApp()">Install</button></div>
 <div id="homeSection">
-  <div class="banner">
-    <small id="bannerSmall">GAMBIA • SENEGAL • ONE MARKETPLACE</small>
-    <h2 id="bannerTitle">Everything You Need,<br><em>One Marketplace.</em></h2>
-    <p id="bannerSub">Shop verified sellers across Gambia & Senegal. Escrow protected. Post Office delivery.</p>
-    <button class="bannerBtn" onclick="showDiscount()">Shop Discounts →</button>
-    <div class="bannerRight">🛍️</div>
+  <!-- BANNER CAROUSEL - auto slides every 4s, tap = Discount -->
+  <div class="bannerCarousel" id="bannerCarousel">
+    <div class="bannerTrack" id="bannerTrack">
+      <div class="bannerSlide" onclick="showDiscount()"><small>GAMBIA • SENEGAL • ONE MARKETPLACE</small><h2>Everything You Need,<br><em>One Marketplace.</em></h2><p>Shop verified sellers across Gambia &amp; Senegal. Escrow protected.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()">Shop Discounts →</button><div class="bannerRight">🛍️</div></div>
+      <div class="bannerSlide slide2" onclick="showDiscount()"><small>🔥 DISCOUNT • LIMITED TIME</small><h2>Up to 20% OFF<br><em>Shoes &amp; Fashion.</em></h2><p>Tap to see all discounted products near you.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()">See Discounts →</button><div class="bannerRight">👟</div></div>
+      <div class="bannerSlide slide3" onclick="showDiscount()"><small>📱 PHONES • ELECTRONICS</small><h2>Phones Under D5,000<br><em>Verified Sellers.</em></h2><p>Escrow protected. Pay only when you receive.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()">Shop Deals →</button><div class="bannerRight">📱</div></div>
+    </div>
   </div>
+  <div class="bannerDots" id="bannerDots"><button class="bannerDot active" onclick="goBanner(0)"></button><button class="bannerDot" onclick="goBanner(1)"></button><button class="bannerDot" onclick="goBanner(2)"></button></div>
   <div id="countryBanner" class="countryBanner"><span id="countryBannerText">🇬🇲 Showing Gambia stores only</span><span id="countryBannerCount"></span></div>
   <div class="catRow" id="catRow">
     <button class="catPill active" onclick="setCat('All',this)">All</button>
@@ -153,6 +162,8 @@ button{font-family:inherit;cursor:pointer;border:none}
     <button class="catPill" onclick="setCat('Cars',this)">Cars</button>
     <button class="catPill" onclick="setCat('House',this)">House</button>
     <button class="catPill green" onclick="setCat('Discount',this)">🔥 Discount</button>
+    <!-- LOCATION - Facebook style, beside categories -->
+    <button class="locPill" id="locPill" onclick="openLocationPicker()">📍 <span id="locPillText">Sukuta, Gambia</span> ▼</button>
   </div>
   <div class="secHead"><h3>Popular Products</h3><a href="#" onclick="setCat('All');return false">View all →</a></div>
   <div class="grid" id="productGrid"></div>
@@ -336,7 +347,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 </div>
 <div id="privacySection" class="page hidden">
   <h3>Privacy</h3>
-  <div class="card small">Your ID photos are only for verification. We never share your password. Escrow protects both buyer & seller.</div>
+  <div class="card small">Your ID photos are only for verification. We never share your password. Escrow protects both buyer &amp; seller.</div>
 </div>
 <div id="overlay" onclick="toggleMenu()" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:299;display:none"></div>
 <div id="sideMenu" style="position:fixed;top:0;left:-280px;width:270px;height:100%;background:#fff;z-index:300;transition:.3s;padding:20px;overflow-y:auto">
@@ -360,6 +371,19 @@ button{font-family:inherit;cursor:pointer;border:none}
     <h3>🔔 Notifications</h3>
     <div id="notifList" style="margin:12px 0">Loading...</div>
     <button class="btnGray btn" onclick="closeNotifications()">Close</button>
+  </div>
+</div>
+<!-- LOCATION PICKER - Facebook style -->
+<div class="modal" id="locationModal">
+  <div class="modalBox">
+    <h3>📍 Choose a location</h3>
+    <p class="small" id="locCurrentLabel" style="margin:8px 0">Current: Sukuta, Gambia</p>
+    <button class="btnBlue btn" onclick="locateMe()">➤ Locate me</button>
+    <input id="locSearch" class="input" style="margin-top:10px" placeholder="🔍 Search by town / city..." oninput="renderLocList()">
+    <div id="locList"></div>
+    <p class="small" id="locBlockedMsg" style="display:none;color:#dc2626;margin-top:8px">GamMarket is only available in Gambia &amp; Senegal.</p>
+    <button class="btn" style="margin-top:10px" onclick="applyLocation()">✅ Apply</button>
+    <button class="btnGray btn" style="margin-top:8px" onclick="closeLocationPicker()">Cancel</button>
   </div>
 </div>
 <nav class="bottomNav">
@@ -395,9 +419,32 @@ const MONTHLY_FEE = 1000;
 const WITHDRAW_FEE_RATE = 0.01;
 const SUB_CYCLE_DAYS = 31;
 const SESSION_TIMEOUT = 48*60*60*1000;
-let GM_COUNTRY = localStorage.getItem('gm_country') || 'GM';
+// --- LOCATION STATE: single source of truth ---
+let GM_LOCATION = JSON.parse(localStorage.getItem('gm_location') || 'null') || {town:'Sukuta',country:'GM',label:'Sukuta, Gambia',lat:13.4432,lng:-16.6774};
+let GM_COUNTRY = GM_LOCATION.country || (localStorage.getItem('gm_country') || 'GM');
 let GM_LANG = localStorage.getItem('gm_lang') || 'en';
 let GM_WALLET_HIDDEN = localStorage.getItem('gm_wallet_hidden') !== '0';
+const GM_TOWNS = [
+  {town:'Banjul',country:'GM',label:'Banjul, Gambia',lat:13.4549,lng:-16.5790},
+  {town:'Sukuta',country:'GM',label:'Sukuta, Gambia',lat:13.4432,lng:-16.6774},
+  {town:'Bakau',country:'GM',label:'Bakau, Gambia',lat:13.4667,lng:-16.6833},
+  {town:'Serrekunda',country:'GM',label:'Serrekunda, Gambia',lat:13.4432,lng:-16.6779},
+  {town:'Brikama',country:'GM',label:'Brikama, Gambia',lat:13.2714,lng:-16.6508},
+  {town:'Farafenni',country:'GM',label:'Farafenni, Gambia',lat:13.5667,lng:-15.6000},
+  {town:'Basse',country:'GM',label:'Basse, Gambia',lat:13.3167,lng:-14.2167},
+  {town:'Gambia',country:'GM',label:'Gambia',lat:13.4432,lng:-15.3101},
+  {town:'Dakar',country:'SN',label:'Dakar, Senegal',lat:14.7167,lng:-17.4677},
+  {town:'Touba',country:'SN',label:'Touba, Senegal',lat:14.8667,lng:-15.8833},
+  {town:'Saint-Louis',country:'SN',label:'Saint-Louis, Senegal',lat:16.0333,lng:-16.5000},
+  {town:'Kaolack',country:'SN',label:'Kaolack, Senegal',lat:14.1500,lng:-16.1000},
+  {town:'Thies',country:'SN',label:'Thiès, Senegal',lat:14.7833,lng:-16.9167},
+  {town:'Ziguinchor',country:'SN',label:'Ziguinchor, Senegal',lat:12.5833,lng:-16.2667},
+  {town:'Matam',country:'SN',label:'Matam, Senegal',lat:15.6583,lng:-13.2550},
+  {town:'Senegal',country:'SN',label:'Senegal',lat:14.4974,lng:-14.4524}
+];
+let GM_PENDING_LOC = null;
+let GM_BANNER_IDX = 0;
+let GM_BANNER_TIMER = null;
 function gmRate(){ return GM_COUNTRY === 'SN' ? 12 : 1; }
 function gmFmt(amount){
   let v = Math.round(Number(amount || 0) * gmRate());
@@ -409,7 +456,6 @@ function gmFmtShort(amount){
   return v.toLocaleString();
 }
 function gmT(en, fr){ return GM_LANG === 'fr' ? fr : en; }
-// --- COUNTRY HELPERS: Senegal / Gambia filter ---
 function countryFromPhone(phone){
   let p = String(phone || '').replace(/[^0-9+]/g, '');
   if(p.startsWith('+221') || p.startsWith('221')) return 'SN';
@@ -433,36 +479,116 @@ function updateCountryBanner(count){
   if(!b || !t) return;
   if(GM_COUNTRY === 'SN'){
     b.className = 'countryBanner sn';
-    t.textContent = '🇸🇳 Showing Senegal stores only';
+    t.textContent = '🇸🇳 Showing Senegal stores only • 📍 ' + (GM_LOCATION.label || 'Senegal');
   } else {
     b.className = 'countryBanner';
-    t.textContent = '🇬🇲 Showing Gambia stores only';
+    t.textContent = '🇬🇲 Showing Gambia stores only • 📍 ' + (GM_LOCATION.label || 'Gambia');
   }
   if(c) c.textContent = (typeof count === 'number' ? count + ' products' : '');
 }
+function updateLocPill(){
+  let el = document.getElementById('locPillText');
+  if(el) el.textContent = GM_LOCATION.label || 'Sukuta, Gambia';
+  let cur = document.getElementById('locCurrentLabel');
+  if(cur) cur.textContent = 'Current: ' + (GM_LOCATION.label || '');
+}
 function setCountry(c){
-  GM_COUNTRY = c;
-  localStorage.setItem('gm_country', c);
-  try{
-    let cur = getCurrent();
-    if(cur && cur.phone){
-      cur.country = c;
-      setCurrent(cur);
-      let users = getUsers();
-      let idx = users.findIndex(u => u.phone === cur.phone);
-      if(idx >= 0){ users[idx].country = c; setUsers(users); }
-    }
-  }catch(e){}
-  let bGM = document.getElementById('btnGM');
-  let bSN = document.getElementById('btnSN');
-  if(bGM) bGM.className = c === 'GM' ? 'countryBtn active' : 'countryBtn';
-  if(bSN) bSN.className = c === 'SN' ? 'countryBtn active' : 'countryBtn';
+  // Kept for old calls - now delegates to location
+  let loc = GM_TOWNS.find(x => x.country === c && (c==='GM' ? x.town==='Sukuta' : x.town==='Dakar')) || GM_LOCATION;
+  setLocation(loc);
+}
+function setLocation(loc){
+  GM_LOCATION = loc;
+  GM_COUNTRY = loc.country;
+  localStorage.setItem('gm_location', JSON.stringify(loc));
+  localStorage.setItem('gm_country', loc.country);
+  updateLocPill();
   applyGlobalUI();
   updateCountryBanner();
   renderBadge();
-  renderProducts();
-  renderWallet();
+  if(typeof renderProducts === 'function') renderProducts();
+  if(typeof renderWallet === 'function') renderWallet();
 }
+function openLocationPicker(){
+  GM_PENDING_LOC = {...GM_LOCATION};
+  let inp = document.getElementById('locSearch');
+  if(inp) inp.value = '';
+  let blocked = document.getElementById('locBlockedMsg');
+  if(blocked) blocked.style.display = 'none';
+  updateLocPill();
+  renderLocList();
+  document.getElementById('locationModal').classList.add('open');
+}
+function closeLocationPicker(){ document.getElementById('locationModal').classList.remove('open'); }
+function renderLocList(){
+  let q = (document.getElementById('locSearch').value || '').toLowerCase().trim();
+  let list = document.getElementById('locList');
+  let blocked = document.getElementById('locBlockedMsg');
+  let recents = [];
+  try{ recents = JSON.parse(localStorage.getItem('gm_recent_locs') || '[]'); }catch(e){}
+  let filtered = GM_TOWNS.filter(x => !q || x.label.toLowerCase().includes(q) || x.town.toLowerCase().includes(q));
+  if(q && filtered.length === 0){
+    if(blocked) blocked.style.display = 'block';
+    list.innerHTML = '<p class="small" style="padding:12px">No results in Gambia / Senegal for "' + q + '". Try Dakar, Touba, Sukuta, Banjul...</p>';
+    return;
+  }
+  if(blocked) blocked.style.display = 'none';
+  let html = '';
+  if(!q && recents.length){
+    html += '<p class="small" style="padding:10px 0 4px">Recent locations</p>';
+    recents.slice(0,3).forEach(r => { html += '<div class="locItem" onclick="pickLoc(\''+r.label.replace(/'/g,'')+'\')"><div><b>🕒 '+r.label+'</b></div><span>›</span></div>'; });
+    html += '<p class="small" style="padding:10px 0 4px">All locations</p>';
+  }
+  html += filtered.map(x => '<div class="locItem" onclick="pickLoc(\''+x.label+'\')"><div><b>📍 '+x.label+'</b><br><span class="small">'+(x.country==='SN' ? 'Senegal • CFA' : 'Gambia • Dalasi')+'</span></div><span>›</span></div>').join('');
+  list.innerHTML = html;
+}
+function pickLoc(label){
+  let found = GM_TOWNS.find(x => x.label === label);
+  if(found) GM_PENDING_LOC = {...found};
+  let inp = document.getElementById('locSearch');
+  if(inp) inp.value = label;
+  document.querySelectorAll('#locList .locItem').forEach(el => el.style.background = '');
+}
+function locateMe(){
+  if(!navigator.geolocation){ alert('GPS not available'); return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    let lat = pos.coords.latitude, lng = pos.coords.longitude;
+    // Rough: Senegal is north of ~13.9 near border, else Gambia
+    let nearest = GM_TOWNS.reduce((a,b) => {
+      let da = Math.hypot(a.lat-lat, a.lng-lng), db = Math.hypot(b.lat-lat, b.lng-lng);
+      return da < db ? a : b;
+    });
+    GM_PENDING_LOC = {...nearest};
+    let inp = document.getElementById('locSearch');
+    if(inp) inp.value = nearest.label;
+    renderLocList();
+  }, () => alert('Could not get location. Search manually.'), {timeout:8000});
+}
+function applyLocation(){
+  if(!GM_PENDING_LOC) GM_PENDING_LOC = {...GM_LOCATION};
+  let recents = [];
+  try{ recents = JSON.parse(localStorage.getItem('gm_recent_locs') || '[]'); }catch(e){}
+  recents = [GM_PENDING_LOC, ...recents.filter(r => r.label !== GM_PENDING_LOC.label)].slice(0,5);
+  localStorage.setItem('gm_recent_locs', JSON.stringify(recents));
+  closeLocationPicker();
+  setLocation(GM_PENDING_LOC);
+}
+function goBanner(i){
+  GM_BANNER_IDX = i;
+  let track = document.getElementById('bannerTrack');
+  if(track) track.style.transform = 'translateX(-' + (i*100) + '%)';
+  document.querySelectorAll('.bannerDot').forEach((d,idx) => d.className = 'bannerDot' + (idx===i ? ' active' : ''));
+}
+function startBanner(){
+  if(GM_BANNER_TIMER) clearInterval(GM_BANNER_TIMER);
+  GM_BANNER_TIMER = setInterval(() => { goBanner((GM_BANNER_IDX+1)%3); }, 4000);
+}
+// Swipe support for banner
+(function(){
+  let sx = 0;
+  document.addEventListener('touchstart', e => { let c = document.getElementById('bannerCarousel'); if(c && c.contains(e.target)) sx = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', e => { let c = document.getElementById('bannerCarousel'); if(c && c.contains(e.target)){ let dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 40){ goBanner(dx < 0 ? (GM_BANNER_IDX+1)%3 : (GM_BANNER_IDX+2)%3); } } }, {passive:true});
+})();
 function setLang(l){
   GM_LANG = l;
   localStorage.setItem('gm_lang', l);
@@ -477,13 +603,8 @@ function applyGlobalUI(){
   if(wt) wt.textContent = gmT('Wallet', 'Portefeuille');
   let s = document.getElementById('searchInput');
   if(s) s.placeholder = GM_COUNTRY === 'SN' ? gmT('Search Senegal products, shops...', 'Rechercher produits Sénégal...') : gmT('Search Gambia products, shops...', 'Rechercher produits Gambie...');
-  let bs = document.getElementById('bannerSmall');
-  if(bs) bs.textContent = GM_COUNTRY === 'SN' ? 'SÉNÉGAL • DAKAR • MARCHÉ SÉNÉGAL' : 'GAMBIA • SENEGAL • ONE MARKETPLACE';
-  let bt = document.getElementById('bannerTitle');
-  if(bt) bt.innerHTML = GM_COUNTRY === 'SN' ? gmT('Senegal Shops,<br><em>One Marketplace.</em>', 'Boutiques Sénégal,<br><em>Un Seul Marché.</em>') : gmT('Everything You Need,<br><em>One Marketplace.</em>', 'Tout Ce Dont Vous Avez Besoin,<br><em>Un Seul Marché.</em>');
-  let bsub = document.getElementById('bannerSub');
-  if(bsub) bsub.textContent = GM_COUNTRY === 'SN' ? gmT('Shop verified Senegal sellers. Chat the merchant, buy with Escrow. Prices in CFA.', 'Achetez chez des vendeurs Sénégal vérifiés. Discutez, achetez avec Escrow. Prix en CFA.') : gmT('Shop verified sellers across Gambia & Senegal. Escrow protected. Post Office delivery.', 'Achetez chez des vendeurs vérifiés en Gambie & au Sénégal. Paiement sécurisé. Livraison par La Poste.');
   updateCountryBanner();
+  updateLocPill();
 }
 function toggleWalletEye(){
   GM_WALLET_HIDDEN = !GM_WALLET_HIDDEN;
@@ -657,7 +778,7 @@ function saveUserUpdate(cur){
     setUsers(users);
   }
 }
-function checkAutoDeduct(){
+  function checkAutoDeduct(){
   let cur = getCurrent();
   if(!cur || !cur.hasPaidBefore || !cur.lastPaid) return;
   let days = getDaysSincePaid(cur);
@@ -708,8 +829,9 @@ function renderBadge(){
     else if(cur.verification_status === 'pending'){ badge.textContent = '🟡 Pending'; badge.className = 'badge yellow'; badge.onclick = null; }
     else { badge.textContent = '🔴 Unverified'; badge.className = 'badge red'; badge.onclick = onBadgeTap; }
   }
-    renderCartCount();
+  renderCartCount();
   updateWalletDisplay();
+  updateLocPill();
 }
 function toggleMenu(){
   let m = document.getElementById('sideMenu');
@@ -794,6 +916,7 @@ async function renderProducts(){
   let users = getUsers();
   let f = products.filter(p => {
     let sellerUser = users.find(x => x.phone === p.sellerPhone) || {};
+    // Filter by location country (from 📍 picker)
     if(getProductCountry(p, sellerUser) !== GM_COUNTRY) return false;
     if(q && !(p.name || '').toLowerCase().includes(q) && !(p.biz || '').toLowerCase().includes(q)) return false;
     if(activeCat === 'All') return true;
@@ -811,7 +934,7 @@ async function renderProducts(){
     grid.innerHTML = '';
     if(noP){
       noP.style.display = 'block';
-      noP.textContent = GM_COUNTRY === 'SN' ? 'No products in Senegal yet. Be first to sell in Senegal! 🇸🇳' : 'No products in Gambia yet. Be first to sell! 🇬🇲';
+      noP.textContent = GM_COUNTRY === 'SN' ? 'No products in ' + (GM_LOCATION.label || 'Senegal') + ' yet. Be first to sell! 🇸🇳' : 'No products in ' + (GM_LOCATION.label || 'Gambia') + ' yet. Be first to sell! 🇬🇲';
     }
     return;
   }
@@ -906,11 +1029,14 @@ function checkoutCart(){
   renderWallet();
   showSection('orders');
 }
-    function initMap(){
+function initMap(){
   setTimeout(() => {
     let mapEl = document.getElementById('map');
     if(!mapEl || mapEl._leaflet_id) return;
-    let map = L.map('map').setView([13.4432, -15.3101], 7);
+    // Center on picked location, not hardcoded Gambia
+    let centerLat = (GM_LOCATION && GM_LOCATION.lat) || 13.4432;
+    let centerLng = (GM_LOCATION && GM_LOCATION.lng) || -15.3101;
+    let map = L.map('map').setView([centerLat, centerLng], 7);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
     let users = getUsers();
     let html = '';
@@ -1121,8 +1247,8 @@ function buyProduct(sellerPhone, productName, price){
   renderWallet();
   renderOrders();
   showSection('orders');
-  }
-function markAsReceived(orderId){
+}
+  function markAsReceived(orderId){
   let cur = getCurrent();
   let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
   let order = orders.find(o => o.id === orderId);
@@ -1172,8 +1298,8 @@ async function addProduct(){
   let price = document.getElementById('prodPrice').value.trim();
   let oldPrice = document.getElementById('prodOldPrice') ? document.getElementById('prodOldPrice').value.trim() : '';
   let url = document.getElementById('prodImage').value.trim();
-  let lat = parseFloat(document.getElementById('prodLat').value) || 13.4432;
-  let lng = parseFloat(document.getElementById('prodLng').value) || -15.3101;
+  let lat = parseFloat(document.getElementById('prodLat').value) || (GM_LOCATION && GM_LOCATION.lat) || 13.4432;
+  let lng = parseFloat(document.getElementById('prodLng').value) || (GM_LOCATION && GM_LOCATION.lng) || -15.3101;
   if(!name || !price) return alert('Enter product name and price');
   let cur = getCurrent();
   let image = url || 'https://via.placeholder.com/300?text=' + encodeURIComponent(name);
@@ -1182,12 +1308,13 @@ async function addProduct(){
     catch(e){ alert('Photo upload failed: ' + e.message); return; }
   }
   let cat = document.getElementById('prodCategory').value || 'Other';
+  // Country comes from picked 📍 location, not old buttons
   let payload = {title: name, name: name, category: cat, price: Number(price), old_price: oldPrice ? Number(oldPrice) : null, image: image, merchant_name: cur.name || cur.phone, business_name: getBiz(cur), businessName: getBiz(cur), merchant_phone: cur.phone, seller_phone: cur.phone, seller: cur.name || cur.phone, lat: lat, lng: lng, approved: false, country: GM_COUNTRY, seller_country: GM_COUNTRY};
   try{
     let res = await fetch(SUPABASE_URL + "/rest/v1/products", {method: "POST", headers: {...SUPA_H, "Prefer": "return=representation"}, body: JSON.stringify(payload)});
     if(!res.ok) throw new Error(await res.text());
   }catch(e){ alert('Save failed: ' + e.message); return; }
-  alert('Product sent for approval! It will appear in ' + (GM_COUNTRY === 'SN' ? 'Senegal 🇸🇳' : 'Gambia 🇬🇲') + ' with your Business Name: ' + (getBiz(cur) || cur.name));
+  alert('Product sent for approval! It will appear in ' + (GM_COUNTRY === 'SN' ? 'Senegal 🇸🇳 • ' + (GM_LOCATION.label || '') : 'Gambia 🇬🇲 • ' + (GM_LOCATION.label || '')) + ' with your Business Name: ' + (getBiz(cur) || cur.name));
   tempProductImageBase64 = null;
   document.getElementById('prodPreview').style.display = 'none';
   document.getElementById('prodFileName').textContent = '';
@@ -1272,7 +1399,7 @@ function renderProfile(){
     document.getElementById('menuPic').src = cur.profilePic;
   }
   let pl = document.getElementById('pLoc');
-  if(pl) pl.textContent = cur.lat ? Number(cur.lat).toFixed(4) + ', ' + Number(cur.lng).toFixed(4) : 'No pin yet';
+  if(pl) pl.textContent = (GM_LOCATION && GM_LOCATION.label) || (cur.lat ? Number(cur.lat).toFixed(4) + ', ' + Number(cur.lng).toFixed(4) : 'No pin yet');
   renderBadge();
 }
 function renderWallet(){
@@ -1507,7 +1634,7 @@ async function openMerchantProfile(phone){
     let pic = u.profilePic || 'https://via.placeholder.com/300';
     let name = u.name || phone;
     let biz = getBiz(u) || name;
-    box.innerHTML = `<div class="card center"><img src="${pic}" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><h2 style="margin:10px 0 2px">🏪 ${biz} ${u.verified ? '✅' : ''}</h2><p class="small">Owner: ${name}</p><p style="color:#22c55e;font-size:13px">● Online now</p><p class="small">📍 ${u.lat ? Number(u.lat).toFixed(3) + ', ' + Number(u.lng).toFixed(3) : 'Sukuta, Gambia'} • ⭐ 4.8 • Joined ${new Date(u.createdAt || Date.now()).getFullYear()}</p><p class="small" style="background:#f8fafc;padding:10px;border-radius:10px;margin:10px 0">Trusted seller on GamMarket. All payments protected by Escrow.</p><div style="display:flex;gap:8px"><button class="btnGray btn" onclick="alert('Saved!')">❤️ Save Shop</button><button class="btn" onclick="backToChatOne()">💬 Chat now</button></div></div><h3 style="margin:14px 0 8px">All Products by ${biz} 👇</h3><div id="merchantProductsBox"><p class="small">Loading...</p></div>`;
+    box.innerHTML = `<div class="card center"><img src="${pic}" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><h2 style="margin:10px 0 2px">🏪 ${biz} ${u.verified ? '✅' : ''}</h2><p class="small">Owner: ${name}</p><p style="color:#22c55e;font-size:13px">● Online now</p><p class="small">📍 ${u.lat ? Number(u.lat).toFixed(3) + ', ' + Number(u.lng).toFixed(3) : (GM_LOCATION.label || 'Sukuta, Gambia')} • ⭐ 4.8 • Joined ${new Date(u.createdAt || Date.now()).getFullYear()}</p><p class="small" style="background:#f8fafc;padding:10px;border-radius:10px;margin:10px 0">Trusted seller on GamMarket. All payments protected by Escrow.</p><div style="display:flex;gap:8px"><button class="btnGray btn" onclick="alert('Saved!')">❤️ Save Shop</button><button class="btn" onclick="backToChatOne()">💬 Chat now</button></div></div><h3 style="margin:14px 0 8px">All Products by ${biz} 👇</h3><div id="merchantProductsBox"><p class="small">Loading...</p></div>`;
     let prods = [];
     try{
       let r = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&seller_phone=eq." + encodeURIComponent(phone) + "&approved=eq.true&order=created_at.desc", {headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}});
@@ -1655,14 +1782,15 @@ async function submitVerification(){
   }catch(e){ msg.textContent = 'Failed: ' + e.message.slice(0, 150); msg.style.color = 'red'; }
 }
 const WELCOME_MSG = "Welcome to GamMarket - Gambia & Senegal trusted marketplace. Thank you for joining us! Shop safely, sell easily, enjoy fast delivery across Gambia & Senegal. 🇬🇲🇸🇳";
+// FIXED: Notifications = ONLY Announcements. Support stays ONLY in Support Chat.
 async function fetchNotifications(){
   let cur = getCurrent();
   if(!cur) return [];
   try{
-    let r = await fetch(SUPABASE_URL + "/rest/v1/support_messages?select=*&order=created_at.desc&limit=50", {headers: SUPA_H});
+    let r = await fetch(SUPABASE_URL + "/rest/v1/support_messages?select=*&phone=eq.ALL_USERS&order=created_at.desc&limit=50", {headers: SUPA_H});
     let rows = await r.json();
     if(!Array.isArray(rows)) return [];
-    return rows.filter(m => m.phone === "ALL_USERS" || m.phone === cur.phone);
+    return rows.filter(m => m.phone === "ALL_USERS");
   }catch(e){ return []; }
 }
 async function updateBell(){
@@ -1682,8 +1810,7 @@ async function openNotifications(){
   } else {
     list.innerHTML = welcomeHtml + notifs.map(m => {
       let txt = m.reply || m.message || '';
-      let isBroadcast = m.phone === "ALL_USERS";
-      return `<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>${isBroadcast ? '📣 GamMarket Announcement' : '💬 Support'}</b><br>${txt}<br><small class="small">${m.created_at ? new Date(m.created_at).toLocaleString() : ''}</small></div>`;
+      return `<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>📣 GamMarket Announcement</b><br>${txt}<br><small class="small">${m.created_at ? new Date(m.created_at).toLocaleString() : ''}</small></div>`;
     }).join('');
   }
   localStorage.setItem('gm_notif_seen', notifs.length.toString());
@@ -1723,10 +1850,17 @@ setTimeout(() => { updateBell(); }, 1500);
   renderCartCount();
   showSection('home');
   setTimeout(() => {
+    // DO NOT call setCountry() here - it would reset saved location
+    // Restore saved location (Dakar / Sukuta / etc)
+    GM_COUNTRY = (GM_LOCATION && GM_LOCATION.country) || GM_COUNTRY;
+    localStorage.setItem('gm_country', GM_COUNTRY);
     applyGlobalUI();
-    setCountry(GM_COUNTRY);
+    updateLocPill();
+    updateCountryBanner();
     setLang(GM_LANG);
     updateWalletDisplay();
+    startBanner();
+    goBanner(0);
   }, 600);
   setTimeout(syncVerification, 600);
 })();
@@ -1760,3 +1894,4 @@ setTimeout(() => {
 </script>
 </body>
 </html>
+
