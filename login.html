@@ -31,30 +31,37 @@ input:focus{border-color:#2563eb}
 .codebox b{font-size:24px;letter-spacing:4px;color:#2563eb}
 .small{text-align:center;font-size:12px;color:#888;margin-top:14px}
 .linkbtn{background:none;border:0;color:#2563eb;font-weight:700;font-size:13px;cursor:pointer;margin-top:10px}
+.countryRow{display:flex;gap:8px}
+.countryBtn{flex:1;padding:12px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.countryBtn.active{border-color:#16a34a;background:#dcfce7;color:#166534}
+.countryBtn.active.sn{border-color:#2563eb;background:#dbeafe;color:#1e40af}
+.passWrap{position:relative}
+.passWrap input{padding-right:44px}
+.eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;background:none;border:none;padding:4px}
 </style>
 </head>
 <body>
 <div class="card">
 <div class="logo">Gam<span>Market</span></div>
-<div class="sub">Gambia's Trusted Marketplace 🇬🇲</div>
-
+<div class="sub">Gambia &amp; Senegal Trusted Marketplace 🇬🇲🇸🇳</div>
 <div class="tabs">
 <button id="tabLogin" class="active" onclick="showTab('login')">Login</button>
 <button id="tabSignup" onclick="showTab('signup')">Create Account</button>
 </div>
-
 <!-- LOGIN -->
 <div id="viewLogin">
 <label>Phone Number</label>
 <input id="loginPhone" type="tel" placeholder="e.g. 371234567">
 <label>Password</label>
+<div class="passWrap">
 <input id="loginPass" type="password" placeholder="Your password">
+<button type="button" class="eyeBtn" id="eyeLogin" onclick="togglePass('loginPass','eyeLogin')">🙈</button>
+</div>
 <button class="btn" id="loginBtn" onclick="doLogin()">Login</button>
 <div style="text-align:center"><button class="linkbtn" onclick="showTab('forgot')">Forgot Password?</button></div>
 <div class="msg" id="loginMsg"></div>
 </div>
-
-<!-- FORGOT - Like your screenshot, but code for now -->
+<!-- FORGOT -->
 <div id="viewForgot" style="display:none">
 <h3 style="text-align:center;font-size:20px">Forgot Password?</h3>
 <p style="text-align:center;color:#666;font-size:13px;margin:8px 0 12px">Enter your email and we'll send you a reset code</p>
@@ -68,16 +75,28 @@ input:focus{border-color:#2563eb}
 <label>Enter Code</label>
 <input id="forgotCodeInput" placeholder="Enter code above" style="text-align:center">
 <label>New Password</label>
-<input id="forgotNewPass" type="password" placeholder="New password (min 4)">
+<div class="passWrap">
+<input id="forgotNewPass" type="password" placeholder="New password (min 4)" oninput="checkForgotMatch()">
+<button type="button" class="eyeBtn" id="eyeForgot1" onclick="togglePass('forgotNewPass','eyeForgot1')">🙈</button>
+</div>
 <label>Confirm New Password</label>
-<input id="forgotConfirmPass" type="password" placeholder="Confirm new password">
+<div class="passWrap">
+<input id="forgotConfirmPass" type="password" placeholder="Confirm new password" oninput="checkForgotMatch()">
+<button type="button" class="eyeBtn" id="eyeForgot2" onclick="togglePass('forgotConfirmPass','eyeForgot2')">🙈</button>
+</div>
+<div id="forgotMatchMsg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
 <button class="btn" onclick="doResetWithCode()">Reset Password</button>
 </div>
 <div style="text-align:center"><button class="linkbtn" onclick="showTab('login')">← Back to Login</button></div>
 </div>
-
 <!-- SIGNUP -->
 <div id="viewSignup" style="display:none">
+<label>🌍 Where are you? / Où êtes-vous ?</label>
+<div class="countryRow">
+<button type="button" id="suCountryGM" class="countryBtn active" onclick="selectSignupCountry('GM')">🇬🇲 Gambia</button>
+<button type="button" id="suCountrySN" class="countryBtn" onclick="selectSignupCountry('SN')">🇸🇳 Senegal</button>
+</div>
+<p class="small" style="margin-top:6px" id="countryHint">You will see Gambia products • Dalasi (D)</p>
 <label>First Name</label>
 <input id="suFirst" placeholder="First Name">
 <label>Last Name</label>
@@ -88,8 +107,17 @@ input:focus{border-color:#2563eb}
 <input id="suPhone" type="tel" placeholder="e.g. 371234567">
 <label>Email (optional - required for password reset)</label>
 <input id="suEmail" type="email" placeholder="you@email.com">
-<label>Password</label>
-<input id="suPass" type="password" placeholder="Create password (min 4)">
+<label>Create Password</label>
+<div class="passWrap">
+<input id="suPass" type="password" placeholder="Create password (min 4)" oninput="checkPassMatch()">
+<button type="button" class="eyeBtn" id="eyePass" onclick="togglePass('suPass','eyePass')">🙈</button>
+</div>
+<label>Confirm Password</label>
+<div class="passWrap">
+<input id="suPassConfirm" type="password" placeholder="Confirm password" oninput="checkPassMatch()">
+<button type="button" class="eyeBtn" id="eyeConfirm" onclick="togglePass('suPassConfirm','eyeConfirm')">🙈</button>
+</div>
+<div id="passMatchMsg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
 <button class="btn" id="suBtn" onclick="doSignup()">Create Account</button>
 <div class="msg" id="suMsg"></div>
 <div class="codebox" id="codeBox">
@@ -97,33 +125,64 @@ input:focus{border-color:#2563eb}
 <b id="codeText"></b><br>
 <label>Enter Code</label>
 <input id="codeInput" placeholder="Enter code above" style="text-align:center">
-<button class="btn" onclick="verifyCode()">Verify & Enter</button>
+<button class="btn" onclick="verifyCode()">Verify &amp; Enter</button>
 </div>
 </div>
-
 <div style="background:#fffbeb;border:1px solid #facc15;border-radius:10px;padding:12px;margin-top:14px;font-size:12px;line-height:1.6;color:#334155">
 <b>💰 GamMarket Fees:</b><br>
-- Monthly: First 2 months <b>D300 / month</b>, then <b>D1000 / month</b><br>
+- Monthly: First 2 months <b>D300 / month</b>, then <b>D1000 / month</b> • Senegal: <b>3,600 CFA</b> then <b>12,000 CFA</b><br>
 - Withdrawal: <b>1%</b> - D1 per D100. Withdraw D1000 = Fee D10<br>
 - Escrow: <b>100% to merchant</b> - GamMarket takes 0% from sales
 </div>
 <div class="small">Everyone verifies with ID card. No auto-verify.</div>
 </div>
-
 <div id="installBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0f7a3f;color:#fff;padding:12px;text-align:center;z-index:3000;font-size:13px">
 🛒 Add GamMarket to Home Screen for fast access!
 <button onclick="installApp()" style="background:#facc15;border:none;padding:8px 14px;border-radius:10px;font-weight:800;margin-left:8px">Install</button>
 <button onclick="document.getElementById('installBanner').style.display='none'" style="background:none;border:none;color:#fff;font-size:18px;margin-left:8px">✕</button>
 <div id="installHint" style="font-size:11px;margin-top:4px;opacity:.9"></div>
 </div>
-
 <script>
 const SUPABASE_URL = "https://tfnhgzblgtmlsejukebw.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
 const HEADERS = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" };
 let pendingUser = null, pendingCode = "";
 let forgotUser = null, forgotCode = "", forgotExpiry = 0;
-
+let GM_SIGNUP_COUNTRY = 'GM';
+function selectSignupCountry(c){
+  GM_SIGNUP_COUNTRY = c;
+  document.getElementById('suCountryGM').className = c === 'GM' ? 'countryBtn active' : 'countryBtn';
+  document.getElementById('suCountrySN').className = c === 'SN' ? 'countryBtn active sn' : 'countryBtn';
+  let hint = document.getElementById('countryHint');
+  if(hint) hint.textContent = c === 'SN' ? 'You will see Senegal products • CFA' : 'You will see Gambia products • Dalasi (D)';
+  let ph = document.getElementById('suPhone');
+  if(ph) ph.placeholder = c === 'SN' ? 'e.g. 771234567' : 'e.g. 371234567';
+}
+function togglePass(inputId, eyeId){
+  let inp = document.getElementById(inputId);
+  let eye = document.getElementById(eyeId);
+  if(!inp) return;
+  if(inp.type === 'password'){ inp.type = 'text'; if(eye) eye.textContent = '👁️'; }
+  else { inp.type = 'password'; if(eye) eye.textContent = '🙈'; }
+}
+function checkPassMatch(){
+  let p1 = document.getElementById('suPass').value;
+  let p2 = document.getElementById('suPassConfirm').value;
+  let msg = document.getElementById('passMatchMsg');
+  let inp2 = document.getElementById('suPassConfirm');
+  if(!p2){ msg.textContent = ''; inp2.style.borderColor = '#e2e8f0'; return; }
+  if(p1 === p2){ msg.textContent = '✅ Passwords match'; msg.style.color = '#16a34a'; inp2.style.borderColor = '#16a34a'; }
+  else { msg.textContent = '❌ Passwords do not match'; msg.style.color = '#dc2626'; inp2.style.borderColor = '#dc2626'; }
+}
+function checkForgotMatch(){
+  let p1 = document.getElementById('forgotNewPass').value;
+  let p2 = document.getElementById('forgotConfirmPass').value;
+  let msg = document.getElementById('forgotMatchMsg');
+  let inp2 = document.getElementById('forgotConfirmPass');
+  if(!p2){ msg.textContent = ''; inp2.style.borderColor = '#e2e8f0'; return; }
+  if(p1 === p2){ msg.textContent = '✅ Passwords match'; msg.style.color = '#16a34a'; inp2.style.borderColor = '#16a34a'; }
+  else { msg.textContent = '❌ Passwords do not match'; msg.style.color = '#dc2626'; inp2.style.borderColor = '#dc2626'; }
+}
 function showTab(t){
   document.getElementById('viewLogin').style.display = t==='login'?'block':'none';
   document.getElementById('viewSignup').style.display = t==='signup'?'block':'none';
@@ -133,6 +192,7 @@ function showTab(t){
 }
 function normPhone(p){
   let s = (p||"").replace(/\D/g,"");
+  if(s.startsWith("221") && s.length > 9) s = s.slice(3);
   if(s.startsWith("220") && s.length > 9) s = s.slice(3);
   if(s.startsWith("0") && s.length > 9) s = s.slice(1);
   return s;
@@ -147,9 +207,12 @@ async function doSignup(){
   const phone = normPhone(document.getElementById('suPhone').value);
   const email = document.getElementById('suEmail').value.trim().toLowerCase();
   const pass = document.getElementById('suPass').value;
+  const passConfirm = document.getElementById('suPassConfirm').value;
   const msg = document.getElementById('suMsg');
   if(!first || !last || !phone || !pass){ msg.textContent="Fill First, Last, Phone and Password"; return; }
   if(pass.length < 4){ msg.textContent="Password must be at least 4 characters"; return; }
+  if(!passConfirm){ msg.textContent="❌ Please confirm your password"; document.getElementById('suPassConfirm').style.borderColor = '#dc2626'; return; }
+  if(pass !== passConfirm){ msg.textContent="❌ Passwords do not match"; document.getElementById('suPassConfirm').style.borderColor = '#dc2626'; return; }
   document.getElementById('suBtn').disabled = true; msg.textContent="Checking if number exists..."; msg.className="msg";
   try{
     const check = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq." + phone, { headers: HEADERS });
@@ -158,6 +221,9 @@ async function doSignup(){
     const check2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone, { headers: HEADERS });
     const exists2 = await check2.json();
     if(exists2 && exists2.length > 0){ msg.textContent="⛔ This phone number already has an account. Please Login or use a different number."; document.getElementById('suBtn').disabled=false; return; }
+    const check3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone, { headers: HEADERS });
+    const exists3 = await check3.json();
+    if(exists3 && exists3.length > 0){ msg.textContent="⛔ This phone number already has an account. Please Login or use a different number."; document.getElementById('suBtn').disabled=false; return; }
     if(email){
       const checkEmail = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email), { headers: HEADERS });
       const existsEmail = await checkEmail.json();
@@ -172,7 +238,7 @@ async function doSignup(){
     if(localDupEmail){ msg.textContent="⛔ This email already has an account. Please Login or use a different email."; document.getElementById('suBtn').disabled=false; return; }
   }
   msg.textContent="Creating account...";
-  const newUser = { name: first + " " + last, first_name: first, last_name: last, dob: dob || null, phone: phone, email: email || null, password: pass, role: "user", verification_status: "unverified", is_verified: false, verified: false, is_banned: false };
+  const newUser = { name: first + " " + last, first_name: first, last_name: last, dob: dob || null, phone: phone, email: email || null, password: pass, role: "user", verification_status: "unverified", is_verified: false, verified: false, is_banned: false, country: GM_SIGNUP_COUNTRY, seller_country: GM_SIGNUP_COUNTRY };
   const res = await fetch(SUPABASE_URL + "/rest/v1/users", { method:"POST", headers: HEADERS, body: JSON.stringify(newUser) });
   if(!res.ok){ const e = await res.text(); msg.textContent="Error: " + e.slice(0,100); document.getElementById('suBtn').disabled=false; return; }
   const saved = await res.json();
@@ -201,6 +267,10 @@ async function doLogin(){
     if(!data || data.length===0){
       const res2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS });
       data = await res2.json();
+    }
+    if(!data || data.length===0){
+      const res3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS });
+      data = await res3.json();
     }
   }catch(e){}
   document.getElementById('loginBtn').disabled = false;
@@ -241,7 +311,7 @@ async function doResetWithCode(){
   if(Date.now() > forgotExpiry){ msg.textContent="Code expired (1 hour). Request a new code."; return; }
   if(entered !== forgotCode){ msg.textContent="Wrong code. Try again."; return; }
   if(!np || np.length < 4){ msg.textContent="New password must be at least 4 characters"; return; }
-  if(np !== cp){ msg.textContent="Passwords do not match"; return; }
+  if(np !== cp){ msg.textContent="❌ Passwords do not match"; document.getElementById('forgotConfirmPass').style.borderColor = '#dc2626'; return; }
   msg.textContent="Resetting password...";
   try{
     if(forgotUser.id){
@@ -258,12 +328,20 @@ async function doResetWithCode(){
 function finishLogin(u){
   const isVer = !!(u.verified || u.is_verified || u.verification_status === 'verified');
   const verStatus = u.verification_status || (isVer ? 'verified' : 'unverified');
-  const session = { id: u.id, name: u.name || (u.first_name+" "+u.last_name), first_name: u.first_name, last_name: u.last_name, phone: normPhone(u.phone), email: u.email, dob: u.dob, role: u.role || "user", verified: isVer, is_verified: isVer, verification_status: verStatus, createdAt: u.createdAt || u.created_at || Date.now(), joinedAt: u.createdAt || u.created_at || Date.now(), wallet: u.wallet || 0, totalPaid: u.totalPaid || 0, hasPaidBefore: u.hasPaidBefore || false, lastPaid: u.lastPaid || null };
+  let country = (u.country || u.seller_country || '').toString().toUpperCase().slice(0,2);
+  if(country !== 'SN' && country !== 'GM') country = GM_SIGNUP_COUNTRY || 'GM';
+  let loc = country === 'SN' ? {town:'Dakar',country:'SN',label:'Dakar, Senegal',lat:14.7167,lng:-17.4677} : {town:'Sukuta',country:'GM',label:'Sukuta, Gambia',lat:13.4432,lng:-16.6774};
+  let savedLoc = null;
+  try{ savedLoc = JSON.parse(localStorage.getItem('gm_location') || 'null'); }catch(e){}
+  if(savedLoc && savedLoc.country === country){ loc = savedLoc; }
+  const session = { id: u.id, name: u.name || (u.first_name+" "+u.last_name), first_name: u.first_name, last_name: u.last_name, phone: normPhone(u.phone), email: u.email, dob: u.dob, role: u.role || "user", verified: isVer, is_verified: isVer, verification_status: verStatus, country: country, seller_country: country, createdAt: u.createdAt || u.created_at || Date.now(), joinedAt: u.createdAt || u.created_at || Date.now(), wallet: u.wallet || 0, totalPaid: u.totalPaid || 0, hasPaidBefore: u.hasPaidBefore || false, lastPaid: u.lastPaid || null };
   localStorage.setItem("gm_current_user", JSON.stringify(session));
   localStorage.setItem("gm_user", JSON.stringify(session));
   localStorage.setItem("currentUser", JSON.stringify(session));
   localStorage.setItem("gm_currentUser", JSON.stringify(session));
   localStorage.setItem("gm_loginTime", Date.now().toString());
+  localStorage.setItem("gm_country", country);
+  localStorage.setItem("gm_location", JSON.stringify(loc));
   try{
     let users = JSON.parse(localStorage.getItem("gm_users") || "[]");
     let idx = users.findIndex(x => normPhone(x.phone) === session.phone);
