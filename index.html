@@ -14,30 +14,33 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8fafc;color:#0f172a;padding-bottom:90px}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none}
-.topHeader{position:sticky;top:0;z-index:100;background:#fff;padding:10px 14px 8px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
-.topRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.topHeader{position:sticky;top:0;z-index:100;background:#fff;padding:10px 12px 8px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.topRow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;width:100%}
+.logo{font-size:19px;font-weight:900;letter-spacing:-.5px;flex-shrink:0;white-space:nowrap;min-width:0}
 .logo span{color:#16a34a}
-.topIcons{display:flex;gap:8px;align-items:center}
-.iconBtn{width:42px;height:42px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative}
+.topIcons{display:flex;gap:6px;align-items:center;flex-shrink:0;flex-wrap:nowrap}
+.iconBtn{width:36px;height:36px;min-width:36px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative;flex-shrink:0;padding:0}
 .cartCount{position:absolute;top:-2px;right:-2px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .walletBtn{background:#16a34a;color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px}
 .walletBtn small{font-weight:600;opacity:.9}
+.walletBalanceRow{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px}
+.walletBalanceRow .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .countryRow{display:flex;gap:6px;margin-top:10px}
-.countryBtn{flex:1;padding:8px;border-radius:20px;background:#f1f5f9;font-weight:800;font-size:12px;color:#0f172a}
+.countryBtn{flex:1;padding:8px;border-radius:20px;background:#f1f5f9;font-weight:800;font-size:12px;color:#0f172a;min-width:0;white-space:nowrap}
 .countryBtn.active{background:#16a34a;color:#fff}
-.langBtn{padding:8px 12px;border-radius:20px;background:#f1f5f9;font-weight:800;font-size:12px;color:#0f172a}
+.langBtn{padding:8px 10px;border-radius:20px;background:#f1f5f9;font-weight:800;font-size:12px;color:#0f172a;flex-shrink:0}
 .langBtn.active{background:#0f172a;color:#fff}
-.verifyRow{display:flex;align-items:center;gap:8px;margin-top:10px}
-.badge{font-size:12px;font-weight:800;padding:5px 10px;border-radius:20px}
+.verifyRow{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:800;padding:5px 10px;border-radius:20px;flex-shrink:0;white-space:nowrap}
 .badge.green{background:#dcfce7;color:#166534}
 .badge.red{background:#fee2e2;color:#991b1b;cursor:pointer}
 .badge.yellow{background:#fef9c3;color:#854d0e}
-.userChip{font-size:12px;color:#64748b;display:flex;align-items:center;gap:6px}
-.userChip img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.userChip{font-size:12px;color:#64748b;display:flex;align-items:center;gap:6px;min-width:0}
+.userChip img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.userChip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .searchWrap{padding:10px 14px 0;background:#fff}
 .searchBox{display:flex;align-items:center;gap:8px;background:#f1f5f9;border-radius:12px;padding:12px 12px}
-.searchBox input{flex:1;border:none;outline:none;background:transparent;font-size:14px}
+.searchBox input{flex:1;border:none;outline:none;background:transparent;font-size:14px;min-width:0}
 .searchBox span{font-size:18px}
 .banner{margin:12px 14px 0;background:linear-gradient(135deg,#0f5132,#16a34a,#22c55e);border-radius:16px;padding:16px;color:#fff;position:relative;overflow:hidden}
 .banner small{font-size:11px;letter-spacing:1px;opacity:.9;font-weight:700}
@@ -107,9 +110,13 @@ button{font-family:inherit;cursor:pointer;border:none}
     <div class="topIcons">
       <button class="iconBtn" onclick="openNotifications()">🔔<span class="cartCount" id="bellCount" style="display:none">0</span></button>
       <button class="iconBtn" onclick="showSection('cart')">🛒<span class="cartCount" id="cartCount" style="display:none">0</span></button>
-      <button class="walletBtn" onclick="showSection('wallet')">💳 <span id="walletLabel">Wallet</span><br><small><span id="topWallet">••••••</span> <span id="walletEye" onclick="event.stopPropagation();toggleWalletEye()" style="font-size:14px">🙈</span></small></button>
+      <button class="iconBtn" onclick="showSection('wallet')" style="background:#16a34a">💳</button>
       <button class="iconBtn" onclick="toggleMenu()">☰</button>
     </div>
+  </div>
+  <div class="walletBalanceRow">
+    <span class="small">💳 <span id="walletLabel">Wallet</span>: <b id="topWallet">••••••</b> <span id="walletEye" onclick="toggleWalletEye()" style="cursor:pointer">🙈</span></span>
+    <span class="small" style="color:#16a34a;font-weight:700" onclick="showSection('wallet')">View Wallet →</span>
   </div>
   <div class="countryRow">
     <button id="btnGM" class="countryBtn active" onclick="setCountry('GM')">🇬🇲 Gambia</button>
@@ -156,7 +163,6 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div id="map"></div>
   <div class="card" style="margin-top:12px"><div id="mapList2" class="small"></div></div>
 </div>
-
 <div id="sellSection" class="page hidden">
   <h3>💼 Sell on GamMarket</h3>
   <div class="card" style="background:#fffbeb;border:1px solid #fde68a">
@@ -170,15 +176,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     <div class="card">
       <h3>Add Product</h3>
       <select id="prodCategory" class="input">
-        <option>Men</option>
-        <option>Women</option>
-        <option>Shoes</option>
-        <option>Kids</option>
-        <option>Cars</option>
-        <option>House</option>
-        <option>Electronics</option>
-        <option>Food</option>
-        <option>Other</option>
+        <option>Men</option><option>Women</option><option>Shoes</option><option>Kids</option><option>Cars</option><option>House</option><option>Electronics</option><option>Food</option><option>Other</option>
       </select>
       <input id="prodName" class="input" placeholder="Product name e.g. Jordan 1">
       <input id="prodPrice" class="input" type="number" placeholder="Price">
@@ -197,7 +195,6 @@ button{font-family:inherit;cursor:pointer;border:none}
     <div class="card"><h3>My Products</h3><div id="myProducts"></div></div>
   </div>
 </div>
-
 <div id="cartSection" class="page hidden">
   <h3>🛒 My Cart</h3>
   <div id="cartList"></div>
@@ -207,13 +204,11 @@ button{font-family:inherit;cursor:pointer;border:none}
     <button class="btn" style="margin-top:10px" onclick="checkoutCart()">✅ Checkout with Escrow</button>
   </div>
 </div>
-
 <div id="ordersSection" class="page hidden">
   <h3>📦 My Orders</h3>
   <div id="ordersList"></div>
   <div class="card"><h3>🔒 Escrow</h3><div id="escrowList" class="small"></div></div>
 </div>
-
 <div id="chatsSection" class="page hidden">
   <h3>💬 Chats</h3>
   <div style="display:flex;gap:8px;margin:10px 0">
@@ -239,7 +234,6 @@ button{font-family:inherit;cursor:pointer;border:none}
     <div id="merchantProfileBox"></div>
   </div>
 </div>
-
 <div id="walletSection" class="page hidden">
   <h3>💳 <span id="walletTitle">Wallet</span> <span onclick="toggleWalletEye()" style="cursor:pointer" id="walletEye2">🙈</span></h3>
   <div class="card" style="background:linear-gradient(135deg,#0f5132,#16a34a);color:#fff">
@@ -279,7 +273,6 @@ button{font-family:inherit;cursor:pointer;border:none}
     <p class="small">Use the 📮 button in Orders (seller) to send an order via Post Office.</p>
   </div>
 </div>
-
 <div id="profileSection" class="page hidden">
   <div class="card center">
     <div class="profile-pic-wrap"><img id="profilePicPreview" src="https://via.placeholder.com/100"></div><br>
@@ -310,7 +303,6 @@ button{font-family:inherit;cursor:pointer;border:none}
   </div>
   <button class="btnRed btn" onclick="doLogout()">Logout</button>
 </div>
-
 <div id="supportChatSection" class="page hidden">
   <h3>🆘 Support</h3>
   <div class="card">
@@ -323,12 +315,10 @@ button{font-family:inherit;cursor:pointer;border:none}
     <div class="small"><span id="supportCount">0/400</span> • <span onclick="supportQuick('I need help with my order')" style="color:#16a34a;font-weight:700">Order Help</span> • <span onclick="supportQuick('My deposit is not showing')" style="color:#16a34a;font-weight:700">Deposit</span></div>
   </div>
 </div>
-
 <div id="financeSection" class="page hidden">
   <h3>Finance</h3>
   <div class="card"><div id="escrowList2" class="small"></div></div>
 </div>
-
 <div id="helpSection" class="page hidden">
   <h3>Help</h3>
   <div class="card small">
@@ -341,14 +331,11 @@ button{font-family:inherit;cursor:pointer;border:none}
     7. Tap 👁️ eye to show/hide Wallet balance
   </div>
 </div>
-
 <div id="privacySection" class="page hidden">
   <h3>Privacy</h3>
   <div class="card small">Your ID photos are only for verification. We never share your password. Escrow protects both buyer & seller.</div>
 </div>
-
 <div id="overlay" onclick="toggleMenu()" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:299;display:none"></div>
-
 <div id="sideMenu" style="position:fixed;top:0;left:-280px;width:270px;height:100%;background:#fff;z-index:300;transition:.3s;padding:20px;overflow-y:auto">
   <div style="display:flex;align-items:center;gap:10px">
     <img id="menuPic" src="https://via.placeholder.com/100" style="width:50px;height:50px;border-radius:50%;object-fit:cover">
@@ -365,7 +352,6 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div onclick="toggleMenu();showSection('help')" style="padding:12px;font-weight:700">❓ Help</div>
   <div onclick="doLogout()" style="padding:12px;font-weight:700;color:#dc2626">🚪 Logout</div>
 </div>
-
 <div class="modal" id="notifModal">
   <div class="modalBox">
     <h3>🔔 Notifications</h3>
@@ -373,7 +359,6 @@ button{font-family:inherit;cursor:pointer;border:none}
     <button class="btnGray btn" onclick="closeNotifications()">Close</button>
   </div>
 </div>
-
 <nav class="bottomNav">
   <button class="navItem active" onclick="navTo('home',this)"> <span>🏠</span>Home</button>
   <button class="navItem" onclick="navTo('mapSec',this)"> <span>📍</span>Map</button>
@@ -382,7 +367,6 @@ button{font-family:inherit;cursor:pointer;border:none}
   <button class="navItem" onclick="navTo('chats',this)"> <span>💬</span>Chat</button>
   <button class="navItem" onclick="navTo('profile',this)"> <span>👤</span>Profile</button>
 </nav>
-
 <div class="modal" id="verifyModal">
   <div class="modalBox">
     <h3>Verify Your ID</h3>
@@ -408,29 +392,20 @@ const MONTHLY_FEE = 1000;
 const WITHDRAW_FEE_RATE = 0.01;
 const SUB_CYCLE_DAYS = 31;
 const SESSION_TIMEOUT = 48*60*60*1000;
-
-// ===== GLOBAL GAMBIA + SENEGAL =====
 let GM_COUNTRY = localStorage.getItem('gm_country') || 'GM';
 let GM_LANG = localStorage.getItem('gm_lang') || 'en';
 let GM_WALLET_HIDDEN = localStorage.getItem('gm_wallet_hidden') !== '0';
-
-function gmRate(){
-  return GM_COUNTRY === 'SN' ? 12 : 1;
-}
+function gmRate(){ return GM_COUNTRY === 'SN' ? 12 : 1; }
 function gmFmt(amount){
   let v = Math.round(Number(amount || 0) * gmRate());
-  if(GM_COUNTRY === 'SN'){
-    return v.toLocaleString() + ' CFA';
-  }
+  if(GM_COUNTRY === 'SN'){ return v.toLocaleString() + ' CFA'; }
   return 'D' + v.toLocaleString();
 }
 function gmFmtShort(amount){
   let v = Math.round(Number(amount || 0) * gmRate());
   return v.toLocaleString();
 }
-function gmT(en, fr){
-  return GM_LANG === 'fr' ? fr : en;
-}
+function gmT(en, fr){ return GM_LANG === 'fr' ? fr : en; }
 function setCountry(c){
   GM_COUNTRY = c;
   localStorage.setItem('gm_country', c);
@@ -462,8 +437,6 @@ function applyGlobalUI(){
   let bsub = document.getElementById('bannerSub');
   if(bsub) bsub.textContent = gmT('Shop verified sellers across Gambia & Senegal. Escrow protected. Post Office delivery.', 'Achetez chez des vendeurs vérifiés en Gambie & au Sénégal. Paiement sécurisé. Livraison par La Poste.');
 }
-
-// ===== HIDDEN WALLET - EYE =====
 function toggleWalletEye(){
   GM_WALLET_HIDDEN = !GM_WALLET_HIDDEN;
   localStorage.setItem('gm_wallet_hidden', GM_WALLET_HIDDEN ? '1' : '0');
@@ -481,17 +454,12 @@ function updateWalletDisplay(){
   if(topW) topW.textContent = GM_WALLET_HIDDEN ? '••••••' : gmFmt(bal);
   let wBal = document.getElementById('wBalance');
   if(wBal){
-    if(GM_WALLET_HIDDEN){
-      wBal.textContent = '••••••';
-    } else {
-      wBal.textContent = gmFmtShort(bal) + (GM_COUNTRY === 'SN' ? ' CFA' : '');
-    }
+    if(GM_WALLET_HIDDEN){ wBal.textContent = '••••••'; }
+    else { wBal.textContent = gmFmtShort(bal) + (GM_COUNTRY === 'SN' ? ' CFA' : ''); }
   }
   let sw = document.getElementById('sellWallet');
   if(sw) sw.textContent = GM_WALLET_HIDDEN ? '••••••' : bal;
 }
-
-// ===== POST OFFICE DELIVERY =====
 function sendPostOffice(orderId){
   let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
   let o = orders.find(x => x.id === orderId);
@@ -512,10 +480,8 @@ function sendPostOffice(orderId){
   alert(gmT('✅ Sent to Post Office! Share WhatsApp to buyer.', '✅ Envoyé à La Poste! Partagez WhatsApp à l’acheteur.'));
   renderOrders();
 }
-
 let activeCat = 'All';
 let tempProductImageBase64 = null;
-
 function getUsers(){
   try{ return JSON.parse(localStorage.getItem('gm_users') || '[]'); }
   catch(e){ return []; }
@@ -878,7 +844,7 @@ function checkoutCart(){
   renderWallet();
   showSection('orders');
 }
-  function initMap(){
+    function initMap(){
   setTimeout(() => {
     let mapEl = document.getElementById('map');
     if(!mapEl || mapEl._leaflet_id) return;
