@@ -558,7 +558,6 @@ function pickLoc(label){
   if(found) GM_PENDING_LOC = {...found};
   let inp = document.getElementById('locSearch');
   if(inp) inp.value = label;
-  document.querySelectorAll('#locList .locItem').forEach(el => el.style.background = '');
 }
 function locateMe(){
   if(!navigator.geolocation){ alert(GM_LANG==='fr' ? 'GPS non disponible' : 'GPS not available'); return; }
@@ -658,7 +657,7 @@ function sendPostOffice(orderId){
   window.open('https://wa.me/?text=' + encodeURIComponent(msg));
   alert(gmT('✅ Sent to Post Office! Share WhatsApp to buyer.', '✅ Envoyé à La Poste! Partagez WhatsApp à l’acheteur.'));
   renderOrders();
-  }
+}
 let activeCat = 'All';
 let tempProductImageBase64 = null;
 function getUsers(){
@@ -865,7 +864,7 @@ function showSection(s){
   if(sw) sw.style.display = (s === 'home') ? 'block' : 'none';
   let navOrder = ['home','mapSec','sell','orders','chats','profile'];
   let activeIdx = navOrder.indexOf(s);
-  document.querySelectorAll('.navItem').forEach((n, i) => { n.classList.toggle('active', i === activeIdx); });
+  document.querySelectorAll('.navItem').forEach((n,i) => { n.classList.toggle('active', i === activeIdx); });
   if(s === 'sell') renderSell();
   if(s === 'profile') renderProfile();
   if(s === 'wallet') renderWallet();
@@ -889,7 +888,22 @@ function showDiscount(){
   showSection('home');
 }
 function normProduct(p){
-  return {id: p.id,country: p.country || p.seller_country || '',seller_country: p.seller_country || p.country || '',category: p.category || 'Other',name: p.title || p.name || 'Product',price: p.price || 0,oldPrice: p.old_price || p.oldPrice || 0,image: p.image || 'https://via.placeholder.com/300',seller: p.merchant_name || p.seller || '',biz: p.business_name || p.businessName || p.merchant_name || '',sellerPhone: p.merchant_phone || p.seller_phone || p.sellerPhone || p.phone || '',lat: p.lat,lng: p.lng,approved: p.approved};
+  return {
+    id: p.id,
+    country: p.country || p.seller_country || '',
+    seller_country: p.seller_country || p.country || '',
+    category: p.category || 'Other',
+    name: p.title || p.name || 'Product',
+    price: p.price || 0,
+    oldPrice: p.old_price || p.oldPrice || 0,
+    image: p.image || 'https://via.placeholder.com/300',
+    seller: p.merchant_name || p.seller || '',
+    biz: p.business_name || p.businessName || p.merchant_name || '',
+    sellerPhone: p.merchant_phone || p.seller_phone || p.sellerPhone || p.phone || '',
+    lat: p.lat,
+    lng: p.lng,
+    approved: p.approved
+  };
 }
 async function fetchApprovedProducts(){
   try{
@@ -938,934 +952,71 @@ async function renderProducts(){
     return `<div class="product">${disc ? `<span class="discTag">-${disc}%</span>` : ''}<img src="${p.image}" onclick="openMerchantProfile('${p.sellerPhone}')"><div class="prodBody"><b>${p.name}</b><div class="biz">🏪 ${biz}</div><div class="priceRow"><span class="price">${gmFmt(p.price)}</span>${p.oldPrice && Number(p.oldPrice) > Number(p.price) ? `<span class="oldPrice">${gmFmt(p.oldPrice)}</span>` : ''}</div><div class="prodBtns"><button class="btnAdd" onclick="addToCart('${p.id}','${String(p.name || '').replace(/'/g,"\\'")}',${p.price},'${p.sellerPhone}','${String(p.image || '').replace(/'/g,"")}')">${GM_LANG==='fr' ? 'Ajouter au Panier' : 'Add to Cart'}</button><button class="btnChat" onclick="startChatWith('${p.sellerPhone}')">${GM_LANG==='fr' ? 'Discuter Vendeur' : 'Chat Seller'}</button></div><button class="btnBuy" style="width:100%;margin-top:6px" onclick="buyProduct('${p.sellerPhone}','${String(p.name || '').replace(/'/g,"\\'")}',${p.price})">${GM_LANG==='fr' ? 'Acheter - Escrow' : 'Buy Now - Escrow'}</button></div></div>`;
   }).join('');
 }
-function getCart(){
-  try{ return JSON.parse(localStorage.getItem('gm_cart') || '[]'); }
-  catch(e){ return []; }
-}
-function setCart(c){
-  localStorage.setItem('gm_cart', JSON.stringify(c));
-  renderCartCount();
-}
-function renderCartCount(){
-  let c = getCart();
-  let el = document.getElementById('cartCount');
-  if(el){ el.textContent = c.length; el.style.display = c.length ? 'flex' : 'none'; }
-}
-function addToCart(id, name, price, sellerPhone, image){
-  let cur = getCurrent();
-  if(!cur) return alert(GM_LANG==='fr' ? 'Connectez-vous d’abord' : 'Login first');
-  let cart = getCart();
-  if(cart.find(x => x.id === id)){ alert(GM_LANG==='fr' ? 'Déjà dans le panier' : 'Already in cart'); showSection('cart'); return; }
-  cart.push({id, name, price, sellerPhone, image, qty:1});
-  setCart(cart);
-  alert('✅ ' + (GM_LANG==='fr' ? 'Ajouté au panier : ' : 'Added to cart: ') + name);
-  renderCartCount();
-}
-function removeFromCart(id){
-  let cart = getCart().filter(x => x.id !== id);
-  setCart(cart);
-  renderCart();
-}
-function renderCart(){
-  let div = document.getElementById('cartList');
-  if(!div) return;
-  let cart = getCart();
-  let total = cart.reduce((s, x) => s + Number(x.price) * (x.qty || 1), 0);
-  let t = document.getElementById('cartTotal');
-  if(t) t.textContent = gmFmt(total);
-  if(cart.length === 0){ div.innerHTML = '<p class="small center" style="padding:20px">' + (GM_LANG==='fr' ? 'Le panier est vide. Ajoutez des produits depuis l’Accueil.' : 'Cart is empty. Add products from Home.') + '</p>'; return; }
-  div.innerHTML = cart.map(x => `<div class="card" style="display:flex;gap:10px;align-items:center"><img src="${x.image}" style="width:60px;height:60px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>${x.name}</b><br><b>${gmFmt(x.price)}</b><br><small>${GM_LANG==='fr' ? 'Vendeur ' : 'Seller '}${x.sellerPhone}</small></div><button class="btnRed btn" style="width:auto;padding:8px 12px" onclick="removeFromCart('${x.id}')">✕</button></div>`).join('');
-}
-function checkoutCart(){
-  let cart = getCart();
-  if(cart.length === 0) return alert(GM_LANG==='fr' ? 'Panier vide' : 'Cart empty');
-  let cur = getCurrent();
-  if(!requireVerified(GM_LANG==='fr' ? 'payer' : 'checkout')) return;
-  let total = cart.reduce((s, x) => s + Number(x.price), 0);
-  if((cur.wallet || 0) < total){
-    if(confirm((GM_LANG==='fr' ? 'Solde faible ! Solde ' : 'Low balance! Balance ') + gmFmt(cur.wallet || 0) + ', total ' + gmFmt(total) + (GM_LANG==='fr' ? '. Déposer ?' : '. Deposit?'))) showSection('wallet');
-    return;
-  }
-  if(!confirm((GM_LANG==='fr' ? 'Payer ' : 'Checkout ') + cart.length + (GM_LANG==='fr' ? ' articles pour ' : ' items for ') + gmFmt(total) + (GM_LANG==='fr' ? ' ? L’argent sera retenu en Escrow jusqu’à ce que vous appuyez sur Reçu.' : '? Money held in Escrow until you tap Received.'))) return;
-  askCustomerLocation();
-  cur.wallet -= total;
-  saveUserUpdate(cur);
-  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
-  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
-  cart.forEach(item => {
-    let users = getUsers();
-    let m = users.find(u => u.phone === item.sellerPhone) || {};
-    let order = {id: Date.now().toString() + Math.random().toString().slice(2,6),product: item.name,price: item.price,buyer: cur.phone,seller: item.sellerPhone,buyerName: cur.name || cur.phone,buyerBiz: getBiz(cur),sellerName: m.name || item.sellerPhone,sellerBiz: getBiz(m),status: 'escrow - waiting delivery',created: Date.now(),escrowAmount: item.price,customerLat: cur.lat || '',customerLng: cur.lng || ''};
-    orders.push(order);
-    escrows.push({orderId: order.id, amount: item.price, buyer: cur.phone, seller: item.sellerPhone, status: 'held', created: Date.now()});
-  });
-  localStorage.setItem('gm_orders', JSON.stringify(orders));
-  localStorage.setItem('gm_escrow', JSON.stringify(escrows));
-  setCart([]);
-  alert(GM_LANG==='fr' ? '✅ Paiement fait ! Allez dans Commandes → Appuyez sur Reçu.' : '✅ Checkout done! Go to Orders → Tap Received.');
-  renderWallet();
-  showSection('orders');
-}
-function initMap(){
-  setTimeout(() => {
-    let mapEl = document.getElementById('map');
-    if(!mapEl || mapEl._leaflet_id) return;
-    let centerLat = (GM_LOCATION && GM_LOCATION.lat) || 13.4432;
-    let centerLng = (GM_LOCATION && GM_LOCATION.lng) || -15.3101;
-    let map = L.map('map').setView([centerLat, centerLng], 7);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-    let users = getUsers();
-    let html = '';
-    users.forEach(u => {
-      let uCountry = u.country || countryFromPhone(u.phone) || 'GM';
-      if(String(uCountry).toUpperCase().slice(0,2) !== GM_COUNTRY) return;
-      if(u.lat && u.lng){
-        L.marker([u.lat, u.lng]).addTo(map).bindPopup(`<b>${getBizDisplay(u)}</b><br><button onclick="viewUser('${u.phone}')">${GM_LANG==='fr' ? 'Profil & Discussion' : 'Profile & Chat'}</button>`);
-        html += `🏪 ${getBizDisplay(u)} - ${Number(u.lat).toFixed(3)},${Number(u.lng).toFixed(3)}<br>`;
-      }
-    });
-    let l1 = document.getElementById('mapList');
-    if(l1) l1.innerHTML = html || (GM_COUNTRY === 'SN' ? (GM_LANG==='fr' ? 'Aucune boutique Sénégal sur la carte pour le moment.' : 'No Senegal shops on map yet.') : (GM_LANG==='fr' ? 'Aucune boutique sur la carte pour le moment.' : 'No merchant locations yet.'));
-    let l2 = document.getElementById('mapList2');
-    if(l2) l2.innerHTML = html || (GM_COUNTRY === 'SN' ? (GM_LANG==='fr' ? 'Aucune boutique Sénégal sur la carte pour le moment.' : 'No Senegal shops on map yet.') : (GM_LANG==='fr' ? 'Aucune boutique sur la carte pour le moment.' : 'No merchant locations yet.'));
-  }, 400);
-}
-function handleProductPhoto(e){
-  let file = e.target.files[0];
-  if(!file) return;
-  compressImage(file, 600, 0.7, function(c){
-    tempProductImageBase64 = c;
-    let p = document.getElementById('prodPreview');
-    p.src = c;
-    p.style.display = 'block';
-    document.getElementById('prodFileName').textContent = '✅ ' + (GM_LANG==='fr' ? 'Compressé à ' : 'Compressed to ') + Math.round(c.length / 1024) + 'KB - ' + (GM_LANG==='fr' ? 'Prêt' : 'Ready');
-  });
-}
-function viewUser(phone){ openMerchantProfile(phone); }
-function viewProduct(phone){ openMerchantProfile(phone); }
-function renderSell(){
-  let cur = syncCurrent() || getCurrent();
-  if(!cur) return;
-  checkAutoDeduct();
-  cur = getCurrent();
-  let biz = getBiz(cur);
-  let bn = document.getElementById('sellBizName');
-  if(bn) bn.textContent = "🏪 " + (biz || (GM_LANG==='fr' ? 'Ma Boutique - Définissez le nom dans Profil' : 'My Store - Set Business Name in Profile'));
-  let ss = document.getElementById('sellSubStatus');
-  if(ss) ss.textContent = getSubStatusText(cur);
-  let nd = document.getElementById('sellNextDue');
-  if(nd){
-    let d = getNextDueDate(cur);
-    nd.textContent = d ? d.toLocaleDateString() : (GM_LANG==='fr' ? 'Payez d’abord pour démarrer 31 jours' : 'Pay first to start 31 days');
-  }
-  if(document.getElementById('sellDue')) document.getElementById('sellDue').textContent = gmFmt(getDueFee(cur));
-  if(document.getElementById('sellWallet')) document.getElementById('sellWallet').textContent = GM_WALLET_HIDDEN ? '••••••' : cur.wallet || 0;
-  let gate = document.getElementById('sellPayGate');
-  let inner = document.getElementById('sellInner');
-  if(!isVerifiedUser(cur)){
-    if(gate){
-      gate.style.display = 'block';
-      gate.innerHTML = '<div class="card" style="background:#fef2f2;border:1px solid #fecaca">' + (GM_LANG==='fr' ? '🔴 Non vérifié - Appuyez sur 🔴 Non vérifié pour vérifier avant de vendre.' : '🔴 Unverified - Tap 🔴 Unverified badge to verify before you can sell.') + '</div>';
-    }
-    if(inner) inner.style.display = 'none';
-    return;
-  }
-  if(!isSubscriptionActive(cur)){
-    if(gate){
-      gate.style.display = 'block';
-      let due = getDueFee(cur);
-      gate.innerHTML = `<div class="card" style="background:#fffbeb;border:1px solid #fde68a">${GM_LANG==='fr' ? '💰 Payez Avant de Vendre !<br>Payez ' + gmFmt(due) + ' maintenant pour activer votre boutique pour 31 jours.<br>Portefeuille: ' + (GM_WALLET_HIDDEN ? '••••••' : gmFmt(cur.wallet || 0)) + '<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Payer ' + gmFmt(due) + ' Maintenant - Activer la Boutique</button><br><small>Besoin d’argent ? Allez Portefeuille → Déposez via Wave d’abord.</small>' : '💰 Pay Before You Can Sell!<br>Pay ' + gmFmt(due) + ' now to activate your store for 31 days.<br>Wallet: ' + (GM_WALLET_HIDDEN ? '••••••' : gmFmt(cur.wallet || 0)) + '<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Pay ' + gmFmt(due) + ' Now - Activate Store</button><br><small>Need money? Go Wallet → Deposit via Wave first.</small>'}</div>`;
-    }
-    if(inner) inner.style.display = 'none';
-    return;
-  }
-  if(gate) gate.style.display = 'none';
-  if(inner) inner.style.display = 'block';
-  renderMyProducts();
-}
-function simulatePay(){
-  if(!requireVerified(GM_LANG==='fr' ? 'payer l’abonnement' : 'pay subscription')) return;
-  let cur = getCurrent();
-  let due = getDueFee(cur);
-  if((cur.wallet || 0) < due){
-    alert((GM_LANG==='fr' ? 'Solde faible ! Déposez d’abord.\nPortefeuille ' : 'Low balance! Deposit first.\nWallet ') + gmFmt(cur.wallet || 0) + (GM_LANG==='fr' ? ' - Besoin ' : ' - Need ') + gmFmt(due));
-    showSection('wallet');
-    return;
-  }
-cur.wallet -= due;
-  cur.lastPaid = Date.now();
-  cur.subscriptionStart = Date.now();
-  cur.nextDue = Date.now() + SUB_CYCLE_DAYS * 86400000;
-  cur.hasPaidBefore = true;
-  cur.totalPaid = (cur.totalPaid || 0) + due;
-  cur.subscriptionExpired = false;
-  saveUserUpdate(cur);
-  alert('✅ ' + (GM_LANG==='fr' ? 'Payé ' : 'Paid ') + gmFmt(due) + (GM_LANG==='fr' ? ' !\nVotre boutique est ACTIVE pour 31 jours.\nProchaine déduction auto : ' : '!\nYour store is ACTIVE for 31 days.\nNext auto-deduct: ') + new Date(cur.nextDue).toLocaleDateString());
-  renderBadge();
-  renderWallet();
-  renderSell();
-  showSection('sell');
-}
-function copyWaveNumber(){
-  try{ navigator.clipboard.writeText(WAVE_NUMBER); alert((GM_LANG==='fr' ? 'Copié : ' : 'Copied: ') + WAVE_NUMBER); }
-  catch(e){ prompt(GM_LANG==='fr' ? 'Copiez le numéro Wave :' : 'Copy Wave number:', WAVE_NUMBER); }
-}
-function simulateDeposit(){
-  if(!requireVerified(GM_LANG==='fr' ? 'déposer de l’argent' : 'deposit money')) return;
-  let msg = document.getElementById('depositMsg');
-  let amount = parseInt(document.getElementById('depositAmount').value);
-  let txId = (document.getElementById('depositTxId').value || '').trim();
-  if(!amount || amount < MIN_DEPOSIT){
-    if(msg){ msg.textContent = (GM_LANG==='fr' ? 'Dépôt minimum : ' : 'Minimum deposit is ') + gmFmt(MIN_DEPOSIT); msg.style.color = '#dc2626'; }
-    return;
-  }
-  if(!txId){
-    if(msg){ msg.textContent = (GM_LANG==='fr' ? 'Envoyez ' : 'Send ') + gmFmt(amount) + (GM_LANG==='fr' ? ' via Wave à ' : ' via Wave to ') + WAVE_NUMBER + (GM_LANG==='fr' ? ' d’abord, puis entrez l’ID Tx.' : ' first, then enter Tx ID.'); msg.style.color = '#dc2626'; }
-    return;
-  }
-  let cur = getCurrent();
-  let reqs = JSON.parse(localStorage.getItem('gm_deposit_requests') || '[]');
-  reqs.push({phone: cur.phone, name: cur.name || cur.phone, biz: getBiz(cur), amount: amount, txId: txId, waveTo: WAVE_NUMBER, time: Date.now(), status: 'pending'});
-  localStorage.setItem('gm_deposit_requests', JSON.stringify(reqs));
-  if(msg){ msg.style.color = '#16a34a'; msg.textContent = '✅ ' + (GM_LANG==='fr' ? 'Demande de dépôt ' : 'Deposit request ') + gmFmt(amount) + (GM_LANG==='fr' ? ' envoyée ! L’admin confirmera.' : ' sent! Admin will confirm.'); }
-  document.getElementById('depositAmount').value = '';
-  document.getElementById('depositTxId').value = '';
-  alert((GM_LANG==='fr' ? 'Demande de dépôt envoyée ! Envoyez ' : 'Deposit request sent! Send ') + gmFmt(amount) + (GM_LANG==='fr' ? ' à Wave : ' : ' to Wave: ') + WAVE_NUMBER + ' Tx: ' + txId);
-}
-function simulateWithdraw(){
-  if(!requireVerified(GM_LANG==='fr' ? 'retirer de l’argent' : 'withdraw money')) return;
-  let amount = parseInt(document.getElementById('withdrawAmount').value);
-  let msg = document.getElementById('withdrawMsg');
-  if(!amount || amount <= 0){ msg.textContent = GM_LANG==='fr' ? 'Entrez un montant valide !' : 'Enter valid amount!'; msg.style.color = '#dc2626'; return; }
-  if(amount < MIN_WITHDRAW){ msg.textContent = (GM_LANG==='fr' ? 'Retrait min ' : 'Min withdraw ') + gmFmt(MIN_WITHDRAW); msg.style.color = '#dc2626'; return; }
-  let cur = getCurrent();
-  if((cur.wallet || 0) < amount){ msg.textContent = (GM_LANG==='fr' ? 'Solde insuffisant ! Solde ' : 'Insufficient balance! Balance ') + gmFmt(cur.wallet || 0); msg.style.color = '#dc2626'; return; }
-  let fee = Math.ceil(amount * WITHDRAW_FEE_RATE);
-  let receive = amount - fee;
-  let reqs = JSON.parse(localStorage.getItem('gm_withdraw_requests') || '[]');
-  let dup = reqs.find(r => r.phone === cur.phone && (!r.status || r.status === 'pending'));
-  if(dup){ msg.textContent = (GM_LANG==='fr' ? 'Vous avez déjà un retrait en attente ' : 'You already have pending withdraw ') + gmFmt(dup.amount); msg.style.color = '#dc2626'; return; }
-  reqs.push({phone: cur.phone, name: cur.name || cur.phone, biz: getBiz(cur), amount: amount, fee: fee, receive: receive, time: Date.now(), status: 'pending', walletDeducted: false});
-  localStorage.setItem('gm_withdraw_requests', JSON.stringify(reqs));
-  msg.style.color = '#16a34a';
-  msg.textContent = '✅ ' + (GM_LANG==='fr' ? 'Demande de retrait ' : 'Withdraw request ') + gmFmt(amount) + (GM_LANG==='fr' ? ' envoyée ! Frais ' : ' sent! Fee ') + gmFmt(fee) + (GM_LANG==='fr' ? '. Recevoir ' : '. Receive ') + gmFmt(receive) + (GM_LANG==='fr' ? ' après approbation de l’admin.' : ' after Admin approves.');
-  document.getElementById('withdrawAmount').value = '';
-  renderWallet();
-  renderMyWithdraws();
-}
-function renderMyWithdraws(){
-  let div = document.getElementById('myWithdraws');
-  if(!div) return;
-  let cur = getCurrent();
-  if(!cur) return;
-  let reqs = JSON.parse(localStorage.getItem('gm_withdraw_requests') || '[]').filter(r => r.phone === cur.phone);
-  if(reqs.length === 0){ div.innerHTML = ''; return; }
-  div.innerHTML = '<b>' + (GM_LANG==='fr' ? 'Mes Demandes de Retrait :' : 'My Withdraw Requests:') + '</b><br>' + reqs.slice(-3).reverse().map(r => `${gmFmt(r.amount)} - ${GM_LANG==='fr' ? 'Frais' : 'Fee'} ${gmFmt(r.fee)} - ${GM_LANG==='fr' ? 'Recevoir' : 'Receive'} ${gmFmt(r.receive)} - <b>${r.status || 'pending'}</b><br>`).join('');
-}
-function transferToMerchant(){
-  if(!requireVerified(GM_LANG==='fr' ? 'transférer de l’argent' : 'transfer money')) return;
-  let phone = document.getElementById('transferPhone').value.trim();
-  let amount = parseInt(document.getElementById('transferAmount').value);
-  let note = document.getElementById('transferNote').value.trim() || 'Transfer';
-  let msg = document.getElementById('transferMsg');
-  if(!phone || !amount){ msg.textContent = GM_LANG==='fr' ? 'Entrez le téléphone du marchand et le montant !' : 'Enter merchant phone and amount!'; msg.style.color = '#dc2626'; return; }
-  if(amount < 50){ msg.textContent = (GM_LANG==='fr' ? 'Transfert min ' : 'Min transfer ') + gmFmt(50) + '!'; msg.style.color = '#dc2626'; return; }
-  let cur = getCurrent();
-  if(cur.phone === phone){ msg.textContent = GM_LANG==='fr' ? 'Impossible de transférer à vous-même !' : 'Cannot transfer to yourself!'; msg.style.color = '#dc2626'; return; }
-  if((cur.wallet || 0) < amount){ msg.textContent = (GM_LANG==='fr' ? 'Solde insuffisant ! Solde ' : 'Insufficient balance! Balance ') + gmFmt(cur.wallet || 0); msg.style.color = '#dc2626'; return; }
-  let users = getUsers();
-  let merchant = users.find(u => u.phone === phone);
-  if(!merchant){ msg.textContent = GM_LANG==='fr' ? 'Marchand introuvable !' : 'Merchant not found!'; msg.style.color = '#dc2626'; return; }
-  askCustomerLocation();
-  cur.wallet -= amount;
-  saveUserUpdate(cur);
-  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
-  let order = {id: Date.now().toString(), product: note, price: amount, buyer: cur.phone, seller: phone, buyerName: cur.name || cur.phone, buyerBiz: getBiz(cur), sellerName: merchant.name || phone, sellerBiz: getBiz(merchant), status: 'escrow - waiting delivery', created: Date.now(), escrowAmount: amount, note: note, customerLat: cur.lat || '', customerLng: cur.lng || ''};
-  orders.push(order);
-  localStorage.setItem('gm_orders', JSON.stringify(orders));
-  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
-  escrows.push({orderId: order.id, amount: amount, buyer: cur.phone, seller: phone, status: 'held', created: Date.now()});
-  localStorage.setItem('gm_escrow', JSON.stringify(escrows));
-  msg.style.color = '#16a34a';
-  msg.textContent = '✅ ' + (GM_LANG==='fr' ? 'Transfert ' : 'Transfer ') + gmFmt(amount) + (GM_LANG==='fr' ? ' à ' : ' to ') + (getBiz(merchant) || phone) + (GM_LANG==='fr' ? ' retenu en Escrow !' : ' held in Escrow!');
-  document.getElementById('transferPhone').value = '';
-  document.getElementById('transferAmount').value = '';
-  document.getElementById('transferNote').value = '';
-  renderWallet();
-  renderOrders();
-  renderEscrowList();
-}
-function buyProduct(sellerPhone, productName, price){
-  if(!requireVerified(GM_LANG==='fr' ? 'acheter des produits' : 'buy products')) return;
-  let cur = getCurrent();
-  if(cur.phone === sellerPhone){ alert(GM_LANG==='fr' ? 'Impossible d’acheter votre propre produit !' : 'Cannot buy your own product!'); return; }
-  if((cur.wallet || 0) < price){
-    if(confirm((GM_LANG==='fr' ? 'Solde faible ! Solde ' : 'Low balance! Balance ') + gmFmt(cur.wallet || 0) + (GM_LANG==='fr' ? ', prix ' : ', price ') + gmFmt(price) + (GM_LANG==='fr' ? '. Déposer ?' : '. Deposit?'))){ showSection('wallet'); }
-    return;
-  }
-  if(!confirm((GM_LANG==='fr' ? 'Acheter "' : 'Buy "') + productName + (GM_LANG==='fr' ? '" pour ' : '" for ') + gmFmt(price) + (GM_LANG==='fr' ? ' ? L’argent ira en escrow jusqu’à ce que vous appuyez sur Reçu.' : '? Money will go to escrow until you tap Received.'))) return;
-  let users = getUsers();
-  let merchant = users.find(u => u.phone === sellerPhone);
-  if(!merchant){ alert(GM_LANG==='fr' ? 'Marchand introuvable !' : 'Merchant not found!'); return; }
-  askCustomerLocation();
-  let custLat = cur.lat || '';
-  let custLng = cur.lng || '';
-  cur.wallet -= price;
-  saveUserUpdate(cur);
-  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
-  let order = {id: Date.now().toString(), product: productName, price: price, buyer: cur.phone, seller: sellerPhone, buyerName: cur.name || cur.phone, buyerBiz: getBiz(cur), sellerName: merchant.name || sellerPhone, sellerBiz: getBiz(merchant), status: 'escrow - waiting delivery', created: Date.now(), escrowAmount: price, customerLat: custLat, customerLng: custLng};
-  orders.push(order);
-  localStorage.setItem('gm_orders', JSON.stringify(orders));
-  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
-  escrows.push({orderId: order.id, amount: price, buyer: cur.phone, seller: sellerPhone, status: 'held', created: Date.now()});
-  localStorage.setItem('gm_escrow', JSON.stringify(escrows));
-  alert('✅ ' + (GM_LANG==='fr' ? 'Acheté ! ' : 'Bought! ') + gmFmt(price) + (GM_LANG==='fr' ? ' retenu en escrow. Allez dans Commandes → Appuyez sur Reçu.' : ' held in escrow. Go to Orders → Tap Received.'));
-  renderWallet();
-  renderOrders();
-  showSection('orders');
-}
-function markAsReceived(orderId){
-  let cur = getCurrent();
-  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
-  let order = orders.find(o => o.id === orderId);
-  if(!order){ alert(GM_LANG==='fr' ? 'Commande introuvable !' : 'Order not found!'); return; }
-  if(order.buyer !== cur.phone){ alert(GM_LANG==='fr' ? 'Seul l’acheteur peut appuyer sur Reçu !' : 'Only buyer can tap Received!'); return; }
-  if(order.status !== 'escrow - waiting delivery'){ alert(GM_LANG==='fr' ? 'Déjà terminé !' : 'Already completed!'); return; }
-  if(!confirm((GM_LANG==='fr' ? 'Confirmez que vous avez reçu "' : 'Confirm you received "') + order.product + (GM_LANG==='fr' ? '" pour ' : '" for ') + gmFmt(order.price) + (GM_LANG==='fr' ? ' ? Cela libérera 100% au marchand.' : '? This will release 100% to merchant.'))) return;
-  let users = getUsers();
-  let si = users.findIndex(u => u.phone === order.seller);
-  if(si >= 0){ users[si].wallet = (users[si].wallet || 0) + order.price; }
-  setUsers(users);
-  order.status = 'completed - received';
-  order.completedAt = Date.now();
-  order.releasedMerchant = order.price;
-  localStorage.setItem('gm_orders', JSON.stringify(orders));
-  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
-  let esc = escrows.find(e => e.orderId === orderId);
-  if(esc){ esc.status = 'released'; esc.releasedAt = Date.now(); esc.merchantAmount = order.price; localStorage.setItem('gm_escrow', JSON.stringify(escrows)); }
-  alert('✅ ' + (GM_LANG==='fr' ? 'Reçu ! Libéré ' : 'Received! Released ') + gmFmt(order.price) + (GM_LANG==='fr' ? ' au marchand.' : ' to merchant.'));
-  renderWallet();
-  renderOrders();
-  renderEscrowList();
-  renderBadge();
-}
-async function uploadToSupabase(base64, fileName, bucket){
-  bucket = bucket || "ids";
-  let arr = base64.split(',');
-  let mime = arr[0].match(/:(.*?);/)[1];
-  let bstr = atob(arr[1]);
-  let n = bstr.length;
-  let u8 = new Uint8Array(n);
-  while(n--){ u8[n] = bstr.charCodeAt(n); }
-  let blob = new Blob([u8], {type: mime});
-  let path = fileName + '_' + Date.now() + '.jpg';
-  let res = await fetch(SUPABASE_URL + "/storage/v1/object/" + bucket + "/" + path, {method: "POST", headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "image/jpeg", "x-upsert": "true"}, body: blob});
-  if(!res.ok) throw new Error(await res.text());
-  return SUPABASE_URL + "/storage/v1/object/public/" + bucket + "/" + path;
-}
-async function addProduct(){
-  if(!requireVerified(GM_LANG==='fr' ? 'vendre des produits' : 'sell products')) return;
-  if(!isSubscriptionActive(getCurrent())){
-    alert((GM_LANG==='fr' ? '💰 Payez Avant de Vendre !\nPayez ' : '💰 Pay Before You Can Sell!\nPay ') + gmFmt(getDueFee(getCurrent())) + (GM_LANG==='fr' ? ' d’abord pour activer votre boutique pour 31 jours.' : ' first to activate your store for 31 days.'));
-    showSection('sell');
-    return;
-  }
-  let name = document.getElementById('prodName').value.trim();
-  let price = document.getElementById('prodPrice').value.trim();
-  let oldPrice = document.getElementById('prodOldPrice') ? document.getElementById('prodOldPrice').value.trim() : '';
-  let url = document.getElementById('prodImage').value.trim();
-  let lat = parseFloat(document.getElementById('prodLat').value) || (GM_LOCATION && GM_LOCATION.lat) || 13.4432;
-  let lng = parseFloat(document.getElementById('prodLng').value) || (GM_LOCATION && GM_LOCATION.lng) || -15.3101;
-  if(!name || !price) return alert(GM_LANG==='fr' ? 'Entrez le nom du produit et le prix' : 'Enter product name and price');
-  let cur = getCurrent();
-  let image = url || 'https://via.placeholder.com/300?text=' + encodeURIComponent(name);
-  if(tempProductImageBase64){
-    try{ image = await uploadToSupabase(tempProductImageBase64, 'product', 'product-images'); }
-    catch(e){ alert((GM_LANG==='fr' ? 'Échec du téléchargement de la photo : ' : 'Photo upload failed: ') + e.message); return; }
-  }
-  let cat = document.getElementById('prodCategory').value || 'Other';
-  let payload = {title: name, name: name, category: cat, price: Number(price), old_price: oldPrice ? Number(oldPrice) : null, image: image, merchant_name: cur.name || cur.phone, business_name: getBiz(cur), businessName: getBiz(cur), merchant_phone: cur.phone, seller_phone: cur.phone, seller: cur.name || cur.phone, lat: lat, lng: lng, approved: false, country: GM_COUNTRY, seller_country: GM_COUNTRY};
-  try{
-    let res = await fetch(SUPABASE_URL + "/rest/v1/products", {method: "POST", headers: {...SUPA_H, "Prefer": "return=representation"}, body: JSON.stringify(payload)});
-    if(!res.ok) throw new Error(await res.text());
-  }catch(e){ alert((GM_LANG==='fr' ? 'Échec de l’enregistrement : ' : 'Save failed: ') + e.message); return; }
-  alert((GM_LANG==='fr' ? 'Produit envoyé pour approbation ! Il apparaîtra en ' : 'Product sent for approval! It will appear in ') + (GM_COUNTRY === 'SN' ? (GM_LANG==='fr' ? 'Sénégal 🇸🇳 • ' : 'Senegal 🇸🇳 • ') + (GM_LOCATION.label || '') : (GM_LANG==='fr' ? 'Gambie 🇬🇲 • ' : 'Gambia 🇬🇲 • ') + (GM_LOCATION.label || '')) + (GM_LANG==='fr' ? ' avec votre nom de boutique : ' : ' with your Business Name: ') + (getBiz(cur) || cur.name));
-  tempProductImageBase64 = null;
-  document.getElementById('prodPreview').style.display = 'none';
-  document.getElementById('prodFileName').textContent = '';
-  document.getElementById('prodName').value = '';
-  document.getElementById('prodPrice').value = '';
-  if(document.getElementById('prodOldPrice')) document.getElementById('prodOldPrice').value = '';
-  document.getElementById('prodImage').value = '';
-  document.getElementById('prodFile').value = '';
-  renderProducts();
-  renderMyProducts();
-  renderBadge();
-}
-async function deleteMyProduct(id){
-  if(!confirm(GM_LANG==='fr' ? 'Supprimer ce produit ?' : 'Delete this product?')) return;
-  try{ await fetch(SUPABASE_URL + "/rest/v1/products?id=eq." + id, {method: "DELETE", headers: SUPA_H}); }catch(e){}
-  renderMyProducts();
-  renderProducts();
-}
-async function renderMyProducts(){
-  let div = document.getElementById('myProducts');
-  if(!div) return;
-  let cur = getCurrent();
-  if(!cur) return;
-  let list = [];
-  try{
-    let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&seller_phone=eq." + encodeURIComponent(cur.phone) + "&order=created_at.desc", {headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}});
-    if(res.ok){ list = await res.json(); }
-  }catch(e){}
-  if(!Array.isArray(list) || list.length === 0){ div.innerHTML = '<p class="small">' + (GM_LANG==='fr' ? 'Aucun produit pour le moment.' : 'No products yet.') + '</p>'; return; }
-  div.innerHTML = '<b class="small">' + (GM_LANG==='fr' ? 'Mes Produits (' : 'My Products (') + list.length + ') - 🏪 ' + (getBiz(cur) || cur.name) + '</b>' + list.map(p => {
-    let nm = p.title || p.name || 'Product';
-    let op = p.old_price || 0;
-    let pc = getProductCountry(p, cur);
-    let flag = pc === 'SN' ? '🇸🇳 Senegal' : '🇬🇲 Gambia';
-    return `<div class="card" style="margin-top:8px;font-size:13px;display:flex;gap:8px;align-items:center"><img src="${p.image}" style="width:50px;height:50px;border-radius:8px;object-fit:cover"><div><b>${nm}</b> - ${gmFmt(p.price)} ${op && op > p.price ? `<s>${gmFmt(op)}</s> -${Math.round((1 - p.price / op) * 100)}%` : ''}<br><small>${flag} • ${p.approved ? (GM_LANG==='fr' ? '✅ Approuvé - En ligne' : '✅ Approved - Live') : (GM_LANG==='fr' ? '⏳ En attente d’approbation' : '⏳ Pending Approval')}</small><br><button onclick="deleteMyProduct('${p.id}')" style="background:#dc2626;color:white;border:none;padding:7px 10px;border-radius:8px;width:100%;margin-top:6px">${GM_LANG==='fr' ? '🗑 Supprimer' : '🗑 Delete'}</button></div></div>`;
-  }).join('');
-}
-function uploadProfilePic(event){
-  let file = event.target.files[0];
-  if(!file) return;
-  compressImage(file, 300, 0.6, function(c){
-    try{
-      let cur = getCurrent();
-      if(!cur) return;
-      cur.profilePic = c;
-      setCurrent(cur);
-      let users = getUsers();
-      let idx = users.findIndex(u => u.phone === cur.phone);
-      if(idx >= 0){ users[idx].profilePic = c; setUsers(users); }
-      document.getElementById('profilePicPreview').src = c;
-      document.getElementById('menuPic').src = c;
-      alert(GM_LANG==='fr' ? '✅ Photo de profil téléchargée !' : '✅ Profile pic uploaded!');
-      renderBadge();
-      event.target.value = '';
-    }catch(e){ alert((GM_LANG==='fr' ? 'Erreur de téléchargement : ' : 'Upload error: ') + e.message); }
-  });
-}
-function renderProfile(){
-  let cur = syncCurrent() || getCurrent();
-  if(!cur) return;
-  checkAutoDeduct();
-  cur = getCurrent();
-  document.getElementById('pPhone').textContent = cur.phone || '';
-  document.getElementById('pName').textContent = cur.name || '';
-  let pb = document.getElementById('pBiz');
-  if(pb) pb.textContent = getBiz(cur) || (GM_LANG==='fr' ? 'Aucun nom de boutique - Ajoutez ci-dessous' : 'No Business Name yet - Add below');
-  document.getElementById('pStatus').textContent = isVerifiedUser(cur) ? (GM_LANG==='fr' ? 'Vérifié' : 'Verified') : (cur.verification_status === 'pending' ? (GM_LANG==='fr' ? 'En attente' : 'Pending') : (GM_LANG==='fr' ? 'Non vérifié' : 'Unverified'));
-  document.getElementById('pJoined').textContent = new Date(cur.createdAt || cur.joinedAt || Date.now()).toLocaleDateString();
-  document.getElementById('pLastPaid').textContent = cur.lastPaid ? new Date(cur.lastPaid).toLocaleDateString() : (GM_LANG==='fr' ? 'Jamais' : 'Never');
-  let pn = document.getElementById('pNextDue');
-  if(pn){
-    let nd = getNextDueDate(cur);
-    pn.textContent = nd ? nd.toLocaleDateString() + (GM_LANG==='fr' ? ' (Déduction auto)' : ' (Auto-deduct)') : (GM_LANG==='fr' ? 'Payez d’abord' : 'Pay first');
-  }
-  document.getElementById('pHasPaid').textContent = cur.hasPaidBefore ? (GM_LANG==='fr' ? 'Oui' : 'Yes') : (GM_LANG==='fr' ? 'Non - D’abord ' : 'No - First ') + gmFmt(300);
-  document.getElementById('pDue').textContent = gmFmt(getDueFee(cur));
-  document.getElementById('fullNameInput').value = cur.name || '';
-  let bi = document.getElementByIdContinuing from where it stopped — paste this **right after** the last line you got:
-
-```js
-  let bi = document.getElementById('bizNameInput');
-  if(bi) bi.value = getBiz(cur) || '';
-  if(cur.profilePic){
-    document.getElementById('profilePicPreview').src = cur.profilePic;
-    document.getElementById('menuPic').src = cur.profilePic;
-  }
-  let pl = document.getElementById('pLoc');
-  if(pl) pl.textContent = (GM_LOCATION && GM_LOCATION.label) || (cur.lat ? Number(cur.lat).toFixed(4) + ', ' + Number(cur.lng).toFixed(4) : (GM_LANG==='fr' ? 'Aucun point pour le moment' : 'No pin yet'));
-  renderBadge();
-}
-function renderWallet(){
-  let cur = syncCurrent() || getCurrent();
-  if(!cur) return;
-  checkAutoDeduct();
-  cur = getCurrent();
-  document.getElementById('wDue').textContent = gmFmt(getDueFee(cur));
-  document.getElementById('wLastPaid').textContent = cur.lastPaid ? new Date(cur.lastPaid).toLocaleDateString() : (GM_LANG==='fr' ? 'Jamais' : 'Never');
-  document.getElementById('wTotal').textContent = gmFmt(cur.totalPaid || 0);
-  let nd = getNextDueDate(cur);
-  let wn = document.getElementById('wNextDue');
-  if(wn) wn.textContent = nd ? nd.toLocaleDateString() : (GM_LANG==='fr' ? 'Payez d’abord' : 'Pay first');
-  let ws = document.getElementById('wSubStatus');
-  if(ws) ws.textContent = getSubStatusText(cur);
-  document.getElementById('wStatus').textContent = (cur.wallet || 0) >= getDueFee(cur) ? (GM_LANG==='fr' ? 'Actif' : 'Active') : (GM_LANG==='fr' ? 'Solde faible' : 'Low Balance');
-  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
-  let escrowHeld = orders.filter(o => o.buyer === cur.phone && o.status === 'escrow - waiting delivery').reduce((s, o) => s + o.price, 0);
-  let escrowEl = document.getElementById('wEscrow');
-  if(escrowEl) escrowEl.textContent = gmFmt(escrowHeld);
-  renderMyWithdraws();
-  updateWalletDisplay();
-}
-function updateProfile(){
-  let cur = getCurrent();
-  let newName = document.getElementById('fullNameInput').value.trim();
-  let newBiz = document.getElementById('bizNameInput').value.trim();
-  if(!newName) return alert(GM_LANG==='fr' ? 'Entrez le nom' : 'Enter name');
-  cur.name = newName;
-  if(newBiz) cur.businessName = newBiz;
-  setCurrent(cur);
-  let users = getUsers();
-  let idx = users.findIndex(u => u.phone === cur.phone);
-  if(idx >= 0){ users[idx].name = cur.name; if(newBiz) users[idx].businessName = newBiz; setUsers(users); }
-  alert('✅ ' + (GM_LANG==='fr' ? 'Profil mis à jour ! Boutique : ' : 'Profile updated! Business: ') + (getBiz(cur) || (GM_LANG==='fr' ? 'Non défini' : 'Not set')));
-  renderBadge();
-  renderProducts();
-  renderSell();
-}
-function changePassword(){
-  let cur = getCurrent();
-  if(!cur) return alert(GM_LANG==='fr' ? 'Connectez-vous d’abord' : 'Login first');
-  let oldP = document.getElementById('oldPass').value;
-  let newP = document.getElementById('newPass').value;
-  let conf = document.getElementById('confirmPass').value;
-  let msg = document.getElementById('passMsg');
-  let stored = cur.pass || cur.password || "";
-  if(stored && oldP !== stored){ msg.textContent = GM_LANG==='fr' ? 'Ancien mot de passe incorrect' : 'Old password wrong'; msg.style.color = 'red'; return; }
-  if(newP.length < 4){ msg.textContent = GM_LANG==='fr' ? 'Le nouveau mot de passe doit avoir 4+ caractères' : 'New password must be 4+ chars'; msg.style.color = 'red'; return; }
-  if(newP !== conf){ msg.textContent = GM_LANG==='fr' ? 'Les mots de passe ne correspondent pas' : 'Passwords do not match'; msg.style.color = 'red'; return; }
-  cur.pass = newP;
-  cur.password = newP;
-  setCurrent(cur);
-  let users = getUsers();
-  let idx = users.findIndex(u => u.phone === cur.phone);
-  if(idx >= 0){ users[idx].pass = newP; users[idx].password = newP; setUsers(users); }
-  msg.textContent = GM_LANG==='fr' ? '✅ Mot de passe changé avec succès !' : '✅ Password changed successfully!';
-  msg.style.color = 'green';
-  document.getElementById('oldPass').value = '';
-  document.getElementById('newPass').value = '';
-  document.getElementById('confirmPass').value = '';
-}
-function doLogout(){
-  if(!confirm(GM_LANG==='fr' ? 'Déconnexion ?' : 'Logout?')) return;
-  localStorage.removeItem('gm_currentUser');
-  localStorage.removeItem('gm_loginTime');
-  localStorage.removeItem('gm_lastActivity');
-  location.href = 'login.html';
-}
-function logout(){ doLogout(); }
-function shareDelivery(orderId){
-  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
-  let o = orders.find(x => x.id === orderId);
-  if(!o) return alert(GM_LANG==='fr' ? 'Commande introuvable' : 'Order not found');
-  let lat = o.customerLat || o.lat || '';
-  let lng = o.customerLng || o.lng || '';
-  if(!lat){
-    let users = getUsers();
-    let buyer = users.find(u => u.phone === o.buyer);
-    if(buyer && buyer.lat){ lat = buyer.lat; lng = buyer.lng; }
-  }
-  if(!lat){
-    let input = prompt(GM_LANG==='fr' ? 'Aucun GPS client pour cette commande.\nDemandez au client d’envoyer sa localisation WhatsApp, puis collez Lat,Lng ici.\nExemple : 13.4622,-16.5891' : 'No customer GPS saved for this order.\nAsk customer to send WhatsApp location, then paste Lat,Lng here.\nExample: 13.4622,-16.5891');
-    if(!input) return;
-    let parts = input.split(',');
-    lat = parts[0].trim();
-    lng = parts[1] ? parts[1].trim() : '';
-    o.customerLat = lat;
-    o.customerLng = lng;
-    localStorage.setItem('gm_orders', JSON.stringify(orders));
-  }
-  let base = location.href.replace('index.html', '').replace(/\/$/, '') + '/delivery.html';
-  let link = base + '?lat=' + lat + '&lng=' + lng + '&name=' + encodeURIComponent(o.buyerName || o.buyer || '') + '&phone=' + encodeURIComponent(o.buyer || '') + '&address=' + encodeURIComponent(o.address || o.note || '') + '&order=' + encodeURIComponent(o.id);
-  let msg = 'GamMarket Delivery - Order ' + o.id + ' - ' + (o.product || '') + ' ' + gmFmt(o.price || '') + '\nCustomer: ' + (o.buyerName || o.buyer) + '\nFollow GREEN LINE to customer house: ' + link;
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg));
-}
-function askCustomerLocation(){
-  if(!navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition(pos => {
-    let cur = getCurrent();
-    if(!cur) return;
-    cur.lat = pos.coords.latitude;
-    cur.lng = pos.coords.longitude;
-    setCurrent(cur);
-    let users = getUsers();
-    let idx = users.findIndex(u => u.phone === cur.phone);
-    if(idx >= 0){ users[idx].lat = cur.lat; users[idx].lng = cur.lng; setUsers(users); }
-  }, () => {}, {enableHighAccuracy: true, timeout: 8000});
-}
-function renderOrders(){
-  let div = document.getElementById('ordersList');
-  if(!div) return;
-  let cur = getCurrent();
-  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]').filter(o => o.buyer === cur.phone || o.seller === cur.phone);
-  if(orders.length === 0){ div.innerHTML = '<p class="small">' + (GM_LANG==='fr' ? 'Aucune commande pour le moment.' : 'No orders yet.') + '</p>'; return; }
-  div.innerHTML = orders.map(o => {
-    let isBuyer = o.buyer === cur.phone;
-    let isSeller = o.seller === cur.phone;
-    let isEscrow = o.status === 'escrow - waiting delivery';
-    return `<div class="card" style="font-size:12px;border:${isEscrow ? '2px solid #f59e0b' : '1px solid #e2e8f0'}"><b>${o.product}</b> - ${gmFmt(o.price)}${o.deliveryMethod ? '<br>📮 ' + o.deliveryMethod + ' - ' + o.postOfficeFrom + ' → ' + o.postOfficeTo : ''}<br>${GM_LANG==='fr' ? 'Acheteur: ' : 'Buyer: '}${o.buyerBiz || o.buyerName || o.buyer} (${o.buyer})<br>${GM_LANG==='fr' ? 'Vendeur: ' : 'Seller: '}🏪 ${o.sellerBiz || o.sellerName || o.seller} (${o.seller})<br>${GM_LANG==='fr' ? 'Statut: ' : 'Status: '}<b style="color:${isEscrow ? '#d97706' : '#16a34a'}">${o.status}</b><br>${GM_LANG==='fr' ? 'Date: ' : 'Date: '}${new Date(o.created).toLocaleString()}<br>${isEscrow && isBuyer ? `<button class="btn" style="margin-top:8px" onclick="markAsReceived('${o.id}')">${GM_LANG==='fr' ? '✅ Appuyez comme Reçu - Libérer au Marchand' : '✅ Tap as Received - Release to Merchant'}</button>` : ''}${isSeller ? `<button class="btn" style="margin-top:8px;background:#0f172a" onclick="shareDelivery('${o.id}')">${GM_LANG==='fr' ? '🚴 Partager Livraison - Envoyer au Livreur' : '🚴 Share Delivery - Send to Delivery Man'}</button><button class="btn" style="margin-top:8px;background:#ea580c" onclick="sendPostOffice('${o.id}')">📮 ${GM_LANG==='fr' ? 'Envoyer par La Poste' : 'Send via Post Office'}</button>` : ''}</div>`;
-  }).join('');
-}
-function renderEscrowList(){
-  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
-  let html = escrows.length === 0 ? '<p class="small">' + (GM_LANG==='fr' ? 'Aucune transaction escrow pour le moment.' : 'No escrow transactions yet.') + '</p>' : '<b>' + (GM_LANG==='fr' ? 'Transactions Escrow :' : 'Escrow Transactions:') + '</b><br>' + escrows.slice(-10).reverse().map(e => `Order ${String(e.orderId).slice(-4)}: ${gmFmt(e.amount)} ${GM_LANG==='fr' ? 'Acheteur' : 'Buyer'} ${e.buyer} → ${GM_LANG==='fr' ? 'Vendeur' : 'Seller'} ${e.seller} - ${e.status}<br>`).join('');
-  let d1 = document.getElementById('escrowList');
-  if(d1) d1.innerHTML = html;
-  let d2 = document.getElementById('escrowList2');
-  if(d2) d2.innerHTML = html;
-}
-function getChats(){
-  try{ return JSON.parse(localStorage.getItem('gm_chats') || '[]'); }
-  catch(e){ return []; }
-}
-function setChats(c){
-  try{ localStorage.setItem('gm_chats', JSON.stringify(c)); }
-  catch(e){ localStorage.setItem('gm_chats', JSON.stringify(c.slice(-20))); }
-}
-let currentChatPhone = null, chatTab = 'all';
-function setChatTab(t){
-  chatTab = t;
-  document.getElementById('tabAll').className = t == 'all' ? 'catPill active' : 'catPill';
-  document.getElementById('tabActive').className = t == 'active' ? 'catPill active' : 'catPill';
-  document.getElementById('tabReq').className = t == 'req' ? 'catPill active' : 'catPill';
-  renderChatList();
-}
-function getChatPartners(){
-  let cur = getCurrent();
-  let chats = getChats();
-  let map = {};
-  chats.forEach(c => {
-    let other = c.from === cur.phone ? c.to : c.from;
-    if(other === cur.phone) return;
-    if(!map[other]) map[other] = {phone: other, last: c, unread: 0, count: 0};
-    map[other].last = c;
-    map[other].count++;
-    if(c.to === cur.phone) map[other].unread++;
-  });
-  if(chatTab == 'req'){
-    let users = getUsers();
-    users.forEach(u => {
-      if(u.phone !== cur.phone && !map[u.phone]) map[u.phone] = {phone: u.phone, last: {text: GM_LANG==='fr' ? 'Appuyez pour démarrer la discussion' : 'Tap to start chat', time: Date.now()}, unread: 0, count: 0};
-    });
-  }
-  return Object.values(map).sort((a, b) => b.last.time - a.last.time);
-}
-function renderChatList(){
-  let box = document.getElementById('chatListBox');
-  if(!box) return;
-  let list = getChatPartners();
-  if(chatTab == 'active') list = list.filter(x => x.count > 0);
-  if(chatTab == 'req') list = list.filter(x => x.count == 0);
-  if(list.length === 0){ box.innerHTML = '<p class="center small" style="padding:20px">' + (GM_LANG==='fr' ? 'Aucun message pour le moment.<br>Appuyez sur Discuter Vendeur sur un produit pour commencer.' : 'No messages yet.<br>Tap Chat Seller on a product to start.') + '</p>'; return; }
-  box.innerHTML = list.map(p => {
-    let u = getUsers().find(x => x.phone == p.phone) || {};
-    let name = getBiz(u) || u.name || p.phone;
-    let pic = u.profilePic || 'https://via.placeholder.com/100';
-    return `<div class="card" style="display:flex;gap:10px;align-items:center" onclick="openChat('${p.phone}')"><img src="${pic}" style="width:44px;height:44px;border-radius:50%;object-fit:cover" onclick="event.stopPropagation();openMerchantProfile('${p.phone}')"><div style="flex:1;min-width:0"><b>🏪 ${name}</b><div class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.last.text || ''}</div></div><div style="text-align:right"><small class="small">${new Date(p.last.time).toLocaleDateString()}</small><br>${p.unread ? `<span style="background:#dc2626;color:#fff;font-size:11px;padding:2px 7px;border-radius:10px">${p.unread}</span>` : ''}</div></div>`;
-  }).join('');
-}
-function openChat(phone){
-  currentChatPhone = phone;
-  let u = getUsers().find(x => x.phone == phone) || {};
-  document.getElementById('chatListView').classList.add('hidden');
-  document.getElementById('merchantProfileView').classList.add('hidden');
-  document.getElementById('chatOneView').classList.remove('hidden');
-  document.getElementById('chatHeadPic').src = u.profilePic || 'https://via.placeholder.com/100';
-  document.getElementById('chatHeadName').textContent = getBiz(u) || u.name || phone;
-  loadChatOne();
-}
-function backToChatList(){
-  document.getElementById('chatOneView').classList.add('hidden');
-  document.getElementById('merchantProfileView').classList.add('hidden');
-  document.getElementById('chatListView').classList.remove('hidden');
-  renderChatList();
-}
-function backToChatOne(){
-  document.getElementById('merchantProfileView').classList.add('hidden');
-  document.getElementById('chatOneView').classList.remove('hidden');
-}
-function loadChatOne(){
-  let cur = getCurrent();
-  let box = document.getElementById('chatBox');
-  if(!box || !currentChatPhone) return;
-  let chats = getChats().filter(c => (c.from === cur.phone && c.to === currentChatPhone) || (c.from === currentChatPhone && c.to === cur.phone));
-  if(chats.length === 0){ box.innerHTML = '<p class="center small" style="margin-top:20px">' + (GM_LANG==='fr' ? 'Aucun message pour le moment.<br>Dites bonjour au marchand !' : 'No messages yet.<br>Say hi to the merchant!') + '</p>'; return; }
-  box.innerHTML = chats.map(m => `<div class="msg ${m.from === cur.phone ? 'me' : 'them'}">${m.text}<br><small style="font-size:10px;opacity:.7">${new Date(m.time).toLocaleTimeString()}</small></div>`).join('');
-  box.scrollTop = box.scrollHeight;
-}
-function sendChatNew(){
-  let cur = getCurrent();
-  let inp = document.getElementById('chatMsg');
-  let text = inp.value.trim();
-  if(!text || !currentChatPhone) return;
-  let chats = getChats();
-  chats.push({from: cur.phone, to: currentChatPhone, text, time: Date.now()});
-  setChats(chats);
-  inp.value = '';
-  loadChatOne();
-}
-function loadChat(){ renderChatList(); }
-async function openMerchantProfile(phone){
-  if(!phone) return;
-  currentChatPhone = phone;
-  let u = getUsers().find(x => x.phone == phone) || {};
-  showSection('chats');
-  setTimeout(async () => {
-    document.getElementById('chatListView').classList.add('hidden');
-    document.getElementById('chatOneView').classList.add('hidden');
-    document.getElementById('merchantProfileView').classList.remove('hidden');
-    let box = document.getElementById('merchantProfileBox');
-    let pic = u.profilePic || 'https://via.placeholder.com/300';
-    let name = u.name || phone;
-    let biz = getBiz(u) || name;
-    box.innerHTML = `<div class="card center"><img src="${pic}" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><h2 style="margin:10px 0 2px">🏪 ${biz} ${u.verified ? '✅' : ''}</h2><p class="small">${GM_LANG==='fr' ? 'Propriétaire: ' : 'Owner: '}${name}</p><p style="color:#22c55e;font-size:13px">${GM_LANG==='fr' ? '● En ligne maintenant' : '● Online now'}</p><p class="small">📍 ${u.lat ? Number(u.lat).toFixed(3) + ', ' + Number(u.lng).toFixed(3) : (GM_LOCATION.label || 'Sukuta, Gambia')} • ⭐ 4.8 • ${GM_LANG==='fr' ? 'Inscrit ' : 'Joined '}${new Date(u.createdAt || Date.now()).getFullYear()}</p><p class="small" style="background:#f8fafc;padding:10px;border-radius:10px;margin:10px 0">${GM_LANG==='fr' ? 'Vendeur de confiance sur GamMarket. Tous les paiements protégés par Escrow.' : 'Trusted seller on GamMarket. All payments protected by Escrow.'}</p><div style="display:flex;gap:8px"><button class="btnGray btn" onclick="alert('${GM_LANG==='fr' ? 'Enregistré !' : 'Saved!'}')">❤️ ${GM_LANG==='fr' ? 'Enregistrer la Boutique' : 'Save Shop'}</button><button class="btn" onclick="backToChatOne()">💬 ${GM_LANG==='fr' ? 'Discuter maintenant' : 'Chat now'}</button></div></div><h3 style="margin:14px 0 8px">${GM_LANG==='fr' ? 'Tous les Produits de ' : 'All Products by '}${biz} 👇</h3><div id="merchantProductsBox"><p class="small">${GM_LANG==='fr' ? 'Chargement...' : 'Loading...'}</p></div>`;
-    let prods = [];
-    try{
-      let r = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&seller_phone=eq." + encodeURIComponent(phone) + "&approved=eq.true&order=created_at.desc", {headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}});
-      if(r.ok) prods = await r.json();
-    }catch(e){}
-    prods = prods.filter(p => getProductCountry(p, u) === GM_COUNTRY);
-    let mp = document.getElementById('merchantProductsBox');
-    if(!prods.length){ mp.innerHTML = '<p class="small">' + (GM_LANG==='fr' ? 'Aucun produit en ' : 'No products in ') + (GM_COUNTRY === 'SN' ? (GM_LANG==='fr' ? 'Sénégal' : 'Senegal') : (GM_LANG==='fr' ? 'Gambie' : 'Gambia')) + (GM_LANG==='fr' ? ' pour le moment de cette boutique.' : ' yet from this store.') + '</p>'; return; }
-    mp.innerHTML = prods.map(p => {
-      let nm = (p.title || p.name || 'Product').replace(/'/g, "\\'");
-      return `<div class="card" style="display:flex;gap:10px;align-items:center"><img src="${p.image}" style="width:70px;height:70px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>${p.title || p.name}</b><br><b style="color:#16a34a">${gmFmt(p.price)}</b><div style="display:flex;gap:6px;margin-top:6px"><button class="btnGray btn" style="padding:6px;font-size:11px" onclick="backToChatOne()">💬 ${GM_LANG==='fr' ? 'Discussion' : 'Chat'}</button><button class="btn" style="padding:6px;font-size:11px" onclick="buyProduct('${phone}','${nm}',${p.price})">🛒 ${GM_LANG==='fr' ? 'Acheter - Escrow' : 'Buy - Escrow'}</button></div></div></div>`;
-    }).join('');
-  }, 100);
-}
-function startChatWith(phone){
-  if(!phone) return;
-  showSection('chats');
-  setTimeout(() => { renderChatList(); openChat(phone); }, 300);
-}
-async function loadSupportChat(){
-  let cur = getCurrent();
-  if(!cur) return;
-  let box = document.getElementById('supportChatBox');
-  if(!box) return;
-  let s = document.getElementById('supportStarted');
-  if(s) s.innerText = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
-  try{
-    let r = await fetch(SUPABASE_URL + "/rest/v1/support_messages?select=*&phone=eq." + encodeURIComponent(cur.phone) + "&order=created_at.asc", {headers: SUPA_H});
-    let rows = await r.json();
-    if(!Array.isArray(rows)) rows = [];
-    let html = `<div style="background:#f1f5f9;padding:10px 12px;border-radius:14px;max-width:85%;font-size:13px"><b>GamMarket Assistant</b><br>${GM_LANG==='fr' ? 'Bienvenue sur GamMarket 👋 Comment puis-je vous aider ?' : 'Welcome to GamMarket 👋 How can I support you?'}<br><small class="small">Bot • ${GM_LANG==='fr' ? 'À l’instant' : 'Just now'}</small></div>`;
-    rows.forEach(m => {
-      if(m.name !== 'Admin' && m.message && m.message !== 'Support message'){ html += `<div style="background:#16a34a;color:#fff;padding:8px 12px;border-radius:14px;margin-left:auto;max-width:82%;font-size:13px"><b>${GM_LANG==='fr' ? 'Vous' : 'You'}</b><br>${m.message}</div>`; }
-      if(m.reply){ html += `<div style="background:#f1f5f9;padding:10px 12px;border-radius:14px;max-width:85%;font-size:13px"><b>GamMarket Support</b><br>${m.reply}<br><small class="small">Support</small></div>`; }
-    });
-    box.innerHTML = html;
-    box.scrollTop = box.scrollHeight;
-  }catch(e){ box.innerHTML = '<p class="small">' + (GM_LANG==='fr' ? 'Impossible de charger le support.' : 'Could not load support chat.') + '</p>'; }
-}
-async function sendSupportChat(){
-  let cur = getCurrent();
-  if(!cur) return alert(GM_LANG==='fr' ? 'Connectez-vous d’abord' : 'Login first');
-  let inp = document.getElementById('supportMsg');
-  let text = inp.value.trim();
-  if(!text) return;
-  inp.value = '';
-  document.getElementById('supportCount').innerText = '0/400';
-  try{
-    await fetch(SUPABASE_URL + "/rest/v1/support_messages", {method: "POST", headers: {...SUPA_H, Prefer: "return=representation"}, body: JSON.stringify({phone: cur.phone, name: cur.name || cur.phone, message: text, reply: null})});
-  }catch(e){ alert((GM_LANG==='fr' ? 'Échec d’envoi : ' : 'Send failed: ') + e.message); return; }
-  loadSupportChat();
-}
-function supportQuick(t){
-  let i = document.getElementById('supportMsg');
-  i.value = t;
-  document.getElementById('supportCount').innerText = t.length + '/400';
-  sendSupportChat();
-}
-setInterval(() => {
-  let s = document.getElementById('supportChatSection');
-  if(s && !s.classList.contains('hidden')) loadSupportChat();
-}, 4000);
-async function fetchVerifiedFromSupabase(){
-  let cur = getCurrent();
-  if(!cur || !cur.phone) return null;
-  let rows = [];
-  try{
-    let r1 = await fetch(SUPABASE_URL + "/rest/v1/profiles?select=verified,is_verified,verification_status&phone=eq." + encodeURIComponent(cur.phone), {headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}});
-    if(r1.ok){ let d = await r1.json(); if(Array.isArray(d)) rows.push(...d); }
-  }catch(e){}
-  try{
-    let r2 = await fetch(SUPABASE_URL + "/rest/v1/users?select=verified,is_verified,verification_status&phone=eq." + encodeURIComponent(cur.phone), {headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}});
-    if(r2.ok){ let d = await r2.json(); if(Array.isArray(d)) rows.push(...d); }
-  }catch(e){}
-  if(rows.length === 0) return null;
-  let pending = rows.find(r => String(r.verification_status || '').toLowerCase() === 'pending');
-  if(pending) return pending;
-  let verified = rows.find(r => r.verified === true || r.is_verified === true || String(r.verification_status || '').toLowerCase() === 'verified');
-  if(verified) return verified;
-  return rows[0];
-}
-async function syncVerification(){
-  let row = await fetchVerifiedFromSupabase();
-  if(!row) return;
-  let cur = getCurrent();
-  if(!cur) return;
-  let isVer = row.verified === true || row.is_verified === true || String(row.verification_status || '').toLowerCase() === 'verified';
-  let status = String(row.verification_status || '').toLowerCase() || (isVer ? 'verified' : 'unverified');
-  cur.verified = isVer;
-  cur.verification_status = status;
-  setCurrent(cur);
-  let users = getUsers();
-  let idx = users.findIndex(u => u.phone === cur.phone);
-  if(idx >= 0){ users[idx].verified = isVer; users[idx].verification_status = status; setUsers(users); }
-  renderBadge();
-}
-function onBadgeTap(){
-  let cur = getCurrent();
-  if(cur && cur.verified) return;
-  if(cur && cur.verification_status === 'pending'){ alert(GM_LANG==='fr' ? 'Votre pièce est en attente d’approbation. Attendez le Support.' : 'Your ID is pending approval. Wait for Support.'); return; }
-  document.getElementById('verifyModal').classList.add('open');
-}
-function closeVerifyModal(){ document.getElementById('verifyModal').classList.remove('open'); }
-async function upsertVerification(phone, name, data){
-  for(let table of ['users', 'profiles']){
-    try{
-      let patchRes = await fetch(SUPABASE_URL + "/rest/v1/" + table + "?phone=eq." + encodeURIComponent(phone), {method: "PATCH", headers: {...SUPA_H, "Prefer": "return=representation"}, body: JSON.stringify(data)});
-      let patched = [];
-      try{ patched = await patchRes.json(); }catch(e){}
-      if(!Array.isArray(patched) || patched.length === 0){
-        let payload = {phone: phone, name: name || phone, full_name: name || phone, ...data};
-        if(table === 'users') delete payload.full_name;
-        await fetch(SUPABASE_URL + "/rest/v1/" + table, {method: "POST", headers: {...SUPA_H, "Prefer": "return=representation"}, body: JSON.stringify(payload)}).catch(() => {});
-      }
-    }catch(e){ console.log('upsert ' + table + ' failed', e.message); }
-  }
-}
-async function submitVerification(){
-  let front = document.getElementById('idFront').files[0];
-  let back = document.getElementById('idBack').files[0];
-  let msg = document.getElementById('verifyMsg');
-  if(!front || !back){ msg.textContent = GM_LANG==='fr' ? 'Sélectionnez recto ET verso de la pièce' : 'Select BOTH front and back ID photos'; msg.style.color = 'red'; return; }
-  msg.textContent = GM_LANG==='fr' ? 'Compression...' : 'Compressing...';
-  msg.style.color = '#16a34a';
-  let cur = getCurrent();
-  try{
-    let f1 = await new Promise(res => compressImage(front, 800, 0.6, res));
-    let f2 = await new Promise(res => compressImage(back, 800, 0.6, res));
-    msg.textContent = GM_LANG==='fr' ? 'Téléchargement recto...' : 'Uploading front...';
-    let url1 = await uploadToSupabase(f1, 'id_front_' + cur.phone, 'ids');
-    msg.textContent = GM_LANG==='fr' ? 'Téléchargement verso...' : 'Uploading back...';
-    let url2 = await uploadToSupabase(f2, 'id_back_' + cur.phone, 'ids');
-    msg.textContent = GM_LANG==='fr' ? 'Enregistrement...' : 'Saving...';
-    await upsertVerification(cur.phone, cur.name, {verification_status: 'pending', verified: false, is_verified: false, id_front_url: url1, id_back_url: url2, id_photo: url1});
-    cur.verification_status = 'pending';
-    cur.verified = false;
-    setCurrent(cur);
-    let users = getUsers();
-    let idx = users.findIndex(u => u.phone === cur.phone);
-    if(idx >= 0){ users[idx].verification_status = 'pending'; users[idx].verified = false; setUsers(users); }
-    renderBadge();
-    msg.style.color = 'green';
-    msg.textContent = GM_LANG==='fr' ? '✅ Envoyé ! Attendez l’approbation du Support. Le badge est maintenant 🟡 En attente.' : '✅ Sent! Wait for Support approval. Badge is now 🟡 Pending.';
-    setTimeout(closeVerifyModal, 1200);
-  }catch(e){ msg.textContent = (GM_LANG==='fr' ? 'Échec : ' : 'Failed: ') + e.message.slice(0, 150); msg.style.color = 'red'; }
-}
-const WELCOME_MSG = GM_LANG==='fr' ? "Bienvenue sur GamMarket - marché de confiance Gambie & Sénégal. Merci de nous rejoindre ! Achetez en sécurité, vendez facilement, profitez d’une livraison rapide en Gambie & Sénégal. 🇬🇲🇸🇳" : "Welcome to GamMarket - Gambia & Senegal trusted marketplace. Thank you for joining us! Shop safely, sell easily, enjoy fast delivery across Gambia & Senegal. 🇬🇲🇸🇳";
-async function fetchNotifications(){
-  let cur = getCurrent();
-  if(!cur) return [];
-  try{
-    let r = await fetch(SUPABASE_URL + "/rest/v1/support_messages?select=*&phone=eq.ALL_USERS&order=created_at.desc&limit=50", {headers: SUPA_H});
-    let rows = await r.json();
-    if(!Array.isArray(rows)) return [];
-    return rows.filter(m => m.phone === "ALL_USERS");
-  }catch(e){ return []; }
-}
-async function updateBell(){
-  let notifs = await fetchNotifications();
-  let seen = parseInt(localStorage.getItem('gm_notif_seen') || '0');
-  let unread = notifs.length - seen;
-  let el = document.getElementById('bellCount');
-  if(el){ el.textContent = unread > 0 ? unread : ''; el.style.display = unread > 0 ? 'flex' : 'none'; }
-  return notifs;
-}
-async function openNotifications(){
-  let notifs = await fetchNotifications();
-  let list = document.getElementById('notifList');
-  let welcomeHtml = `<div style="background:#dcfce7;border:1px solid #16a34a;padding:12px;border-radius:12px;margin-bottom:10px"><b>🎉 ${GM_LANG==='fr' ? 'Bienvenue !' : 'Welcome!'}</b><br>${WELCOME_MSG}</div>`;
-  if(notifs.length === 0){
-    list.innerHTML = welcomeHtml + '<p class="small">' + (GM_LANG==='fr' ? 'Aucune autre notification pour le moment.' : 'No other notifications yet.') + '</p>';
-  } else {
-    list.innerHTML = welcomeHtml + notifs.map(m => {
-      let txt = m.reply || m.message || '';
-      return `<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>📣 ${GM_LANG==='fr' ? 'Annonce GamMarket' : 'GamMarket Announcement'}</b><br>${txt}<br><small class="small">${m.created_at ? new Date(m.created_at).toLocaleString() : ''}</small></div>`;
-    }).join('');
-  }
-  localStorage.setItem('gm_notif_seen', notifs.length.toString());
-  updateBell();
-  document.getElementById('notifModal').classList.add('open');
-}
-function closeNotifications(){ document.getElementById('notifModal').classList.remove('open'); }
-setInterval(() => { let cur = getCurrent(); if(cur) updateBell(); }, 10000);
-setTimeout(() => { updateBell(); }, 1500);
-(function init(){
-  let _lastActive = parseInt(localStorage.getItem('gm_lastActivity') || localStorage.getItem('gm_loginTime') || '0');
-  if(_lastActive && (Date.now() - _lastActive) > SESSION_TIMEOUT){
-    localStorage.removeItem('gm_currentUser');
-    localStorage.removeItem('gm_loginTime');
-    localStorage.removeItem('gm_lastActivity');
-    alert(GM_LANG==='fr' ? 'Vous étiez absent depuis 48 heures. Veuillez vous reconnecter.' : 'You were away for 48 hours. Please login again.');
-    location.href = 'login.html';
-    return;
-  }
-  touchSession();
-  let cur = getCurrent();
-  if(!cur){
-    let old = localStorage.getItem('user') || localStorage.getItem('gm_user');
-    if(old){ localStorage.setItem('gm_currentUser', old); cur = JSON.parse(old); }
-  }
-  if(!cur){ location.href = 'login.html'; return; }
-  try{ localStorage.removeItem('gm_products'); }catch(e){}
-  syncCurrent();
-  checkAutoDeduct();
-  renderBadge();
-  renderProducts();
-  renderProfile();
-  renderWallet();
-  renderMyProducts();
-  renderOrders();
-  renderEscrowList();
-  renderCartCount();
-  showSection('home');
-  setTimeout(() => {
-    GM_COUNTRY = (GM_LOCATION && GM_LOCATION.country) || GM_COUNTRY;
-    localStorage.setItem('gm_country', GM_COUNTRY);
-    applyGlobalUI();
-    updateLocPill();
-    updateCountryBanner();
-    setLang(GM_LANG);
-    updateWalletDisplay();
-    startBanner();
-    goBanner(0);
-  }, 600);
-  setTimeout(syncVerification, 600);
-})();
+  function getCart(){try{return JSON.parse(localStorage.getItem('gm_cart')||'[]')}catch(e){return[]}}
+function setCart(c){localStorage.setItem('gm_cart',JSON.stringify(c));renderCartCount()}
+function renderCartCount(){let c=getCart();let el=document.getElementById('cartCount');if(el){el.textContent=c.length;el.style.display=c.length?'flex':'none'}}
+function addToCart(id,name,price,sellerPhone,image){let cur=getCurrent();if(!cur)return alert(GM_LANG==='fr'?'Connectez-vous d’abord':'Login first');let cart=getCart();if(cart.find(x=>x.id===id)){alert(GM_LANG==='fr'?'Déjà dans le panier':'Already in cart');showSection('cart');return}cart.push({id,name,price,sellerPhone,image,qty:1});setCart(cart);alert('✅ '+(GM_LANG==='fr'?'Ajouté au panier : ':'Added to cart: ')+name);renderCartCount()}
+function removeFromCart(id){let cart=getCart().filter(x=>x.id!==id);setCart(cart);renderCart()}
+function renderCart(){let div=document.getElementById('cartList');if(!div)return;let cart=getCart();let total=cart.reduce((s,x)=>s+Number(x.price)*(x.qty||1),0);let t=document.getElementById('cartTotal');if(t)t.textContent=gmFmt(total);if(cart.length===0){div.innerHTML='<p class="small center" style="padding:20px">'+(GM_LANG==='fr'?'Le panier est vide. Ajoutez des produits depuis l’Accueil.':'Cart is empty. Add products from Home.')+'</p>';return}div.innerHTML=cart.map(x=>`<div class="card" style="display:flex;gap:10px;align-items:center"><img src="${x.image}" style="width:60px;height:60px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>${x.name}</b><br><b>${gmFmt(x.price)}</b><br><small>${GM_LANG==='fr'?'Vendeur ':'Seller '}${x.sellerPhone}</small></div><button class="btnRed btn" style="width:auto;padding:8px 12px" onclick="removeFromCart('${x.id}')">✕</button></div>`).join('')}
+function checkoutCart(){let cart=getCart();if(cart.length===0)return alert(GM_LANG==='fr'?'Panier vide':'Cart empty');let cur=getCurrent();if(!requireVerified(GM_LANG==='fr'?'payer':'checkout'))return;let total=cart.reduce((s,x)=>s+Number(x.price),0);if((cur.wallet||0)<total){if(confirm((GM_LANG==='fr'?'Solde faible ! Solde ':'Low balance! Balance ')+gmFmt(cur.wallet||0)+', total '+gmFmt(total)+(GM_LANG==='fr'?'. Déposer ?':'. Deposit?')))showSection('wallet');return}if(!confirm((GM_LANG==='fr'?'Payer ':'Checkout ')+cart.length+(GM_LANG==='fr'?' articles pour ':' items for ')+gmFmt(total)+(GM_LANG==='fr'?' ? L’argent sera retenu en Escrow jusqu’à ce que vous appuyez sur Reçu.':'? Money held in Escrow until you tap Received.')))return;askCustomerLocation();cur.wallet-=total;saveUserUpdate(cur);let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');cart.forEach(item=>{let users=getUsers();let m=users.find(u=>u.phone===item.sellerPhone)||{};let order={id:Date.now().toString()+Math.random().toString().slice(2,6),product:item.name,price:item.price,buyer:cur.phone,seller:item.sellerPhone,buyerName:cur.name||cur.phone,buyerBiz:getBiz(cur),sellerName:m.name||item.sellerPhone,sellerBiz:getBiz(m),status:'escrow - waiting delivery',created:Date.now(),escrowAmount:item.price,customerLat:cur.lat||'',customerLng:cur.lng||''};orders.push(order);escrows.push({orderId:order.id,amount:item.price,buyer:cur.phone,seller:item.sellerPhone,status:'held',created:Date.now()})});localStorage.setItem('gm_orders',JSON.stringify(orders));localStorage.setItem('gm_escrow',JSON.stringify(escrows));setCart([]);alert(GM_LANG==='fr'?'✅ Paiement fait ! Allez dans Commandes → Appuyez sur Reçu.':'✅ Checkout done! Go to Orders → Tap Received.');renderWallet();showSection('orders')}
+function initMap(){setTimeout(()=>{let mapEl=document.getElementById('map');if(!mapEl||mapEl._leaflet_id)return;let centerLat=(GM_LOCATION&&GM_LOCATION.lat)||13.4432;let centerLng=(GM_LOCATION&&GM_LOCATION.lng)||-15.3101;let map=L.map('map').setView([centerLat,centerLng],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);let users=getUsers();let html='';users.forEach(u=>{let uCountry=u.country||countryFromPhone(u.phone)||'GM';if(String(uCountry).toUpperCase().slice(0,2)!==GM_COUNTRY)return;if(u.lat&&u.lng){L.marker([u.lat,u.lng]).addTo(map).bindPopup(`<b>${getBizDisplay(u)}</b><br><button onclick="viewUser('${u.phone}')">${GM_LANG==='fr'?'Profil & Discussion':'Profile & Chat'}</button>`);html+=`🏪 ${getBizDisplay(u)} - ${Number(u.lat).toFixed(3)},${Number(u.lng).toFixed(3)}<br>`}});let l1=document.getElementById('mapList');if(l1)l1.innerHTML=html||(GM_COUNTRY==='SN'?(GM_LANG==='fr'?'Aucune boutique Sénégal sur la carte pour le moment.':'No Senegal shops on map yet.'):(GM_LANG==='fr'?'Aucune boutique sur la carte pour le moment.':'No merchant locations yet.'));let l2=document.getElementById('mapList2');if(l2)l2.innerHTML=html||(GM_COUNTRY==='SN'?(GM_LANG==='fr'?'Aucune boutique Sénégal sur la carte pour le moment.':'No Senegal shops on map yet.'):(GM_LANG==='fr'?'Aucune boutique sur la carte pour le moment.':'No merchant locations yet.'))},400)}
+function handleProductPhoto(e){let file=e.target.files[0];if(!file)return;compressImage(file,600,0.7,function(c){tempProductImageBase64=c;let p=document.getElementById('prodPreview');p.src=c;p.style.display='block';document.getElementById('prodFileName').textContent='✅ '+(GM_LANG==='fr'?'Compressé à ':'Compressed to ')+Math.round(c.length/1024)+'KB - '+(GM_LANG==='fr'?'Prêt':'Ready')})}function viewUser(phone){openMerchantProfile(phone)}function viewProduct(phone){openMerchantProfile(phone)}
+function renderSell(){let cur=syncCurrent()||getCurrent();if(!cur)return;checkAutoDeduct();cur=getCurrent();let biz=getBiz(cur);let bn=document.getElementById('sellBizName');if(bn)bn.textContent="🏪 "+(biz||(GM_LANG==='fr'?'Ma Boutique - Définissez le nom dans Profil':'My Store - Set Business Name in Profile'));let ss=document.getElementById('sellSubStatus');if(ss)ss.textContent=getSubStatusText(cur);let nd=document.getElementById('sellNextDue');if(nd){let d=getNextDueDate(cur);nd.textContent=d?d.toLocaleDateString():(GM_LANG==='fr'?'Payez d’abord pour démarrer 31 jours':'Pay first to start 31 days')}if(document.getElementById('sellDue'))document.getElementById('sellDue').textContent=gmFmt(getDueFee(cur));if(document.getElementById('sellWallet'))document.getElementById('sellWallet').textContent=GM_WALLET_HIDDEN?'••••••':cur.wallet||0;let gate=document.getElementById('sellPayGate');let inner=document.getElementById('sellInner');if(!isVerifiedUser(cur)){if(gate){gate.style.display='block';gate.innerHTML='<div class="card" style="background:#fef2f2;border:1px solid #fecaca">'+(GM_LANG==='fr'?'🔴 Non vérifié - Appuyez sur 🔴 Non vérifié pour vérifier avant de vendre.':'🔴 Unverified - Tap 🔴 Unverified badge to verify before you can sell.')+'</div>'}if(inner)inner.style.display='none';return}if(!isSubscriptionActive(cur)){if(gate){gate.style.display='block';let due=getDueFee(cur);gate.innerHTML=`<div class="card" style="background:#fffbeb;border:1px solid #fde68a">${GM_LANG==='fr'?'💰 Payez Avant de Vendre !<br>Payez '+gmFmt(due)+' maintenant pour activer votre boutique pour 31 jours.<br>Portefeuille: '+(GM_WALLET_HIDDEN?'••••••':gmFmt(cur.wallet||0))+'<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Payer '+gmFmt(due)+' Maintenant - Activer la Boutique</button><br><small>Besoin d’argent ? Allez Portefeuille → Déposez via Wave d’abord.</small>':'💰 Pay Before You Can Sell!<br>Pay '+gmFmt(due)+' now to activate your store for 31 days.<br>Wallet: '+(GM_WALLET_HIDDEN?'••••••':gmFmt(cur.wallet||0))+'<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Pay '+gmFmt(due)+' Now - Activate Store</button><br><small>Need money? Go Wallet → Deposit via Wave first.</small>'}</div>`}if(inner)inner.style.display='none';return}if(gate)gate.style.display='none';if(inner)inner.style.display='block';renderMyProducts()}
+function simulatePay(){if(!requireVerified(GM_LANG==='fr'?'payer l’abonnement':'pay subscription'))return;let cur=getCurrent();let due=getDueFee(cur);if((cur.wallet||0)<due){alert((GM_LANG==='fr'?'Solde faible ! Déposez d’abord.\nPortefeuille ':'Low balance! Deposit first.\nWallet ')+gmFmt(cur.wallet||0)+(GM_LANG==='fr'?' - Besoin ':' - Need ')+gmFmt(due));showSection('wallet');return}cur.wallet-=due;cur.lastPaid=Date.now();cur.subscriptionStart=Date.now();cur.nextDue=Date.now()+SUB_CYCLE_DAYS*86400000;cur.hasPaidBefore=true;cur.totalPaid=(cur.totalPaid||0)+due;cur.subscriptionExpired=false;saveUserUpdate(cur);alert('✅ '+(GM_LANG==='fr'?'Payé ':'Paid ')+gmFmt(due)+(GM_LANG==='fr'?' !\nVotre boutique est ACTIVE pour 31 jours.\nProchaine déduction auto : ':'!\nYour store is ACTIVE for 31 days.\nNext auto-deduct: ')+new Date(cur.nextDue).toLocaleDateString());renderBadge();renderWallet();renderSell();showSection('sell')}
+function copyWaveNumber(){try{navigator.clipboard.writeText(WAVE_NUMBER);alert((GM_LANG==='fr'?'Copié : ':'Copied: ')+WAVE_NUMBER)}catch(e){prompt(GM_LANG==='fr'?'Copiez le numéro Wave :':'Copy Wave number:',WAVE_NUMBER)}}
+function simulateDeposit(){if(!requireVerified(GM_LANG==='fr'?'déposer de l’argent':'deposit money'))return;let msg=document.getElementById('depositMsg');let amount=parseInt(document.getElementById('depositAmount').value);let txId=(document.getElementById('depositTxId').value||'').trim();if(!amount||amount<MIN_DEPOSIT){if(msg){msg.textContent=(GM_LANG==='fr'?'Dépôt minimum : ':'Minimum deposit is ')+gmFmt(MIN_DEPOSIT);msg.style.color='#dc2626'}return}if(!txId){if(msg){msg.textContent=(GM_LANG==='fr'?'Envoyez ':'Send ')+gmFmt(amount)+(GM_LANG==='fr'?' via Wave à ':' via Wave to ')+WAVE_NUMBER+(GM_LANG==='fr'?' d’abord, puis entrez l’ID Tx.':' first, then enter Tx ID.');msg.style.color='#dc2626'}return}let cur=getCurrent();let reqs=JSON.parse(localStorage.getItem('gm_deposit_requests')||'[]');reqs.push({phone:cur.phone,name:cur.name||cur.phone,biz:getBiz(cur),amount:amount,txId:txId,waveTo:WAVE_NUMBER,time:Date.now(),status:'pending'});localStorage.setItem('gm_deposit_requests',JSON.stringify(reqs));if(msg){msg.style.color='#16a34a';msg.textContent='✅ '+(GM_LANG==='fr'?'Demande de dépôt ':'Deposit request ')+gmFmt(amount)+(GM_LANG==='fr'?' envoyée ! L’admin confirmera.':' sent! Admin will confirm.')}document.getElementById('depositAmount').value='';document.getElementById('depositTxId').value='';alert((GM_LANG==='fr'?'Demande de dépôt envoyée ! Envoyez ':'Deposit request sent! Send ')+gmFmt(amount)+(GM_LANG==='fr'?' à Wave : ':' to Wave: ')+WAVE_NUMBER+' Tx: '+txId)}
+function simulateWithdraw(){if(!requireVerified(GM_LANG==='fr'?'retirer de l’argent':'withdraw money'))return;let amount=parseInt(document.getElementById('withdrawAmount').value);let msg=document.getElementById('withdrawMsg');if(!amount||amount<=0){msg.textContent=GM_LANG==='fr'?'Entrez un montant valide !':'Enter valid amount!';msg.style.color='#dc2626';return}if(amount<MIN_WITHDRAW){msg.textContent=(GM_LANG==='fr'?'Retrait min ':'Min withdraw ')+gmFmt(MIN_WITHDRAW);msg.style.color='#dc2626';return}let cur=getCurrent();if((cur.wallet||0)<amount){msg.textContent=(GM_LANG==='fr'?'Solde insuffisant ! Solde ':'Insufficient balance! Balance ')+gmFmt(cur.wallet||0);msg.style.color='#dc2626';return}let fee=Math.ceil(amount*WITHDRAW_FEE_RATE);let receive=amount-fee;let reqs=JSON.parse(localStorage.getItem('gm_withdraw_requests')||'[]');let dup=reqs.find(r=>r.phone===cur.phone&&(!r.status||r.status==='pending'));if(dup){msg.textContent=(GM_LANG==='fr'?'Vous avez déjà un retrait en attente ':'You already have pending withdraw ')+gmFmt(dup.amount);msg.style.color='#dc2626';return}reqs.push({phone:cur.phone,name:cur.name||cur.phone,biz:getBiz(cur),amount:amount,fee:fee,receive:receive,time:Date.now(),status:'pending',walletDeducted:false});localStorage.setItem('gm_withdraw_requests',JSON.stringify(reqs));msg.style.color='#16a34a';msg.textContent='✅ '+(GM_LANG==='fr'?'Demande de retrait ':'Withdraw request ')+gmFmt(amount)+(GM_LANG==='fr'?' envoyée ! Frais ':' sent! Fee ')+gmFmt(fee)+(GM_LANG==='fr'?'. Recevoir ':' . Receive ')+gmFmt(receive)+(GM_LANG==='fr'?' après approbation de l’admin.':' after Admin approves.');document.getElementById('withdrawAmount').value='';renderWallet();renderMyWithdraws()}
+function renderMyWithdraws(){let div=document.getElementById('myWithdraws');if(!div)return;let cur=getCurrent();if(!cur)return;let reqs=JSON.parse(localStorage.getItem('gm_withdraw_requests')||'[]').filter(r=>r.phone===cur.phone);if(reqs.length===0){div.innerHTML='';return}div.innerHTML='<b>'+(GM_LANG==='fr'?'Mes Demandes de Retrait :':'My Withdraw Requests:')+'</b><br>'+reqs.slice(-3).reverse().map(r=>`${gmFmt(r.amount)} - ${GM_LANG==='fr'?'Frais':'Fee'} ${gmFmt(r.fee)} - ${GM_LANG==='fr'?'Recevoir':'Receive'} ${gmFmt(r.receive)} - <b>${r.status||'pending'}</b><br>`).join('')}
+function transferToMerchant(){if(!requireVerified(GM_LANG==='fr'?'transférer de l’argent':'transfer money'))return;let phone=document.getElementById('transferPhone').value.trim();let amount=parseInt(document.getElementById('transferAmount').value);let note=document.getElementById('transferNote').value.trim()||'Transfer';let msg=document.getElementById('transferMsg');if(!phone||!amount){msg.textContent=GM_LANG==='fr'?'Entrez le téléphone du marchand et le montant !':'Enter merchant phone and amount!';msg.style.color='#dc2626';return}if(amount<50){msg.textContent=(GM_LANG==='fr'?'Transfert min ':'Min transfer ')+gmFmt(50)+'!';msg.style.color='#dc2626';return}let cur=getCurrent();if(cur.phone===phone){msg.textContent=GM_LANG==='fr'?'Impossible de transférer à vous-même !':'Cannot transfer to yourself!';msg.style.color='#dc2626';return}if((cur.wallet||0)<amount){msg.textContent=(GM_LANG==='fr'?'Solde insuffisant ! Solde ':'Insufficient balance! Balance ')+gmFmt(cur.wallet||0);msg.style.color='#dc2626';return}let users=getUsers();let merchant=users.find(u=>u.phone===phone);if(!merchant){msg.textContent=GM_LANG==='fr'?'Marchand introuvable !':'Merchant not found!';msg.style.color='#dc2626';return}askCustomerLocation();cur.wallet-=amount;saveUserUpdate(cur);let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');let order={id:Date.now().toString(),product:note,price:amount,buyer:cur.phone,seller:phone,buyerName:cur.name||cur.phone,buyerBiz:getBiz(cur),sellerName:merchant.name||phone,sellerBiz:getBiz(merchant),status:'escrow - waiting delivery',created:Date.now(),escrowAmount:amount,note:note,customerLat:cur.lat||'',customerLng:cur.lng||''};orders.push(order);localStorage.setItem('gm_orders',JSON.stringify(orders));let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');escrows.push({orderId:order.id,amount:amount,buyer:cur.phone,seller:phone,status:'held',created:Date.now()});localStorage.setItem('gm_escrow',JSON.stringify(escrows));msg.style.color='#16a34a';msg.textContent='✅ '+(GM_LANG==='fr'?'Transfert ':'Transfer ')+gmFmt(amount)+(GM_LANG==='fr'?' à ':' to ')+(getBiz(merchant)||phone)+(GM_LANG==='fr'?' retenu en Escrow !':' held in Escrow!');document.getElementById('transferPhone').value='';document.getElementById('transferAmount').value='';document.getElementById('transferNote').value='';renderWallet();renderOrders();renderEscrowList()}
+function buyProduct(sellerPhone,productName,price){if(!requireVerified(GM_LANG==='fr'?'acheter des produits':'buy products'))return;let cur=getCurrent();if(cur.phone===sellerPhone){alert(GM_LANG==='fr'?'Impossible d’acheter votre propre produit !':'Cannot buy your own product!');return}if((cur.wallet||0)<price){if(confirm((GM_LANG==='fr'?'Solde faible ! Solde ':'Low balance! Balance ')+gmFmt(cur.wallet||0)+(GM_LANG==='fr'?', prix ':', price ')+gmFmt(price)+(GM_LANG==='fr'?'. Déposer ?':'. Deposit?'))){showSection('wallet')}return}if(!confirm((GM_LANG==='fr'?'Acheter "':'Buy "')+productName+(GM_LANG==='fr'?'" pour ':'" for ')+gmFmt(price)+(GM_LANG==='fr'?' ? L’argent ira en escrow jusqu’à ce que vous appuyez sur Reçu.':'? Money will go to escrow until you tap Received.')))return;let users=getUsers();let merchant=users.find(u=>u.phone===sellerPhone);if(!merchant){alert(GM_LANG==='fr'?'Marchand introuvable !':'Merchant not found!');return}askCustomerLocation();let custLat=cur.lat||'';let custLng=cur.lng||'';cur.wallet-=price;saveUserUpdate(cur);let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');let order={id:Date.now().toString(),product:productName,price:price,buyer:cur.phone,seller:sellerPhone,buyerName:cur.name||cur.phone,buyerBiz:getBiz(cur),sellerName:merchant.name||sellerPhone,sellerBiz:getBiz(merchant),status:'escrow - waiting delivery',created:Date.now(),escrowAmount:price,customerLat:custLat,customerLng:custLng};orders.push(order);localStorage.setItem('gm_orders',JSON.stringify(orders));let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');escrows.push({orderId:order.id,amount:price,buyer:cur.phone,seller:sellerPhone,status:'held',created:Date.now()});localStorage.setItem('gm_escrow',JSON.stringify(escrows));alert('✅ '+(GM_LANG==='fr'?'Acheté ! ':'Bought! ')+gmFmt(price)+(GM_LANG==='fr'?' retenu en escrow. Allez dans Commandes → Appuyez sur Reçu.':' held in escrow. Go to Orders → Tap Received.'));renderWallet();renderOrders();showSection('orders')}
+function markAsReceived(orderId){let cur=getCurrent();let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');let order=orders.find(o=>o.id===orderId);if(!order){alert(GM_LANG==='fr'?'Commande introuvable !':'Order not found!');return}if(order.buyer!==cur.phone){alert(GM_LANG==='fr'?'Seul l’acheteur peut appuyer sur Reçu !':'Only buyer can tap Received!');return}if(order.status!=='escrow - waiting delivery'){alert(GM_LANG==='fr'?'Déjà terminé !':'Already completed!');return}if(!confirm((GM_LANG==='fr'?'Confirmez que vous avez reçu "':'Confirm you received "')+order.product+(GM_LANG==='fr'?'" pour ':'" for ')+gmFmt(order.price)+(GM_LANG==='fr'?' ? Cela libérera 100% au marchand.':'? This will release 100% to merchant.')))return;let users=getUsers();let si=users.findIndex(u=>u.phone===order.seller);if(si>=0){users[si].wallet=(users[si].wallet||0)+order.price}setUsers(users);order.status='completed - received';order.completedAt=Date.now();order.releasedMerchant=order.price;localStorage.setItem('gm_orders',JSON.stringify(orders));let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');let esc=escrows.find(e=>e.orderId===orderId);if(esc){esc.status='released';esc.releasedAt=Date.now();esc.merchantAmount=order.price;localStorage.setItem('gm_escrow',JSON.stringify(escrows))}alert('✅ '+(GM_LANG==='fr'?'Reçu ! Libéré ':'Received! Released ')+gmFmt(order.price)+(GM_LANG==='fr'?' au marchand.':' to merchant.'));renderWallet();renderOrders();renderEscrowList();renderBadge()}
+async function uploadToSupabase(base64,fileName,bucket){bucket=bucket||"ids";let arr=base64.split(',');let mime=arr[0].match(/:(.*?);/)[1];let bstr=atob(arr[1]);let n=bstr.length;let u8=new Uint8Array(n);while(n--){u8[n]=bstr.charCodeAt(n)}let blob=new Blob([u8],{type:mime});let path=fileName+'_'+Date.now()+'.jpg';let res=await fetch(SUPABASE_URL+"/storage/v1/object/"+bucket+"/"+path,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"image/jpeg","x-upsert":"true"},body:blob});if(!res.ok)throw new Error(await res.text());return SUPABASE_URL+"/storage/v1/object/public/"+bucket+"/"+path}
+async function addProduct(){if(!requireVerified(GM_LANG==='fr'?'vendre des produits':'sell products'))return;if(!isSubscriptionActive(getCurrent())){alert((GM_LANG==='fr'?'💰 Payez Avant de Vendre !\nPayez ':'💰 Pay Before You Can Sell!\nPay ')+gmFmt(getDueFee(getCurrent()))+(GM_LANG==='fr'?' d’abord pour activer votre boutique pour 31 jours.':' first to activate your store for 31 days.'));showSection('sell');return}let name=document.getElementById('prodName').value.trim();let price=document.getElementById('prodPrice').value.trim();let oldPrice=document.getElementById('prodOldPrice')?document.getElementById('prodOldPrice').value.trim():'';let url=document.getElementById('prodImage').value.trim();let lat=parseFloat(document.getElementById('prodLat').value)||(GM_LOCATION&&GM_LOCATION.lat)||13.4432;let lng=parseFloat(document.getElementById('prodLng').value)||(GM_LOCATION&&GM_LOCATION.lng)||-15.3101;if(!name||!price)return alert(GM_LANG==='fr'?'Entrez le nom du produit et le prix':'Enter product name and price');let cur=getCurrent();let image=url||'https://via.placeholder.com/300?text='+encodeURIComponent(name);if(tempProductImageBase64){try{image=await uploadToSupabase(tempProductImageBase64,'product','product-images')}catch(e){alert((GM_LANG==='fr'?'Échec du téléchargement de la photo : ':'Photo upload failed: ')+e.message);return}}let cat=document.getElementById('prodCategory').value||'Other';let payload={title:name,name:name,category:cat,price:Number(price),old_price:oldPrice?Number(oldPrice):null,image:image,merchant_name:cur.name||cur.phone,business_name:getBiz(cur),businessName:getBiz(cur),merchant_phone:cur.phone,seller_phone:cur.phone,seller:cur.name||cur.phone,lat:lat,lng:lng,approved:false,country:GM_COUNTRY,seller_country:GM_COUNTRY};try{let res=await fetch(SUPABASE_URL+"/rest/v1/products",{method:"POST",headers:{...SUPA_H,"Prefer":"return=representation"},body:JSON.stringify(payload)});if(!res.ok)throw new Error(await res.text())}catch(e){alert((GM_LANG==='fr'?'Échec de l’enregistrement : ':'Save failed: ')+e.message);return}alert((GM_LANG==='fr'?'Produit envoyé pour approbation ! Il apparaîtra en ':'Product sent for approval! It will appear in ')+(GM_COUNTRY==='SN'?(GM_LANG==='fr'?'Sénégal 🇸🇳 • ':'Senegal 🇸🇳 • ')+(GM_LOCATION.label||''):(GM_LANG==='fr'?'Gambie 🇬🇲 • ':'Gambia 🇬🇲 • ')+(GM_LOCATION.label||''))+(GM_LANG==='fr'?' avec votre nom de boutique : ':' with your Business Name: ')+(getBiz(cur)||cur.name));tempProductImageBase64=null;document.getElementById('prodPreview').style.display='none';document.getElementById('prodFileName').textContent='';document.getElementById('prodName').value='';document.getElementById('prodPrice').value='';if(document.getElementById('prodOldPrice'))document.getElementById('prodOldPrice').value='';document.getElementById('prodImage').value='';document.getElementById('prodFile').value='';renderProducts();renderMyProducts();renderBadge()}
+async function deleteMyProduct(id){if(!confirm(GM_LANG==='fr'?'Supprimer ce produit ?':'Delete this product?'))return;try{await fetch(SUPABASE_URL+"/rest/v1/products?id=eq."+id,{method:"DELETE",headers:SUPA_H})}catch(e){}renderMyProducts();renderProducts()}
+async function renderMyProducts(){let div=document.getElementById('myProducts');if(!div)return;let cur=getCurrent();if(!cur)return;let list=[];try{let res=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&seller_phone=eq."+encodeURIComponent(cur.phone)+"&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});if(res.ok){list=await res.json()}}catch(e){}if(!Array.isArray(list)||list.length===0){div.innerHTML='<p class="small">'+(GM_LANG==='fr'?'Aucun produit pour le moment.':'No products yet.')+'</p>';return}div.innerHTML='<b class="small">'+(GM_LANG==='fr'?'Mes Produits (':'My Products (')+list.length+') - 🏪 '+(getBiz(cur)||cur.name)+'</b>'+list.map(p=>{let nm=p.title||p.name||'Product';let op=p.old_price||0;let pc=getProductCountry(p,cur);let flag=pc==='SN'?'🇸🇳 Senegal':'🇬🇲 Gambia';return `<div class="card" style="margin-top:8px;font-size:13px;display:flex;gap:8px;align-items:center"><img src="${p.image}" style="width:50px;height:50px;border-radius:8px;object-fit:cover"><div><b>${nm}</b> - ${gmFmt(p.price)} ${op&&op>p.price?`<s>${gmFmt(op)}</s> -${Math.round((1-p.price/op)*100)}%`:''}<br><small>${flag} • ${p.approved?(GM_LANG==='fr'?'✅ Approuvé - En ligne':'✅ Approved - Live'):(GM_LANG==='fr'?'⏳ En attente d’approbation':'⏳ Pending Approval')}</small><br><button onclick="deleteMyProduct('${p.id}')" style="background:#dc2626;color:white;border:none;padding:7px 10px;border-radius:8px;width:100%;margin-top:6px">${GM_LANG==='fr'?'🗑 Supprimer':'🗑 Delete'}</button></div></div>`}).join('')}
+function uploadProfilePic(event){let file=event.target.files[0];if(!file)return;compressImage(file,300,0.6,function(c){try{let cur=getCurrent();if(!cur)return;cur.profilePic=c;setCurrent(cur);let users=getUsers();let idx=users.findIndex(u=>u.phone===cur.phone);if(idx>=0){users[idx].profilePic=c;setUsers(users)}document.getElementById('profilePicPreview').src=c;document.getElementById('menuPic').src=c;alert(GM_LANG==='fr'?'✅ Photo de profil téléchargée !':'✅ Profile pic uploaded!');renderBadge();event.target.value=''}catch(e){alert((GM_LANG==='fr'?'Erreur de téléchargement : ':'Upload error: ')+e.message)}})}
+function renderProfile(){let cur=syncCurrent()||getCurrent();if(!cur)return;checkAutoDeduct();cur=getCurrent();document.getElementById('pPhone').textContent=cur.phone||'';document.getElementById('pName').textContent=cur.name||'';let pb=document.getElementById('pBiz');if(pb)pb.textContent=getBiz(cur)||(GM_LANG==='fr'?'Aucun nom de boutique - Ajoutez ci-dessous':'No Business Name yet - Add below');document.getElementById('pStatus').textContent=isVerifiedUser(cur)?(GM_LANG==='fr'?'Vérifié':'Verified'):(cur.verification_status==='pending'?(GM_LANG==='fr'?'En attente':'Pending'):(GM_LANG==='fr'?'Non vérifié':'Unverified'));document.getElementById('pJoined').textContent=new Date(cur.createdAt||cur.joinedAt||Date.now()).toLocaleDateString();document.getElementById('pLastPaid').textContent=cur.lastPaid?new Date(cur.lastPaid).toLocaleDateString():(GM_LANG==='fr'?'Jamais':'Never');let pn=document.getElementById('pNextDue');if(pn){let nd=getNextDueDate(cur);pn.textContent=nd?nd.toLocaleDateString()+(GM_LANG==='fr'?' (Déduction auto)':' (Auto-deduct)'):(GM_LANG==='fr'?'Payez d’abord':'Pay first')}document.getElementById('pHasPaid').textContent=cur.hasPaidBefore?(GM_LANG==='fr'?'Oui':'Yes'):(GM_LANG==='fr'?'Non - D’abord ':'No - First ')+gmFmt(300);document.getElementById('pDue').textContent=gmFmt(getDueFee(cur));document.getElementById('fullNameInput').value=cur.name||'';let bi=document.getElementById('bizNameInput');if(bi)bi.value=getBiz(cur)||'';if(cur.profilePic){document.getElementById('profilePicPreview').src=cur.profilePic;document.getElementById('menuPic').src=cur.profilePic}let pl=document.getElementById('pLoc');if(pl)pl.textContent=(GM_LOCATION&&GM_LOCATION.label)||(cur.lat?Number(cur.lat).toFixed(4)+', '+Number(cur.lng).toFixed(4):(GM_LANG==='fr'?'Aucun point pour le moment':'No pin yet'));renderBadge()}
+function renderWallet(){let cur=syncCurrent()||getCurrent();if(!cur)return;checkAutoDeduct();cur=getCurrent();document.getElementById('wDue').textContent=gmFmt(getDueFee(cur));document.getElementById('wLastPaid').textContent=cur.lastPaid?new Date(cur.lastPaid).toLocaleDateString():(GM_LANG==='fr'?'Jamais':'Never');document.getElementById('wTotal').textContent=gmFmt(cur.totalPaid||0);let nd=getNextDueDate(cur);let wn=document.getElementById('wNextDue');if(wn)wn.textContent=nd?nd.toLocaleDateString():(GM_LANG==='fr'?'Payez d’abord':'Pay first');let ws=document.getElementById('wSubStatus');if(ws)ws.textContent=getSubStatusText(cur);document.getElementById('wStatus').textContent=(cur.wallet||0)>=getDueFee(cur)?(GM_LANG==='fr'?'Actif':'Active'):(GM_LANG==='fr'?'Solde faible':'Low Balance');let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');let escrowHeld=orders.filter(o=>o.buyer===cur.phone&&o.status==='escrow - waiting delivery').reduce((s,o)=>s+o.price,0);let escrowEl=document.getElementById('wEscrow');if(escrowEl)escrowEl.textContent=gmFmt(escrowHeld);renderMyWithdraws();updateWalletDisplay()}
+function updateProfile(){let cur=getCurrent();let newName=document.getElementById('fullNameInput').value.trim();let newBiz=document.getElementById('bizNameInput').value.trim();if(!newName)return alert(GM_LANG==='fr'?'Entrez le nom':'Enter name');cur.name=newName;if(newBiz)cur.businessName=newBiz;setCurrent(cur);let users=getUsers();let idx=users.findIndex(u=>u.phone===cur.phone);if(idx>=0){users[idx].name=cur.name;if(newBiz)users[idx].businessName=newBiz;setUsers(users)}alert('✅ '+(GM_LANG==='fr'?'Profil mis à jour ! Boutique : ':'Profile updated! Business: ')+(getBiz(cur)||(GM_LANG==='fr'?'Non défini':'Not set')));renderBadge();renderProducts();renderSell()}
+function changePassword(){let cur=getCurrent();if(!cur)return alert(GM_LANG==='fr'?'Connectez-vous d’abord':'Login first');let oldP=document.getElementById('oldPass').value;let newP=document.getElementById('newPass').value;let conf=document.getElementById('confirmPass').value;let msg=document.getElementById('passMsg');let stored=cur.pass||cur.password||"";if(stored&&oldP!==stored){msg.textContent=GM_LANG==='fr'?'Ancien mot de passe incorrect':'Old password wrong';msg.style.color='red';return}if(newP.length<4){msg.textContent=GM_LANG==='fr'?'Le nouveau mot de passe doit avoir 4+ caractères':'New password must be 4+ chars';msg.style.color='red';return}if(newP!==conf){msg.textContent=GM_LANG==='fr'?'Les mots de passe ne correspondent pas':'Passwords do not match';msg.style.color='red';return}cur.pass=newP;cur.password=newP;setCurrent(cur);let users=getUsers();let idx=users.findIndex(u=>u.phone===cur.phone);if(idx>=0){users[idx].pass=newP;users[idx].password=newP;setUsers(users)}msg.textContent=GM_LANG==='fr'?'✅ Mot de passe changé avec succès !':'✅ Password changed successfully!';msg.style.color='green';document.getElementById('oldPass').value='';document.getElementById('newPass').value='';document.getElementById('confirmPass').value=''}
+function doLogout(){if(!confirm(GM_LANG==='fr'?'Déconnexion ?':'Logout?'))return;localStorage.removeItem('gm_currentUser');localStorage.removeItem('gm_loginTime');localStorage.removeItem('gm_lastActivity');location.href='login.html'}function logout(){doLogout()}
+function shareDelivery(orderId){let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');let o=orders.find(x=>x.id===orderId);if(!o)return alert(GM_LANG==='fr'?'Commande introuvable':'Order not found');let lat=o.customerLat||o.lat||'';let lng=o.customerLng||o.lng||'';if(!lat){let users=getUsers();let buyer=users.find(u=>u.phone===o.buyer);if(buyer&&buyer.lat){lat=buyer.lat;lng=buyer.lng}}if(!lat){let input=prompt(GM_LANG==='fr'?'Aucun GPS client pour cette commande.\nDemandez au client d’envoyer sa localisation WhatsApp, puis collez Lat,Lng ici.\nExemple : 13.4622,-16.5891':'No customer GPS saved for this order.\nAsk customer to send WhatsApp location, then paste Lat,Lng here.\nExample: 13.4622,-16.5891');if(!input)return;let parts=input.split(',');lat=parts[0].trim();lng=parts[1]?parts[1].trim():'';o.customerLat=lat;o.customerLng=lng;localStorage.setItem('gm_orders',JSON.stringify(orders))}let base=location.href.replace('index.html','').replace(/\/$/,'')+'/delivery.html';let link=base+'?lat='+lat+'&lng='+lng+'&name='+encodeURIComponent(o.buyerName||o.buyer||'')+'&phone='+encodeURIComponent(o.buyer||'')+'&address='+encodeURIComponent(o.address||o.note||'')+'&order='+encodeURIComponent(o.id);let msg='GamMarket Delivery - Order '+o.id+' - '+(o.product||'')+' '+gmFmt(o.price||'')+'\nCustomer: '+(o.buyerName||o.buyer)+'\nFollow GREEN LINE to customer house: '+link;window.open('https://wa.me/?text='+encodeURIComponent(msg))}
+function askCustomerLocation(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(pos=>{let cur=getCurrent();if(!cur)return;cur.lat=pos.coords.latitude;cur.lng=pos.coords.longitude;setCurrent(cur);let users=getUsers();let idx=users.findIndex(u=>u.phone===cur.phone);if(idx>=0){users[idx].lat=cur.lat;users[idx].lng=cur.lng;setUsers(users)}},()=>{},{enableHighAccuracy:true,timeout:8000})}
+function renderOrders(){let div=document.getElementById('ordersList');if(!div)return;let cur=getCurrent();let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]').filter(o=>o.buyer===cur.phone||o.seller===cur.phone);if(orders.length===0){div.innerHTML='<p class="small">'+(GM_LANG==='fr'?'Aucune commande pour le moment.':'No orders yet.')+'</p>';return}div.innerHTML=orders.map(o=>{let isBuyer=o.buyer===cur.phone;let isSeller=o.seller===cur.phone;let isEscrow=o.status==='escrow - waiting delivery';return `<div class="card" style="font-size:12px;border:${isEscrow?'2px solid #f59e0b':'1px solid #e2e8f0'}"><b>${o.product}</b> - ${gmFmt(o.price)}${o.deliveryMethod?'<br>📮 '+o.deliveryMethod+' - '+o.postOfficeFrom+' → '+o.postOfficeTo:''}<br>${GM_LANG==='fr'?'Acheteur: ':'Buyer: '}${o.buyerBiz||o.buyerName||o.buyer} (${o.buyer})<br>${GM_LANG==='fr'?'Vendeur: ':'Seller: '}🏪 ${o.sellerBiz||o.sellerName||o.seller} (${o.seller})<br>${GM_LANG==='fr'?'Statut: ':'Status: '}<b style="color:${isEscrow?'#d97706':'#16a34a'}">${o.status}</b><br>${GM_LANG==='fr'?'Date: ':'Date: '}${new Date(o.created).toLocaleString()}<br>${isEscrow&&isBuyer?`<button class="btn" style="margin-top:8px" onclick="markAsReceived('${o.id}')">${GM_LANG==='fr'?'✅ Appuyez comme Reçu - Libérer au Marchand':'✅ Tap as Received - Release to Merchant'}</button>`:''}${isSeller?`<button class="btn" style="margin-top:8px;background:#0f172a" onclick="shareDelivery('${o.id}')">${GM_LANG==='fr'?'🚴 Partager Livraison - Envoyer au Livreur':'🚴 Share Delivery - Send to Delivery Man'}</button><button class="btn" style="margin-top:8px;background:#ea580c" onclick="sendPostOffice('${o.id}')">📮 ${GM_LANG==='fr'?'Envoyer par La Poste':'Send via Post Office'}</button>`:''}</div>`}).join('')}
+function renderEscrowList(){let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');let html=escrows.length===0?'<p class="small">'+(GM_LANG==='fr'?'Aucune transaction escrow pour le moment.':'No escrow transactions yet.')+'</p>':'<b>'+(GM_LANG==='fr'?'Transactions Escrow :':'Escrow Transactions:')+'</b><br>'+escrows.slice(-10).reverse().map(e=>`Order ${String(e.orderId).slice(-4)}: ${gmFmt(e.amount)} ${GM_LANG==='fr'?'Acheteur':'Buyer'} ${e.buyer} → ${GM_LANG==='fr'?'Vendeur':'Seller'} ${e.seller} - ${e.status}<br>`).join('');let d1=document.getElementById('escrowList');if(d1)d1.innerHTML=html;let d2=document.getElementById('escrowList2');if(d2)d2.innerHTML=html}
+function getChats(){try{return JSON.parse(localStorage.getItem('gm_chats')||'[]')}catch(e){return[]}}function setChats(c){try{localStorage.setItem('gm_chats',JSON.stringify(c))}catch(e){localStorage.setItem('gm_chats',JSON.stringify(c.slice(-20)))}}let currentChatPhone=null,chatTab='all';
+function setChatTab(t){chatTab=t;document.getElementById('tabAll').className=t=='all'?'catPill active':'catPill';document.getElementById('tabActive').className=t=='active'?'catPill active':'catPill';document.getElementById('tabReq').className=t=='req'?'catPill active':'catPill';renderChatList()}
+function getChatPartners(){let cur=getCurrent();let chats=getChats();let map={};chats.forEach(c=>{let other=c.from===cur.phone?c.to:c.from;if(other===cur.phone)return;if(!map[other])map[other]={phone:other,last:c,unread:0,count:0};map[other].last=c;map[other].count++;if(c.to===cur.phone)map[other].unread++});if(chatTab=='req'){let users=getUsers();users.forEach(u=>{if(u.phone!==cur.phone&&!map[u.phone])map[u.phone]={phone:u.phone,last:{text:GM_LANG==='fr'?'Appuyez pour démarrer la discussion':'Tap to start chat',time:Date.now()},unread:0,count:0}})}return Object.values(map).sort((a,b)=>b.last.time-a.last.time)}
+function renderChatList(){let box=document.getElementById('chatListBox');if(!box)return;let list=getChatPartners();if(chatTab=='active')list=list.filter(x=>x.count>0);if(chatTab=='req')list=list.filter(x=>x.count==0);if(list.length===0){box.innerHTML='<p class="center small" style="padding:20px">'+(GM_LANG==='fr'?'Aucun message pour le moment.<br>Appuyez sur Discuter Vendeur sur un produit pour commencer.':'No messages yet.<br>Tap Chat Seller on a product to start.')+'</p>';return}box.innerHTML=list.map(p=>{let u=getUsers().find(x=>x.phone==p.phone)||{};let name=getBiz(u)||u.name||p.phone;let pic=u.profilePic||'https://via.placeholder.com/100';return `<div class="card" style="display:flex;gap:10px;align-items:center" onclick="openChat('${p.phone}')"><img src="${pic}" style="width:44px;height:44px;border-radius:50%;object-fit:cover" onclick="event.stopPropagation();openMerchantProfile('${p.phone}')"><div style="flex:1;min-width:0"><b>🏪 ${name}</b><div class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.last.text||''}</div></div><div style="text-align:right"><small class="small">${new Date(p.last.time).toLocaleDateString()}</small><br>${p.unread?`<span style="background:#dc2626;color:#fff;font-size:11px;padding:2px 7px;border-radius:10px">${p.unread}</span>`:''}</div></div>`}).join('')}
+function openChat(phone){currentChatPhone=phone;let u=getUsers().find(x=>x.phone==phone)||{};document.getElementById('chatListView').classList.add('hidden');document.getElementById('merchantProfileView').classList.add('hidden');document.getElementById('chatOneView').classList.remove('hidden');document.getElementById('chatHeadPic').src=u.profilePic||'https://via.placeholder.com/100';document.getElementById('chatHeadName').textContent=getBiz(u)||u.name||phone;loadChatOne()}
+function backToChatList(){document.getElementById('chatOneView').classList.add('hidden');document.getElementById('merchantProfileView').classList.add('hidden');document.getElementById('chatListView').classList.remove('hidden');renderChatList()}function backToChatOne(){document.getElementById('merchantProfileView').classList.add('hidden');document.getElementById('chatOneView').classList.remove('hidden')}
+function loadChatOne(){let cur=getCurrent();let box=document.getElementById('chatBox');if(!box||!currentChatPhone)return;let chats=getChats().filter(c=>(c.from===cur.phone&&c.to===currentChatPhone)||(c.from===currentChatPhone&&c.to===cur.phone));if(chats.length===0){box.innerHTML='<p class="center small" style="margin-top:20px">'+(GM_LANG==='fr'?'Aucun message pour le moment.<br>Dites bonjour au marchand !':'No messages yet.<br>Say hi to the merchant!')+'</p>';return}box.innerHTML=chats.map(m=>`<div class="msg ${m.from===cur.phone?'me':'them'}">${m.text}<br><small style="font-size:10px;opacity:.7">${new Date(m.time).toLocaleTimeString()}</small></div>`).join('');box.scrollTop=box.scrollHeight}
+function sendChatNew(){let cur=getCurrent();let inp=document.getElementById('chatMsg');let text=inp.value.trim();if(!text||!currentChatPhone)return;let chats=getChats();chats.push({from:cur.phone,to:currentChatPhone,text,time:Date.now()});setChats(chats);inp.value='';loadChatOne()}function loadChat(){renderChatList()}
+async function openMerchantProfile(phone){if(!phone)return;currentChatPhone=phone;let u=getUsers().find(x=>x.phone==phone)||{};showSection('chats');setTimeout(async()=>{document.getElementById('chatListView').classList.add('hidden');document.getElementById('chatOneView').classList.add('hidden');document.getElementById('merchantProfileView').classList.remove('hidden');let box=document.getElementById('merchantProfileBox');let pic=u.profilePic||'https://via.placeholder.com/300';let name=u.name||phone;let biz=getBiz(u)||name;box.innerHTML=`<div class="card center"><img src="${pic}" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><h2 style="margin:10px 0 2px">🏪 ${biz} ${u.verified?'✅':''}</h2><p class="small">${GM_LANG==='fr'?'Propriétaire: ':'Owner: '}${name}</p><p style="color:#22c55e;font-size:13px">${GM_LANG==='fr'?'● En ligne maintenant':'● Online now'}</p><p class="small">📍 ${u.lat?Number(u.lat).toFixed(3)+', '+Number(u.lng).toFixed(3):(GM_LOCATION.label||'Sukuta, Gambia')} • ⭐ 4.8 • ${GM_LANG==='fr'?'Inscrit ':'Joined '}${new Date(u.createdAt||Date.now()).getFullYear()}</p><p class="small" style="background:#f8fafc;padding:10px;border-radius:10px;margin:10px 0">${GM_LANG==='fr'?'Vendeur de confiance sur GamMarket. Tous les paiements protégés par Escrow.':'Trusted seller on GamMarket. All payments protected by Escrow.'}</p><div style="display:flex;gap:8px"><button class="btnGray btn" onclick="alert('${GM_LANG==='fr'?'Enregistré !':'Saved!'}')">❤️ ${GM_LANG==='fr'?'Enregistrer la Boutique':'Save Shop'}</button><button class="btn" onclick="backToChatOne()">💬 ${GM_LANG==='fr'?'Discuter maintenant':'Chat now'}</button></div></div><h3 style="margin:14px 0 8px">${GM_LANG==='fr'?'Tous les Produits de ':'All Products by '}${biz} 👇</h3><div id="merchantProductsBox"><p class="small">${GM_LANG==='fr'?'Chargement...':'Loading...'}</p></div>`;let prods=[];try{let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&seller_phone=eq."+encodeURIComponent(phone)+"&approved=eq.true&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});if(r.ok)prods=await r.json()}catch(e){}prods=prods.filter(p=>getProductCountry(p,u)===GM_COUNTRY);let mp=document.getElementById('merchantProductsBox');if(!prods.length){mp.innerHTML='<p class="small">'+(GM_LANG==='fr'?'Aucun produit en ':'No products in ')+(GM_COUNTRY==='SN'?(GM_LANG==='fr'?'Sénégal':'Senegal'):(GM_LANG==='fr'?'Gambie':'Gambia'))+(GM_LANG==='fr'?' pour le moment de cette boutique.':' yet from this store.')+'</p>';return}mp.innerHTML=prods.map(p=>{let nm=(p.title||p.name||'Product').replace(/'/g,"\\'");return `<div class="card" style="display:flex;gap:10px;align-items:center"><img src="${p.image}" style="width:70px;height:70px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>${p.title||p.name}</b><br><b style="color:#16a34a">${gmFmt(p.price)}</b><div style="display:flex;gap:6px;margin-top:6px"><button class="btnGray btn" style="padding:6px;font-size:11px" onclick="backToChatOne()">💬 ${GM_LANG==='fr'?'Discussion':'Chat'}</button><button class="btn" style="padding:6px;font-size:11px" onclick="buyProduct('${phone}','${nm}',${p.price})">🛒 ${GM_LANG==='fr'?'Acheter - Escrow':'Buy - Escrow'}</button></div></div></div>`}).join('')},100)}
+function startChatWith(phone){if(!phone)return;showSection('chats');setTimeout(()=>{renderChatList();openChat(phone)},300)}
+async function loadSupportChat(){let cur=getCurrent();if(!cur)return;let box=document.getElementById('supportChatBox');if(!box)return;let s=document.getElementById('supportStarted');if(s)s.innerText=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});try{let r=await fetch(SUPABASE_URL+"/rest/v1/support_messages?select=*&phone=eq."+encodeURIComponent(cur.phone)+"&order=created_at.asc",{headers:SUPA_H});let rows=await r.json();if(!Array.isArray(rows))rows=[];let html=`<div style="background:#f1f5f9;padding:10px 12px;border-radius:14px;max-width:85%;font-size:13px"><b>GamMarket Assistant</b><br>${GM_LANG==='fr'?'Bienvenue sur GamMarket 👋 Comment puis-je vous aider ?':'Welcome to GamMarket 👋 How can I support you?'}<br><small class="small">Bot • ${GM_LANG==='fr'?'À l’instant':'Just now'}</small></div>`;rows.forEach(m=>{if(m.name!=='Admin'&&m.message&&m.message!=='Support message'){html+=`<div style="background:#16a34a;color:#fff;padding:8px 12px;border-radius:14px;margin-left:auto;max-width:82%;font-size:13px"><b>${GM_LANG==='fr'?'Vous':'You'}</b><br>${m.message}</div>`}if(m.reply){html+=`<div style="background:#f1f5f9;padding:10px 12px;border-radius:14px;max-width:85%;font-size:13px"><b>GamMarket Support</b><br>${m.reply}<br><small class="small">Support</small></div>`}});box.innerHTML=html;box.scrollTop=box.scrollHeight}catch(e){box.innerHTML='<p class="small">'+(GM_LANG==='fr'?'Impossible de charger le support.':'Could not load support chat.')+'</p>'}}
+async function sendSupportChat(){let cur=getCurrent();if(!cur)return alert(GM_LANG==='fr'?'Connectez-vous d’abord':'Login first');let inp=document.getElementById('supportMsg');let text=inp.value.trim();if(!text)return;inp.value='';document.getElementById('supportCount').innerText='0/400';try{await fetch(SUPABASE_URL+"/rest/v1/support_messages",{method:"POST",headers:{...SUPA_H,Prefer:"return=representation"},body:JSON.stringify({phone:cur.phone,name:cur.name||cur.phone,message:text,reply:null})})}catch(e){alert((GM_LANG==='fr'?'Échec d’envoi : ':'Send failed: ')+e.message);return}loadSupportChat()}
+function supportQuick(t){let i=document.getElementById('supportMsg');i.value=t;document.getElementById('supportCount').innerText=t.length+'/400';sendSupportChat()}
+setInterval(()=>{let s=document.getElementById('supportChatSection');if(s&&!s.classList.contains('hidden'))loadSupportChat()},4000);
+async function fetchVerifiedFromSupabase(){let cur=getCurrent();if(!cur||!cur.phone)return null;let rows=[];try{let r1=await fetch(SUPABASE_URL+"/rest/v1/profiles?select=verified,is_verified,verification_status&phone=eq."+encodeURIComponent(cur.phone),{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});if(r1.ok){let d=await r1.json();if(Array.isArray(d))rows.push(...d)}}catch(e){}try{let r2=await fetch(SUPABASE_URL+"/rest/v1/users?select=verified,is_verified,verification_status&phone=eq."+encodeURIComponent(cur.phone),{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});if(r2.ok){let d=await r2.json();if(Array.isArray(d))rows.push(...d)}}catch(e){}if(rows.length===0)return null;let pending=rows.find(r=>String(r.verification_status||'').toLowerCase()==='pending');if(pending)return pending;let verified=rows.find(r=>r.verified===true||r.is_verified===true||String(r.verification_status||'').toLowerCase()==='verified');if(verified)return verified;return rows[0]}
+async function syncVerification(){let row=await fetchVerifiedFromSupabase();if(!row)return;let cur=getCurrent();if(!cur)return;let isVer=row.verified===true||row.is_verified===true||String(row.verification_status||'').toLowerCase()==='verified';let status=String(row.verification_status||'').toLowerCase()||(isVer?'verified':'unverified');cur.verified=isVer;cur.verification_status=status;setCurrent(cur);let users=getUsers();let idx=users.findIndex(u=>u.phone===cur.phone);if(idx>=0){users[idx].verified=isVer;users[idx].verification_status=status;setUsers(users)}renderBadge()}
+function onBadgeTap(){let cur=getCurrent();if(cur&&cur.verified)return;if(cur&&cur.verification_status==='pending'){alert(GM_LANG==='fr'?'Votre pièce est en attente d’approbation. Attendez le Support.':'Your ID is pending approval. Wait for Support.');return}document.getElementById('verifyModal').classList.add('open')}
+function closeVerifyModal(){document.getElementById('verifyModal').classList.remove('open')}
+async function upsertVerification(phone,name,data){for(let table of['users','profiles']){try{let patchRes=await fetch(SUPABASE_URL+"/rest/v1/"+table+"?phone=eq."+encodeURIComponent(phone),{method:"PATCH",headers:{...SUPA_H,"Prefer":"return=representation"},body:JSON.stringify(data)});let patched=[];try{patched=await patchRes.json()}catch(e){}if(!Array.isArray(patched)||patched.length===0){let payload={phone:phone,name:name||phone,full_name:name||phone,...data};if(table==='users')delete payload.full_name;await fetch(SUPABASE_URL+"/rest/v1/"+table,{method:"POST",headers:{...SUPA_H,"Prefer":"return=representation"},body:JSON.stringify(payload)}).catch(()=>{})}}catch(e){console.log('upsert '+table+' failed',e.message)}}}
+async function submitVerification(){let front=document.getElementById('idFront').files[0];let back=document.getElementById('idBack').files[0];let msg=document.getElementById('verifyMsg');if(!front||!back){msg.textContent=GM_LANG==='fr'?'Sélectionnez recto ET verso de la pièce':'Select BOTH front and back ID photos';msg.style.color='red';return}msg.textContent=GM_LANG==='fr'?'Compression...':'Compressing...';msg.style.color='#16a34a';let cur=getCurrent();try{let f1=await new Promise(res=>compressImage(front,800,0.6,res));let f2=await new Promise(res=>compressImage(back,800,0.6,res));msg.textContent=GM_LANG==='fr'?'Téléchargement recto...':'Uploading front...';let url1=await uploadToSupabase(f1,'id_front_'+cur.phone,'ids');msg.textContent=GM_LANG==='fr'?'Téléchargement verso...':'Uploading back...';let url2=await uploadToSupabase(f2,'id_back_'+cur.phone,'ids');msg.textContent=GM_LANG==='fr'?'Enregistrement...':'Saving...';await upsertVerification(cur.phone,cur.name,{verification_status:'pending',verified:false,is_verified:false,id_front_url:url1,id_back_url:url2,id_photo:url1});cur.verification_status='pending';cur.verified=false;setCurrent(cur);let users=getUsers();let idx=users.findIndex(u=>u.phone===cur.phone);if(idx>=0){users[idx].verification_status='pending';users[idx].verified=false;setUsers(users)}renderBadge();msg.style.color='green';msg.textContent=GM_LANG==='fr'?'✅ Envoyé ! Attendez l’approbation du Support. Le badge est maintenant 🟡 En attente.':'✅ Sent! Wait for Support approval. Badge is now 🟡 Pending.';setTimeout(closeVerifyModal,1200)}catch(e){msg.textContent=(GM_LANG==='fr'?'Échec : ':'Failed: ')+e.message.slice(0,150);msg.style.color='red'}}
+const WELCOME_MSG=GM_LANG==='fr'?"Bienvenue sur GamMarket - marché de confiance Gambie & Sénégal. Merci de nous rejoindre ! Achetez en sécurité, vendez facilement, profitez d’une livraison rapide en Gambie & Sénégal. 🇬🇲🇸🇳":"Welcome to GamMarket - Gambia & Senegal trusted marketplace. Thank you for joining us! Shop safely, sell easily, enjoy fast delivery across Gambia & Senegal. 🇬🇲🇸🇳";
+async function fetchNotifications(){let cur=getCurrent();if(!cur)return[];try{let r=await fetch(SUPABASE_URL+"/rest/v1/support_messages?select=*&phone=eq.ALL_USERS&order=created_at.desc&limit=50",{headers:SUPA_H});let rows=await r.json();if(!Array.isArray(rows))return[];return rows.filter(m=>m.phone==="ALL_USERS")}catch(e){return[]}}
+async function updateBell(){let notifs=await fetchNotifications();let seen=parseInt(localStorage.getItem('gm_notif_seen')||'0');let unread=notifs.length-seen;let el=document.getElementById('bellCount');if(el){el.textContent=unread>0?unread:'';el.style.display=unread>0?'flex':'none'}return notifs}
+async function openNotifications(){let notifs=await fetchNotifications();let list=document.getElementById('notifList');let welcomeHtml=`<div style="background:#dcfce7;border:1px solid #16a34a;padding:12px;border-radius:12px;margin-bottom:10px"><b>🎉 ${GM_LANG==='fr'?'Bienvenue !':'Welcome!'}</b><br>${WELCOME_MSG}</div>`;if(notifs.length===0){list.innerHTML=welcomeHtml+'<p class="small">'+(GM_LANG==='fr'?'Aucune autre notification pour le moment.':'No other notifications yet.')+'</p>'}else{list.innerHTML=welcomeHtml+notifs.map(m=>{let txt=m.reply||m.message||'';return `<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>📣 ${GM_LANG==='fr'?'Annonce GamMarket':'GamMarket Announcement'}</b><br>${txt}<br><small class="small">${m.created_at?new Date(m.created_at).toLocaleString():''}</small></div>`}).join('')}localStorage.setItem('gm_notif_seen',notifs.length.toString());updateBell();document.getElementById('notifModal').classList.add('open')}
+function closeNotifications(){document.getElementById('notifModal').classList.remove('open')}
+setInterval(()=>{let cur=getCurrent();if(cur)updateBell()},10000);setTimeout(()=>{updateBell()},1500);
+(function init(){let _lastActive=parseInt(localStorage.getItem('gm_lastActivity')||localStorage.getItem('gm_loginTime')||'0');if(_lastActive&&(Date.now()-_lastActive)>SESSION_TIMEOUT){localStorage.removeItem('gm_currentUser');localStorage.removeItem('gm_loginTime');localStorage.removeItem('gm_lastActivity');alert(GM_LANG==='fr'?'Vous étiez absent depuis 48 heures. Veuillez vous reconnecter.':'You were away for 48 hours. Please login again.');location.href='login.html';return}touchSession();let cur=getCurrent();if(!cur){let old=localStorage.getItem('user')||localStorage.getItem('gm_user');if(old){localStorage.setItem('gm_currentUser',old);cur=JSON.parse(old)}}if(!cur){location.href='login.html';return}try{localStorage.removeItem('gm_products')}catch(e){}syncCurrent();checkAutoDeduct();renderBadge();renderProducts();renderProfile();renderWallet();renderMyProducts();renderOrders();renderEscrowList();renderCartCount();showSection('home');setTimeout(()=>{GM_COUNTRY=(GM_LOCATION&&GM_LOCATION.country)||GM_COUNTRY;localStorage.setItem('gm_country',GM_COUNTRY);applyGlobalUI();updateLocPill();updateCountryBanner();setLang(GM_LANG);updateWalletDisplay();startBanner();goBanner(0)},600);setTimeout(syncVerification,600)})();
 </script>
 <script>
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  let b = document.getElementById('installBanner');
-  if(b) b.style.display = 'flex';
-});
-function installApp(){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(() => {
-      deferredPrompt = null;
-      document.getElementById('installBanner').style.display = 'none';
-    });
-  } else {
-    let isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-    alert(isIOS ? (GM_LANG==='fr' ? 'iPhone : Appuyez sur Partager ⬆️ → Ajouter à l’écran d’accueil' : 'iPhone: Tap Share ⬆️ → Add to Home Screen') : (GM_LANG==='fr' ? 'Android : Appuyez sur ⋮ Menu → Ajouter à l’écran d’accueil / Installer l’appli' : 'Android: Tap ⋮ Menu → Add to Home Screen / Install app'));
-  }
-}
-setTimeout(() => {
-  if(!window.matchMedia('(display-mode: standalone)').matches){
-    let b = document.getElementById('installBanner');
-    if(b) b.style.display = 'flex';
-  }
-}, 3000);
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;let b=document.getElementById('installBanner');if(b)b.style.display='flex'});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBanner').style.display='none'})}else{let isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);alert(isIOS?(GM_LANG==='fr'?'iPhone : Appuyez sur Partager ⬆️ → Ajouter à l’écran d’accueil':'iPhone: Tap Share ⬆️ → Add to Home Screen'):(GM_LANG==='fr'?'Android : Appuyez sur ⋮ Menu → Ajouter à l’écran d’accueil / Installer l’appli':'Android: Tap ⋮ Menu → Add to Home Screen / Install app'))}}
+setTimeout(()=>{if(!window.matchMedia('(display-mode: standalone)').matches){let b=document.getElementById('installBanner');if(b)b.style.display='flex'}},3000);
 </script>
 </body>
 </html>
