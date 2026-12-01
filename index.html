@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>GamMarket - Gambia's Marketplace</title>
+<title>GamMarket - Gambia & Senegal Marketplace</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png.jpg">
 <meta name="theme-color" content="#16a34a">
@@ -23,6 +23,11 @@ button{font-family:inherit;cursor:pointer;border:none}
 .cartCount{position:absolute;top:-2px;right:-2px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .walletBtn{background:#16a34a;color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px}
 .walletBtn small{font-weight:600;opacity:.9}
+.countryRow{display:flex;gap:6px;margin-top:10px}
+.countryBtn{flex:1;padding:8px;border-radius:20px;background:#f1f5f9;font-weight:800;font-size:12px;color:#0f172a}
+.countryBtn.active{background:#16a34a;color:#fff}
+.langBtn{padding:8px 12px;border-radius:20px;background:#f1f5f9;font-weight:800;font-size:12px;color:#0f172a}
+.langBtn.active{background:#0f172a;color:#fff}
 .verifyRow{display:flex;align-items:center;gap:8px;margin-top:10px}
 .badge{font-size:12px;font-weight:800;padding:5px 10px;border-radius:20px}
 .badge.green{background:#dcfce7;color:#166534}
@@ -102,9 +107,15 @@ button{font-family:inherit;cursor:pointer;border:none}
     <div class="topIcons">
       <button class="iconBtn" onclick="openNotifications()">🔔<span class="cartCount" id="bellCount" style="display:none">0</span></button>
       <button class="iconBtn" onclick="showSection('cart')">🛒<span class="cartCount" id="cartCount" style="display:none">0</span></button>
-      <button class="walletBtn" onclick="showSection('wallet')">💳 Wallet<br><small id="topWallet">D0</small></button>
+      <button class="walletBtn" onclick="showSection('wallet')">💳 <span id="walletLabel">Wallet</span><br><small><span id="topWallet">••••••</span> <span id="walletEye" onclick="event.stopPropagation();toggleWalletEye()" style="font-size:14px">🙈</span></small></button>
       <button class="iconBtn" onclick="toggleMenu()">☰</button>
     </div>
+  </div>
+  <div class="countryRow">
+    <button id="btnGM" class="countryBtn active" onclick="setCountry('GM')">🇬🇲 Gambia</button>
+    <button id="btnSN" class="countryBtn" onclick="setCountry('SN')">🇸🇳 Senegal</button>
+    <button id="btnEN" class="langBtn active" onclick="setLang('en')">EN</button>
+    <button id="btnFR" class="langBtn" onclick="setLang('fr')">FR</button>
   </div>
   <div class="verifyRow">
     <span id="verifyBadge" class="badge red" onclick="onBadgeTap()">🔴 Unverified</span>
@@ -117,9 +128,9 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="installBanner" id="installBanner"><div><b>Install GamMarket App</b><div class="small" style="color:#cbd5e1">Fast, offline, full screen</div></div><button class="btn" style="width:auto;padding:9px 16px" onclick="installApp()">Install</button></div>
 <div id="homeSection">
   <div class="banner">
-    <small>ESSENTIALS OFF • YEAR-END</small>
-    <h2>Everything You Need,<br><em>One Marketplace.</em></h2>
-    <p>Shop verified sellers across Gambia. Escrow protected.</p>
+    <small id="bannerSmall">GAMBIA • SENEGAL • ONE MARKETPLACE</small>
+    <h2 id="bannerTitle">Everything You Need,<br><em>One Marketplace.</em></h2>
+    <p id="bannerSub">Shop verified sellers across Gambia & Senegal. Escrow protected. Post Office delivery.</p>
     <button class="bannerBtn" onclick="showDiscount()">Shop Discounts →</button>
     <div class="bannerRight">🛍️</div>
   </div>
@@ -140,75 +151,209 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div class="card" style="margin:0 14px"><div id="mapList" class="small">Loading shops...</div></div>
 </div>
 <div id="mapSec" class="page hidden">
-  <h3>📍 Shops Near You</h3><p class="small" style="margin:6px 0 10px">Tap a pin to chat or view shop.</p>
+  <h3>📍 Shops Near You</h3>
+  <p class="small" style="margin:6px 0 10px">Tap a pin to chat or view shop.</p>
   <div id="map"></div>
   <div class="card" style="margin-top:12px"><div id="mapList2" class="small"></div></div>
 </div>
+
 <div id="sellSection" class="page hidden">
   <h3>💼 Sell on GamMarket</h3>
-  <div class="card" style="background:#fffbeb;border:1px solid #fde68a"><b id="sellBizName">🏪 My Store</b><br><span class="small">Status: <b id="sellSubStatus">Checking...</b></span><br><span class="small">Next Due: <b id="sellNextDue">-</b> • Wallet: D<span id="sellWallet">0</span> • Fee: D<span id="sellDue">300</span></span><br><button class="btn" style="margin-top:10px" onclick="simulatePay()">💰 Pay Fee - Activate 31 Days</button></div>
+  <div class="card" style="background:#fffbeb;border:1px solid #fde68a">
+    <b id="sellBizName">🏪 My Store</b><br>
+    <span class="small">Status: <b id="sellSubStatus">Checking...</b></span><br>
+    <span class="small">Next Due: <b id="sellNextDue">-</b> • Wallet: <span id="sellWallet">••••••</span> • Fee: <span id="sellDue">300</span></span><br>
+    <button class="btn" style="margin-top:10px" onclick="simulatePay()">💰 Pay Fee - Activate 31 Days</button>
+  </div>
   <div id="sellPayGate"></div>
   <div id="sellInner">
-    <div class="card"><h3>Add Product</h3>
-      <select id="prodCategory" class="input"><option>Men</option><option>Women</option><option>Shoes</option><option>Kids</option><option>Cars</option><option>House</option><option>Electronics</option><option>Food</option><option>Other</option></select>
+    <div class="card">
+      <h3>Add Product</h3>
+      <select id="prodCategory" class="input">
+        <option>Men</option>
+        <option>Women</option>
+        <option>Shoes</option>
+        <option>Kids</option>
+        <option>Cars</option>
+        <option>House</option>
+        <option>Electronics</option>
+        <option>Food</option>
+        <option>Other</option>
+      </select>
       <input id="prodName" class="input" placeholder="Product name e.g. Jordan 1">
-      <input id="prodPrice" class="input" type="number" placeholder="Price D">
-      <input id="prodOldPrice" class="input" type="number" placeholder="Old Price D (for discount, optional)">
+      <input id="prodPrice" class="input" type="number" placeholder="Price">
+      <input id="prodOldPrice" class="input" type="number" placeholder="Old Price (for discount, optional)">
       <input id="prodImage" class="input" placeholder="Image URL (optional)">
       <label class="small">Or upload photo:</label>
       <input type="file" accept="image/*" class="input" onchange="handleProductPhoto(event)" id="prodFile">
       <img id="prodPreview" style="width:100%;border-radius:12px;display:none;margin-bottom:10px">
       <div id="prodFileName" class="small" style="margin-bottom:10px"></div>
-      <div style="display:flex;gap:8px"><input id="prodLat" class="input" placeholder="Lat 13.4432"><input id="prodLng" class="input" placeholder="Lng -15.3101"></div>
+      <div style="display:flex;gap:8px">
+        <input id="prodLat" class="input" placeholder="Lat 13.4432">
+        <input id="prodLng" class="input" placeholder="Lng -15.3101">
+      </div>
       <button class="btn" onclick="addProduct()">📤 Publish for Approval</button>
     </div>
     <div class="card"><h3>My Products</h3><div id="myProducts"></div></div>
   </div>
 </div>
+
 <div id="cartSection" class="page hidden">
   <h3>🛒 My Cart</h3>
   <div id="cartList"></div>
-  <div class="card"><b>Total: D<span id="cartTotal">0</span></b><br><span class="small">Checkout uses Escrow - money held until you tap Received.</span><br><button class="btn" style="margin-top:10px" onclick="checkoutCart()">✅ Checkout with Escrow</button></div>
+  <div class="card">
+    <b>Total: <span id="cartTotal">0</span></b><br>
+    <span class="small">Checkout uses Escrow - money held until you tap Received.</span><br>
+    <button class="btn" style="margin-top:10px" onclick="checkoutCart()">✅ Checkout with Escrow</button>
+  </div>
 </div>
+
 <div id="ordersSection" class="page hidden">
-  <h3>📦 My Orders</h3><div id="ordersList"></div>
+  <h3>📦 My Orders</h3>
+  <div id="ordersList"></div>
   <div class="card"><h3>🔒 Escrow</h3><div id="escrowList" class="small"></div></div>
 </div>
+
 <div id="chatsSection" class="page hidden">
   <h3>💬 Chats</h3>
-  <div style="display:flex;gap:8px;margin:10px 0"><button id="tabAll" class="catPill active" onclick="setChatTab('all')">All</button><button id="tabActive" class="catPill" onclick="setChatTab('active')">Active</button><button id="tabReq" class="catPill" onclick="setChatTab('req')">Shops</button></div>
+  <div style="display:flex;gap:8px;margin:10px 0">
+    <button id="tabAll" class="catPill active" onclick="setChatTab('all')">All</button>
+    <button id="tabActive" class="catPill" onclick="setChatTab('active')">Active</button>
+    <button id="tabReq" class="catPill" onclick="setChatTab('req')">Shops</button>
+  </div>
   <div id="chatListView"><div id="chatListBox"></div></div>
   <div id="chatOneView" class="hidden">
-    <div class="card" style="display:flex;align-items:center;gap:10px"><button onclick="backToChatList()">←</button><img id="chatHeadPic" src="https://via.placeholder.com/100" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><b id="chatHeadName">Shop</b></div>
+    <div class="card" style="display:flex;align-items:center;gap:10px">
+      <button onclick="backToChatList()">←</button>
+      <img id="chatHeadPic" src="https://via.placeholder.com/100" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+      <b id="chatHeadName">Shop</b>
+    </div>
     <div class="chatBox" id="chatBox"></div>
-    <div style="display:flex;gap:8px;margin-top:10px"><input id="chatMsg" class="input" style="margin:0" placeholder="Type message..."><button class="btn" style="width:80px" onclick="sendChatNew()">Send</button></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input id="chatMsg" class="input" style="margin:0" placeholder="Type message...">
+      <button class="btn" style="width:80px" onclick="sendChatNew()">Send</button>
+    </div>
   </div>
-  <div id="merchantProfileView" class="hidden"><button class="btnGray btn" style="margin-bottom:10px" onclick="backToChatList()">← Back</button><div id="merchantProfileBox"></div></div>
+  <div id="merchantProfileView" class="hidden">
+    <button class="btnGray btn" style="margin-bottom:10px" onclick="backToChatList()">← Back</button>
+    <div id="merchantProfileBox"></div>
+  </div>
 </div>
+
 <div id="walletSection" class="page hidden">
-  <h3>💳 Wallet</h3>
-  <div class="card" style="background:linear-gradient(135deg,#0f5132,#16a34a);color:#fff"><small style="color:#dcfce7">Balance</small><div style="font-size:32px;font-weight:900">D<span id="wBalance">0</span></div><div class="small" style="color:#dcfce7">Subscription: <span id="wSubStatus">-</span> • Next: <span id="wNextDue">-</span></div></div>
-  <div class="card"><h3>Deposit via Wave</h3><p class="small">Send to Wave: <b id="waveNumberText">+220877859091</b> <button onclick="copyWaveNumber()">📋 Copy</button></p><input id="depositAmount" class="input" type="number" placeholder="Amount min D400"><input id="depositTxId" class="input" placeholder="Wave Transaction ID"><button class="btn" onclick="simulateDeposit()">Request Deposit</button><div id="depositMsg" class="small" style="margin-top:8px"></div></div>
-  <div class="card"><h3>Withdraw</h3><input id="withdrawAmount" class="input" type="number" placeholder="Min D400, 1% fee"><button class="btnDark btn" onclick="simulateWithdraw()">Request Withdraw</button><div id="withdrawMsg" class="small" style="margin-top:8px"></div><div id="myWithdraws" class="small" style="margin-top:10px"></div></div>
-  <div class="card"><h3>Transfer to Merchant (Escrow)</h3><input id="transferPhone" class="input" placeholder="Merchant phone"><input id="transferAmount" class="input" type="number" placeholder="Amount"><input id="transferNote" class="input" placeholder="Note e.g. 2 bags rice"><button class="btnBlue btn" onclick="transferToMerchant()">Send to Escrow</button><div id="transferMsg" class="small" style="margin-top:8px"></div></div>
-  <div class="card"><div class="small">Last Paid: <span id="wLastPaid">Never</span> • Total Paid: D<span id="wTotal">0</span> • Due: D<span id="wDue">300</span> • Escrow Held: D<span id="wEscrow">0</span> • Status: <span id="wStatus">-</span></div></div>
+  <h3>💳 <span id="walletTitle">Wallet</span> <span onclick="toggleWalletEye()" style="cursor:pointer" id="walletEye2">🙈</span></h3>
+  <div class="card" style="background:linear-gradient(135deg,#0f5132,#16a34a);color:#fff">
+    <small style="color:#dcfce7">Balance</small>
+    <div style="font-size:32px;font-weight:900"><span id="wBalance">••••••</span></div>
+    <div class="small" style="color:#dcfce7">Subscription: <span id="wSubStatus">-</span> • Next: <span id="wNextDue">-</span></div>
+  </div>
+  <div class="card">
+    <h3>Deposit via Wave</h3>
+    <p class="small">Send to Wave: <b id="waveNumberText">+220877859091</b> <button onclick="copyWaveNumber()">📋 Copy</button></p>
+    <input id="depositAmount" class="input" type="number" placeholder="Amount min 400">
+    <input id="depositTxId" class="input" placeholder="Wave Transaction ID">
+    <button class="btn" onclick="simulateDeposit()">Request Deposit</button>
+    <div id="depositMsg" class="small" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h3>Withdraw</h3>
+    <input id="withdrawAmount" class="input" type="number" placeholder="Min 400, 1% fee">
+    <button class="btnDark btn" onclick="simulateWithdraw()">Request Withdraw</button>
+    <div id="withdrawMsg" class="small" style="margin-top:8px"></div>
+    <div id="myWithdraws" class="small" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <h3>Transfer to Merchant (Escrow)</h3>
+    <input id="transferPhone" class="input" placeholder="Merchant phone">
+    <input id="transferAmount" class="input" type="number" placeholder="Amount">
+    <input id="transferNote" class="input" placeholder="Note e.g. 2 bags rice">
+    <button class="btnBlue btn" onclick="transferToMerchant()">Send to Escrow</button>
+    <div id="transferMsg" class="small" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <div class="small">Last Paid: <span id="wLastPaid">Never</span> • Total Paid: <span id="wTotal">0</span> • Due: <span id="wDue">300</span> • Escrow Held: <span id="wEscrow">0</span> • Status: <span id="wStatus">-</span></div>
+  </div>
+  <div class="card">
+    <h3>📮 Post Office Delivery</h3>
+    <p class="small">Gambia Post Office ↔ La Poste Senegal. 2-3 days. Fee: D150 / 1,800 CFA. Buyer picks up with ID at Post Office.</p>
+    <p class="small">Use the 📮 button in Orders (seller) to send an order via Post Office.</p>
+  </div>
 </div>
+
 <div id="profileSection" class="page hidden">
-  <div class="card center"><div class="profile-pic-wrap"><img id="profilePicPreview" src="https://via.placeholder.com/100"></div><br><label class="btnGray btn" style="display:block;padding:10px;border-radius:10px;margin-top:8px">📸 Change Photo<input type="file" accept="image/*" hidden onchange="uploadProfilePic(event)"></label><h3 id="pName" style="margin-top:10px">User</h3><p class="small" id="pPhone"></p><p class="small">🏪 <b id="pBiz"></b></p><p class="small">Status: <b id="pStatus"></b> • Joined: <span id="pJoined"></span></p></div>
-  <div class="card"><h3>Edit Profile</h3><input id="fullNameInput" class="input" placeholder="Full Name"><input id="bizNameInput" class="input" placeholder="Business Name e.g. Alpha Store"><button class="btn" onclick="updateProfile()">Save Profile</button></div>
-  <div class="card"><h3>🔐 Change Password</h3><input id="oldPass" type="password" class="input" placeholder="Old Password"><input id="newPass" type="password" class="input" placeholder="New Password"><input id="confirmPass" type="password" class="input" placeholder="Confirm New Password"><button class="btnDark btn" onclick="changePassword()">Update Password</button><div id="passMsg" class="small" style="margin-top:8px"></div></div>
-  <div class="card"><h3>Subscription</h3><div class="small">Last Paid: <span id="pLastPaid"></span><br>Next Due: <span id="pNextDue"></span><br>Has Paid: <span id="pHasPaid"></span><br>Due Now: D<span id="pDue"></span><br>Location: <span id="pLoc"></span></div><button class="btn" style="margin-top:10px" onclick="showSection('wallet')">💰 Go to Wallet</button></div>
+  <div class="card center">
+    <div class="profile-pic-wrap"><img id="profilePicPreview" src="https://via.placeholder.com/100"></div><br>
+    <label class="btnGray btn" style="display:block;padding:10px;border-radius:10px;margin-top:8px">📸 Change Photo<input type="file" accept="image/*" hidden onchange="uploadProfilePic(event)"></label>
+    <h3 id="pName" style="margin-top:10px">User</h3>
+    <p class="small" id="pPhone"></p>
+    <p class="small">🏪 <b id="pBiz"></b></p>
+    <p class="small">Status: <b id="pStatus"></b> • Joined: <span id="pJoined"></span></p>
+  </div>
+  <div class="card">
+    <h3>Edit Profile</h3>
+    <input id="fullNameInput" class="input" placeholder="Full Name">
+    <input id="bizNameInput" class="input" placeholder="Business Name e.g. Alpha Store">
+    <button class="btn" onclick="updateProfile()">Save Profile</button>
+  </div>
+  <div class="card">
+    <h3>🔐 Change Password</h3>
+    <input id="oldPass" type="password" class="input" placeholder="Old Password">
+    <input id="newPass" type="password" class="input" placeholder="New Password">
+    <input id="confirmPass" type="password" class="input" placeholder="Confirm New Password">
+    <button class="btnDark btn" onclick="changePassword()">Update Password</button>
+    <div id="passMsg" class="small" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h3>Subscription</h3>
+    <div class="small">Last Paid: <span id="pLastPaid"></span><br>Next Due: <span id="pNextDue"></span><br>Has Paid: <span id="pHasPaid"></span><br>Due Now: <span id="pDue"></span><br>Location: <span id="pLoc"></span></div>
+    <button class="btn" style="margin-top:10px" onclick="showSection('wallet')">💰 Go to Wallet</button>
+  </div>
   <button class="btnRed btn" onclick="doLogout()">Logout</button>
 </div>
+
 <div id="supportChatSection" class="page hidden">
-  <h3>🆘 Support</h3><div class="card"><div class="small">Started: <span id="supportStarted"></span></div><div class="chatBox" id="supportChatBox" style="height:280px"></div><div style="display:flex;gap:8px;margin-top:10px"><input id="supportMsg" class="input" style="margin:0" placeholder="Type..." maxlength="400" oninput="document.getElementById('supportCount').innerText=this.value.length+'/400'"><button class="btn" style="width:70px" onclick="sendSupportChat()">Send</button></div><div class="small"><span id="supportCount">0/400</span> • <span onclick="supportQuick('I need help with my order')" style="color:#16a34a;font-weight:700">Order Help</span> • <span onclick="supportQuick('My deposit is not showing')" style="color:#16a34a;font-weight:700">Deposit</span></div></div>
+  <h3>🆘 Support</h3>
+  <div class="card">
+    <div class="small">Started: <span id="supportStarted"></span></div>
+    <div class="chatBox" id="supportChatBox" style="height:280px"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input id="supportMsg" class="input" style="margin:0" placeholder="Type..." maxlength="400" oninput="document.getElementById('supportCount').innerText=this.value.length+'/400'">
+      <button class="btn" style="width:70px" onclick="sendSupportChat()">Send</button>
+    </div>
+    <div class="small"><span id="supportCount">0/400</span> • <span onclick="supportQuick('I need help with my order')" style="color:#16a34a;font-weight:700">Order Help</span> • <span onclick="supportQuick('My deposit is not showing')" style="color:#16a34a;font-weight:700">Deposit</span></div>
+  </div>
 </div>
-<div id="financeSection" class="page hidden"><h3>Finance</h3><div class="card"><div id="escrowList2" class="small"></div></div></div>
-<div id="helpSection" class="page hidden"><h3>Help</h3><div class="card small">1. Verify ID to sell/buy<br>2. Deposit via Wave to Wallet<br>3. Pay D300 first month, then D1000 monthly (auto-deduct after 31 days)<br>4. Buy with Escrow - tap Received to release money<br>5. Support is in Chats → Support<br>6. Delivery: Merchant → Orders → Share Delivery → Send WhatsApp link to delivery man → Green line to customer</div></div>
-<div id="privacySection" class="page hidden"><h3>Privacy</h3><div class="card small">Your ID photos are only for verification. We never share your password. Escrow protects both buyer & seller.</div></div>
+
+<div id="financeSection" class="page hidden">
+  <h3>Finance</h3>
+  <div class="card"><div id="escrowList2" class="small"></div></div>
+</div>
+
+<div id="helpSection" class="page hidden">
+  <h3>Help</h3>
+  <div class="card small">
+    1. Verify ID to sell/buy<br>
+    2. Deposit via Wave to Wallet<br>
+    3. Pay D300 first month, then D1000 monthly (auto-deduct after 31 days) - Senegal: 3,600 CFA first, 12,000 CFA monthly<br>
+    4. Buy with Escrow - tap Received to release money<br>
+    5. Support is in Chats → Support<br>
+    6. Delivery: Merchant → Orders → Share Delivery → Send WhatsApp link OR 📮 Post Office Delivery Gambia ↔ Senegal<br>
+    7. Tap 👁️ eye to show/hide Wallet balance
+  </div>
+</div>
+
+<div id="privacySection" class="page hidden">
+  <h3>Privacy</h3>
+  <div class="card small">Your ID photos are only for verification. We never share your password. Escrow protects both buyer & seller.</div>
+</div>
+
 <div id="overlay" onclick="toggleMenu()" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:299;display:none"></div>
+
 <div id="sideMenu" style="position:fixed;top:0;left:-280px;width:270px;height:100%;background:#fff;z-index:300;transition:.3s;padding:20px;overflow-y:auto">
-  <div style="display:flex;align-items:center;gap:10px"><img id="menuPic" src="https://via.placeholder.com/100" style="width:50px;height:50px;border-radius:50%;object-fit:cover"><div><b id="mName">User</b><br><small id="mPhone"></small><br><small id="mBiz"></small></div></div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <img id="menuPic" src="https://via.placeholder.com/100" style="width:50px;height:50px;border-radius:50%;object-fit:cover">
+    <div><b id="mName">User</b><br><small id="mPhone"></small><br><small id="mBiz"></small></div>
+  </div>
   <hr style="margin:14px 0">
   <div onclick="toggleMenu();showSection('home')" style="padding:12px;font-weight:700">🏠 Home</div>
   <div onclick="toggleMenu();showSection('profile')" style="padding:12px;font-weight:700">👤 Profile</div>
@@ -220,11 +365,15 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div onclick="toggleMenu();showSection('help')" style="padding:12px;font-weight:700">❓ Help</div>
   <div onclick="doLogout()" style="padding:12px;font-weight:700;color:#dc2626">🚪 Logout</div>
 </div>
-<div class="modal" id="notifModal"><div class="modalBox">
-<h3>🔔 Notifications</h3>
-<div id="notifList" style="margin:12px 0">Loading...</div>
-<button class="btnGray btn" onclick="closeNotifications()">Close</button>
-</div></div>
+
+<div class="modal" id="notifModal">
+  <div class="modalBox">
+    <h3>🔔 Notifications</h3>
+    <div id="notifList" style="margin:12px 0">Loading...</div>
+    <button class="btnGray btn" onclick="closeNotifications()">Close</button>
+  </div>
+</div>
+
 <nav class="bottomNav">
   <button class="navItem active" onclick="navTo('home',this)"> <span>🏠</span>Home</button>
   <button class="navItem" onclick="navTo('mapSec',this)"> <span>📍</span>Map</button>
@@ -233,524 +382,1053 @@ button{font-family:inherit;cursor:pointer;border:none}
   <button class="navItem" onclick="navTo('chats',this)"> <span>💬</span>Chat</button>
   <button class="navItem" onclick="navTo('profile',this)"> <span>👤</span>Profile</button>
 </nav>
-<div class="modal" id="verifyModal"><div class="modalBox"><h3>Verify Your ID</h3><p class="small" style="margin:8px 0">Upload front + back of ID. Admin approves in 24h.</p><label class="small">ID Front</label><input type="file" id="idFront" accept="image/*" class="input"><label class="small">ID Back</label><input type="file" id="idBack" accept="image/*" class="input"><div id="verifyMsg" class="small"></div><button class="btn" onclick="submitVerification()">Submit for Approval</button><button class="btnGray btn" style="margin-top:8px" onclick="closeVerifyModal()">Cancel</button></div></div>
+
+<div class="modal" id="verifyModal">
+  <div class="modalBox">
+    <h3>Verify Your ID</h3>
+    <p class="small" style="margin:8px 0">Upload front + back of ID. Admin approves in 24h.</p>
+    <label class="small">ID Front</label>
+    <input type="file" id="idFront" accept="image/*" class="input">
+    <label class="small">ID Back</label>
+    <input type="file" id="idBack" accept="image/*" class="input">
+    <div id="verifyMsg" class="small"></div>
+    <button class="btn" onclick="submitVerification()">Submit for Approval</button>
+    <button class="btnGray btn" style="margin-top:8px" onclick="closeVerifyModal()">Cancel</button>
+  </div>
+</div>
 <script>
 const SUPABASE_URL = "https://tfnhgzblgtmlsejukebw.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
 const SUPA_H = {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"};
 const WAVE_NUMBER = "+220877859091";
-const MIN_DEPOSIT = 400, MIN_WITHDRAW = 400, FIRST_MONTH_FEE = 300, MONTHLY_FEE = 1000, WITHDRAW_FEE_RATE = 0.01, SUB_CYCLE_DAYS = 31;
+const MIN_DEPOSIT = 400;
+const MIN_WITHDRAW = 400;
+const FIRST_MONTH_FEE = 300;
+const MONTHLY_FEE = 1000;
+const WITHDRAW_FEE_RATE = 0.01;
+const SUB_CYCLE_DAYS = 31;
 const SESSION_TIMEOUT = 48*60*60*1000;
+
+// ===== GLOBAL GAMBIA + SENEGAL =====
+let GM_COUNTRY = localStorage.getItem('gm_country') || 'GM';
+let GM_LANG = localStorage.getItem('gm_lang') || 'en';
+let GM_WALLET_HIDDEN = localStorage.getItem('gm_wallet_hidden') !== '0';
+
+function gmRate(){
+  return GM_COUNTRY === 'SN' ? 12 : 1;
+}
+function gmFmt(amount){
+  let v = Math.round(Number(amount || 0) * gmRate());
+  if(GM_COUNTRY === 'SN'){
+    return v.toLocaleString() + ' CFA';
+  }
+  return 'D' + v.toLocaleString();
+}
+function gmFmtShort(amount){
+  let v = Math.round(Number(amount || 0) * gmRate());
+  return v.toLocaleString();
+}
+function gmT(en, fr){
+  return GM_LANG === 'fr' ? fr : en;
+}
+function setCountry(c){
+  GM_COUNTRY = c;
+  localStorage.setItem('gm_country', c);
+  document.getElementById('btnGM').className = c === 'GM' ? 'countryBtn active' : 'countryBtn';
+  document.getElementById('btnSN').className = c === 'SN' ? 'countryBtn active' : 'countryBtn';
+  applyGlobalUI();
+  renderBadge();
+  renderProducts();
+  renderWallet();
+}
+function setLang(l){
+  GM_LANG = l;
+  localStorage.setItem('gm_lang', l);
+  document.getElementById('btnEN').className = l === 'en' ? 'langBtn active' : 'langBtn';
+  document.getElementById('btnFR').className = l === 'fr' ? 'langBtn active' : 'langBtn';
+  applyGlobalUI();
+}
+function applyGlobalUI(){
+  let w = document.getElementById('walletLabel');
+  if(w) w.textContent = gmT('Wallet', 'Portefeuille');
+  let wt = document.getElementById('walletTitle');
+  if(wt) wt.textContent = gmT('Wallet', 'Portefeuille');
+  let s = document.getElementById('searchInput');
+  if(s) s.placeholder = gmT('Search for products, shops...', 'Rechercher produits, boutiques...');
+  let bs = document.getElementById('bannerSmall');
+  if(bs) bs.textContent = gmT('GAMBIA • SENEGAL • ONE MARKETPLACE', 'GAMBIE • SÉNÉGAL • UN SEUL MARCHÉ');
+  let bt = document.getElementById('bannerTitle');
+  if(bt) bt.innerHTML = gmT('Everything You Need,<br><em>One Marketplace.</em>', 'Tout Ce Dont Vous Avez Besoin,<br><em>Un Seul Marché.</em>');
+  let bsub = document.getElementById('bannerSub');
+  if(bsub) bsub.textContent = gmT('Shop verified sellers across Gambia & Senegal. Escrow protected. Post Office delivery.', 'Achetez chez des vendeurs vérifiés en Gambie & au Sénégal. Paiement sécurisé. Livraison par La Poste.');
+}
+
+// ===== HIDDEN WALLET - EYE =====
+function toggleWalletEye(){
+  GM_WALLET_HIDDEN = !GM_WALLET_HIDDEN;
+  localStorage.setItem('gm_wallet_hidden', GM_WALLET_HIDDEN ? '1' : '0');
+  updateWalletDisplay();
+}
+function updateWalletDisplay(){
+  let cur = getCurrent();
+  if(!cur) return;
+  let bal = cur.wallet || 0;
+  let eye = document.getElementById('walletEye');
+  if(eye) eye.textContent = GM_WALLET_HIDDEN ? '🙈' : '👁️';
+  let eye2 = document.getElementById('walletEye2');
+  if(eye2) eye2.textContent = GM_WALLET_HIDDEN ? '🙈' : '👁️';
+  let topW = document.getElementById('topWallet');
+  if(topW) topW.textContent = GM_WALLET_HIDDEN ? '••••••' : gmFmt(bal);
+  let wBal = document.getElementById('wBalance');
+  if(wBal){
+    if(GM_WALLET_HIDDEN){
+      wBal.textContent = '••••••';
+    } else {
+      wBal.textContent = gmFmtShort(bal) + (GM_COUNTRY === 'SN' ? ' CFA' : '');
+    }
+  }
+  let sw = document.getElementById('sellWallet');
+  if(sw) sw.textContent = GM_WALLET_HIDDEN ? '••••••' : bal;
+}
+
+// ===== POST OFFICE DELIVERY =====
+function sendPostOffice(orderId){
+  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
+  let o = orders.find(x => x.id === orderId);
+  if(!o) return alert('Order not found');
+  let from = GM_COUNTRY === 'GM' ? 'Gambia Post Office - Banjul / Sukuta' : 'La Poste Senegal - Dakar';
+  let to = GM_COUNTRY === 'GM' ? 'La Poste Senegal - Dakar' : 'Gambia Post Office - Banjul';
+  let fee = GM_COUNTRY === 'GM' ? 'D150' : '1,800 CFA';
+  let days = '2-3 days';
+  if(!confirm(gmT('Send via Post Office?', 'Envoyer par La Poste?') + '\n\n' + from + ' → ' + to + '\n' + gmT('Fee: ', 'Frais: ') + fee + ' • ' + days + '\n\n' + gmT('Customer picks up at Post Office with ID.', 'Le client retire au bureau de poste avec sa pièce.'))) return;
+  o.deliveryMethod = 'Post Office';
+  o.postOfficeFrom = from;
+  o.postOfficeTo = to;
+  o.postOfficeFee = fee;
+  o.status = '📮 At Post Office - Ready for pickup';
+  localStorage.setItem('gm_orders', JSON.stringify(orders));
+  let msg = 'GamMarket 📮 POST OFFICE\nOrder: ' + o.id + ' - ' + o.product + '\nFrom: ' + from + '\nTo: ' + to + '\nFee: ' + fee + ' • ' + days + '\nBuyer: ' + (o.buyerName || o.buyer) + ' (' + o.buyer + ')\nPickup with ID at Post Office.';
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg));
+  alert(gmT('✅ Sent to Post Office! Share WhatsApp to buyer.', '✅ Envoyé à La Poste! Partagez WhatsApp à l’acheteur.'));
+  renderOrders();
+}
+
 let activeCat = 'All';
 let tempProductImageBase64 = null;
-function getUsers(){ try{ return JSON.parse(localStorage.getItem('gm_users')||'[]'); }catch(e){ return []; } }
-function setUsers(u){ try{ localStorage.setItem('gm_users', JSON.stringify(u)); }catch(e){} }
-function getCurrent(){ try{ return JSON.parse(localStorage.getItem('gm_currentUser')||'null'); }catch(e){ return null; } }
-function setCurrent(u){ try{ localStorage.setItem('gm_currentUser', JSON.stringify(u)); }catch(e){ alert('Quota! Try smaller photo'); } }
+
+function getUsers(){
+  try{ return JSON.parse(localStorage.getItem('gm_users') || '[]'); }
+  catch(e){ return []; }
+}
+function setUsers(u){
+  try{ localStorage.setItem('gm_users', JSON.stringify(u)); }catch(e){}
+}
+function getCurrent(){
+  try{ return JSON.parse(localStorage.getItem('gm_currentUser') || 'null'); }
+  catch(e){ return null; }
+}
+function setCurrent(u){
+  try{ localStorage.setItem('gm_currentUser', JSON.stringify(u)); }
+  catch(e){ alert('Quota! Try smaller photo'); }
+}
 function isVerifiedUser(u){ return u && !!u.verified; }
-function getBiz(u){ if(!u) return ""; return (u.businessName || u.business_name || "").trim(); }
-function getBizDisplay(u){ let b=getBiz(u); return b || (u ? (u.name||u.phone) : "Store"); }
-function touchSession(){ try{ localStorage.setItem('gm_lastActivity', Date.now().toString()); }catch(e){} }
-['click','keydown','touchstart','scroll'].forEach(ev=>{ document.addEventListener(ev, touchSession, {passive:true}); });
+function getBiz(u){
+  if(!u) return "";
+  return (u.businessName || u.business_name || "").trim();
+}
+function getBizDisplay(u){
+  let b = getBiz(u);
+  return b || (u ? (u.name || u.phone) : "Store");
+}
+function touchSession(){
+  try{ localStorage.setItem('gm_lastActivity', Date.now().toString()); }catch(e){}
+}
+['click','keydown','touchstart','scroll'].forEach(ev => {
+  document.addEventListener(ev, touchSession, {passive:true});
+});
 function requireVerified(action){
   let cur = getCurrent();
   if(!cur){ alert('Login first!'); return false; }
-  if(!isVerifiedUser(cur)){ alert('🔴 Verify your ID first to '+action+'!\nTap 🔴 Unverified badge at top → Upload ID → Wait for approval.'); if(cur.verification_status!=='pending') onBadgeTap(); return false; }
+  if(!isVerifiedUser(cur)){
+    alert('🔴 Verify your ID first to ' + action + '!\nTap 🔴 Unverified badge at top → Upload ID → Wait for approval.');
+    if(cur.verification_status !== 'pending') onBadgeTap();
+    return false;
+  }
   return true;
 }
-function getDueFee(u){ if(!u) return FIRST_MONTH_FEE; let c=u.createdAt||u.joinedAt||Date.now(); let age=Math.floor((Date.now()-c)/86400000); let paid=u.hasPaidBefore||(u.totalPaid&&u.totalPaid>0); if(!paid||age<=60) return FIRST_MONTH_FEE; return MONTHLY_FEE; }
-function getNextDueDate(u){ if(!u||!u.lastPaid) return null; return new Date(u.lastPaid + SUB_CYCLE_DAYS*86400000); }
-function getDaysSincePaid(u){ if(!u||!u.lastPaid) return 9999; return Math.floor((Date.now()-u.lastPaid)/86400000); }
-function isSubscriptionActive(u){ if(!u) return false; if(!u.hasPaidBefore||!u.lastPaid) return false; return getDaysSincePaid(u) < SUB_CYCLE_DAYS; }
-function getSubStatusText(u){ if(!u) return "Not Active"; if(!u.hasPaidBefore) return "Not Active - Pay D"+getDueFee(u)+" to Activate"; if(isSubscriptionActive(u)){ let left=SUB_CYCLE_DAYS-getDaysSincePaid(u); return "✅ Active - "+left+" days left"; } return "🔴 Expired - Pay to Reactivate"; }
+function getDueFee(u){
+  if(!u) return FIRST_MONTH_FEE;
+  let c = u.createdAt || u.joinedAt || Date.now();
+  let age = Math.floor((Date.now() - c) / 86400000);
+  let paid = u.hasPaidBefore || (u.totalPaid && u.totalPaid > 0);
+  if(!paid || age <= 60) return FIRST_MONTH_FEE;
+  return MONTHLY_FEE;
+}
+function getNextDueDate(u){
+  if(!u || !u.lastPaid) return null;
+  return new Date(u.lastPaid + SUB_CYCLE_DAYS * 86400000);
+}
+function getDaysSincePaid(u){
+  if(!u || !u.lastPaid) return 9999;
+  return Math.floor((Date.now() - u.lastPaid) / 86400000);
+}
+function isSubscriptionActive(u){
+  if(!u) return false;
+  if(!u.hasPaidBefore || !u.lastPaid) return false;
+  return getDaysSincePaid(u) < SUB_CYCLE_DAYS;
+}
+function getSubStatusText(u){
+  if(!u) return "Not Active";
+  if(!u.hasPaidBefore) return "Not Active - Pay " + gmFmt(getDueFee(u)) + " to Activate";
+  if(isSubscriptionActive(u)){
+    let left = SUB_CYCLE_DAYS - getDaysSincePaid(u);
+    return "✅ Active - " + left + " days left";
+  }
+  return "🔴 Expired - Pay to Reactivate";
+}
 function compressImage(file, maxSize, quality, callback){
-  let reader=new FileReader();
-  reader.onload=function(e){ let img=new Image(); img.onload=function(){ let canvas=document.createElement('canvas'); let w=img.width,h=img.height; if(w>h){ if(w>maxSize){ h*=maxSize/w; w=maxSize; } } else { if(h>maxSize){ w*=maxSize/h; h=maxSize; } } canvas.width=w; canvas.height=h; let ctx=canvas.getContext('2d'); ctx.drawImage(img,0,0,w,h); callback(canvas.toDataURL('image/jpeg',quality)); }; img.src=e.target.result; };
+  let reader = new FileReader();
+  reader.onload = function(e){
+    let img = new Image();
+    img.onload = function(){
+      let canvas = document.createElement('canvas');
+      let w = img.width, h = img.height;
+      if(w > h){ if(w > maxSize){ h *= maxSize / w; w = maxSize; } }
+      else { if(h > maxSize){ w *= maxSize / h; h = maxSize; } }
+      canvas.width = w; canvas.height = h;
+      let ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      callback(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.src = e.target.result;
+  };
   reader.readAsDataURL(file);
 }
 function syncCurrent(){
-  let cur=getCurrent(); if(!cur) return null;
-  let users=getUsers(); let fresh=users.find(x=>x.phone===cur.phone);
-  if(fresh){ cur.verified=!!fresh.verified; if(fresh.verification_status) cur.verification_status=fresh.verification_status; cur.wallet=fresh.wallet??cur.wallet; cur.lastPaid=fresh.lastPaid??cur.lastPaid; cur.hasPaidBefore=fresh.hasPaidBefore??cur.hasPaidBefore; cur.createdAt=fresh.createdAt||fresh.joinedAt||cur.createdAt; cur.name=fresh.name||cur.name; cur.businessName=fresh.businessName||fresh.business_name||cur.businessName||""; cur.profilePic=fresh.profilePic||cur.profilePic; cur.lat=fresh.lat??cur.lat; cur.lng=fresh.lng??cur.lng; setCurrent(cur); }
+  let cur = getCurrent();
+  if(!cur) return null;
+  let users = getUsers();
+  let fresh = users.find(x => x.phone === cur.phone);
+  if(fresh){
+    cur.verified = !!fresh.verified;
+    if(fresh.verification_status) cur.verification_status = fresh.verification_status;
+    cur.wallet = fresh.wallet ?? cur.wallet;
+    cur.lastPaid = fresh.lastPaid ?? cur.lastPaid;
+    cur.hasPaidBefore = fresh.hasPaidBefore ?? cur.hasPaidBefore;
+    cur.createdAt = fresh.createdAt || fresh.joinedAt || cur.createdAt;
+    cur.name = fresh.name || cur.name;
+    cur.businessName = fresh.businessName || fresh.business_name || cur.businessName || "";
+    cur.profilePic = fresh.profilePic || cur.profilePic;
+    cur.lat = fresh.lat ?? cur.lat;
+    cur.lng = fresh.lng ?? cur.lng;
+    setCurrent(cur);
+  }
   return cur;
 }
 function saveUserUpdate(cur){
   setCurrent(cur);
-  let users=getUsers(); let idx=users.findIndex(u=>u.phone===cur.phone);
-  if(idx>=0){ users[idx].wallet=cur.wallet; users[idx].lastPaid=cur.lastPaid; users[idx].hasPaidBefore=cur.hasPaidBefore; users[idx].totalPaid=cur.totalPaid; users[idx].businessName=cur.businessName||users[idx].businessName||""; users[idx].name=cur.name; users[idx].subscriptionStart=cur.subscriptionStart; users[idx].nextDue=cur.nextDue; setUsers(users); }
+  let users = getUsers();
+  let idx = users.findIndex(u => u.phone === cur.phone);
+  if(idx >= 0){
+    users[idx].wallet = cur.wallet;
+    users[idx].lastPaid = cur.lastPaid;
+    users[idx].hasPaidBefore = cur.hasPaidBefore;
+    users[idx].totalPaid = cur.totalPaid;
+    users[idx].businessName = cur.businessName || users[idx].businessName || "";
+    users[idx].name = cur.name;
+    users[idx].subscriptionStart = cur.subscriptionStart;
+    users[idx].nextDue = cur.nextDue;
+    setUsers(users);
+  }
 }
 function checkAutoDeduct(){
-  let cur=getCurrent(); if(!cur||!cur.hasPaidBefore||!cur.lastPaid) return;
-  let days=getDaysSincePaid(cur); if(days<SUB_CYCLE_DAYS) return;
-  let cycles=Math.floor(days/SUB_CYCLE_DAYS); let due=getDueFee(cur); let totalDue=due*cycles;
-  if((cur.wallet||0)>=totalDue){ cur.wallet-=totalDue; cur.lastPaid=Date.now(); cur.subscriptionStart=cur.lastPaid; cur.nextDue=cur.lastPaid+SUB_CYCLE_DAYS*86400000; cur.totalPaid=(cur.totalPaid||0)+totalDue; cur.hasPaidBefore=true; saveUserUpdate(cur); setTimeout(()=>alert('🔁 Auto-Deducted D'+totalDue+' for subscription ('+cycles+' cycle(s) x D'+due+').'),800); }
-  else { cur.subscriptionExpired=true; saveUserUpdate(cur); }
+  let cur = getCurrent();
+  if(!cur || !cur.hasPaidBefore || !cur.lastPaid) return;
+  let days = getDaysSincePaid(cur);
+  if(days < SUB_CYCLE_DAYS) return;
+  let cycles = Math.floor(days / SUB_CYCLE_DAYS);
+  let due = getDueFee(cur);
+  let totalDue = due * cycles;
+  if((cur.wallet || 0) >= totalDue){
+    cur.wallet -= totalDue;
+    cur.lastPaid = Date.now();
+    cur.subscriptionStart = cur.lastPaid;
+    cur.nextDue = cur.lastPaid + SUB_CYCLE_DAYS * 86400000;
+    cur.totalPaid = (cur.totalPaid || 0) + totalDue;
+    cur.hasPaidBefore = true;
+    saveUserUpdate(cur);
+    setTimeout(() => alert('🔁 Auto-Deducted ' + gmFmt(totalDue) + ' for subscription (' + cycles + ' cycle(s) x ' + gmFmt(due) + ').'), 800);
+  } else {
+    cur.subscriptionExpired = true;
+    saveUserUpdate(cur);
+  }
 }
 function renderBadge(){
-  let cur=syncCurrent()||getCurrent(); if(!cur) return;
-  let badge=document.getElementById('verifyBadge');
-  let topW=document.getElementById('topWallet');
-  if(topW) topW.textContent='D'+(cur.wallet||0);
-  let tn=document.getElementById('topName'); if(tn) tn.textContent=cur.name||'User';
-  let tb=document.getElementById('topBiz'); if(tb) tb.textContent=getBiz(cur)||cur.phone||'';
-  let ta=document.getElementById('topAvatar'); if(ta&&cur.profilePic) ta.src=cur.profilePic;
-  let mPic=document.getElementById('menuPic'); if(mPic&&cur.profilePic) mPic.src=cur.profilePic;
-  let mName=document.getElementById('mName'); if(mName) mName.textContent=cur.name||'User';
-  let mPhone=document.getElementById('mPhone'); if(mPhone) mPhone.textContent=cur.phone||'';
-  let mBiz=document.getElementById('mBiz'); if(mBiz) mBiz.textContent=getBiz(cur)?"🏪 "+getBiz(cur):"";
-  let pPrev=document.getElementById('profilePicPreview'); if(pPrev&&cur.profilePic) pPrev.src=cur.profilePic;
-  let sellDue=document.getElementById('sellDue'); if(sellDue) sellDue.textContent=getDueFee(cur);
-  let sellWallet=document.getElementById('sellWallet'); if(sellWallet) sellWallet.textContent=cur.wallet||0;
-  let wNum=document.getElementById('waveNumberText'); if(wNum) wNum.textContent=WAVE_NUMBER;
+  let cur = syncCurrent() || getCurrent();
+  if(!cur) return;
+  let badge = document.getElementById('verifyBadge');
+  let tn = document.getElementById('topName');
+  if(tn) tn.textContent = cur.name || 'User';
+  let tb = document.getElementById('topBiz');
+  if(tb) tb.textContent = getBiz(cur) || cur.phone || '';
+  let ta = document.getElementById('topAvatar');
+  if(ta && cur.profilePic) ta.src = cur.profilePic;
+  let mPic = document.getElementById('menuPic');
+  if(mPic && cur.profilePic) mPic.src = cur.profilePic;
+  let mName = document.getElementById('mName');
+  if(mName) mName.textContent = cur.name || 'User';
+  let mPhone = document.getElementById('mPhone');
+  if(mPhone) mPhone.textContent = cur.phone || '';
+  let mBiz = document.getElementById('mBiz');
+  if(mBiz) mBiz.textContent = getBiz(cur) ? "🏪 " + getBiz(cur) : "";
+  let pPrev = document.getElementById('profilePicPreview');
+  if(pPrev && cur.profilePic) pPrev.src = cur.profilePic;
+  let sellDue = document.getElementById('sellDue');
+  if(sellDue) sellDue.textContent = gmFmt(getDueFee(cur));
+  let wNum = document.getElementById('waveNumberText');
+  if(wNum) wNum.textContent = WAVE_NUMBER;
   if(badge){
-    if(isVerifiedUser(cur)){ badge.textContent='✅ Verified'; badge.className='badge green'; badge.onclick=null; }
-    else if(cur.verification_status==='pending'){ badge.textContent='🟡 Pending'; badge.className='badge yellow'; badge.onclick=null; }
-    else { badge.textContent='🔴 Unverified'; badge.className='badge red'; badge.onclick=onBadgeTap; }
+    if(isVerifiedUser(cur)){ badge.textContent = '✅ Verified'; badge.className = 'badge green'; badge.onclick = null; }
+    else if(cur.verification_status === 'pending'){ badge.textContent = '🟡 Pending'; badge.className = 'badge yellow'; badge.onclick = null; }
+    else { badge.textContent = '🔴 Unverified'; badge.className = 'badge red'; badge.onclick = onBadgeTap; }
   }
   renderCartCount();
+  updateWalletDisplay();
 }
 function toggleMenu(){
-  let m=document.getElementById('sideMenu'); let o=document.getElementById('overlay');
-  let open=m.style.left==='0px';
-  m.style.left=open?'-280px':'0px'; o.style.display=open?'none':'block';
+  let m = document.getElementById('sideMenu');
+  let o = document.getElementById('overlay');
+  let open = m.style.left === '0px';
+  m.style.left = open ? '-280px' : '0px';
+  o.style.display = open ? 'none' : 'block';
 }
 function navTo(sec, el){
-  document.querySelectorAll('.navItem').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.navItem').forEach(n => n.classList.remove('active'));
   if(el) el.classList.add('active');
   showSection(sec);
 }
 function showSection(s){
-  let map={home:'homeSection',mapSec:'mapSec',sell:'sellSection',cart:'cartSection',profile:'profileSection',wallet:'walletSection',orders:'ordersSection',chats:'chatsSection',supportChat:'supportChatSection',finance:'financeSection',help:'helpSection',privacy:'privacySection'};
-  for(let k in map){ let el=document.getElementById(map[k]); if(el) el.classList.toggle('hidden', k!==s); }
-  let sw=document.getElementById('searchWrap'); if(sw) sw.style.display=(s==='home')?'block':'none';
-  document.querySelectorAll('.navItem').forEach(n=>{
-    let txt=n.textContent.toLowerCase();
-    let active=(s==='home'&&txt.includes('home'))||(s==='mapSec'&&txt.includes('map'))||(s==='sell'&&txt.includes('sell'))||(s==='orders'&&txt.includes('orders'))||(s==='chats'&&txt.includes('chat'))||(s==='profile'&&txt.includes('profile'));
-    n.classList.toggle('active',active);
+  let map = {home:'homeSection',mapSec:'mapSec',sell:'sellSection',cart:'cartSection',profile:'profileSection',wallet:'walletSection',orders:'ordersSection',chats:'chatsSection',supportChat:'supportChatSection',finance:'financeSection',help:'helpSection',privacy:'privacySection'};
+  for(let k in map){
+    let el = document.getElementById(map[k]);
+    if(el) el.classList.toggle('hidden', k !== s);
+  }
+  let sw = document.getElementById('searchWrap');
+  if(sw) sw.style.display = (s === 'home') ? 'block' : 'none';
+  document.querySelectorAll('.navItem').forEach(n => {
+    let txt = n.textContent.toLowerCase();
+    let active = (s === 'home' && txt.includes('home')) || (s === 'mapSec' && txt.includes('map')) || (s === 'sell' && txt.includes('sell')) || (s === 'orders' && txt.includes('orders')) || (s === 'chats' && txt.includes('chat')) || (s === 'profile' && txt.includes('profile'));
+    n.classList.toggle('active', active);
   });
-  if(s==='sell') renderSell();
-  if(s==='profile') renderProfile();
-  if(s==='wallet') renderWallet();
-  if(s==='home') renderProducts();
-  if(s==='mapSec') initMap();
-  if(s==='chats') loadChat();
-  if(s==='supportChat') loadSupportChat();
-  if(s==='orders') renderOrders();
-  if(s==='finance') renderEscrowList();
-  if(s==='cart') renderCart();
+  if(s === 'sell') renderSell();
+  if(s === 'profile') renderProfile();
+  if(s === 'wallet') renderWallet();
+  if(s === 'home') renderProducts();
+  if(s === 'mapSec') initMap();
+  if(s === 'chats') loadChat();
+  if(s === 'supportChat') loadSupportChat();
+  if(s === 'orders') renderOrders();
+  if(s === 'finance') renderEscrowList();
+  if(s === 'cart') renderCart();
   window.scrollTo({top:0});
 }
 function setCat(c, el){
-  activeCat=c;
-  document.querySelectorAll('.catPill').forEach(p=>p.classList.remove('active'));
+  activeCat = c;
+  document.querySelectorAll('.catPill').forEach(p => p.classList.remove('active'));
   if(el) el.classList.add('active');
   renderProducts();
 }
-function showDiscount(){ setCat('Discount', document.querySelector('.catPill.green')); showSection('home'); }
-function normProduct(p){ return {id:p.id, category:p.category||'Other', name:p.title||p.name||'Product', price:p.price||0, oldPrice:p.old_price||p.oldPrice||0, image:p.image||'https://via.placeholder.com/300', seller:p.merchant_name||p.seller||'', biz:p.business_name||p.businessName||p.merchant_name||'', sellerPhone:p.merchant_phone||p.seller_phone||p.sellerPhone||p.phone||'', lat:p.lat, lng:p.lng, approved:p.approved}; }
+function showDiscount(){
+  setCat('Discount', document.querySelector('.catPill.green'));
+  showSection('home');
+}
+function normProduct(p){
+  return {
+    id: p.id,
+    category: p.category || 'Other',
+    name: p.title || p.name || 'Product',
+    price: p.price || 0,
+    oldPrice: p.old_price || p.oldPrice || 0,
+    image: p.image || 'https://via.placeholder.com/300',
+    seller: p.merchant_name || p.seller || '',
+    biz: p.business_name || p.businessName || p.merchant_name || '',
+    sellerPhone: p.merchant_phone || p.seller_phone || p.sellerPhone || p.phone || '',
+    lat: p.lat,
+    lng: p.lng,
+    approved: p.approved
+  };
+}
 async function fetchApprovedProducts(){
   try{
-    let res=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&approved=eq.true&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
+    let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&approved=eq.true&order=created_at.desc", {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
     if(!res.ok) return [];
-    let d=await res.json(); if(!Array.isArray(d)) return []; return d.map(normProduct);
+    let d = await res.json();
+    if(!Array.isArray(d)) return [];
+    return d.map(normProduct);
   }catch(e){ return []; }
 }
 async function renderProducts(){
-  let grid=document.getElementById('productGrid'); if(!grid) return;
-  let noP=document.getElementById('noProducts');
-  let products=await fetchApprovedProducts();
-  let q=(document.getElementById('searchInput').value||'').toLowerCase();
-  let users=getUsers();
-  let f=products.filter(p=>{
-    if(q && !(p.name||'').toLowerCase().includes(q) && !(p.biz||'').toLowerCase().includes(q)) return false;
-    if(activeCat==='All') return true;
-    if(activeCat==='Discount'){ let o=Number(p.oldPrice||0); return o>0 && o>Number(p.price); }
-    let cat=(p.category||'').toLowerCase(); let name=(p.name||'').toLowerCase(); let a=activeCat.toLowerCase();
-    return cat===a || name.includes(a) || (a==='shoes' && (name.includes('jordan')||name.includes('sneaker')));
+  let grid = document.getElementById('productGrid');
+  if(!grid) return;
+  let noP = document.getElementById('noProducts');
+  let products = await fetchApprovedProducts();
+  let q = (document.getElementById('searchInput').value || '').toLowerCase();
+  let users = getUsers();
+  let f = products.filter(p => {
+    if(q && !(p.name || '').toLowerCase().includes(q) && !(p.biz || '').toLowerCase().includes(q)) return false;
+    if(activeCat === 'All') return true;
+    if(activeCat === 'Discount'){
+      let o = Number(p.oldPrice || 0);
+      return o > 0 && o > Number(p.price);
+    }
+    let cat = (p.category || '').toLowerCase();
+    let name = (p.name || '').toLowerCase();
+    let a = activeCat.toLowerCase();
+    return cat === a || name.includes(a) || (a === 'shoes' && (name.includes('jordan') || name.includes('sneaker')));
   });
-  if(f.length===0){ grid.innerHTML=''; if(noP) noP.style.display='block'; return; }
-  if(noP) noP.style.display='none';
-  grid.innerHTML=f.map(p=>{
-    let u=users.find(x=>x.phone===p.sellerPhone)||{};
-    let biz=p.biz||getBiz(u)||p.seller;
-    let disc=p.oldPrice&&Number(p.oldPrice)>Number(p.price)?Math.round((1-p.price/p.oldPrice)*100):0;
-    return `<div class="product">${disc?`<span class="discTag">-${disc}%</span>`:''}<img src="${p.image}" onclick="openMerchantProfile('${p.sellerPhone}')"><div class="prodBody"><b>${p.name}</b><div class="biz">🏪 ${biz}</div><div class="priceRow"><span class="price">D${p.price}</span>${p.oldPrice&&Number(p.oldPrice)>Number(p.price)?`<span class="oldPrice">D${p.oldPrice}</span>`:''}</div><div class="prodBtns"><button class="btnAdd" onclick="addToCart('${p.id}','${String(p.name||'').replace(/'/g,"\\'")}',${p.price},'${p.sellerPhone}','${String(p.image||'').replace(/'/g,"")}')">Add to Cart</button><button class="btnChat" onclick="startChatWith('${p.sellerPhone}')">Chat Seller</button></div><button class="btnBuy" style="width:100%;margin-top:6px" onclick="buyProduct('${p.sellerPhone}','${String(p.name||'').replace(/'/g,"\\'")}',${p.price})">Buy Now - Escrow</button></div></div>`;
+  if(f.length === 0){ grid.innerHTML = ''; if(noP) noP.style.display = 'block'; return; }
+  if(noP) noP.style.display = 'none';
+  grid.innerHTML = f.map(p => {
+    let u = users.find(x => x.phone === p.sellerPhone) || {};
+    let biz = p.biz || getBiz(u) || p.seller;
+    let disc = p.oldPrice && Number(p.oldPrice) > Number(p.price) ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+    return `<div class="product">${disc ? `<span class="discTag">-${disc}%</span>` : ''}<img src="${p.image}" onclick="openMerchantProfile('${p.sellerPhone}')"><div class="prodBody"><b>${p.name}</b><div class="biz">🏪 ${biz}</div><div class="priceRow"><span class="price">${gmFmt(p.price)}</span>${p.oldPrice && Number(p.oldPrice) > Number(p.price) ? `<span class="oldPrice">${gmFmt(p.oldPrice)}</span>` : ''}</div><div class="prodBtns"><button class="btnAdd" onclick="addToCart('${p.id}','${String(p.name || '').replace(/'/g,"\\'")}',${p.price},'${p.sellerPhone}','${String(p.image || '').replace(/'/g,"")}')">Add to Cart</button><button class="btnChat" onclick="startChatWith('${p.sellerPhone}')">Chat Seller</button></div><button class="btnBuy" style="width:100%;margin-top:6px" onclick="buyProduct('${p.sellerPhone}','${String(p.name || '').replace(/'/g,"\\'")}',${p.price})">Buy Now - Escrow</button></div></div>`;
   }).join('');
 }
-function getCart(){ try{ return JSON.parse(localStorage.getItem('gm_cart')||'[]'); }catch(e){ return []; } }
-function setCart(c){ localStorage.setItem('gm_cart', JSON.stringify(c)); renderCartCount(); }
+function getCart(){
+  try{ return JSON.parse(localStorage.getItem('gm_cart') || '[]'); }
+  catch(e){ return []; }
+}
+function setCart(c){
+  localStorage.setItem('gm_cart', JSON.stringify(c));
+  renderCartCount();
+}
 function renderCartCount(){
-  let c=getCart(); let el=document.getElementById('cartCount');
-  if(el){ el.textContent=c.length; el.style.display=c.length?'flex':'none'; }
+  let c = getCart();
+  let el = document.getElementById('cartCount');
+  if(el){ el.textContent = c.length; el.style.display = c.length ? 'flex' : 'none'; }
 }
-function addToCart(id,name,price,sellerPhone,image){
-  let cur=getCurrent(); if(!cur) return alert('Login first');
-  let cart=getCart();
-  if(cart.find(x=>x.id===id)){ alert('Already in cart'); showSection('cart'); return; }
-  cart.push({id,name,price,sellerPhone,image,qty:1});
-  setCart(cart); alert('✅ Added to cart: '+name); renderCartCount();
+function addToCart(id, name, price, sellerPhone, image){
+  let cur = getCurrent();
+  if(!cur) return alert('Login first');
+  let cart = getCart();
+  if(cart.find(x => x.id === id)){ alert('Already in cart'); showSection('cart'); return; }
+  cart.push({id, name, price, sellerPhone, image, qty:1});
+  setCart(cart);
+  alert('✅ Added to cart: ' + name);
+  renderCartCount();
 }
-function removeFromCart(id){ let cart=getCart().filter(x=>x.id!==id); setCart(cart); renderCart(); }
+function removeFromCart(id){
+  let cart = getCart().filter(x => x.id !== id);
+  setCart(cart);
+  renderCart();
+}
 function renderCart(){
-  let div=document.getElementById('cartList'); if(!div) return;
-  let cart=getCart();
-  let total=cart.reduce((s,x)=>s+Number(x.price)* (x.qty||1),0);
-  let t=document.getElementById('cartTotal'); if(t) t.textContent=total;
-  if(cart.length===0){ div.innerHTML='<p class="small center" style="padding:20px">Cart is empty. Add products from Home.</p>'; return; }
-  div.innerHTML=cart.map(x=>`<div class="card" style="display:flex;gap:10px;align-items:center"><img src="${x.image}" style="width:60px;height:60px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>${x.name}</b><br><b>D${x.price}</b><br><small>Seller ${x.sellerPhone}</small></div><button class="btnRed btn" style="width:auto;padding:8px 12px" onclick="removeFromCart('${x.id}')">✕</button></div>`).join('');
+  let div = document.getElementById('cartList');
+  if(!div) return;
+  let cart = getCart();
+  let total = cart.reduce((s, x) => s + Number(x.price) * (x.qty || 1), 0);
+  let t = document.getElementById('cartTotal');
+  if(t) t.textContent = gmFmt(total);
+  if(cart.length === 0){ div.innerHTML = '<p class="small center" style="padding:20px">Cart is empty. Add products from Home.</p>'; return; }
+  div.innerHTML = cart.map(x => `<div class="card" style="display:flex;gap:10px;align-items:center"><img src="${x.image}" style="width:60px;height:60px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>${x.name}</b><br><b>${gmFmt(x.price)}</b><br><small>Seller ${x.sellerPhone}</small></div><button class="btnRed btn" style="width:auto;padding:8px 12px" onclick="removeFromCart('${x.id}')">✕</button></div>`).join('');
 }
 function checkoutCart(){
-  let cart=getCart(); if(cart.length===0) return alert('Cart empty');
-  let cur=getCurrent(); if(!requireVerified('checkout')) return;
-  let total=cart.reduce((s,x)=>s+Number(x.price),0);
-  if((cur.wallet||0)<total){ if(confirm('Low balance! Balance D'+(cur.wallet||0)+', total D'+total+'. Deposit?')) showSection('wallet'); return; }
-  if(!confirm('Checkout '+cart.length+' items for D'+total+'? Money held in Escrow until you tap Received.')) return;
+  let cart = getCart();
+  if(cart.length === 0) return alert('Cart empty');
+  let cur = getCurrent();
+  if(!requireVerified('checkout')) return;
+  let total = cart.reduce((s, x) => s + Number(x.price), 0);
+  if((cur.wallet || 0) < total){
+    if(confirm('Low balance! Balance ' + gmFmt(cur.wallet || 0) + ', total ' + gmFmt(total) + '. Deposit?')) showSection('wallet');
+    return;
+  }
+  if(!confirm('Checkout ' + cart.length + ' items for ' + gmFmt(total) + '? Money held in Escrow until you tap Received.')) return;
   askCustomerLocation();
-  cur.wallet-=total; saveUserUpdate(cur);
-  let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');
-  let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');
-  cart.forEach(item=>{
-    let users=getUsers(); let m=users.find(u=>u.phone===item.sellerPhone)||{};
-    let order={id:Date.now().toString()+Math.random().toString().slice(2,6), product:item.name, price:item.price, buyer:cur.phone, seller:item.sellerPhone, buyerName:cur.name||cur.phone, buyerBiz:getBiz(cur), sellerName:m.name||item.sellerPhone, sellerBiz:getBiz(m), status:'escrow - waiting delivery', created:Date.now(), escrowAmount:item.price, customerLat:cur.lat||'', customerLng:cur.lng||''};
-    orders.push(order); escrows.push({orderId:order.id, amount:item.price, buyer:cur.phone, seller:item.sellerPhone, status:'held', created:Date.now()});
+  cur.wallet -= total;
+  saveUserUpdate(cur);
+  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
+  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
+  cart.forEach(item => {
+    let users = getUsers();
+    let m = users.find(u => u.phone === item.sellerPhone) || {};
+    let order = {
+      id: Date.now().toString() + Math.random().toString().slice(2,6),
+      product: item.name,
+      price: item.price,
+      buyer: cur.phone,
+      seller: item.sellerPhone,
+      buyerName: cur.name || cur.phone,
+      buyerBiz: getBiz(cur),
+      sellerName: m.name || item.sellerPhone,
+      sellerBiz: getBiz(m),
+      status: 'escrow - waiting delivery',
+      created: Date.now(),
+      escrowAmount: item.price,
+      customerLat: cur.lat || '',
+      customerLng: cur.lng || ''
+    };
+    orders.push(order);
+    escrows.push({orderId: order.id, amount: item.price, buyer: cur.phone, seller: item.sellerPhone, status: 'held', created: Date.now()});
   });
   localStorage.setItem('gm_orders', JSON.stringify(orders));
   localStorage.setItem('gm_escrow', JSON.stringify(escrows));
-  setCart([]); alert('✅ Checkout done! Go to Orders → Tap Received.'); renderWallet(); showSection('orders');
+  setCart([]);
+  alert('✅ Checkout done! Go to Orders → Tap Received.');
+  renderWallet();
+  showSection('orders');
 }
-function initMap(){
-  setTimeout(()=>{
-    let mapEl=document.getElementById('map');
+  function initMap(){
+  setTimeout(() => {
+    let mapEl = document.getElementById('map');
     if(!mapEl || mapEl._leaflet_id) return;
-    let map=L.map('map').setView([13.4432,-15.3101],7);
+    let map = L.map('map').setView([13.4432, -15.3101], 7);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-    let users=getUsers(); let html='';
-    users.forEach(u=>{
-      if(u.lat&&u.lng){
-        L.marker([u.lat,u.lng]).addTo(map).bindPopup(`<b>${getBizDisplay(u)}</b><br><button onclick="viewUser('${u.phone}')">Profile & Chat</button>`);
-        html+=`🏪 ${getBizDisplay(u)} - ${Number(u.lat).toFixed(3)},${Number(u.lng).toFixed(3)}<br>`;
+    let users = getUsers();
+    let html = '';
+    users.forEach(u => {
+      if(u.lat && u.lng){
+        L.marker([u.lat, u.lng]).addTo(map).bindPopup(`<b>${getBizDisplay(u)}</b><br><button onclick="viewUser('${u.phone}')">Profile & Chat</button>`);
+        html += `🏪 ${getBizDisplay(u)} - ${Number(u.lat).toFixed(3)},${Number(u.lng).toFixed(3)}<br>`;
       }
     });
-    let l1=document.getElementById('mapList'); if(l1) l1.innerHTML=html||'No merchant locations yet.';
-    let l2=document.getElementById('mapList2'); if(l2) l2.innerHTML=html||'No merchant locations yet.';
-  },400);
+    let l1 = document.getElementById('mapList');
+    if(l1) l1.innerHTML = html || 'No merchant locations yet.';
+    let l2 = document.getElementById('mapList2');
+    if(l2) l2.innerHTML = html || 'No merchant locations yet.';
+  }, 400);
 }
 function handleProductPhoto(e){
-  let file=e.target.files[0]; if(!file) return;
-  compressImage(file,600,0.7,function(c){ tempProductImageBase64=c; let p=document.getElementById('prodPreview'); p.src=c; p.style.display='block'; document.getElementById('prodFileName').textContent='✅ Compressed to '+Math.round(c.length/1024)+'KB - Ready'; });
+  let file = e.target.files[0];
+  if(!file) return;
+  compressImage(file, 600, 0.7, function(c){
+    tempProductImageBase64 = c;
+    let p = document.getElementById('prodPreview');
+    p.src = c;
+    p.style.display = 'block';
+    document.getElementById('prodFileName').textContent = '✅ Compressed to ' + Math.round(c.length / 1024) + 'KB - Ready';
+  });
 }
 function viewUser(phone){ openMerchantProfile(phone); }
 function viewProduct(phone){ openMerchantProfile(phone); }
 function renderSell(){
-  let cur=syncCurrent()||getCurrent(); if(!cur) return;
-  checkAutoDeduct(); cur=getCurrent();
-  let biz=getBiz(cur);
-  let bn=document.getElementById('sellBizName'); if(bn) bn.textContent="🏪 "+(biz||"My Store - Set Business Name in Profile");
-  let ss=document.getElementById('sellSubStatus'); if(ss) ss.textContent=getSubStatusText(cur);
-  let nd=document.getElementById('sellNextDue'); if(nd){ let d=getNextDueDate(cur); nd.textContent=d?d.toLocaleDateString():"Pay first to start 31 days"; }
-  if(document.getElementById('sellDue')) document.getElementById('sellDue').textContent=getDueFee(cur);
-  if(document.getElementById('sellWallet')) document.getElementById('sellWallet').textContent=cur.wallet||0;
-  let gate=document.getElementById('sellPayGate'); let inner=document.getElementById('sellInner');
-  if(!isVerifiedUser(cur)){ if(gate){ gate.style.display='block'; gate.innerHTML='<div class="card" style="background:#fef2f2;border:1px solid #fecaca">🔴 Unverified - Tap 🔴 Unverified badge to verify before you can sell.</div>'; } if(inner) inner.style.display='none'; return; }
-  if(!isSubscriptionActive(cur)){ if(gate){ gate.style.display='block'; let due=getDueFee(cur); gate.innerHTML=`<div class="card" style="background:#fffbeb;border:1px solid #fde68a">💰 Pay Before You Can Sell!<br>Pay D${due} now to activate your store for 31 days.<br>Wallet: D${cur.wallet||0}<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Pay D${due} Now - Activate Store</button><br><small>Need money? Go Wallet → Deposit via Wave first.</small></div>`; } if(inner) inner.style.display='none'; return; }
-  if(gate) gate.style.display='none'; if(inner) inner.style.display='block'; renderMyProducts();
+  let cur = syncCurrent() || getCurrent();
+  if(!cur) return;
+  checkAutoDeduct();
+  cur = getCurrent();
+  let biz = getBiz(cur);
+  let bn = document.getElementById('sellBizName');
+  if(bn) bn.textContent = "🏪 " + (biz || "My Store - Set Business Name in Profile");
+  let ss = document.getElementById('sellSubStatus');
+  if(ss) ss.textContent = getSubStatusText(cur);
+  let nd = document.getElementById('sellNextDue');
+  if(nd){
+    let d = getNextDueDate(cur);
+    nd.textContent = d ? d.toLocaleDateString() : "Pay first to start 31 days";
+  }
+  if(document.getElementById('sellDue')) document.getElementById('sellDue').textContent = gmFmt(getDueFee(cur));
+  if(document.getElementById('sellWallet')) document.getElementById('sellWallet').textContent = GM_WALLET_HIDDEN ? '••••••' : cur.wallet || 0;
+  let gate = document.getElementById('sellPayGate');
+  let inner = document.getElementById('sellInner');
+  if(!isVerifiedUser(cur)){
+    if(gate){
+      gate.style.display = 'block';
+      gate.innerHTML = '<div class="card" style="background:#fef2f2;border:1px solid #fecaca">🔴 Unverified - Tap 🔴 Unverified badge to verify before you can sell.</div>';
+    }
+    if(inner) inner.style.display = 'none';
+    return;
+  }
+  if(!isSubscriptionActive(cur)){
+    if(gate){
+      gate.style.display = 'block';
+      let due = getDueFee(cur);
+      gate.innerHTML = `<div class="card" style="background:#fffbeb;border:1px solid #fde68a">💰 Pay Before You Can Sell!<br>Pay ${gmFmt(due)} now to activate your store for 31 days.<br>Wallet: ${GM_WALLET_HIDDEN ? '••••••' : gmFmt(cur.wallet || 0)}<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Pay ${gmFmt(due)} Now - Activate Store</button><br><small>Need money? Go Wallet → Deposit via Wave first.</small></div>`;
+    }
+    if(inner) inner.style.display = 'none';
+    return;
+  }
+  if(gate) gate.style.display = 'none';
+  if(inner) inner.style.display = 'block';
+  renderMyProducts();
 }
 function simulatePay(){
   if(!requireVerified('pay subscription')) return;
-  let cur=getCurrent(); let due=getDueFee(cur);
-  if((cur.wallet||0)<due){ alert('Low balance! Deposit first.\nWallet D'+(cur.wallet||0)+' - Need D'+due); showSection('wallet'); return; }
-  cur.wallet-=due; cur.lastPaid=Date.now(); cur.subscriptionStart=Date.now(); cur.nextDue=Date.now()+SUB_CYCLE_DAYS*86400000; cur.hasPaidBefore=true; cur.totalPaid=(cur.totalPaid||0)+due; cur.subscriptionExpired=false; saveUserUpdate(cur);
-  alert('✅ Paid D'+due+'!\nYour store is ACTIVE for 31 days.\nNext auto-deduct: '+new Date(cur.nextDue).toLocaleDateString());
-  renderBadge(); renderWallet(); renderSell(); showSection('sell');
+  let cur = getCurrent();
+  let due = getDueFee(cur);
+  if((cur.wallet || 0) < due){
+    alert('Low balance! Deposit first.\nWallet ' + gmFmt(cur.wallet || 0) + ' - Need ' + gmFmt(due));
+    showSection('wallet');
+    return;
+  }
+  cur.wallet -= due;
+  cur.lastPaid = Date.now();
+  cur.subscriptionStart = Date.now();
+  cur.nextDue = Date.now() + SUB_CYCLE_DAYS * 86400000;
+  cur.hasPaidBefore = true;
+  cur.totalPaid = (cur.totalPaid || 0) + due;
+  cur.subscriptionExpired = false;
+  saveUserUpdate(cur);
+  alert('✅ Paid ' + gmFmt(due) + '!\nYour store is ACTIVE for 31 days.\nNext auto-deduct: ' + new Date(cur.nextDue).toLocaleDateString());
+  renderBadge();
+  renderWallet();
+  renderSell();
+  showSection('sell');
 }
-function copyWaveNumber(){ try{ navigator.clipboard.writeText(WAVE_NUMBER); alert('Copied: '+WAVE_NUMBER); }catch(e){ prompt('Copy Wave number:', WAVE_NUMBER); } }
+function copyWaveNumber(){
+  try{ navigator.clipboard.writeText(WAVE_NUMBER); alert('Copied: ' + WAVE_NUMBER); }
+  catch(e){ prompt('Copy Wave number:', WAVE_NUMBER); }
+}
 function simulateDeposit(){
   if(!requireVerified('deposit money')) return;
-  let msg=document.getElementById('depositMsg');
-  let amount=parseInt(document.getElementById('depositAmount').value);
-  let txId=(document.getElementById('depositTxId').value||'').trim();
-  if(!amount||amount<MIN_DEPOSIT){ if(msg){ msg.textContent='Minimum deposit is D'+MIN_DEPOSIT; msg.style.color='#dc2626'; } return; }
-  if(!txId){ if(msg){ msg.textContent='Send D'+amount+' via Wave to '+WAVE_NUMBER+' first, then enter Tx ID.'; msg.style.color='#dc2626'; } return; }
-  let cur=getCurrent();
-  let reqs=JSON.parse(localStorage.getItem('gm_deposit_requests')||'[]');
-  reqs.push({phone:cur.phone,name:cur.name||cur.phone,biz:getBiz(cur),amount:amount,txId:txId,waveTo:WAVE_NUMBER,time:Date.now(),status:'pending'});
+  let msg = document.getElementById('depositMsg');
+  let amount = parseInt(document.getElementById('depositAmount').value);
+  let txId = (document.getElementById('depositTxId').value || '').trim();
+  if(!amount || amount < MIN_DEPOSIT){
+    if(msg){ msg.textContent = 'Minimum deposit is ' + gmFmt(MIN_DEPOSIT); msg.style.color = '#dc2626'; }
+    return;
+  }
+  if(!txId){
+    if(msg){ msg.textContent = 'Send ' + gmFmt(amount) + ' via Wave to ' + WAVE_NUMBER + ' first, then enter Tx ID.'; msg.style.color = '#dc2626'; }
+    return;
+  }
+  let cur = getCurrent();
+  let reqs = JSON.parse(localStorage.getItem('gm_deposit_requests') || '[]');
+  reqs.push({phone: cur.phone, name: cur.name || cur.phone, biz: getBiz(cur), amount: amount, txId: txId, waveTo: WAVE_NUMBER, time: Date.now(), status: 'pending'});
   localStorage.setItem('gm_deposit_requests', JSON.stringify(reqs));
-  if(msg){ msg.style.color='#16a34a'; msg.textContent='✅ Deposit request D'+amount+' sent! Admin will confirm.'; }
-  document.getElementById('depositAmount').value=''; document.getElementById('depositTxId').value='';
-  alert('Deposit request sent! Send D'+amount+' to Wave: '+WAVE_NUMBER+' Tx: '+txId);
+  if(msg){ msg.style.color = '#16a34a'; msg.textContent = '✅ Deposit request ' + gmFmt(amount) + ' sent! Admin will confirm.'; }
+  document.getElementById('depositAmount').value = '';
+  document.getElementById('depositTxId').value = '';
+  alert('Deposit request sent! Send ' + gmFmt(amount) + ' to Wave: ' + WAVE_NUMBER + ' Tx: ' + txId);
 }
 function simulateWithdraw(){
   if(!requireVerified('withdraw money')) return;
-  let amount=parseInt(document.getElementById('withdrawAmount').value);
-  let msg=document.getElementById('withdrawMsg');
-  if(!amount||amount<=0){ msg.textContent='Enter valid amount!'; msg.style.color='#dc2626'; return; }
-  if(amount<MIN_WITHDRAW){ msg.textContent='Min withdraw D'+MIN_WITHDRAW; msg.style.color='#dc2626'; return; }
-  let cur=getCurrent();
-  if((cur.wallet||0)<amount){ msg.textContent='Insufficient balance! Balance D'+(cur.wallet||0); msg.style.color='#dc2626'; return; }
-  let fee=Math.ceil(amount*WITHDRAW_FEE_RATE); let receive=amount-fee;
-  let reqs=JSON.parse(localStorage.getItem('gm_withdraw_requests')||'[]');
-  let dup=reqs.find(r=>r.phone===cur.phone && (!r.status||r.status==='pending'));
-  if(dup){ msg.textContent='You already have pending withdraw D'+dup.amount; msg.style.color='#dc2626'; return; }
-  reqs.push({phone:cur.phone,name:cur.name||cur.phone,biz:getBiz(cur),amount:amount,fee:fee,receive:receive,time:Date.now(),status:'pending',walletDeducted:false});
+  let amount = parseInt(document.getElementById('withdrawAmount').value);
+  let msg = document.getElementById('withdrawMsg');
+  if(!amount || amount <= 0){ msg.textContent = 'Enter valid amount!'; msg.style.color = '#dc2626'; return; }
+  if(amount < MIN_WITHDRAW){ msg.textContent = 'Min withdraw ' + gmFmt(MIN_WITHDRAW); msg.style.color = '#dc2626'; return; }
+  let cur = getCurrent();
+  if((cur.wallet || 0) < amount){ msg.textContent = 'Insufficient balance! Balance ' + gmFmt(cur.wallet || 0); msg.style.color = '#dc2626'; return; }
+  let fee = Math.ceil(amount * WITHDRAW_FEE_RATE);
+  let receive = amount - fee;
+  let reqs = JSON.parse(localStorage.getItem('gm_withdraw_requests') || '[]');
+  let dup = reqs.find(r => r.phone === cur.phone && (!r.status || r.status === 'pending'));
+  if(dup){ msg.textContent = 'You already have pending withdraw ' + gmFmt(dup.amount); msg.style.color = '#dc2626'; return; }
+  reqs.push({phone: cur.phone, name: cur.name || cur.phone, biz: getBiz(cur), amount: amount, fee: fee, receive: receive, time: Date.now(), status: 'pending', walletDeducted: false});
   localStorage.setItem('gm_withdraw_requests', JSON.stringify(reqs));
-  msg.style.color='#16a34a'; msg.textContent='✅ Withdraw request D'+amount+' sent! Fee D'+fee+'. Receive D'+receive+' after Admin approves.';
-  document.getElementById('withdrawAmount').value=''; renderWallet(); renderMyWithdraws();
+  msg.style.color = '#16a34a';
+  msg.textContent = '✅ Withdraw request ' + gmFmt(amount) + ' sent! Fee ' + gmFmt(fee) + '. Receive ' + gmFmt(receive) + ' after Admin approves.';
+  document.getElementById('withdrawAmount').value = '';
+  renderWallet();
+  renderMyWithdraws();
 }
 function renderMyWithdraws(){
-  let div=document.getElementById('myWithdraws'); if(!div) return;
-  let cur=getCurrent(); if(!cur) return;
-  let reqs=JSON.parse(localStorage.getItem('gm_withdraw_requests')||'[]').filter(r=>r.phone===cur.phone);
-  if(reqs.length===0){ div.innerHTML=''; return; }
-  div.innerHTML='<b>My Withdraw Requests:</b><br>'+reqs.slice(-3).reverse().map(r=>`D${r.amount} - Fee D${r.fee} - Receive D${r.receive} - <b>${r.status||'pending'}</b><br>`).join('');
+  let div = document.getElementById('myWithdraws');
+  if(!div) return;
+  let cur = getCurrent();
+  if(!cur) return;
+  let reqs = JSON.parse(localStorage.getItem('gm_withdraw_requests') || '[]').filter(r => r.phone === cur.phone);
+  if(reqs.length === 0){ div.innerHTML = ''; return; }
+  div.innerHTML = '<b>My Withdraw Requests:</b><br>' + reqs.slice(-3).reverse().map(r => `${gmFmt(r.amount)} - Fee ${gmFmt(r.fee)} - Receive ${gmFmt(r.receive)} - <b>${r.status || 'pending'}</b><br>`).join('');
 }
 function transferToMerchant(){
   if(!requireVerified('transfer money')) return;
-  let phone=document.getElementById('transferPhone').value.trim();
-  let amount=parseInt(document.getElementById('transferAmount').value);
-  let note=document.getElementById('transferNote').value.trim()||'Transfer';
-  let msg=document.getElementById('transferMsg');
-  if(!phone||!amount){ msg.textContent='Enter merchant phone and amount!'; msg.style.color='#dc2626'; return; }
-  if(amount<50){ msg.textContent='Min transfer D50!'; msg.style.color='#dc2626'; return; }
-  let cur=getCurrent();
-  if(cur.phone===phone){ msg.textContent='Cannot transfer to yourself!'; msg.style.color='#dc2626'; return; }
-  if((cur.wallet||0)<amount){ msg.textContent='Insufficient balance! Balance D'+(cur.wallet||0); msg.style.color='#dc2626'; return; }
-  let users=getUsers(); let merchant=users.find(u=>u.phone===phone);
-  if(!merchant){ msg.textContent='Merchant not found!'; msg.style.color='#dc2626'; return; }
+  let phone = document.getElementById('transferPhone').value.trim();
+  let amount = parseInt(document.getElementById('transferAmount').value);
+  let note = document.getElementById('transferNote').value.trim() || 'Transfer';
+  let msg = document.getElementById('transferMsg');
+  if(!phone || !amount){ msg.textContent = 'Enter merchant phone and amount!'; msg.style.color = '#dc2626'; return; }
+  if(amount < 50){ msg.textContent = 'Min transfer ' + gmFmt(50) + '!'; msg.style.color = '#dc2626'; return; }
+  let cur = getCurrent();
+  if(cur.phone === phone){ msg.textContent = 'Cannot transfer to yourself!'; msg.style.color = '#dc2626'; return; }
+  if((cur.wallet || 0) < amount){ msg.textContent = 'Insufficient balance! Balance ' + gmFmt(cur.wallet || 0); msg.style.color = '#dc2626'; return; }
+  let users = getUsers();
+  let merchant = users.find(u => u.phone === phone);
+  if(!merchant){ msg.textContent = 'Merchant not found!'; msg.style.color = '#dc2626'; return; }
   askCustomerLocation();
-  cur.wallet-=amount; saveUserUpdate(cur);
-  let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');
-  let order={id:Date.now().toString(),product:note,price:amount,buyer:cur.phone,seller:phone,buyerName:cur.name||cur.phone,buyerBiz:getBiz(cur),sellerName:merchant.name||phone,sellerBiz:getBiz(merchant),status:'escrow - waiting delivery',created:Date.now(),escrowAmount:amount,note:note,customerLat:cur.lat||'',customerLng:cur.lng||''};
-  orders.push(order); localStorage.setItem('gm_orders', JSON.stringify(orders));
-  let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');
-  escrows.push({orderId:order.id,amount:amount,buyer:cur.phone,seller:phone,status:'held',created:Date.now()});
+  cur.wallet -= amount;
+  saveUserUpdate(cur);
+  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
+  let order = {id: Date.now().toString(), product: note, price: amount, buyer: cur.phone, seller: phone, buyerName: cur.name || cur.phone, buyerBiz: getBiz(cur), sellerName: merchant.name || phone, sellerBiz: getBiz(merchant), status: 'escrow - waiting delivery', created: Date.now(), escrowAmount: amount, note: note, customerLat: cur.lat || '', customerLng: cur.lng || ''};
+  orders.push(order);
+  localStorage.setItem('gm_orders', JSON.stringify(orders));
+  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
+  escrows.push({orderId: order.id, amount: amount, buyer: cur.phone, seller: phone, status: 'held', created: Date.now()});
   localStorage.setItem('gm_escrow', JSON.stringify(escrows));
-  msg.style.color='#16a34a'; msg.textContent='✅ Transfer D'+amount+' to '+(getBiz(merchant)||phone)+' held in Escrow!';
-  document.getElementById('transferPhone').value=''; document.getElementById('transferAmount').value=''; document.getElementById('transferNote').value='';
-  renderWallet(); renderOrders(); renderEscrowList();
+  msg.style.color = '#16a34a';
+  msg.textContent = '✅ Transfer ' + gmFmt(amount) + ' to ' + (getBiz(merchant) || phone) + ' held in Escrow!';
+  document.getElementById('transferPhone').value = '';
+  document.getElementById('transferAmount').value = '';
+  document.getElementById('transferNote').value = '';
+  renderWallet();
+  renderOrders();
+  renderEscrowList();
 }
 function buyProduct(sellerPhone, productName, price){
   if(!requireVerified('buy products')) return;
-  let cur=getCurrent();
-  if(cur.phone===sellerPhone){ alert('Cannot buy your own product!'); return; }
-  if((cur.wallet||0)<price){ if(confirm('Low balance! Balance D'+(cur.wallet||0)+', price D'+price+'. Deposit?')){ showSection('wallet'); } return; }
-  if(!confirm('Buy "'+productName+'" for D'+price+'? Money will go to escrow until you tap Received.')) return;
-  let users=getUsers(); let merchant=users.find(u=>u.phone===sellerPhone);
+  let cur = getCurrent();
+  if(cur.phone === sellerPhone){ alert('Cannot buy your own product!'); return; }
+  if((cur.wallet || 0) < price){
+    if(confirm('Low balance! Balance ' + gmFmt(cur.wallet || 0) + ', price ' + gmFmt(price) + '. Deposit?')){ showSection('wallet'); }
+    return;
+  }
+  if(!confirm('Buy "' + productName + '" for ' + gmFmt(price) + '? Money will go to escrow until you tap Received.')) return;
+  let users = getUsers();
+  let merchant = users.find(u => u.phone === sellerPhone);
   if(!merchant){ alert('Merchant not found!'); return; }
   askCustomerLocation();
-  let custLat = cur.lat||''; let custLng = cur.lng||'';
-  cur.wallet-=price; saveUserUpdate(cur);
-  let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');
-  let order={id:Date.now().toString(),product:productName,price:price,buyer:cur.phone,seller:sellerPhone,buyerName:cur.name||cur.phone,buyerBiz:getBiz(cur),sellerName:merchant.name||sellerPhone,sellerBiz:getBiz(merchant),status:'escrow - waiting delivery',created:Date.now(),escrowAmount:price,customerLat:custLat,customerLng:custLng};
-  orders.push(order); localStorage.setItem('gm_orders', JSON.stringify(orders));
-  let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');
-  escrows.push({orderId:order.id,amount:price,buyer:cur.phone,seller:sellerPhone,status:'held',created:Date.now()});
+  let custLat = cur.lat || '';
+  let custLng = cur.lng || '';
+  cur.wallet -= price;
+  saveUserUpdate(cur);
+  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
+  let order = {id: Date.now().toString(), product: productName, price: price, buyer: cur.phone, seller: sellerPhone, buyerName: cur.name || cur.phone, buyerBiz: getBiz(cur), sellerName: merchant.name || sellerPhone, sellerBiz: getBiz(merchant), status: 'escrow - waiting delivery', created: Date.now(), escrowAmount: price, customerLat: custLat, customerLng: custLng};
+  orders.push(order);
+  localStorage.setItem('gm_orders', JSON.stringify(orders));
+  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
+  escrows.push({orderId: order.id, amount: price, buyer: cur.phone, seller: sellerPhone, status: 'held', created: Date.now()});
   localStorage.setItem('gm_escrow', JSON.stringify(escrows));
-  alert('✅ Bought! D'+price+' held in escrow. Go to Orders → Tap Received.');
-  renderWallet(); renderOrders(); showSection('orders');
+  alert('✅ Bought! ' + gmFmt(price) + ' held in escrow. Go to Orders → Tap Received.');
+  renderWallet();
+  renderOrders();
+  showSection('orders');
 }
 function markAsReceived(orderId){
-  let cur=getCurrent();
-  let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');
-  let order=orders.find(o=>o.id===orderId);
+  let cur = getCurrent();
+  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
+  let order = orders.find(o => o.id === orderId);
   if(!order){ alert('Order not found!'); return; }
-  if(order.buyer!==cur.phone){ alert('Only buyer can tap Received!'); return; }
-  if(order.status!=='escrow - waiting delivery'){ alert('Already completed!'); return; }
-  if(!confirm('Confirm you received "'+order.product+'" for D'+order.price+'? This will release 100% to merchant.')) return;
-  let users=getUsers(); let si=users.findIndex(u=>u.phone===order.seller);
-  if(si>=0){ users[si].wallet=(users[si].wallet||0)+order.price; }
+  if(order.buyer !== cur.phone){ alert('Only buyer can tap Received!'); return; }
+  if(order.status !== 'escrow - waiting delivery'){ alert('Already completed!'); return; }
+  if(!confirm('Confirm you received "' + order.product + '" for ' + gmFmt(order.price) + '? This will release 100% to merchant.')) return;
+  let users = getUsers();
+  let si = users.findIndex(u => u.phone === order.seller);
+  if(si >= 0){ users[si].wallet = (users[si].wallet || 0) + order.price; }
   setUsers(users);
-  order.status='completed - received'; order.completedAt=Date.now(); order.releasedMerchant=order.price;
+  order.status = 'completed - received';
+  order.completedAt = Date.now();
+  order.releasedMerchant = order.price;
   localStorage.setItem('gm_orders', JSON.stringify(orders));
-  let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');
-  let esc=escrows.find(e=>e.orderId===orderId);
-  if(esc){ esc.status='released'; esc.releasedAt=Date.now(); esc.merchantAmount=order.price; localStorage.setItem('gm_escrow', JSON.stringify(escrows)); }
-  alert('✅ Received! Released D'+order.price+' to merchant.');
-  renderWallet(); renderOrders(); renderEscrowList(); renderBadge();
+  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
+  let esc = escrows.find(e => e.orderId === orderId);
+  if(esc){ esc.status = 'released'; esc.releasedAt = Date.now(); esc.merchantAmount = order.price; localStorage.setItem('gm_escrow', JSON.stringify(escrows)); }
+  alert('✅ Received! Released ' + gmFmt(order.price) + ' to merchant.');
+  renderWallet();
+  renderOrders();
+  renderEscrowList();
+  renderBadge();
 }
 async function uploadToSupabase(base64, fileName, bucket){
-  bucket=bucket||"ids";
-  let arr=base64.split(','); let mime=arr[0].match(/:(.*?);/)[1]; let bstr=atob(arr[1]); let n=bstr.length; let u8=new Uint8Array(n); while(n--){ u8[n]=bstr.charCodeAt(n); }
-  let blob=new Blob([u8],{type:mime}); let path=fileName+'_'+Date.now()+'.jpg';
-  let res=await fetch(SUPABASE_URL+"/storage/v1/object/"+bucket+"/"+path,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"image/jpeg","x-upsert":"true"},body:blob});
+  bucket = bucket || "ids";
+  let arr = base64.split(',');
+  let mime = arr[0].match(/:(.*?);/)[1];
+  let bstr = atob(arr[1]);
+  let n = bstr.length;
+  let u8 = new Uint8Array(n);
+  while(n--){ u8[n] = bstr.charCodeAt(n); }
+  let blob = new Blob([u8], {type: mime});
+  let path = fileName + '_' + Date.now() + '.jpg';
+  let res = await fetch(SUPABASE_URL + "/storage/v1/object/" + bucket + "/" + path, {method: "POST", headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "image/jpeg", "x-upsert": "true"}, body: blob});
   if(!res.ok) throw new Error(await res.text());
-  return SUPABASE_URL+"/storage/v1/object/public/"+bucket+"/"+path;
+  return SUPABASE_URL + "/storage/v1/object/public/" + bucket + "/" + path;
 }
 async function addProduct(){
   if(!requireVerified('sell products')) return;
-  if(!isSubscriptionActive(getCurrent())){ alert('💰 Pay Before You Can Sell!\nPay D'+getDueFee(getCurrent())+' first to activate your store for 31 days.'); showSection('sell'); return; }
-  let name=document.getElementById('prodName').value.trim();
-  let price=document.getElementById('prodPrice').value.trim();
-  let oldPrice=document.getElementById('prodOldPrice')?document.getElementById('prodOldPrice').value.trim():'';
-  let url=document.getElementById('prodImage').value.trim();
-  let lat=parseFloat(document.getElementById('prodLat').value)||13.4432;
-  let lng=parseFloat(document.getElementById('prodLng').value)||-15.3101;
-  if(!name||!price) return alert('Enter product name and price');
-  let cur=getCurrent();
-  let image=url||'https://via.placeholder.com/300?text='+encodeURIComponent(name);
-  if(tempProductImageBase64){ try{ image=await uploadToSupabase(tempProductImageBase64,'product','product-images'); }catch(e){ alert('Photo upload failed: '+e.message); return; } }
-  let cat=document.getElementById('prodCategory').value||'Other';
-  let payload={title:name,name:name,category:cat,price:Number(price),old_price:oldPrice?Number(oldPrice):null,image:image,merchant_name:cur.name||cur.phone,business_name:getBiz(cur),businessName:getBiz(cur),merchant_phone:cur.phone,seller_phone:cur.phone,seller:cur.name||cur.phone,lat:lat,lng:lng,approved:false};
-  try{ let res=await fetch(SUPABASE_URL+"/rest/v1/products",{method:"POST",headers:{...SUPA_H,"Prefer":"return=representation"},body:JSON.stringify(payload)}); if(!res.ok) throw new Error(await res.text()); }catch(e){ alert('Save failed: '+e.message); return; }
-  alert('Product sent for approval! Admin will approve, then it appears with your Business Name: '+(getBiz(cur)||cur.name));
-  tempProductImageBase64=null;
-  document.getElementById('prodPreview').style.display='none'; document.getElementById('prodFileName').textContent='';
-  document.getElementById('prodName').value=''; document.getElementById('prodPrice').value=''; if(document.getElementById('prodOldPrice')) document.getElementById('prodOldPrice').value='';
-  document.getElementById('prodImage').value=''; document.getElementById('prodFile').value='';
-  renderProducts(); renderMyProducts(); renderBadge();
+  if(!isSubscriptionActive(getCurrent())){
+    alert('💰 Pay Before You Can Sell!\nPay ' + gmFmt(getDueFee(getCurrent())) + ' first to activate your store for 31 days.');
+    showSection('sell');
+    return;
+  }
+  let name = document.getElementById('prodName').value.trim();
+  let price = document.getElementById('prodPrice').value.trim();
+  let oldPrice = document.getElementById('prodOldPrice') ? document.getElementById('prodOldPrice').value.trim() : '';
+  let url = document.getElementById('prodImage').value.trim();
+  let lat = parseFloat(document.getElementById('prodLat').value) || 13.4432;
+  let lng = parseFloat(document.getElementById('prodLng').value) || -15.3101;
+  if(!name || !price) return alert('Enter product name and price');
+  let cur = getCurrent();
+  let image = url || 'https://via.placeholder.com/300?text=' + encodeURIComponent(name);
+  if(tempProductImageBase64){
+    try{ image = await uploadToSupabase(tempProductImageBase64, 'product', 'product-images'); }
+    catch(e){ alert('Photo upload failed: ' + e.message); return; }
+  }
+  let cat = document.getElementById('prodCategory').value || 'Other';
+  let payload = {title: name, name: name, category: cat, price: Number(price), old_price: oldPrice ? Number(oldPrice) : null, image: image, merchant_name: cur.name || cur.phone, business_name: getBiz(cur), businessName: getBiz(cur), merchant_phone: cur.phone, seller_phone: cur.phone, seller: cur.name || cur.phone, lat: lat, lng: lng, approved: false};
+  try{
+    let res = await fetch(SUPABASE_URL + "/rest/v1/products", {method: "POST", headers: {...SUPA_H, "Prefer": "return=representation"}, body: JSON.stringify(payload)});
+    if(!res.ok) throw new Error(await res.text());
+  }catch(e){ alert('Save failed: ' + e.message); return; }
+  alert('Product sent for approval! Admin will approve, then it appears with your Business Name: ' + (getBiz(cur) || cur.name));
+  tempProductImageBase64 = null;
+  document.getElementById('prodPreview').style.display = 'none';
+  document.getElementById('prodFileName').textContent = '';
+  document.getElementById('prodName').value = '';
+  document.getElementById('prodPrice').value = '';
+  if(document.getElementById('prodOldPrice')) document.getElementById('prodOldPrice').value = '';
+  document.getElementById('prodImage').value = '';
+  document.getElementById('prodFile').value = '';
+  renderProducts();
+  renderMyProducts();
+  renderBadge();
 }
-async function deleteMyProduct(id){ if(!confirm('Delete this product?')) return; try{ await fetch(SUPABASE_URL+"/rest/v1/products?id=eq."+id,{method:"DELETE",headers:SUPA_H}); }catch(e){} renderMyProducts(); renderProducts(); }
+async function deleteMyProduct(id){
+  if(!confirm('Delete this product?')) return;
+  try{ await fetch(SUPABASE_URL + "/rest/v1/products?id=eq." + id, {method: "DELETE", headers: SUPA_H}); }catch(e){}
+  renderMyProducts();
+  renderProducts();
+}
 async function renderMyProducts(){
-  let div=document.getElementById('myProducts'); if(!div) return;
-  let cur=getCurrent(); if(!cur) return;
-  let list=[];
-  try{ let res=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&seller_phone=eq."+encodeURIComponent(cur.phone)+"&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}); if(res.ok){ list=await res.json(); } }catch(e){}
-  if(!Array.isArray(list)||list.length===0){ div.innerHTML='<p class="small">No products yet.</p>'; return; }
-  div.innerHTML='<b class="small">My Products ('+list.length+') - 🏪 '+(getBiz(cur)||cur.name)+'</b>'+list.map(p=>{ let nm=p.title||p.name||'Product'; let op=p.old_price||0; return `<div class="card" style="margin-top:8px;font-size:13px;display:flex;gap:8px;align-items:center"><img src="${p.image}" style="width:50px;height:50px;border-radius:8px;object-fit:cover"><div><b>${nm}</b> - D${p.price} ${op&&op>p.price?`<s>D${op}</s> -${Math.round((1-p.price/op)*100)}%`:''}<br><small>${p.approved?'✅ Approved - Live':'⏳ Pending Approval'}</small><br><button onclick="deleteMyProduct('${p.id}')" style="background:#dc2626;color:white;border:none;padding:7px 10px;border-radius:8px;width:100%;margin-top:6px">🗑 Delete</button></div></div>`; }).join('');
+  let div = document.getElementById('myProducts');
+  if(!div) return;
+  let cur = getCurrent();
+  if(!cur) return;
+  let list = [];
+  try{
+    let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&seller_phone=eq." + encodeURIComponent(cur.phone) + "&order=created_at.desc", {headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}});
+    if(res.ok){ list = await res.json(); }
+  }catch(e){}
+  if(!Array.isArray(list) || list.length === 0){ div.innerHTML = '<p class="small">No products yet.</p>'; return; }
+  div.innerHTML = '<b class="small">My Products (' + list.length + ') - 🏪 ' + (getBiz(cur) || cur.name) + '</b>' + list.map(p => {
+    let nm = p.title || p.name || 'Product';
+    let op = p.old_price || 0;
+    return `<div class="card" style="margin-top:8px;font-size:13px;display:flex;gap:8px;align-items:center"><img src="${p.image}" style="width:50px;height:50px;border-radius:8px;object-fit:cover"><div><b>${nm}</b> - ${gmFmt(p.price)} ${op && op > p.price ? `<s>${gmFmt(op)}</s> -${Math.round((1 - p.price / op) * 100)}%` : ''}<br><small>${p.approved ? '✅ Approved - Live' : '⏳ Pending Approval'}</small><br><button onclick="deleteMyProduct('${p.id}')" style="background:#dc2626;color:white;border:none;padding:7px 10px;border-radius:8px;width:100%;margin-top:6px">🗑 Delete</button></div></div>`;
+  }).join('');
 }
 function uploadProfilePic(event){
-  let file=event.target.files[0]; if(!file) return;
-  compressImage(file,300,0.6,function(c){ try{ let cur=getCurrent(); if(!cur) return; cur.profilePic=c; setCurrent(cur); let users=getUsers(); let idx=users.findIndex(u=>u.phone===cur.phone); if(idx>=0){ users[idx].profilePic=c; setUsers(users); } document.getElementById('profilePicPreview').src=c; document.getElementById('menuPic').src=c; alert('✅ Profile pic uploaded!'); renderBadge(); event.target.value=''; }catch(e){ alert('Upload error: '+e.message); } });
+  let file = event.target.files[0];
+  if(!file) return;
+  compressImage(file, 300, 0.6, function(c){
+    try{
+      let cur = getCurrent();
+      if(!cur) return;
+      cur.profilePic = c;
+      setCurrent(cur);
+      let users = getUsers();
+      let idx = users.findIndex(u => u.phone === cur.phone);
+      if(idx >= 0){ users[idx].profilePic = c; setUsers(users); }
+      document.getElementById('profilePicPreview').src = c;
+      document.getElementById('menuPic').src = c;
+      alert('✅ Profile pic uploaded!');
+      renderBadge();
+      event.target.value = '';
+    }catch(e){ alert('Upload error: ' + e.message); }
+  });
 }
 function renderProfile(){
-  let cur=syncCurrent()||getCurrent(); if(!cur) return;
-  checkAutoDeduct(); cur=getCurrent();
-  document.getElementById('pPhone').textContent=cur.phone||'';
-  document.getElementById('pName').textContent=cur.name||'';
-  let pb=document.getElementById('pBiz'); if(pb) pb.textContent=getBiz(cur)||'No Business Name yet - Add below';
-  document.getElementById('pStatus').textContent=isVerifiedUser(cur)?'Verified':(cur.verification_status==='pending'?'Pending':'Unverified');
-  document.getElementById('pJoined').textContent=new Date(cur.createdAt||cur.joinedAt||Date.now()).toLocaleDateString();
-  document.getElementById('pLastPaid').textContent=cur.lastPaid?new Date(cur.lastPaid).toLocaleDateString():'Never';
-  let pn=document.getElementById('pNextDue'); if(pn){ let nd=getNextDueDate(cur); pn.textContent=nd?nd.toLocaleDateString()+' (Auto-deduct)':'Pay first'; }
-  document.getElementById('pHasPaid').textContent=cur.hasPaidBefore?'Yes':'No - First D300';
-  document.getElementById('pDue').textContent=getDueFee(cur);
-  document.getElementById('fullNameInput').value=cur.name||'';
-  let bi=document.getElementById('bizNameInput'); if(bi) bi.value=getBiz(cur)||'';
-  if(cur.profilePic){ document.getElementById('profilePicPreview').src=cur.profilePic; document.getElementById('menuPic').src=cur.profilePic; }
-  let pl=document.getElementById('pLoc'); if(pl) pl.textContent=cur.lat?Number(cur.lat).toFixed(4)+', '+Number(cur.lng).toFixed(4):'No pin yet';
+  let cur = syncCurrent() || getCurrent();
+  if(!cur) return;
+  checkAutoDeduct();
+  cur = getCurrent();
+  document.getElementById('pPhone').textContent = cur.phone || '';
+  document.getElementById('pName').textContent = cur.name || '';
+  let pb = document.getElementById('pBiz');
+  if(pb) pb.textContent = getBiz(cur) || 'No Business Name yet - Add below';
+  document.getElementById('pStatus').textContent = isVerifiedUser(cur) ? 'Verified' : (cur.verification_status === 'pending' ? 'Pending' : 'Unverified');
+  document.getElementById('pJoined').textContent = new Date(cur.createdAt || cur.joinedAt || Date.now()).toLocaleDateString();
+  document.getElementById('pLastPaid').textContent = cur.lastPaid ? new Date(cur.lastPaid).toLocaleDateString() : 'Never';
+  let pn = document.getElementById('pNextDue');
+  if(pn){
+    let nd = getNextDueDate(cur);
+    pn.textContent = nd ? nd.toLocaleDateString() + ' (Auto-deduct)' : 'Pay first';
+  }
+  document.getElementById('pHasPaid').textContent = cur.hasPaidBefore ? 'Yes' : 'No - First ' + gmFmt(300);
+  document.getElementById('pDue').textContent = gmFmt(getDueFee(cur));
+  document.getElementById('fullNameInput').value = cur.name || '';
+  let bi = document.getElementById('bizNameInput');
+  if(bi) bi.value = getBiz(cur) || '';
+  if(cur.profilePic){
+    document.getElementById('profilePicPreview').src = cur.profilePic;
+    document.getElementById('menuPic').src = cur.profilePic;
+  }
+  let pl = document.getElementById('pLoc');
+  if(pl) pl.textContent = cur.lat ? Number(cur.lat).toFixed(4) + ', ' + Number(cur.lng).toFixed(4) : 'No pin yet';
   renderBadge();
 }
 function renderWallet(){
-  let cur=syncCurrent()||getCurrent(); if(!cur) return;
-  checkAutoDeduct(); cur=getCurrent();
-  document.getElementById('wBalance').textContent=cur.wallet||0;
-  document.getElementById('wDue').textContent=getDueFee(cur);
-  document.getElementById('wLastPaid').textContent=cur.lastPaid?new Date(cur.lastPaid).toLocaleDateString():'Never';
-  document.getElementById('wTotal').textContent=cur.totalPaid||0;
-  let nd=getNextDueDate(cur); let wn=document.getElementById('wNextDue'); if(wn) wn.textContent=nd?nd.toLocaleDateString():'Pay first';
-  let ws=document.getElementById('wSubStatus'); if(ws) ws.textContent=getSubStatusText(cur);
-  document.getElementById('wStatus').textContent=(cur.wallet||0)>=getDueFee(cur)?'Active':'Low Balance';
-  let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]');
-  let escrowHeld=orders.filter(o=>o.buyer===cur.phone&&o.status==='escrow - waiting delivery').reduce((s,o)=>s+o.price,0);
-  let escrowEl=document.getElementById('wEscrow'); if(escrowEl) escrowEl.textContent=escrowHeld;
+  let cur = syncCurrent() || getCurrent();
+  if(!cur) return;
+  checkAutoDeduct();
+  cur = getCurrent();
+  document.getElementById('wDue').textContent = gmFmt(getDueFee(cur));
+  document.getElementById('wLastPaid').textContent = cur.lastPaid ? new Date(cur.lastPaid).toLocaleDateString() : 'Never';
+  document.getElementById('wTotal').textContent = gmFmt(cur.totalPaid || 0);
+  let nd = getNextDueDate(cur);
+  let wn = document.getElementById('wNextDue');
+  if(wn) wn.textContent = nd ? nd.toLocaleDateString() : 'Pay first';
+  let ws = document.getElementById('wSubStatus');
+  if(ws) ws.textContent = getSubStatusText(cur);
+  document.getElementById('wStatus').textContent = (cur.wallet || 0) >= getDueFee(cur) ? 'Active' : 'Low Balance';
+  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
+  let escrowHeld = orders.filter(o => o.buyer === cur.phone && o.status === 'escrow - waiting delivery').reduce((s, o) => s + o.price, 0);
+  let escrowEl = document.getElementById('wEscrow');
+  if(escrowEl) escrowEl.textContent = gmFmt(escrowHeld);
   renderMyWithdraws();
+  updateWalletDisplay();
 }
 function updateProfile(){
-  let cur=getCurrent(); let newName=document.getElementById('fullNameInput').value.trim(); let newBiz=document.getElementById('bizNameInput').value.trim();
+  let cur = getCurrent();
+  let newName = document.getElementById('fullNameInput').value.trim();
+  let newBiz = document.getElementById('bizNameInput').value.trim();
   if(!newName) return alert('Enter name');
-  cur.name=newName; if(newBiz) cur.businessName=newBiz; setCurrent(cur);
-  let users=getUsers(); let idx=users.findIndex(u=>u.phone===cur.phone);
-  if(idx>=0){ users[idx].name=cur.name; if(newBiz) users[idx].businessName=newBiz; setUsers(users); }
-  alert('✅ Profile updated! Business: '+(getBiz(cur)||'Not set')); renderBadge(); renderProducts(); renderSell();
+  cur.name = newName;
+  if(newBiz) cur.businessName = newBiz;
+  setCurrent(cur);
+  let users = getUsers();
+  let idx = users.findIndex(u => u.phone === cur.phone);
+  if(idx >= 0){ users[idx].name = cur.name; if(newBiz) users[idx].businessName = newBiz; setUsers(users); }
+  alert('✅ Profile updated! Business: ' + (getBiz(cur) || 'Not set'));
+  renderBadge();
+  renderProducts();
+  renderSell();
 }
 function changePassword(){
-  let cur=getCurrent(); if(!cur) return alert('Login first');
-  let oldP=document.getElementById('oldPass').value; let newP=document.getElementById('newPass').value; let conf=document.getElementById('confirmPass').value; let msg=document.getElementById('passMsg');
-  let stored=cur.pass||cur.password||"";
-  if(stored&&oldP!==stored){ msg.textContent='Old password wrong'; msg.style.color='red'; return; }
-  if(newP.length<4){ msg.textContent='New password must be 4+ chars'; msg.style.color='red'; return; }
-  if(newP!==conf){ msg.textContent='Passwords do not match'; msg.style.color='red'; return; }
-  cur.pass=newP; cur.password=newP; setCurrent(cur);
-  let users=getUsers(); let idx=users.findIndex(u=>u.phone===cur.phone); if(idx>=0){ users[idx].pass=newP; users[idx].password=newP; setUsers(users); }
-  msg.textContent='✅ Password changed successfully!'; msg.style.color='green';
-  document.getElementById('oldPass').value=''; document.getElementById('newPass').value=''; document.getElementById('confirmPass').value='';
+  let cur = getCurrent();
+  if(!cur) return alert('Login first');
+  let oldP = document.getElementById('oldPass').value;
+  let newP = document.getElementById('newPass').value;
+  let conf = document.getElementById('confirmPass').value;
+  let msg = document.getElementById('passMsg');
+  let stored = cur.pass || cur.password || "";
+  if(stored && oldP !== stored){ msg.textContent = 'Old password wrong'; msg.style.color = 'red'; return; }
+  if(newP.length < 4){ msg.textContent = 'New password must be 4+ chars'; msg.style.color = 'red'; return; }
+  if(newP !== conf){ msg.textContent = 'Passwords do not match'; msg.style.color = 'red'; return; }
+  cur.pass = newP;
+  cur.password = newP;
+  setCurrent(cur);
+  let users = getUsers();
+  let idx = users.findIndex(u => u.phone === cur.phone);
+  if(idx >= 0){ users[idx].pass = newP; users[idx].password = newP; setUsers(users); }
+  msg.textContent = '✅ Password changed successfully!';
+  msg.style.color = 'green';
+  document.getElementById('oldPass').value = '';
+  document.getElementById('newPass').value = '';
+  document.getElementById('confirmPass').value = '';
 }
-function doLogout(){ if(!confirm('Logout?')) return; localStorage.removeItem('gm_currentUser'); localStorage.removeItem('gm_loginTime'); localStorage.removeItem('gm_lastActivity'); location.href='login.html'; }
+function doLogout(){
+  if(!confirm('Logout?')) return;
+  localStorage.removeItem('gm_currentUser');
+  localStorage.removeItem('gm_loginTime');
+  localStorage.removeItem('gm_lastActivity');
+  location.href = 'login.html';
+}
 function logout(){ doLogout(); }
-// --- DELIVERY - MERCHANT SHARE TO DELIVERY MAN ---
 function shareDelivery(orderId){
-  let orders = JSON.parse(localStorage.getItem('gm_orders')||'[]');
-  let o = orders.find(x=>x.id===orderId);
+  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
+  let o = orders.find(x => x.id === orderId);
   if(!o) return alert('Order not found');
   let lat = o.customerLat || o.lat || '';
   let lng = o.customerLng || o.lng || '';
   if(!lat){
     let users = getUsers();
-    let buyer = users.find(u=>u.phone===o.buyer);
+    let buyer = users.find(u => u.phone === o.buyer);
     if(buyer && buyer.lat){ lat = buyer.lat; lng = buyer.lng; }
   }
   if(!lat){
     let input = prompt('No customer GPS saved for this order.\nAsk customer to send WhatsApp location, then paste Lat,Lng here.\nExample: 13.4622,-16.5891');
     if(!input) return;
     let parts = input.split(',');
-    lat = parts[0].trim(); lng = parts[1] ? parts[1].trim() : '';
-    o.customerLat = lat; o.customerLng = lng;
+    lat = parts[0].trim();
+    lng = parts[1] ? parts[1].trim() : '';
+    o.customerLat = lat;
+    o.customerLng = lng;
     localStorage.setItem('gm_orders', JSON.stringify(orders));
   }
-  let base = location.href.replace('index.html','').replace(/\/$/,'') + '/delivery.html';
-  let link = base + '?lat=' + lat + '&lng=' + lng + '&name=' + encodeURIComponent(o.buyerName||o.buyer||'') + '&phone=' + encodeURIComponent(o.buyer||'') + '&address=' + encodeURIComponent(o.address||o.note||'') + '&order=' + encodeURIComponent(o.id);
-  let msg = 'GamMarket Delivery - Order ' + o.id + ' - ' + (o.product||'') + ' D' + (o.price||'') + '\nCustomer: ' + (o.buyerName||o.buyer) + '\nFollow GREEN LINE to customer house: ' + link;
+  let base = location.href.replace('index.html', '').replace(/\/$/, '') + '/delivery.html';
+  let link = base + '?lat=' + lat + '&lng=' + lng + '&name=' + encodeURIComponent(o.buyerName || o.buyer || '') + '&phone=' + encodeURIComponent(o.buyer || '') + '&address=' + encodeURIComponent(o.address || o.note || '') + '&order=' + encodeURIComponent(o.id);
+  let msg = 'GamMarket Delivery - Order ' + o.id + ' - ' + (o.product || '') + ' ' + gmFmt(o.price || '') + '\nCustomer: ' + (o.buyerName || o.buyer) + '\nFollow GREEN LINE to customer house: ' + link;
   window.open('https://wa.me/?text=' + encodeURIComponent(msg));
 }
 function askCustomerLocation(){
   if(!navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition(pos=>{
-    let cur = getCurrent(); if(!cur) return;
-    cur.lat = pos.coords.latitude; cur.lng = pos.coords.longitude;
+  navigator.geolocation.getCurrentPosition(pos => {
+    let cur = getCurrent();
+    if(!cur) return;
+    cur.lat = pos.coords.latitude;
+    cur.lng = pos.coords.longitude;
     setCurrent(cur);
     let users = getUsers();
-    let idx = users.findIndex(u=>u.phone===cur.phone);
-    if(idx>=0){ users[idx].lat = cur.lat; users[idx].lng = cur.lng; setUsers(users); }
-  }, ()=>{}, {enableHighAccuracy:true, timeout:8000});
+    let idx = users.findIndex(u => u.phone === cur.phone);
+    if(idx >= 0){ users[idx].lat = cur.lat; users[idx].lng = cur.lng; setUsers(users); }
+  }, () => {}, {enableHighAccuracy: true, timeout: 8000});
 }
 function renderOrders(){
-  let div=document.getElementById('ordersList'); if(!div) return;
-  let cur=getCurrent(); let orders=JSON.parse(localStorage.getItem('gm_orders')||'[]').filter(o=>o.buyer===cur.phone||o.seller===cur.phone);
-  if(orders.length===0){ div.innerHTML='<p class="small">No orders yet.</p>'; return; }
-  div.innerHTML=orders.map(o=>{ let isBuyer=o.buyer===cur.phone; let isSeller=o.seller===cur.phone; let isEscrow=o.status==='escrow - waiting delivery'; return `<div class="card" style="font-size:12px;border:${isEscrow?'2px solid #f59e0b':'1px solid #e2e8f0'}"><b>${o.product}</b> - D${o.price}<br>Buyer: ${o.buyerBiz||o.buyerName||o.buyer} (${o.buyer})<br>Seller: 🏪 ${o.sellerBiz||o.sellerName||o.seller} (${o.seller})<br>Status: <b style="color:${isEscrow?'#d97706':'#16a34a'}">${o.status}</b><br>Date: ${new Date(o.created).toLocaleString()}<br>${isEscrow&&isBuyer?`<button class="btn" style="margin-top:8px" onclick="markAsReceived('${o.id}')">✅ Tap as Received - Release to Merchant</button>`:''}${isSeller?`<button class="btn" style="margin-top:8px;background:#0f172a" onclick="shareDelivery('${o.id}')">🚴 Share Delivery - Send to Delivery Man</button>`:''}</div>`; }).join('');
+  let div = document.getElementById('ordersList');
+  if(!div) return;
+  let cur = getCurrent();
+  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]').filter(o => o.buyer === cur.phone || o.seller === cur.phone);
+  if(orders.length === 0){ div.innerHTML = '<p class="small">No orders yet.</p>'; return; }
+  div.innerHTML = orders.map(o => {
+    let isBuyer = o.buyer === cur.phone;
+    let isSeller = o.seller === cur.phone;
+    let isEscrow = o.status === 'escrow - waiting delivery';
+    return `<div class="card" style="font-size:12px;border:${isEscrow ? '2px solid #f59e0b' : '1px solid #e2e8f0'}"><b>${o.product}</b> - ${gmFmt(o.price)}${o.deliveryMethod ? '<br>📮 ' + o.deliveryMethod + ' - ' + o.postOfficeFrom + ' → ' + o.postOfficeTo : ''}<br>Buyer: ${o.buyerBiz || o.buyerName || o.buyer} (${o.buyer})<br>Seller: 🏪 ${o.sellerBiz || o.sellerName || o.seller} (${o.seller})<br>Status: <b style="color:${isEscrow ? '#d97706' : '#16a34a'}">${o.status}</b><br>Date: ${new Date(o.created).toLocaleString()}<br>${isEscrow && isBuyer ? `<button class="btn" style="margin-top:8px" onclick="markAsReceived('${o.id}')">✅ Tap as Received - Release to Merchant</button>` : ''}${isSeller ? `<button class="btn" style="margin-top:8px;background:#0f172a" onclick="shareDelivery('${o.id}')">🚴 Share Delivery - Send to Delivery Man</button><button class="btn" style="margin-top:8px;background:#ea580c" onclick="sendPostOffice('${o.id}')">📮 Send via Post Office</button>` : ''}</div>`;
+  }).join('');
 }
 function renderEscrowList(){
-  let escrows=JSON.parse(localStorage.getItem('gm_escrow')||'[]');
-  let html=escrows.length===0?'<p class="small">No escrow transactions yet.</p>':'<b>Escrow Transactions:</b><br>'+escrows.slice(-10).reverse().map(e=>`Order ${String(e.orderId).slice(-4)}: D${e.amount} Buyer ${e.buyer} → Seller ${e.seller} - ${e.status}<br>`).join('');
-  let d1=document.getElementById('escrowList'); if(d1) d1.innerHTML=html;
-  let d2=document.getElementById('escrowList2'); if(d2) d2.innerHTML=html;
+  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
+  let html = escrows.length === 0 ? '<p class="small">No escrow transactions yet.</p>' : '<b>Escrow Transactions:</b><br>' + escrows.slice(-10).reverse().map(e => `Order ${String(e.orderId).slice(-4)}: ${gmFmt(e.amount)} Buyer ${e.buyer} → Seller ${e.seller} - ${e.status}<br>`).join('');
+  let d1 = document.getElementById('escrowList');
+  if(d1) d1.innerHTML = html;
+  let d2 = document.getElementById('escrowList2');
+  if(d2) d2.innerHTML = html;
 }
-function getChats(){ try{ return JSON.parse(localStorage.getItem('gm_chats')||'[]'); }catch(e){ return []; } }
-function setChats(c){ try{ localStorage.setItem('gm_chats', JSON.stringify(c)); }catch(e){ localStorage.setItem('gm_chats', JSON.stringify(c.slice(-20))); } }
-let currentChatPhone=null, chatTab='all';
+function getChats(){
+  try{ return JSON.parse(localStorage.getItem('gm_chats') || '[]'); }
+  catch(e){ return []; }
+}
+function setChats(c){
+  try{ localStorage.setItem('gm_chats', JSON.stringify(c)); }
+  catch(e){ localStorage.setItem('gm_chats', JSON.stringify(c.slice(-20))); }
+}
+let currentChatPhone = null, chatTab = 'all';
 function setChatTab(t){
-  chatTab=t;
-  document.getElementById('tabAll').className=t=='all'?'catPill active':'catPill';
-  document.getElementById('tabActive').className=t=='active'?'catPill active':'catPill';
-  document.getElementById('tabReq').className=t=='req'?'catPill active':'catPill';
+  chatTab = t;
+  document.getElementById('tabAll').className = t == 'all' ? 'catPill active' : 'catPill';
+  document.getElementById('tabActive').className = t == 'active' ? 'catPill active' : 'catPill';
+  document.getElementById('tabReq').className = t == 'req' ? 'catPill active' : 'catPill';
   renderChatList();
 }
 function getChatPartners(){
-  let cur=getCurrent(); let chats=getChats(); let map={};
-  chats.forEach(c=>{ let other=c.from===cur.phone?c.to:c.from; if(other===cur.phone) return; if(!map[other]) map[other]={phone:other,last:c,unread:0,count:0}; map[other].last=c; map[other].count++; if(c.to===cur.phone) map[other].unread++; });
-  if(chatTab=='req'){ let users=getUsers(); users.forEach(u=>{ if(u.phone!==cur.phone&&!map[u.phone]) map[u.phone]={phone:u.phone,last:{text:'Tap to start chat',time:Date.now()},unread:0,count:0}; }); }
-  return Object.values(map).sort((a,b)=>b.last.time-a.last.time);
+  let cur = getCurrent();
+  let chats = getChats();
+  let map = {};
+  chats.forEach(c => {
+    let other = c.from === cur.phone ? c.to : c.from;
+    if(other === cur.phone) return;
+    if(!map[other]) map[other] = {phone: other, last: c, unread: 0, count: 0};
+    map[other].last = c;
+    map[other].count++;
+    if(c.to === cur.phone) map[other].unread++;
+  });
+  if(chatTab == 'req'){
+    let users = getUsers();
+    users.forEach(u => {
+      if(u.phone !== cur.phone && !map[u.phone]) map[u.phone] = {phone: u.phone, last: {text: 'Tap to start chat', time: Date.now()}, unread: 0, count: 0};
+    });
+  }
+  return Object.values(map).sort((a, b) => b.last.time - a.last.time);
 }
 function renderChatList(){
-  let box=document.getElementById('chatListBox'); if(!box) return;
-  let list=getChatPartners();
-  if(chatTab=='active') list=list.filter(x=>x.count>0);
-  if(chatTab=='req') list=list.filter(x=>x.count==0);
-  if(list.length===0){ box.innerHTML='<p class="center small" style="padding:20px">No messages yet.<br>Tap Chat Seller on a product to start.</p>'; return; }
-  box.innerHTML=list.map(p=>{
-    let u=getUsers().find(x=>x.phone==p.phone)||{};
-    let name=getBiz(u)||u.name||p.phone;
-    let pic=u.profilePic||'https://via.placeholder.com/100';
-    return `<div class="card" style="display:flex;gap:10px;align-items:center" onclick="openChat('${p.phone}')"><img src="${pic}" style="width:44px;height:44px;border-radius:50%;object-fit:cover" onclick="event.stopPropagation();openMerchantProfile('${p.phone}')"><div style="flex:1;min-width:0"><b>🏪 ${name}</b><div class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.last.text||''}</div></div><div style="text-align:right"><small class="small">${new Date(p.last.time).toLocaleDateString()}</small><br>${p.unread?`<span style="background:#dc2626;color:#fff;font-size:11px;padding:2px 7px;border-radius:10px">${p.unread}</span>`:''}</div></div>`;
+  let box = document.getElementById('chatListBox');
+  if(!box) return;
+  let list = getChatPartners();
+  if(chatTab == 'active') list = list.filter(x => x.count > 0);
+  if(chatTab == 'req') list = list.filter(x => x.count == 0);
+  if(list.length === 0){ box.innerHTML = '<p class="center small" style="padding:20px">No messages yet.<br>Tap Chat Seller on a product to start.</p>'; return; }
+  box.innerHTML = list.map(p => {
+    let u = getUsers().find(x => x.phone == p.phone) || {};
+    let name = getBiz(u) || u.name || p.phone;
+    let pic = u.profilePic || 'https://via.placeholder.com/100';
+    return `<div class="card" style="display:flex;gap:10px;align-items:center" onclick="openChat('${p.phone}')"><img src="${pic}" style="width:44px;height:44px;border-radius:50%;object-fit:cover" onclick="event.stopPropagation();openMerchantProfile('${p.phone}')"><div style="flex:1;min-width:0"><b>🏪 ${name}</b><div class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.last.text || ''}</div></div><div style="text-align:right"><small class="small">${new Date(p.last.time).toLocaleDateString()}</small><br>${p.unread ? `<span style="background:#dc2626;color:#fff;font-size:11px;padding:2px 7px;border-radius:10px">${p.unread}</span>` : ''}</div></div>`;
   }).join('');
 }
 function openChat(phone){
-  currentChatPhone=phone;
-  let u=getUsers().find(x=>x.phone==phone)||{};
+  currentChatPhone = phone;
+  let u = getUsers().find(x => x.phone == phone) || {};
   document.getElementById('chatListView').classList.add('hidden');
   document.getElementById('merchantProfileView').classList.add('hidden');
   document.getElementById('chatOneView').classList.remove('hidden');
-  document.getElementById('chatHeadPic').src=u.profilePic||'https://via.placeholder.com/100';
-  document.getElementById('chatHeadName').textContent=getBiz(u)||u.name||phone;
+  document.getElementById('chatHeadPic').src = u.profilePic || 'https://via.placeholder.com/100';
+  document.getElementById('chatHeadName').textContent = getBiz(u) || u.name || phone;
   loadChatOne();
 }
 function backToChatList(){
@@ -764,154 +1442,215 @@ function backToChatOne(){
   document.getElementById('chatOneView').classList.remove('hidden');
 }
 function loadChatOne(){
-  let cur=getCurrent(); let box=document.getElementById('chatBox');
-  if(!box||!currentChatPhone) return;
-  let chats=getChats().filter(c=>(c.from===cur.phone&&c.to===currentChatPhone)||(c.from===currentChatPhone&&c.to===cur.phone));
-  if(chats.length===0){ box.innerHTML='<p class="center small" style="margin-top:20px">No messages yet.<br>Say hi to the merchant!</p>'; return; }
-  box.innerHTML=chats.map(m=>`<div class="msg ${m.from===cur.phone?'me':'them'}">${m.text}<br><small style="font-size:10px;opacity:.7">${new Date(m.time).toLocaleTimeString()}</small></div>`).join('');
-  box.scrollTop=box.scrollHeight;
+  let cur = getCurrent();
+  let box = document.getElementById('chatBox');
+  if(!box || !currentChatPhone) return;
+  let chats = getChats().filter(c => (c.from === cur.phone && c.to === currentChatPhone) || (c.from === currentChatPhone && c.to === cur.phone));
+  if(chats.length === 0){ box.innerHTML = '<p class="center small" style="margin-top:20px">No messages yet.<br>Say hi to the merchant!</p>'; return; }
+  box.innerHTML = chats.map(m => `<div class="msg ${m.from === cur.phone ? 'me' : 'them'}">${m.text}<br><small style="font-size:10px;opacity:.7">${new Date(m.time).toLocaleTimeString()}</small></div>`).join('');
+  box.scrollTop = box.scrollHeight;
 }
 function sendChatNew(){
-  let cur=getCurrent(); let inp=document.getElementById('chatMsg'); let text=inp.value.trim();
-  if(!text||!currentChatPhone) return;
-  let chats=getChats(); chats.push({from:cur.phone,to:currentChatPhone,text,time:Date.now()}); setChats(chats); inp.value=''; loadChatOne();
+  let cur = getCurrent();
+  let inp = document.getElementById('chatMsg');
+  let text = inp.value.trim();
+  if(!text || !currentChatPhone) return;
+  let chats = getChats();
+  chats.push({from: cur.phone, to: currentChatPhone, text, time: Date.now()});
+  setChats(chats);
+  inp.value = '';
+  loadChatOne();
 }
 function loadChat(){ renderChatList(); }
 async function openMerchantProfile(phone){
   if(!phone) return;
-  currentChatPhone=phone;
-  let u=getUsers().find(x=>x.phone==phone)||{};
+  currentChatPhone = phone;
+  let u = getUsers().find(x => x.phone == phone) || {};
   showSection('chats');
-  setTimeout(async()=>{
+  setTimeout(async () => {
     document.getElementById('chatListView').classList.add('hidden');
     document.getElementById('chatOneView').classList.add('hidden');
     document.getElementById('merchantProfileView').classList.remove('hidden');
-    let box=document.getElementById('merchantProfileBox');
-    let pic=u.profilePic||'https://via.placeholder.com/300';
-    let name=u.name||phone; let biz=getBiz(u)||name;
-    box.innerHTML=`<div class="card center"><img src="${pic}" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><h2 style="margin:10px 0 2px">🏪 ${biz} ${u.verified?'✅':''}</h2><p class="small">Owner: ${name}</p><p style="color:#22c55e;font-size:13px">● Online now</p><p class="small">📍 ${u.lat?Number(u.lat).toFixed(3)+', '+Number(u.lng).toFixed(3):'Sukuta, Gambia'} • ⭐ 4.8 • Joined ${new Date(u.createdAt||Date.now()).getFullYear()}</p><p class="small" style="background:#f8fafc;padding:10px;border-radius:10px;margin:10px 0">Trusted seller on GamMarket. All payments protected by Escrow.</p><div style="display:flex;gap:8px"><button class="btnGray btn" onclick="alert('Saved!')">❤️ Save Shop</button><button class="btn" onclick="backToChatOne()">💬 Chat now</button></div></div><h3 style="margin:14px 0 8px">All Products by ${biz} 👇</h3><div id="merchantProductsBox"><p class="small">Loading...</p></div>`;
-    let prods=[];
-    try{ let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&seller_phone=eq."+encodeURIComponent(phone)+"&approved=eq.true&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}); if(r.ok) prods=await r.json(); }catch(e){}
-    let mp=document.getElementById('merchantProductsBox');
-    if(!prods.length){ mp.innerHTML='<p class="small">No products yet from this store.</p>'; return; }
-    mp.innerHTML=prods.map(p=>{ let nm=(p.title||p.name||'Product').replace(/'/g,"\\'"); return `<div class="card" style="display:flex;gap:10px;align-items:center"><img src="${p.image}" style="width:70px;height:70px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>${p.title||p.name}</b><br><b style="color:#16a34a">D${p.price}</b><div style="display:flex;gap:6px;margin-top:6px"><button class="btnGray btn" style="padding:6px;font-size:11px" onclick="backToChatOne()">💬 Chat</button><button class="btn" style="padding:6px;font-size:11px" onclick="buyProduct('${phone}','${nm}',${p.price})">🛒 Buy - Escrow</button></div></div></div>`; }).join('');
-  },100);
+    let box = document.getElementById('merchantProfileBox');
+    let pic = u.profilePic || 'https://via.placeholder.com/300';
+    let name = u.name || phone;
+    let biz = getBiz(u) || name;
+    box.innerHTML = `<div class="card center"><img src="${pic}" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><h2 style="margin:10px 0 2px">🏪 ${biz} ${u.verified ? '✅' : ''}</h2><p class="small">Owner: ${name}</p><p style="color:#22c55e;font-size:13px">● Online now</p><p class="small">📍 ${u.lat ? Number(u.lat).toFixed(3) + ', ' + Number(u.lng).toFixed(3) : 'Sukuta, Gambia'} • ⭐ 4.8 • Joined ${new Date(u.createdAt || Date.now()).getFullYear()}</p><p class="small" style="background:#f8fafc;padding:10px;border-radius:10px;margin:10px 0">Trusted seller on GamMarket. All payments protected by Escrow.</p><div style="display:flex;gap:8px"><button class="btnGray btn" onclick="alert('Saved!')">❤️ Save Shop</button><button class="btn" onclick="backToChatOne()">💬 Chat now</button></div></div><h3 style="margin:14px 0 8px">All Products by ${biz} 👇</h3><div id="merchantProductsBox"><p class="small">Loading...</p></div>`;
+    let prods = [];
+    try{
+      let r = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&seller_phone=eq." + encodeURIComponent(phone) + "&approved=eq.true&order=created_at.desc", {headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}});
+      if(r.ok) prods = await r.json();
+    }catch(e){}
+    let mp = document.getElementById('merchantProductsBox');
+    if(!prods.length){ mp.innerHTML = '<p class="small">No products yet from this store.</p>'; return; }
+    mp.innerHTML = prods.map(p => {
+      let nm = (p.title || p.name || 'Product').replace(/'/g, "\\'");
+      return `<div class="card" style="display:flex;gap:10px;align-items:center"><img src="${p.image}" style="width:70px;height:70px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>${p.title || p.name}</b><br><b style="color:#16a34a">${gmFmt(p.price)}</b><div style="display:flex;gap:6px;margin-top:6px"><button class="btnGray btn" style="padding:6px;font-size:11px" onclick="backToChatOne()">💬 Chat</button><button class="btn" style="padding:6px;font-size:11px" onclick="buyProduct('${phone}','${nm}',${p.price})">🛒 Buy - Escrow</button></div></div></div>`;
+    }).join('');
+  }, 100);
 }
-function startChatWith(phone){ if(!phone) return; showSection('chats'); setTimeout(()=>{ renderChatList(); openChat(phone); },300); }
+function startChatWith(phone){
+  if(!phone) return;
+  showSection('chats');
+  setTimeout(() => { renderChatList(); openChat(phone); }, 300);
+}
 async function loadSupportChat(){
-  let cur=getCurrent(); if(!cur) return;
-  let box=document.getElementById('supportChatBox'); if(!box) return;
-  let s=document.getElementById('supportStarted'); if(s) s.innerText=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  let cur = getCurrent();
+  if(!cur) return;
+  let box = document.getElementById('supportChatBox');
+  if(!box) return;
+  let s = document.getElementById('supportStarted');
+  if(s) s.innerText = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
   try{
-    let r=await fetch(SUPABASE_URL+"/rest/v1/support_messages?select=*&phone=eq."+encodeURIComponent(cur.phone)+"&order=created_at.asc",{headers:SUPA_H});
-    let rows=await r.json(); if(!Array.isArray(rows)) rows=[];
-    let html=`<div style="background:#f1f5f9;padding:10px 12px;border-radius:14px;max-width:85%;font-size:13px"><b>GamMarket Assistant</b><br>Welcome to GamMarket 👋 How can I support you?<br><small class="small">Bot • Just now</small></div>`;
-    rows.forEach(m=>{
-      if(m.name!=='Admin'&&m.message&&m.message!=='Support message'){ html+=`<div style="background:#16a34a;color:#fff;padding:8px 12px;border-radius:14px;margin-left:auto;max-width:82%;font-size:13px"><b>You</b><br>${m.message}</div>`; }
-      if(m.reply){ html+=`<div style="background:#f1f5f9;padding:10px 12px;border-radius:14px;max-width:85%;font-size:13px"><b>GamMarket Support</b><br>${m.reply}<br><small class="small">Support</small></div>`; }
+    let r = await fetch(SUPABASE_URL + "/rest/v1/support_messages?select=*&phone=eq." + encodeURIComponent(cur.phone) + "&order=created_at.asc", {headers: SUPA_H});
+    let rows = await r.json();
+    if(!Array.isArray(rows)) rows = [];
+    let html = `<div style="background:#f1f5f9;padding:10px 12px;border-radius:14px;max-width:85%;font-size:13px"><b>GamMarket Assistant</b><br>Welcome to GamMarket 👋 How can I support you?<br><small class="small">Bot • Just now</small></div>`;
+    rows.forEach(m => {
+      if(m.name !== 'Admin' && m.message && m.message !== 'Support message'){ html += `<div style="background:#16a34a;color:#fff;padding:8px 12px;border-radius:14px;margin-left:auto;max-width:82%;font-size:13px"><b>You</b><br>${m.message}</div>`; }
+      if(m.reply){ html += `<div style="background:#f1f5f9;padding:10px 12px;border-radius:14px;max-width:85%;font-size:13px"><b>GamMarket Support</b><br>${m.reply}<br><small class="small">Support</small></div>`; }
     });
-    box.innerHTML=html; box.scrollTop=box.scrollHeight;
-  }catch(e){ box.innerHTML='<p class="small">Could not load support chat.</p>'; }
+    box.innerHTML = html;
+    box.scrollTop = box.scrollHeight;
+  }catch(e){ box.innerHTML = '<p class="small">Could not load support chat.</p>'; }
 }
 async function sendSupportChat(){
-  let cur=getCurrent(); if(!cur) return alert('Login first');
-  let inp=document.getElementById('supportMsg'); let text=inp.value.trim(); if(!text) return;
-  inp.value=''; document.getElementById('supportCount').innerText='0/400';
-  try{ await fetch(SUPABASE_URL+"/rest/v1/support_messages",{method:"POST",headers:{...SUPA_H,Prefer:"return=representation"},body:JSON.stringify({phone:cur.phone,name:cur.name||cur.phone,message:text,reply:null})}); }catch(e){ alert('Send failed: '+e.message); return; }
+  let cur = getCurrent();
+  if(!cur) return alert('Login first');
+  let inp = document.getElementById('supportMsg');
+  let text = inp.value.trim();
+  if(!text) return;
+  inp.value = '';
+  document.getElementById('supportCount').innerText = '0/400';
+  try{
+    await fetch(SUPABASE_URL + "/rest/v1/support_messages", {method: "POST", headers: {...SUPA_H, Prefer: "return=representation"}, body: JSON.stringify({phone: cur.phone, name: cur.name || cur.phone, message: text, reply: null})});
+  }catch(e){ alert('Send failed: ' + e.message); return; }
   loadSupportChat();
 }
-function supportQuick(t){ let i=document.getElementById('supportMsg'); i.value=t; document.getElementById('supportCount').innerText=t.length+'/400'; sendSupportChat(); }
-setInterval(()=>{ let s=document.getElementById('supportChatSection'); if(s&&!s.classList.contains('hidden')) loadSupportChat(); },4000);
+function supportQuick(t){
+  let i = document.getElementById('supportMsg');
+  i.value = t;
+  document.getElementById('supportCount').innerText = t.length + '/400';
+  sendSupportChat();
+}
+setInterval(() => {
+  let s = document.getElementById('supportChatSection');
+  if(s && !s.classList.contains('hidden')) loadSupportChat();
+}, 4000);
 async function fetchVerifiedFromSupabase(){
-  let cur=getCurrent(); if(!cur||!cur.phone) return null;
-  let rows=[];
-  try{ let r1=await fetch(SUPABASE_URL+"/rest/v1/profiles?select=verified,is_verified,verification_status&phone=eq."+encodeURIComponent(cur.phone),{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}); if(r1.ok){ let d=await r1.json(); if(Array.isArray(d)) rows.push(...d); } }catch(e){}
-  try{ let r2=await fetch(SUPABASE_URL+"/rest/v1/users?select=verified,is_verified,verification_status&phone=eq."+encodeURIComponent(cur.phone),{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}); if(r2.ok){ let d=await r2.json(); if(Array.isArray(d)) rows.push(...d); } }catch(e){}
-  if(rows.length===0) return null;
-  let pending=rows.find(r=>String(r.verification_status||'').toLowerCase()==='pending'); if(pending) return pending;
-  let verified=rows.find(r=>r.verified===true||r.is_verified===true||String(r.verification_status||'').toLowerCase()==='verified'); if(verified) return verified;
+  let cur = getCurrent();
+  if(!cur || !cur.phone) return null;
+  let rows = [];
+  try{
+    let r1 = await fetch(SUPABASE_URL + "/rest/v1/profiles?select=verified,is_verified,verification_status&phone=eq." + encodeURIComponent(cur.phone), {headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}});
+    if(r1.ok){ let d = await r1.json(); if(Array.isArray(d)) rows.push(...d); }
+  }catch(e){}
+  try{
+    let r2 = await fetch(SUPABASE_URL + "/rest/v1/users?select=verified,is_verified,verification_status&phone=eq." + encodeURIComponent(cur.phone), {headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY}});
+    if(r2.ok){ let d = await r2.json(); if(Array.isArray(d)) rows.push(...d); }
+  }catch(e){}
+  if(rows.length === 0) return null;
+  let pending = rows.find(r => String(r.verification_status || '').toLowerCase() === 'pending');
+  if(pending) return pending;
+  let verified = rows.find(r => r.verified === true || r.is_verified === true || String(r.verification_status || '').toLowerCase() === 'verified');
+  if(verified) return verified;
   return rows[0];
 }
 async function syncVerification(){
-  let row=await fetchVerifiedFromSupabase(); if(!row) return;
-  let cur=getCurrent(); if(!cur) return;
-  let isVer=row.verified===true||row.is_verified===true||String(row.verification_status||'').toLowerCase()==='verified';
-  let status=String(row.verification_status||'').toLowerCase()||(isVer?'verified':'unverified');
-  cur.verified=isVer; cur.verification_status=status; setCurrent(cur);
-  let users=getUsers(); let idx=users.findIndex(u=>u.phone===cur.phone);
-  if(idx>=0){ users[idx].verified=isVer; users[idx].verification_status=status; setUsers(users); }
+  let row = await fetchVerifiedFromSupabase();
+  if(!row) return;
+  let cur = getCurrent();
+  if(!cur) return;
+  let isVer = row.verified === true || row.is_verified === true || String(row.verification_status || '').toLowerCase() === 'verified';
+  let status = String(row.verification_status || '').toLowerCase() || (isVer ? 'verified' : 'unverified');
+  cur.verified = isVer;
+  cur.verification_status = status;
+  setCurrent(cur);
+  let users = getUsers();
+  let idx = users.findIndex(u => u.phone === cur.phone);
+  if(idx >= 0){ users[idx].verified = isVer; users[idx].verification_status = status; setUsers(users); }
   renderBadge();
 }
 function onBadgeTap(){
-  let cur=getCurrent(); if(cur&&cur.verified) return;
-  if(cur&&cur.verification_status==='pending'){ alert('Your ID is pending approval. Wait for Support.'); return; }
+  let cur = getCurrent();
+  if(cur && cur.verified) return;
+  if(cur && cur.verification_status === 'pending'){ alert('Your ID is pending approval. Wait for Support.'); return; }
   document.getElementById('verifyModal').classList.add('open');
 }
 function closeVerifyModal(){ document.getElementById('verifyModal').classList.remove('open'); }
 async function upsertVerification(phone, name, data){
-  for(let table of ['users','profiles']){
+  for(let table of ['users', 'profiles']){
     try{
-      let patchRes=await fetch(SUPABASE_URL+"/rest/v1/"+table+"?phone=eq."+encodeURIComponent(phone),{method:"PATCH",headers:{...SUPA_H,"Prefer":"return=representation"},body:JSON.stringify(data)});
-      let patched=[]; try{ patched=await patchRes.json(); }catch(e){}
-      if(!Array.isArray(patched)||patched.length===0){
-        let payload={phone:phone,name:name||phone,full_name:name||phone,...data};
-        if(table==='users') delete payload.full_name;
-        await fetch(SUPABASE_URL+"/rest/v1/"+table,{method:"POST",headers:{...SUPA_H,"Prefer":"return=representation"},body:JSON.stringify(payload)}).catch(()=>{});
+      let patchRes = await fetch(SUPABASE_URL + "/rest/v1/" + table + "?phone=eq." + encodeURIComponent(phone), {method: "PATCH", headers: {...SUPA_H, "Prefer": "return=representation"}, body: JSON.stringify(data)});
+      let patched = [];
+      try{ patched = await patchRes.json(); }catch(e){}
+      if(!Array.isArray(patched) || patched.length === 0){
+        let payload = {phone: phone, name: name || phone, full_name: name || phone, ...data};
+        if(table === 'users') delete payload.full_name;
+        await fetch(SUPABASE_URL + "/rest/v1/" + table, {method: "POST", headers: {...SUPA_H, "Prefer": "return=representation"}, body: JSON.stringify(payload)}).catch(() => {});
       }
-    }catch(e){ console.log('upsert '+table+' failed', e.message); }
+    }catch(e){ console.log('upsert ' + table + ' failed', e.message); }
   }
 }
 async function submitVerification(){
-  let front=document.getElementById('idFront').files[0];
-  let back=document.getElementById('idBack').files[0];
-  let msg=document.getElementById('verifyMsg');
-  if(!front||!back){ msg.textContent='Select BOTH front and back ID photos'; msg.style.color='red'; return; }
-  msg.textContent='Compressing...'; msg.style.color='#16a34a';
-  let cur=getCurrent();
+  let front = document.getElementById('idFront').files[0];
+  let back = document.getElementById('idBack').files[0];
+  let msg = document.getElementById('verifyMsg');
+  if(!front || !back){ msg.textContent = 'Select BOTH front and back ID photos'; msg.style.color = 'red'; return; }
+  msg.textContent = 'Compressing...';
+  msg.style.color = '#16a34a';
+  let cur = getCurrent();
   try{
-    let f1=await new Promise(res=>compressImage(front,800,0.6,res));
-    let f2=await new Promise(res=>compressImage(back,800,0.6,res));
-    msg.textContent='Uploading front...';
-    let url1=await uploadToSupabase(f1,'id_front_'+cur.phone,'ids');
-    msg.textContent='Uploading back...';
-    let url2=await uploadToSupabase(f2,'id_back_'+cur.phone,'ids');
-    msg.textContent='Saving...';
-    await upsertVerification(cur.phone, cur.name, {verification_status:'pending',verified:false,is_verified:false,id_front_url:url1,id_back_url:url2,id_photo:url1});
-    cur.verification_status='pending'; cur.verified=false; setCurrent(cur);
-    let users=getUsers(); let idx=users.findIndex(u=>u.phone===cur.phone);
-    if(idx>=0){ users[idx].verification_status='pending'; users[idx].verified=false; setUsers(users); }
-    renderBadge(); msg.style.color='green'; msg.textContent='✅ Sent! Wait for Support approval. Badge is now 🟡 Pending.';
-    setTimeout(closeVerifyModal,1200);
-  }catch(e){ msg.textContent='Failed: '+e.message.slice(0,150); msg.style.color='red'; }
+    let f1 = await new Promise(res => compressImage(front, 800, 0.6, res));
+    let f2 = await new Promise(res => compressImage(back, 800, 0.6, res));
+    msg.textContent = 'Uploading front...';
+    let url1 = await uploadToSupabase(f1, 'id_front_' + cur.phone, 'ids');
+    msg.textContent = 'Uploading back...';
+    let url2 = await uploadToSupabase(f2, 'id_back_' + cur.phone, 'ids');
+    msg.textContent = 'Saving...';
+    await upsertVerification(cur.phone, cur.name, {verification_status: 'pending', verified: false, is_verified: false, id_front_url: url1, id_back_url: url2, id_photo: url1});
+    cur.verification_status = 'pending';
+    cur.verified = false;
+    setCurrent(cur);
+    let users = getUsers();
+    let idx = users.findIndex(u => u.phone === cur.phone);
+    if(idx >= 0){ users[idx].verification_status = 'pending'; users[idx].verified = false; setUsers(users); }
+    renderBadge();
+    msg.style.color = 'green';
+    msg.textContent = '✅ Sent! Wait for Support approval. Badge is now 🟡 Pending.';
+    setTimeout(closeVerifyModal, 1200);
+  }catch(e){ msg.textContent = 'Failed: ' + e.message.slice(0, 150); msg.style.color = 'red'; }
 }
-const WELCOME_MSG = "Welcome to GamMarket - The Gambia's trusted and leading marketplace. Thank you for joining us! Shop safely, sell easily, and enjoy fast delivery across Gambia. 🇬🇲";
+const WELCOME_MSG = "Welcome to GamMarket - Gambia & Senegal trusted marketplace. Thank you for joining us! Shop safely, sell easily, enjoy fast delivery across Gambia & Senegal. 🇬🇲🇸🇳";
 async function fetchNotifications(){
-  let cur = getCurrent(); if(!cur) return [];
+  let cur = getCurrent();
+  if(!cur) return [];
   try{
-    let r = await fetch(SUPABASE_URL+"/rest/v1/support_messages?select=*&order=created_at.desc&limit=50",{headers:SUPA_H});
-    let rows = await r.json(); if(!Array.isArray(rows)) return [];
-    return rows.filter(m => m.phone==="ALL_USERS" || m.phone===cur.phone);
+    let r = await fetch(SUPABASE_URL + "/rest/v1/support_messages?select=*&order=created_at.desc&limit=50", {headers: SUPA_H});
+    let rows = await r.json();
+    if(!Array.isArray(rows)) return [];
+    return rows.filter(m => m.phone === "ALL_USERS" || m.phone === cur.phone);
   }catch(e){ return []; }
 }
 async function updateBell(){
   let notifs = await fetchNotifications();
-  let seen = parseInt(localStorage.getItem('gm_notif_seen')||'0');
+  let seen = parseInt(localStorage.getItem('gm_notif_seen') || '0');
   let unread = notifs.length - seen;
   let el = document.getElementById('bellCount');
-  if(el){ el.textContent = unread>0?unread:''; el.style.display = unread>0?'flex':'none'; }
+  if(el){ el.textContent = unread > 0 ? unread : ''; el.style.display = unread > 0 ? 'flex' : 'none'; }
   return notifs;
 }
 async function openNotifications(){
   let notifs = await fetchNotifications();
   let list = document.getElementById('notifList');
   let welcomeHtml = `<div style="background:#dcfce7;border:1px solid #16a34a;padding:12px;border-radius:12px;margin-bottom:10px"><b>🎉 Welcome!</b><br>${WELCOME_MSG}</div>`;
-  if(notifs.length===0){
+  if(notifs.length === 0){
     list.innerHTML = welcomeHtml + '<p class="small">No other notifications yet.</p>';
   } else {
-    list.innerHTML = welcomeHtml + notifs.map(m=>{
+    list.innerHTML = welcomeHtml + notifs.map(m => {
       let txt = m.reply || m.message || '';
-      let isBroadcast = m.phone==="ALL_USERS";
-      return `<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>${isBroadcast?'📣 GamMarket Announcement':'💬 Support'}</b><br>${txt}<br><small class="small">${m.created_at?new Date(m.created_at).toLocaleString():''}</small></div>`;
+      let isBroadcast = m.phone === "ALL_USERS";
+      return `<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>${isBroadcast ? '📣 GamMarket Announcement' : '💬 Support'}</b><br>${txt}<br><small class="small">${m.created_at ? new Date(m.created_at).toLocaleString() : ''}</small></div>`;
     }).join('');
   }
   localStorage.setItem('gm_notif_seen', notifs.length.toString());
@@ -919,32 +1658,72 @@ async function openNotifications(){
   document.getElementById('notifModal').classList.add('open');
 }
 function closeNotifications(){ document.getElementById('notifModal').classList.remove('open'); }
-setInterval(()=>{ let cur=getCurrent(); if(cur) updateBell(); }, 10000);
-setTimeout(()=>{ updateBell(); }, 1500);
+setInterval(() => { let cur = getCurrent(); if(cur) updateBell(); }, 10000);
+setTimeout(() => { updateBell(); }, 1500);
 (function init(){
-  let _lastActive=parseInt(localStorage.getItem('gm_lastActivity')||localStorage.getItem('gm_loginTime')||'0');
-  if(_lastActive&&(Date.now()-_lastActive)>SESSION_TIMEOUT){
-    localStorage.removeItem('gm_currentUser'); localStorage.removeItem('gm_loginTime'); localStorage.removeItem('gm_lastActivity');
-    alert('You were away for 48 hours. Please login again.'); location.href='login.html'; return;
+  let _lastActive = parseInt(localStorage.getItem('gm_lastActivity') || localStorage.getItem('gm_loginTime') || '0');
+  if(_lastActive && (Date.now() - _lastActive) > SESSION_TIMEOUT){
+    localStorage.removeItem('gm_currentUser');
+    localStorage.removeItem('gm_loginTime');
+    localStorage.removeItem('gm_lastActivity');
+    alert('You were away for 48 hours. Please login again.');
+    location.href = 'login.html';
+    return;
   }
   touchSession();
-  let cur=getCurrent();
-  if(!cur){ let old=localStorage.getItem('user')||localStorage.getItem('gm_user'); if(old){ localStorage.setItem('gm_currentUser', old); cur=JSON.parse(old); } }
-  if(!cur){ location.href='login.html'; return; }
+  let cur = getCurrent();
+  if(!cur){
+    let old = localStorage.getItem('user') || localStorage.getItem('gm_user');
+    if(old){ localStorage.setItem('gm_currentUser', old); cur = JSON.parse(old); }
+  }
+  if(!cur){ location.href = 'login.html'; return; }
   try{ localStorage.removeItem('gm_products'); }catch(e){}
-  syncCurrent(); checkAutoDeduct(); renderBadge(); renderProducts(); renderProfile(); renderWallet(); renderMyProducts(); renderOrders(); renderEscrowList(); renderCartCount();
+  syncCurrent();
+  checkAutoDeduct();
+  renderBadge();
+  renderProducts();
+  renderProfile();
+  renderWallet();
+  renderMyProducts();
+  renderOrders();
+  renderEscrowList();
+  renderCartCount();
   showSection('home');
+  setTimeout(() => {
+    applyGlobalUI();
+    setCountry(GM_COUNTRY);
+    setLang(GM_LANG);
+    updateWalletDisplay();
+  }, 600);
   setTimeout(syncVerification, 600);
 })();
 </script>
 <script>
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; let b=document.getElementById('installBanner'); if(b) b.style.display='flex'; });
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  let b = document.getElementById('installBanner');
+  if(b) b.style.display = 'flex';
+});
 function installApp(){
-  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; document.getElementById('installBanner').style.display='none'; }); }
-  else{ let isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent); alert(isIOS?'iPhone: Tap Share ⬆️ → Add to Home Screen':'Android: Tap ⋮ Menu → Add to Home Screen / Install app'); }
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    });
+  } else {
+    let isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    alert(isIOS ? 'iPhone: Tap Share ⬆️ → Add to Home Screen' : 'Android: Tap ⋮ Menu → Add to Home Screen / Install app');
+  }
 }
-setTimeout(()=>{ if(!window.matchMedia('(display-mode: standalone)').matches){ let b=document.getElementById('installBanner'); if(b) b.style.display='flex'; } },3000);
+setTimeout(() => {
+  if(!window.matchMedia('(display-mode: standalone)').matches){
+    let b = document.getElementById('installBanner');
+    if(b) b.style.display = 'flex';
+  }
+}, 3000);
 </script>
 </body>
 </html>
