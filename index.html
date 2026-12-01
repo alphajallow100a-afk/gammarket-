@@ -40,7 +40,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 .searchBox{display:flex;align-items:center;gap:8px;background:#f1f5f9;border-radius:12px;padding:12px 12px}
 .searchBox input{flex:1;border:none;outline:none;background:transparent;font-size:14px;min-width:0}
 .searchBox span{font-size:18px}
-/* --- BANNER CAROUSEL - slides every 4s --- */
 .bannerCarousel{margin:12px 14px 0;position:relative;overflow:hidden;border-radius:16px}
 .bannerTrack{display:flex;transition:transform .5s ease}
 .bannerSlide{min-width:100%;background:linear-gradient(135deg,#0f5132,#16a34a,#22c55e);border-radius:16px;padding:16px;color:#fff;position:relative;overflow:hidden;cursor:pointer}
@@ -83,7 +82,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:200}
 .navItem{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;color:#94a3b8;background:none;padding:4px 8px;min-width:52px;position:relative}
 .navItem.active{color:#16a34a}
-.navItem span{font-size:20px}
+.navItem>span:first-child{font-size:20px;line-height:1}
+.navItem>span:last-child{font-size:10px;line-height:1.2;white-space:nowrap}
 .navItem .dot{position:absolute;top:2px;right:8px;width:8px;height:8px;background:#dc2626;border-radius:50%}
 .page{padding:14px}
 .card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.05);margin-bottom:12px}
@@ -143,7 +143,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 </div>
 <div class="installBanner" id="installBanner"><div><b data-t="installTitle">Install GamMarket App</b><div class="small" style="color:#cbd5e1" data-t="installSub">Fast, offline, full screen</div></div><button class="btn" style="width:auto;padding:9px 16px" onclick="installApp()" data-t="install">Install</button></div>
 <div id="homeSection">
-  <!-- BANNER CAROUSEL - auto slides every 4s, tap = Discount -->
   <div class="bannerCarousel" id="bannerCarousel">
     <div class="bannerTrack" id="bannerTrack">
       <div class="bannerSlide" onclick="showDiscount()"><small data-t="banner1small">GAMBIA • SENEGAL • ONE MARKETPLACE</small><h2><span data-t="banner1h1">Everything You Need,</span><br><em data-t="banner1h2">One Marketplace.</em></h2><p data-t="banner1p">Shop verified sellers across Gambia &amp; Senegal. Escrow protected.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDiscounts">Shop Discounts →</button><div class="bannerRight">🛍️</div></div>
@@ -162,7 +161,6 @@ button{font-family:inherit;cursor:pointer;border:none}
     <button class="catPill" onclick="setCat('Cars',this)" data-t="catCars">Cars</button>
     <button class="catPill" onclick="setCat('House',this)" data-t="catHouse">House</button>
     <button class="catPill green" onclick="setCat('Discount',this)" data-t="catDiscount">🔥 Discount</button>
-    <!-- LOCATION - Facebook style, beside categories -->
     <button class="locPill" id="locPill" onclick="openLocationPicker()">📍 <span id="locPillText">Sukuta, Gambia</span> ▼</button>
   </div>
   <div class="secHead"><h3 data-t="popular">Popular Products</h3><a href="#" onclick="setCat('All');return false" data-t="viewAll">View all →</a></div>
@@ -373,7 +371,6 @@ button{font-family:inherit;cursor:pointer;border:none}
     <button class="btnGray btn" onclick="closeNotifications()" data-t="close">Close</button>
   </div>
 </div>
-<!-- LOCATION PICKER - Facebook style -->
 <div class="modal" id="locationModal">
   <div class="modalBox">
     <h3 data-t="chooseLoc">📍 Choose a location</h3>
@@ -419,12 +416,10 @@ const MONTHLY_FEE = 1000;
 const WITHDRAW_FEE_RATE = 0.01;
 const SUB_CYCLE_DAYS = 31;
 const SESSION_TIMEOUT = 48*60*60*1000;
-// --- TRANSLATION DICTIONARY - Language independent of country ---
 const GM_DICT = {
 en:{wallet:"Wallet",viewWallet:"View Wallet →",installTitle:"Install GamMarket App",installSub:"Fast, offline, full screen",install:"Install",banner1small:"GAMBIA • SENEGAL • ONE MARKETPLACE",banner1h1:"Everything You Need,",banner1h2:"One Marketplace.",banner1p:"Shop verified sellers across Gambia & Senegal. Escrow protected.",shopDiscounts:"Shop Discounts →",banner2small:"🔥 DISCOUNT • LIMITED TIME",banner2h1:"Up to 20% OFF",banner2h2:"Shoes & Fashion.",banner2p:"Tap to see all discounted products near you.",seeDiscounts:"See Discounts →",banner3small:"📱 PHONES • ELECTRONICS",banner3h1:"Phones Under D5,000",banner3h2:"Verified Sellers.",banner3p:"Escrow protected. Pay only when you receive.",shopDeals:"Shop Deals →",catAll:"All",catMen:"Men",catWomen:"Women",catShoes:"Shoes",catKids:"Kids",catCars:"Cars",catHouse:"House",catDiscount:"🔥 Discount",popular:"Popular Products",viewAll:"View all →",noProducts:"No products yet. Be first to sell!",nearbyShops:"Nearby Shops on Map",openMap:"Open Map →",loadingShops:"Loading shops...",shopsNear:"📍 Shops Near You",tapPin:"Tap a pin to chat or view shop.",sellTitle:"💼 Sell on GamMarket",status:"Status",nextDue:"Next Due",fee:"Fee",payFee:"💰 Pay Fee - Activate 31 Days",addProduct:"Add Product",orUpload:"Or upload photo:",publish:"📤 Publish for Approval",myProducts:"My Products",myCart:"🛒 My Cart",total:"Total",checkoutEscrowNote:"Checkout uses Escrow - money held until you tap Received.",checkout:"✅ Checkout with Escrow",myOrders:"📦 My Orders",escrow:"🔒 Escrow",chats:"💬 Chats",chatAll:"All",chatActive:"Active",chatShops:"Shops",send:"Send",back:"← Back",balance:"Balance",subscription:"Subscription",next:"Next",depositWave:"Deposit via Wave",sendToWave:"Send to Wave:",copy:"Copy",reqDeposit:"Request Deposit",withdraw:"Withdraw",reqWithdraw:"Request Withdraw",transferEscrow:"Transfer to Merchant (Escrow)",sendEscrow:"Send to Escrow",lastPaid:"Last Paid",totalPaid:"Total Paid",due:"Due",escrowHeld:"Escrow Held",postOffice:"📮 Post Office Delivery",postOffice1:"Gambia Post Office ↔ La Poste Senegal. 2-3 days. Fee: D150 / 1,800 CFA. Buyer picks up with ID at Post Office.",postOffice2:"Use the 📮 button in Orders (seller) to send an order via Post Office.",changePhoto:"📸 Change Photo",joined:"Joined",editProfile:"Edit Profile",saveProfile:"Save Profile",changePass:"🔐 Change Password",updatePass:"Update Password",goWallet:"💰 Go to Wallet",logout:"Logout",support:"🆘 Support",started:"Started",orderHelp:"Order Help",depositHelp:"Deposit",finance:"Finance",help:"Help",help1:"1. Verify ID to sell/buy",help2:"2. Deposit via Wave to Wallet",help3:"3. Pay D300 first month, then D1000 monthly (auto-deduct after 31 days) - Senegal: 3,600 CFA first, 12,000 CFA monthly",help4:"4. Buy with Escrow - tap Received to release money",help5:"5. Support is in Chats → Support",help6:"6. Delivery: Merchant → Orders → Share Delivery → Send WhatsApp link OR 📮 Post Office Delivery Gambia ↔ Senegal",help7:"7. Tap 👁️ eye to show/hide Wallet balance",privacy:"Privacy",privacyText:"Your ID photos are only for verification. We never share your password. Escrow protects both buyer & seller.",menuHome:"🏠 Home",menuProfile:"👤 Profile",menuWallet:"💳 Wallet",menuSell:"💼 Sell",menuOrders:"📦 Orders",menuChats:"💬 Chats",menuSupport:"🆘 Support",menuHelp:"❓ Help",menuLogout:"🚪 Logout",notifications:"🔔 Notifications",close:"Close",chooseLoc:"📍 Choose a location",locateMe:"➤ Locate me",onlyGMSN:"GamMarket is only available in Gambia & Senegal.",apply:"✅ Apply",cancel:"Cancel",navHome:"Home",navMap:"Map",navSell:"Sell",navOrders:"Orders",navChat:"Chat",navProfile:"Profile",verifyId:"Verify Your ID",verifySub:"Upload front + back of ID. Admin approves in 24h.",idFront:"ID Front",idBack:"ID Back",submitApproval:"Submit for Approval",hasPaid:"Has Paid",dueNow:"Due Now",location:"Location",search:"Search for products, shops...",prodName:"Product name e.g. Jordan 1",price:"Price",oldPrice:"Old Price (for discount, optional)",imgUrl:"Image URL (optional)",typeMsg:"Type message...",amtMin400:"Amount min 400",waveTx:"Wave Transaction ID",withdrawPh:"Min 400, 1% fee",merchantPhone:"Merchant phone",amount:"Amount",note:"Note e.g. 2 bags rice",fullName:"Full Name",bizName:"Business Name e.g. Alpha Store",oldPass:"Old Password",newPass:"New Password",confirmPass:"Confirm New Password",type:"Type...",searchTown:"🔍 Search by town / city..."},
 fr:{wallet:"Portefeuille",viewWallet:"Voir Portefeuille →",installTitle:"Installer GamMarket",installSub:"Rapide, hors ligne, plein écran",install:"Installer",banner1small:"GAMBIE • SÉNÉGAL • UN SEUL MARCHÉ",banner1h1:"Tout Ce Dont Vous Avez Besoin,",banner1h2:"Un Seul Marché.",banner1p:"Achetez chez des vendeurs vérifiés en Gambie et au Sénégal. Protégé par Escrow.",shopDiscounts:"Voir les Réductions →",banner2small:"🔥 RÉDUCTION • TEMPS LIMITÉ",banner2h1:"Jusqu'à -20%",banner2h2:"Chaussures & Mode.",banner2p:"Appuyez pour voir tous les produits en réduction près de vous.",seeDiscounts:"Voir les Réductions →",banner3small:"📱 TÉLÉPHONES • ÉLECTRONIQUE",banner3h1:"Téléphones Moins de 5 000 D",banner3h2:"Vendeurs Vérifiés.",banner3p:"Protégé par Escrow. Payez seulement quand vous recevez.",shopDeals:"Voir les Offres →",catAll:"Tout",catMen:"Hommes",catWomen:"Femmes",catShoes:"Chaussures",catKids:"Enfants",catCars:"Voitures",catHouse:"Maison",catDiscount:"🔥 Réduction",popular:"Produits Populaires",viewAll:"Tout voir →",noProducts:"Aucun produit pour le moment. Soyez le premier à vendre !",nearbyShops:"Boutiques Proches sur la Carte",openMap:"Ouvrir la Carte →",loadingShops:"Chargement des boutiques...",shopsNear:"📍 Boutiques Près de Vous",tapPin:"Appuyez sur un point pour discuter ou voir la boutique.",sellTitle:"💼 Vendre sur GamMarket",status:"Statut",nextDue:"Prochaine Échéance",fee:"Frais",payFee:"💰 Payer les Frais - Activer 31 Jours",addProduct:"Ajouter un Produit",orUpload:"Ou téléchargez une photo :",publish:"📤 Publier pour Approbation",myProducts:"Mes Produits",myCart:"🛒 Mon Panier",total:"Total",checkoutEscrowNote:"Le paiement utilise Escrow - l'argent est retenu jusqu'à ce que vous appuyez sur Reçu.",checkout:"✅ Payer avec Escrow",myOrders:"📦 Mes Commandes",escrow:"🔒 Escrow",chats:"💬 Discussions",chatAll:"Tout",chatActive:"Actives",chatShops:"Boutiques",send:"Envoyer",back:"← Retour",balance:"Solde",subscription:"Abonnement",next:"Suivant",depositWave:"Dépôt via Wave",sendToWave:"Envoyez à Wave :",copy:"Copier",reqDeposit:"Demander un Dépôt",withdraw:"Retrait",reqWithdraw:"Demander un Retrait",transferEscrow:"Transfert au Marchand (Escrow)",sendEscrow:"Envoyer vers Escrow",lastPaid:"Dernier Paiement",totalPaid:"Total Payé",due:"Dû",escrowHeld:"Escrow Retenu",postOffice:"📮 Livraison par La Poste",postOffice1:"Poste Gambie ↔ La Poste Sénégal. 2-3 jours. Frais : 150 D / 1 800 CFA. L'acheteur retire avec sa pièce au bureau de poste.",postOffice2:"Utilisez le bouton 📮 dans Commandes (vendeur) pour envoyer une commande par La Poste.",changePhoto:"📸 Changer la Photo",joined:"Inscrit",editProfile:"Modifier le Profil",saveProfile:"Enregistrer le Profil",changePass:"🔐 Changer le Mot de Passe",updatePass:"Mettre à Jour le Mot de Passe",goWallet:"💰 Aller au Portefeuille",logout:"Déconnexion",support:"🆘 Support",started:"Commencé",orderHelp:"Aide Commande",depositHelp:"Dépôt",finance:"Finances",help:"Aide",help1:"1. Vérifiez votre pièce d'identité pour vendre/acheter",help2:"2. Déposez via Wave vers le Portefeuille",help3:"3. Payez 300 D le premier mois, puis 1000 D par mois (déduction auto après 31 jours) - Sénégal : 3 600 CFA d'abord, 12 000 CFA par mois",help4:"4. Achetez avec Escrow - appuyez sur Reçu pour libérer l'argent",help5:"5. Support dans Discussions → Support",help6:"6. Livraison : Marchand → Commandes → Partager Livraison → Envoyer lien WhatsApp OU 📮 Livraison Poste Gambie ↔ Sénégal",help7:"7. Appuyez sur l'œil 👁️ pour afficher/masquer le solde du Portefeuille",privacy:"Confidentialité",privacyText:"Vos photos de pièce sont uniquement pour la vérification. Nous ne partageons jamais votre mot de passe. Escrow protège l'acheteur et le vendeur.",menuHome:"🏠 Accueil",menuProfile:"👤 Profil",menuWallet:"💳 Portefeuille",menuSell:"💼 Vendre",menuOrders:"📦 Commandes",menuChats:"💬 Discussions",menuSupport:"🆘 Support",menuHelp:"❓ Aide",menuLogout:"🚪 Déconnexion",notifications:"🔔 Notifications",close:"Fermer",chooseLoc:"📍 Choisir un lieu",locateMe:"➤ Me localiser",onlyGMSN:"GamMarket est disponible uniquement en Gambie et au Sénégal.",apply:"✅ Appliquer",cancel:"Annuler",navHome:"Accueil",navMap:"Carte",navSell:"Vendre",navOrders:"Commandes",navChat:"Discussion",navProfile:"Profil",verifyId:"Vérifiez Votre Pièce",verifySub:"Téléchargez recto + verso de la pièce. L'admin approuve en 24h.",idFront:"Pièce Recto",idBack:"Pièce Verso",submitApproval:"Envoyer pour Approbation",hasPaid:"A Payé",dueNow:"Dû Maintenant",location:"Lieu",search:"Rechercher produits, boutiques...",prodName:"Nom du produit ex. Jordan 1",price:"Prix",oldPrice:"Ancien Prix (pour réduction, optionnel)",imgUrl:"URL Image (optionnel)",typeMsg:"Écrivez un message...",amtMin400:"Montant min 400",waveTx:"ID Transaction Wave",withdrawPh:"Min 400, 1% de frais",merchantPhone:"Téléphone du marchand",amount:"Montant",note:"Note ex. 2 sacs de riz",fullName:"Nom Complet",bizName:"Nom de Boutique ex. Alpha Store",oldPass:"Ancien Mot de Passe",newPass:"Nouveau Mot de Passe",confirmPass:"Confirmer le Nouveau Mot de Passe",type:"Écrivez...",searchTown:"🔍 Rechercher par ville..."}
 };
-// --- LOCATION STATE: single source of truth ---
 let GM_LOCATION = JSON.parse(localStorage.getItem('gm_location') || 'null') || {town:'Sukuta',country:'GM',label:'Sukuta, Gambia',lat:13.4432,lng:-16.6774};
 let GM_COUNTRY = GM_LOCATION.country || (localStorage.getItem('gm_country') || 'GM');
 let GM_LANG = localStorage.getItem('gm_lang') || 'en';
@@ -510,7 +505,6 @@ function updateLocPill(){
   if(cur) cur.textContent = (GM_LANG === 'fr' ? 'Actuel : ' : 'Current: ') + (GM_LOCATION.label || '');
 }
 function setCountry(c){
-  // Kept for old calls - now delegates to location
   let loc = GM_TOWNS.find(x => x.country === c && (c==='GM' ? x.town==='Sukuta' : x.town==='Dakar')) || GM_LOCATION;
   setLocation(loc);
 }
@@ -570,7 +564,6 @@ function locateMe(){
   if(!navigator.geolocation){ alert(GM_LANG==='fr' ? 'GPS non disponible' : 'GPS not available'); return; }
   navigator.geolocation.getCurrentPosition(pos => {
     let lat = pos.coords.latitude, lng = pos.coords.longitude;
-    // Rough: Senegal is north of ~13.9 near border, else Gambia
     let nearest = GM_TOWNS.reduce((a,b) => {
       let da = Math.hypot(a.lat-lat, a.lng-lng), db = Math.hypot(b.lat-lat, b.lng-lng);
       return da < db ? a : b;
@@ -600,7 +593,6 @@ function startBanner(){
   if(GM_BANNER_TIMER) clearInterval(GM_BANNER_TIMER);
   GM_BANNER_TIMER = setInterval(() => { goBanner((GM_BANNER_IDX+1)%3); }, 4000);
 }
-// Swipe support for banner
 (function(){
   let sx = 0;
   document.addEventListener('touchstart', e => { let c = document.getElementById('bannerCarousel'); if(c && c.contains(e.target)) sx = e.touches[0].clientX; }, {passive:true});
@@ -666,7 +658,6 @@ function sendPostOffice(orderId){
   window.open('https://wa.me/?text=' + encodeURIComponent(msg));
   alert(gmT('✅ Sent to Post Office! Share WhatsApp to buyer.', '✅ Envoyé à La Poste! Partagez WhatsApp à l’acheteur.'));
   renderOrders();
-<!-- END OF YOUR PART 1 FIXED - PART 2 STARTS AFTER THIS LINE, DO NOT CLOSE SCRIPT YET -->
   }
 let activeCat = 'All';
 let tempProductImageBase64 = null;
@@ -797,7 +788,7 @@ function saveUserUpdate(cur){
     setUsers(users);
   }
 }
-  function checkAutoDeduct(){
+function checkAutoDeduct(){
   let cur = getCurrent();
   if(!cur || !cur.hasPaidBefore || !cur.lastPaid) return;
   let days = getDaysSincePaid(cur);
@@ -872,11 +863,9 @@ function showSection(s){
   }
   let sw = document.getElementById('searchWrap');
   if(sw) sw.style.display = (s === 'home') ? 'block' : 'none';
-  document.querySelectorAll('.navItem').forEach(n => {
-    let txt = n.textContent.toLowerCase();
-    let active = (s === 'home' && txt.includes('home')) || (s === 'mapSec' && txt.includes('map')) || (s === 'sell' && txt.includes('sell')) || (s === 'orders' && txt.includes('orders')) || (s === 'chats' && txt.includes('chat')) || (s === 'profile' && txt.includes('profile'));
-    n.classList.toggle('active', active);
-  });
+  let navOrder = ['home','mapSec','sell','orders','chats','profile'];
+  let activeIdx = navOrder.indexOf(s);
+  document.querySelectorAll('.navItem').forEach((n, i) => { n.classList.toggle('active', i === activeIdx); });
   if(s === 'sell') renderSell();
   if(s === 'profile') renderProfile();
   if(s === 'wallet') renderWallet();
@@ -900,22 +889,7 @@ function showDiscount(){
   showSection('home');
 }
 function normProduct(p){
-  return {
-    id: p.id,
-    country: p.country || p.seller_country || '',
-    seller_country: p.seller_country || p.country || '',
-    category: p.category || 'Other',
-    name: p.title || p.name || 'Product',
-    price: p.price || 0,
-    oldPrice: p.old_price || p.oldPrice || 0,
-    image: p.image || 'https://via.placeholder.com/300',
-    seller: p.merchant_name || p.seller || '',
-    biz: p.business_name || p.businessName || p.merchant_name || '',
-    sellerPhone: p.merchant_phone || p.seller_phone || p.sellerPhone || p.phone || '',
-    lat: p.lat,
-    lng: p.lng,
-    approved: p.approved
-  };
+  return {id: p.id,country: p.country || p.seller_country || '',seller_country: p.seller_country || p.country || '',category: p.category || 'Other',name: p.title || p.name || 'Product',price: p.price || 0,oldPrice: p.old_price || p.oldPrice || 0,image: p.image || 'https://via.placeholder.com/300',seller: p.merchant_name || p.seller || '',biz: p.business_name || p.businessName || p.merchant_name || '',sellerPhone: p.merchant_phone || p.seller_phone || p.sellerPhone || p.phone || '',lat: p.lat,lng: p.lng,approved: p.approved};
 }
 async function fetchApprovedProducts(){
   try{
@@ -935,7 +909,6 @@ async function renderProducts(){
   let users = getUsers();
   let f = products.filter(p => {
     let sellerUser = users.find(x => x.phone === p.sellerPhone) || {};
-    // Filter by location country (from 📍 picker)
     if(getProductCountry(p, sellerUser) !== GM_COUNTRY) return false;
     if(q && !(p.name || '').toLowerCase().includes(q) && !(p.biz || '').toLowerCase().includes(q)) return false;
     if(activeCat === 'All') return true;
@@ -1022,22 +995,7 @@ function checkoutCart(){
   cart.forEach(item => {
     let users = getUsers();
     let m = users.find(u => u.phone === item.sellerPhone) || {};
-    let order = {
-      id: Date.now().toString() + Math.random().toString().slice(2,6),
-      product: item.name,
-      price: item.price,
-      buyer: cur.phone,
-      seller: item.sellerPhone,
-      buyerName: cur.name || cur.phone,
-      buyerBiz: getBiz(cur),
-      sellerName: m.name || item.sellerPhone,
-      sellerBiz: getBiz(m),
-      status: 'escrow - waiting delivery',
-      created: Date.now(),
-      escrowAmount: item.price,
-      customerLat: cur.lat || '',
-      customerLng: cur.lng || ''
-    };
+    let order = {id: Date.now().toString() + Math.random().toString().slice(2,6),product: item.name,price: item.price,buyer: cur.phone,seller: item.sellerPhone,buyerName: cur.name || cur.phone,buyerBiz: getBiz(cur),sellerName: m.name || item.sellerPhone,sellerBiz: getBiz(m),status: 'escrow - waiting delivery',created: Date.now(),escrowAmount: item.price,customerLat: cur.lat || '',customerLng: cur.lng || ''};
     orders.push(order);
     escrows.push({orderId: order.id, amount: item.price, buyer: cur.phone, seller: item.sellerPhone, status: 'held', created: Date.now()});
   });
@@ -1052,7 +1010,6 @@ function initMap(){
   setTimeout(() => {
     let mapEl = document.getElementById('map');
     if(!mapEl || mapEl._leaflet_id) return;
-    // Center on picked location, not hardcoded Gambia
     let centerLat = (GM_LOCATION && GM_LOCATION.lat) || 13.4432;
     let centerLng = (GM_LOCATION && GM_LOCATION.lng) || -15.3101;
     let map = L.map('map').setView([centerLat, centerLng], 7);
@@ -1135,7 +1092,6 @@ function simulatePay(){
     showSection('wallet');
     return;
   }
-<!-- END OF YOUR PART 2 FIXED - YOUR PART 3 STARTS AFTER THIS LINE (rest of simulatePay) -->
 cur.wallet -= due;
   cur.lastPaid = Date.now();
   cur.subscriptionStart = Date.now();
@@ -1268,7 +1224,7 @@ function buyProduct(sellerPhone, productName, price){
   renderOrders();
   showSection('orders');
 }
-  function markAsReceived(orderId){
+function markAsReceived(orderId){
   let cur = getCurrent();
   let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
   let order = orders.find(o => o.id === orderId);
@@ -1328,7 +1284,6 @@ async function addProduct(){
     catch(e){ alert((GM_LANG==='fr' ? 'Échec du téléchargement de la photo : ' : 'Photo upload failed: ') + e.message); return; }
   }
   let cat = document.getElementById('prodCategory').value || 'Other';
-  // Country comes from picked 📍 location, not old buttons
   let payload = {title: name, name: name, category: cat, price: Number(price), old_price: oldPrice ? Number(oldPrice) : null, image: image, merchant_name: cur.name || cur.phone, business_name: getBiz(cur), businessName: getBiz(cur), merchant_phone: cur.phone, seller_phone: cur.phone, seller: cur.name || cur.phone, lat: lat, lng: lng, approved: false, country: GM_COUNTRY, seller_country: GM_COUNTRY};
   try{
     let res = await fetch(SUPABASE_URL + "/rest/v1/products", {method: "POST", headers: {...SUPA_H, "Prefer": "return=representation"}, body: JSON.stringify(payload)});
@@ -1412,6 +1367,9 @@ function renderProfile(){
   document.getElementById('pHasPaid').textContent = cur.hasPaidBefore ? (GM_LANG==='fr' ? 'Oui' : 'Yes') : (GM_LANG==='fr' ? 'Non - D’abord ' : 'No - First ') + gmFmt(300);
   document.getElementById('pDue').textContent = gmFmt(getDueFee(cur));
   document.getElementById('fullNameInput').value = cur.name || '';
+  let bi = document.getElementByIdContinuing from where it stopped — paste this **right after** the last line you got:
+
+```js
   let bi = document.getElementById('bizNameInput');
   if(bi) bi.value = getBiz(cur) || '';
   if(cur.profilePic){
@@ -1802,7 +1760,6 @@ async function submitVerification(){
   }catch(e){ msg.textContent = (GM_LANG==='fr' ? 'Échec : ' : 'Failed: ') + e.message.slice(0, 150); msg.style.color = 'red'; }
 }
 const WELCOME_MSG = GM_LANG==='fr' ? "Bienvenue sur GamMarket - marché de confiance Gambie & Sénégal. Merci de nous rejoindre ! Achetez en sécurité, vendez facilement, profitez d’une livraison rapide en Gambie & Sénégal. 🇬🇲🇸🇳" : "Welcome to GamMarket - Gambia & Senegal trusted marketplace. Thank you for joining us! Shop safely, sell easily, enjoy fast delivery across Gambia & Senegal. 🇬🇲🇸🇳";
-// FIXED: Notifications = ONLY Announcements. Support stays ONLY in Support Chat.
 async function fetchNotifications(){
   let cur = getCurrent();
   if(!cur) return [];
@@ -1870,8 +1827,6 @@ setTimeout(() => { updateBell(); }, 1500);
   renderCartCount();
   showSection('home');
   setTimeout(() => {
-    // DO NOT call setCountry() here - it would reset saved location
-    // Restore saved location (Dakar / Sukuta / etc)
     GM_COUNTRY = (GM_LOCATION && GM_LOCATION.country) || GM_COUNTRY;
     localStorage.setItem('gm_country', GM_COUNTRY);
     applyGlobalUI();
