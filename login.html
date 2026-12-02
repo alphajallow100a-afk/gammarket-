@@ -6,6 +6,7 @@
 <title>GamMarket - Login</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0f7a3f">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GamMarket">
@@ -38,6 +39,17 @@ input:focus{border-color:#2563eb}
 .passWrap{position:relative}
 .passWrap input{padding-right:44px}
 .eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;background:none;border:none;padding:4px}
+.agreeRow{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:13px;line-height:1.5;color:#334155}
+.agreeRow input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#2563eb;cursor:pointer}
+.agreeRow a{color:#2563eb;font-weight:700;text-decoration:underline;cursor:pointer}
+.modalOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:5000;align-items:center;justify-content:center;padding:16px}
+.modalOverlay.open{display:flex}
+.modalBox{background:#fff;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;border-radius:18px;padding:22px}
+.modalBox h2{font-size:19px;margin-bottom:8px}
+.modalBox h3{font-size:14px;margin:14px 0 4px}
+.modalBox p,.modalBox li{font-size:13px;line-height:1.6;color:#334155}
+.modalBox ul{padding-left:18px}
+.closeModal{width:100%;background:#0f7a3f;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;margin-top:16px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -118,6 +130,11 @@ input:focus{border-color:#2563eb}
 <button type="button" class="eyeBtn" id="eyeConfirm" onclick="togglePass('suPassConfirm','eyeConfirm')">🙈</button>
 </div>
 <div id="passMatchMsg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
+<!-- NEW: AGREE CHECKBOX -->
+<div class="agreeRow">
+<input type="checkbox" id="agreeTerms">
+<span>I agree to the <a onclick="openPolicy('privacy')">Privacy Policy</a> and <a onclick="openPolicy('terms')">Terms of Service</a>. I understand GamMarket holds money in escrow until delivery is confirmed.</span>
+</div>
 <button class="btn" id="suBtn" onclick="doSignup()">Create Account</button>
 <div class="msg" id="suMsg"></div>
 <div class="codebox" id="codeBox">
@@ -134,8 +151,14 @@ input:focus{border-color:#2563eb}
 - Withdrawal: <b>1%</b> - D1 per D100. Withdraw D1000 = Fee D10<br>
 - Escrow: <b>100% to merchant</b> - GamMarket takes 0% from sales
 </div>
-<div class="small">Everyone verifies with ID card. No auto-verify.</div>
+<div class="small">Everyone verifies with ID card. No auto-verify. • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a></div>
 </div>
+
+<!-- PRIVACY / TERMS MODALS -->
+<div id="policyOverlay" class="modalOverlay" onclick="if(event.target===this) closePolicy()">
+<div class="modalBox" id="policyBox"></div>
+</div>
+
 <div id="installBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0f7a3f;color:#fff;padding:12px;text-align:center;z-index:3000;font-size:13px">
 🛒 Add GamMarket to Home Screen for fast access!
 <button onclick="installApp()" style="background:#facc15;border:none;padding:8px 14px;border-radius:10px;font-weight:800;margin-left:8px">Install</button>
@@ -149,6 +172,43 @@ const HEADERS = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_
 let pendingUser = null, pendingCode = "";
 let forgotUser = null, forgotCode = "", forgotExpiry = 0;
 let GM_SIGNUP_COUNTRY = 'GM';
+
+// --- PAYMENT METHODS CONFIG - EDIT HERE ONLY ---
+// To change number later, change ONLY the number below.
+// To add Senegal later, copy the Gambia block and change country/number.
+// To add Bank later, add { id:"bank-gm", country:"GM", type:"bank", displayName:"GamMarket", accountName:"GamMarket", number:"...", bankName:"...", active:true }
+const PAYMENT_METHODS = [
+  { id:"wave-gm", country:"GM", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:true },
+  { id:"wave-sn", country:"SN", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:false }
+];
+function getPaymentMethods(country){ return PAYMENT_METHODS.filter(m=>m.active && (!country || m.country===country)); }
+
+function openPolicy(type){
+  const box = document.getElementById('policyBox');
+  if(type==='privacy'){
+    box.innerHTML = `<h2>🔒 GamMarket Privacy Policy</h2><p>Last updated: December 2026. GamMarket (Gambia & Senegal) protects your data.</p>
+    <h3>1. What we collect</h3><ul><li>Name, phone, email, date of birth, country</li><li>Profile photo, product photos, location (town)</li><li>Wallet balance, orders, chats for support</li><li>ID photo for verification only</li></ul>
+    <h3>2. What we NEVER collect</h3><ul><li>We never ask for your Wave PIN or bank PIN</li><li>We never share your phone number with other users without your permission</li><li>We never sell your data</li></ul>
+    <h3>3. Payments - Wave</h3><p>When you deposit, you send Wave to <b>Name: GamMarket</b>. We only see the sender name/number from your receipt. Your Wave PIN stays with Wave.</p>
+    <h3>4. Escrow</h3><p>Buyer payment is held by GamMarket until buyer confirms delivery, then released to seller. If not delivered / fake, buyer gets refund.</p>
+    <h3>5. ID Verification</h3><p>ID is checked by admin to prevent scams. ID photo is not shown publicly.</p>
+    <h3>6. Your rights</h3><p>You can ask to see, correct or delete your account by contacting Support in the app.</p>
+    <h3>7. Contact</h3><p>Support in app • support@gammarket.com</p>
+    <button class="closeModal" onclick="closePolicy()">Close</button>`;
+  } else {
+    box.innerHTML = `<h2>📜 GamMarket Terms of Service</h2><p>By creating an account you agree to these terms.</p>
+    <h3>1. Accounts</h3><p>You must be 18+ or have guardian permission. One account per phone. You must verify with ID card.</p>
+    <h3>2. Selling</h3><p>Sell only legal, real products. No fake, stolen or banned items. You are responsible for your listing.</p>
+    <h3>3. Escrow & Fees</h3><p>Monthly: First 2 months D300 / 3,600 CFA, then D1000 / 12,000 CFA. Withdrawal fee 1%. Escrow: 100% to merchant, GamMarket takes 0% from sales.</p>
+    <h3>4. Deposits / Withdrawals</h3><p>Deposit via Wave to Name: GamMarket. Admin approves deposit after checking receipt. Withdrawal is sent to your Wave number after admin approval. Never share PIN.</p>
+    <h3>5. Refunds / Disputes</h3><p>If product not delivered or not as described, buyer can open dispute within delivery window. Admin decides refund from escrow.</p>
+    <h3>6. Banned behaviour</h3><p>Scam, fake products, harassment, off-platform payment to avoid fees can lead to ban and loss of wallet if fraud proven.</p>
+    <h3>7. Changes</h3><p>We may update these terms. Continued use means you accept the new terms.</p>
+    <button class="closeModal" onclick="closePolicy()">Close</button>`;
+  }
+  document.getElementById('policyOverlay').classList.add('open');
+}
+function closePolicy(){ document.getElementById('policyOverlay').classList.remove('open'); }
 function selectSignupCountry(c){
   GM_SIGNUP_COUNTRY = c;
   document.getElementById('suCountryGM').className = c === 'GM' ? 'countryBtn active' : 'countryBtn';
@@ -209,6 +269,8 @@ async function doSignup(){
   const pass = document.getElementById('suPass').value;
   const passConfirm = document.getElementById('suPassConfirm').value;
   const msg = document.getElementById('suMsg');
+  // NEW: Must agree
+  if(!document.getElementById('agreeTerms') || !document.getElementById('agreeTerms').checked){ msg.textContent="⚠️ Please tick 'I agree to Privacy Policy & Terms' to continue."; msg.className="msg"; return; }
   if(!first || !last || !phone || !pass){ msg.textContent="Fill First, Last, Phone and Password"; return; }
   if(pass.length < 4){ msg.textContent="Password must be at least 4 characters"; return; }
   if(!passConfirm){ msg.textContent="❌ Please confirm your password"; document.getElementById('suPassConfirm').style.borderColor = '#dc2626'; return; }
@@ -238,7 +300,7 @@ async function doSignup(){
     if(localDupEmail){ msg.textContent="⛔ This email already has an account. Please Login or use a different email."; document.getElementById('suBtn').disabled=false; return; }
   }
   msg.textContent="Creating account...";
-  const newUser = { name: first + " " + last, first_name: first, last_name: last, dob: dob || null, phone: phone, email: email || null, password: pass, role: "user", verification_status: "unverified", is_verified: false, verified: false, is_banned: false, country: GM_SIGNUP_COUNTRY, seller_country: GM_SIGNUP_COUNTRY };
+  const newUser = { name: first + " " + last, first_name: first, last_name: last, dob: dob || null, phone: phone, email: email || null, password: pass, role: "user", verification_status: "unverified", is_verified: false, verified: false, is_banned: false, country: GM_SIGNUP_COUNTRY, seller_country: GM_SIGNUP_COUNTRY, agreed_terms: true, agreed_terms_at: new Date().toISOString() };
   const res = await fetch(SUPABASE_URL + "/rest/v1/users", { method:"POST", headers: HEADERS, body: JSON.stringify(newUser) });
   if(!res.ok){ const e = await res.text(); msg.textContent="Error: " + e.slice(0,100); document.getElementById('suBtn').disabled=false; return; }
   const saved = await res.json();
