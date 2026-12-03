@@ -992,4 +992,19 @@ function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.
 setTimeout(()=>{if(!window.matchMedia('(display-mode: standalone)').matches){let b=document.getElementById('installBanner');if(b)b.style.display='flex'}},3000);
 </script>
 </body>
+  <script>
+// FIX WHITE GAP IN CHROME
+function fixWhiteGap(){
+  var nav = document.querySelector('.bottomNav');
+  if(!nav) return;
+  var h = nav.offsetHeight || 70;
+  document.body.style.paddingBottom = (h + 12) + 'px';
+  nav.style.bottom = '0px';
+  nav.style.position = 'fixed';
+}
+window.addEventListener('load', fixWhiteGap);
+window.addEventListener('resize', fixWhiteGap);
+setTimeout(fixWhiteGap, 500);
+setTimeout(fixWhiteGap, 1500);
+</script>
 </html>
