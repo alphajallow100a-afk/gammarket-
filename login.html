@@ -50,6 +50,11 @@ input:focus{border-color:#2563eb}
 .modalBox p,.modalBox li{font-size:13px;line-height:1.6;color:#334155}
 .modalBox ul{padding-left:18px}
 .closeModal{width:100%;background:#0f7a3f;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;margin-top:16px;cursor:pointer}
+/* NEW: Password strength rules */
+.passRules{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:12.5px;line-height:1.7}
+.passRules .rule{color:#dc2626;font-weight:600}
+.passRules .rule.ok{color:#16a34a}
+.passRules .ruleTitle{color:#334155;font-weight:800;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -88,8 +93,17 @@ input:focus{border-color:#2563eb}
 <input id="forgotCodeInput" placeholder="Enter code above" style="text-align:center">
 <label>New Password</label>
 <div class="passWrap">
-<input id="forgotNewPass" type="password" placeholder="New password (min 4)" oninput="checkForgotMatch()">
+<input id="forgotNewPass" type="password" placeholder="New password (min 8)" oninput="checkForgotMatch();checkForgotStrength()">
 <button type="button" class="eyeBtn" id="eyeForgot1" onclick="togglePass('forgotNewPass','eyeForgot1')">🙈</button>
+</div>
+<!-- NEW: Forgot password rules -->
+<div class="passRules" id="forgotRules">
+<div class="ruleTitle">Password must have:</div>
+<div class="rule" id="forgot-rule-length">❌ At least 8 characters</div>
+<div class="rule" id="forgot-rule-upper">❌ One UPPERCASE (A-Z)</div>
+<div class="rule" id="forgot-rule-lower">❌ One lowercase (a-z)</div>
+<div class="rule" id="forgot-rule-number">❌ One number (0-9)</div>
+<div class="rule" id="forgot-rule-symbol">❌ One symbol (! @ # $ % etc.)</div>
 </div>
 <label>Confirm New Password</label>
 <div class="passWrap">
@@ -121,8 +135,17 @@ input:focus{border-color:#2563eb}
 <input id="suEmail" type="email" placeholder="you@email.com">
 <label>Create Password</label>
 <div class="passWrap">
-<input id="suPass" type="password" placeholder="Create password (min 4)" oninput="checkPassMatch()">
+<input id="suPass" type="password" placeholder="Create password (min 8)" oninput="checkPassMatch();checkSignupStrength()">
 <button type="button" class="eyeBtn" id="eyePass" onclick="togglePass('suPass','eyePass')">🙈</button>
+</div>
+<!-- NEW: Signup password rules -->
+<div class="passRules" id="signupRules">
+<div class="ruleTitle">For your safety, password must have:</div>
+<div class="rule" id="su-rule-length">❌ At least 8 characters</div>
+<div class="rule" id="su-rule-upper">❌ One UPPERCASE (A-Z)</div>
+<div class="rule" id="su-rule-lower">❌ One lowercase (a-z)</div>
+<div class="rule" id="su-rule-number">❌ One number (0-9)</div>
+<div class="rule" id="su-rule-symbol">❌ One symbol (! @ # $ % etc.)</div>
 </div>
 <label>Confirm Password</label>
 <div class="passWrap">
@@ -174,14 +197,67 @@ let forgotUser = null, forgotCode = "", forgotExpiry = 0;
 let GM_SIGNUP_COUNTRY = 'GM';
 
 // --- PAYMENT METHODS CONFIG - EDIT HERE ONLY ---
-// To change number later, change ONLY the number below.
-// To add Senegal later, copy the Gambia block and change country/number.
-// To add Bank later, add { id:"bank-gm", country:"GM", type:"bank", displayName:"GamMarket", accountName:"GamMarket", number:"...", bankName:"...", active:true }
 const PAYMENT_METHODS = [
   { id:"wave-gm", country:"GM", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:true },
   { id:"wave-sn", country:"SN", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:false }
 ];
 function getPaymentMethods(country){ return PAYMENT_METHODS.filter(m=>m.active && (!country || m.country===country)); }
+
+// --- NEW: PASSWORD STRENGTH CHECK ---
+// Returns {length, upper, lower, number, symbol, all}
+function checkPasswordRules(value){
+  return {
+    length: value.length >= 8,
+    upper: /[A-Z]/.test(value),
+    lower: /[a-z]/.test(value),
+    number: /[0-9]/.test(value),
+    symbol: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(value)
+  };
+}
+function updateRuleEl(id, passed, label){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.textContent = (passed ? '✅ ' : '❌ ') + label;
+  el.className = passed ? 'rule ok' : 'rule';
+}
+function checkSignupStrength(){
+  const v = document.getElementById('suPass').value || '';
+  const r = checkPasswordRules(v);
+  updateRuleEl('su-rule-length', r.length, 'At least 8 characters');
+  updateRuleEl('su-rule-upper', r.upper, 'One UPPERCASE (A-Z)');
+  updateRuleEl('su-rule-lower', r.lower, 'One lowercase (a-z)');
+  updateRuleEl('su-rule-number', r.number, 'One number (0-9)');
+  updateRuleEl('su-rule-symbol', r.symbol, 'One symbol (! @ # $ % etc.)');
+  // Red border on password input until all pass
+  const inp = document.getElementById('suPass');
+  if(v && !(r.length && r.upper && r.lower && r.number && r.symbol)){ inp.style.borderColor = '#dc2626'; }
+  else if(v){ inp.style.borderColor = '#16a34a'; }
+  else { inp.style.borderColor = '#e2e8f0'; }
+  return r.length && r.upper && r.lower && r.number && r.symbol;
+}
+function checkForgotStrength(){
+  const v = document.getElementById('forgotNewPass').value || '';
+  const r = checkPasswordRules(v);
+  updateRuleEl('forgot-rule-length', r.length, 'At least 8 characters');
+  updateRuleEl('forgot-rule-upper', r.upper, 'One UPPERCASE (A-Z)');
+  updateRuleEl('forgot-rule-lower', r.lower, 'One lowercase (a-z)');
+  updateRuleEl('forgot-rule-number', r.number, 'One number (0-9)');
+  updateRuleEl('forgot-rule-symbol', r.symbol, 'One symbol (! @ # $ % etc.)');
+  const inp = document.getElementById('forgotNewPass');
+  if(v && !(r.length && r.upper && r.lower && r.number && r.symbol)){ inp.style.borderColor = '#dc2626'; }
+  else if(v){ inp.style.borderColor = '#16a34a'; }
+  else { inp.style.borderColor = '#e2e8f0'; }
+  return r.length && r.upper && r.lower && r.number && r.symbol;
+}
+function getPasswordError(value){
+  const r = checkPasswordRules(value);
+  if(!r.length) return "❌ Password must be at least 8 characters";
+  if(!r.upper) return "❌ Password must have one UPPERCASE letter (A-Z)";
+  if(!r.lower) return "❌ Password must have one lowercase letter (a-z)";
+  if(!r.number) return "❌ Password must have one number (0-9)";
+  if(!r.symbol) return "❌ Password must have one symbol (! @ # $ % etc.)";
+  return "";
+}
 
 function openPolicy(type){
   const box = document.getElementById('policyBox');
@@ -269,10 +345,11 @@ async function doSignup(){
   const pass = document.getElementById('suPass').value;
   const passConfirm = document.getElementById('suPassConfirm').value;
   const msg = document.getElementById('suMsg');
-  // NEW: Must agree
   if(!document.getElementById('agreeTerms') || !document.getElementById('agreeTerms').checked){ msg.textContent="⚠️ Please tick 'I agree to Privacy Policy & Terms' to continue."; msg.className="msg"; return; }
   if(!first || !last || !phone || !pass){ msg.textContent="Fill First, Last, Phone and Password"; return; }
-  if(pass.length < 4){ msg.textContent="Password must be at least 4 characters"; return; }
+  // NEW: Strong password check
+  const passErr = getPasswordError(pass);
+  if(passErr){ checkSignupStrength(); msg.textContent = passErr; msg.className="msg"; document.getElementById('suPass').style.borderColor = '#dc2626'; return; }
   if(!passConfirm){ msg.textContent="❌ Please confirm your password"; document.getElementById('suPassConfirm').style.borderColor = '#dc2626'; return; }
   if(pass !== passConfirm){ msg.textContent="❌ Passwords do not match"; document.getElementById('suPassConfirm').style.borderColor = '#dc2626'; return; }
   document.getElementById('suBtn').disabled = true; msg.textContent="Checking if number exists..."; msg.className="msg";
@@ -372,7 +449,9 @@ async function doResetWithCode(){
   if(!forgotUser){ msg.textContent="Request a reset code first."; return; }
   if(Date.now() > forgotExpiry){ msg.textContent="Code expired (1 hour). Request a new code."; return; }
   if(entered !== forgotCode){ msg.textContent="Wrong code. Try again."; return; }
-  if(!np || np.length < 4){ msg.textContent="New password must be at least 4 characters"; return; }
+  // NEW: Strong password check for reset too
+  const passErr = getPasswordError(np);
+  if(passErr){ checkForgotStrength(); msg.textContent = passErr; msg.className="msg"; document.getElementById('forgotNewPass').style.borderColor = '#dc2626'; return; }
   if(np !== cp){ msg.textContent="❌ Passwords do not match"; document.getElementById('forgotConfirmPass').style.borderColor = '#dc2626'; return; }
   msg.textContent="Resetting password...";
   try{
