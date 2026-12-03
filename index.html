@@ -991,8 +991,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPro
 function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBanner').style.display='none'})}else{let isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);alert(isIOS?(GM_LANG==='fr'?'iPhone : Appuyez sur Partager ⬆️ → Ajouter à l’écran d’accueil':'iPhone: Tap Share ⬆️ → Add to Home Screen'):(GM_LANG==='fr'?'Android : Appuyez sur ⋮ Menu → Ajouter à l’écran d’accueil / Installer l’appli':'Android: Tap ⋮ Menu → Add to Home Screen / Install app'))}}
 setTimeout(()=>{if(!window.matchMedia('(display-mode: standalone)').matches){let b=document.getElementById('installBanner');if(b)b.style.display='flex'}},3000);
 </script>
-</body>
-  <script>
+<script>
 // FIX WHITE GAP IN CHROME
 function fixWhiteGap(){
   var nav = document.querySelector('.bottomNav');
@@ -1007,4 +1006,5 @@ window.addEventListener('resize', fixWhiteGap);
 setTimeout(fixWhiteGap, 500);
 setTimeout(fixWhiteGap, 1500);
 </script>
+</body> 
 </html>
