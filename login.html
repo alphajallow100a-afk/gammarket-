@@ -7,13 +7,13 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>GamMarket - Login</title>
-<link rel="manifest" href="/manifest.json?v=3">
+<link rel="manifest" href="/manifest.json?v=4">
 <meta name="theme-color" content="#0f7a3f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GamMarket">
-<link rel="apple-touch-icon" href="/logo.png?v=3">
+<link rel="apple-touch-icon" href="/logo.png?v=4">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 html{-webkit-text-size-adjust:100%}
@@ -44,8 +44,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .passWrap{position:relative}
 .passWrap input{padding-right:44px}
 .eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;background:none;border:none;padding:4px;z-index:20}
-.agreeRow{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:13px;line-height:1.5;color:#334155}
-.agreeRow input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#2563eb;cursor:pointer}
+.agreeRow{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:13px;line-height:1.5;color:#334155;cursor:pointer}
+.agreeRow input{width:28px;height:28px;min-width:28px;margin-top:0;flex-shrink:0;accent-color:#2563eb;cursor:pointer;transform:scale(1.3)}
+.agreeRow.checked{border-color:#16a34a;background:#dcfce7}
 .agreeRow a{color:#2563eb;font-weight:700;text-decoration:underline;cursor:pointer}
 .modalOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:5000;align-items:center;justify-content:center;padding:16px;visibility:hidden;pointer-events:none}
 .modalOverlay.open{display:flex;visibility:visible;pointer-events:auto}
@@ -71,7 +72,6 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <button id="tabLogin" class="active" onclick="showTab('login')">Login</button>
 <button id="tabSignup" onclick="showTab('signup')">Create Account</button>
 </div>
-<!-- LOGIN -->
 <div id="viewLogin">
 <label>Phone Number</label>
 <input id="loginPhone" type="tel" inputmode="tel" autocomplete="username" autocapitalize="off" placeholder="e.g. 371234567">
@@ -84,7 +84,6 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <div style="text-align:center"><button class="linkbtn" onclick="showTab('forgot')">Forgot Password?</button></div>
 <div class="msg" id="loginMsg"></div>
 </div>
-<!-- FORGOT -->
 <div id="viewForgot" style="display:none">
 <h3 style="text-align:center;font-size:20px">Forgot Password?</h3>
 <p style="text-align:center;color:#666;font-size:13px;margin:8px 0 12px">Enter your email and we'll send you a reset code</p>
@@ -120,7 +119,6 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </div>
 <div style="text-align:center"><button class="linkbtn" onclick="showTab('login')">← Back to Login</button></div>
 </div>
-<!-- SIGNUP -->
 <div id="viewSignup" style="display:none">
 <label>🌍 Where are you? / Où êtes-vous ?</label>
 <div class="countryRow">
@@ -157,9 +155,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <button type="button" class="eyeBtn" id="eyeConfirm" onclick="togglePass('suPassConfirm','eyeConfirm')">🙈</button>
 </div>
 <div id="passMatchMsg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
-<div class="agreeRow">
-<input type="checkbox" id="agreeTerms">
-<span>I agree to the <a onclick="openPolicy('privacy')">Privacy Policy</a> and <a onclick="openPolicy('terms')">Terms of Service</a>. I understand GamMarket holds money in escrow until delivery is confirmed.</span>
+<div class="agreeRow" id="agreeRow" onclick="toggleAgree(event)">
+<input type="checkbox" id="agreeTerms" onclick="event.stopPropagation(); updateAgreeStyle();">
+<span>I agree to the <a onclick="event.stopPropagation();openPolicy('privacy')">Privacy Policy</a> and <a onclick="event.stopPropagation();openPolicy('terms')">Terms of Service</a>. I understand GamMarket holds money in escrow until delivery is confirmed.</span>
 </div>
 <button class="btn" id="suBtn" onclick="doSignup()">Create Account</button>
 <div class="msg" id="suMsg"></div>
@@ -177,14 +175,11 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 - Withdrawal: <b>1%</b> - D1 per D100. Withdraw D1000 = Fee D10<br>
 - Escrow: <b>100% to merchant</b> - GamMarket takes 0% from sales
 </div>
-<div class="small">Everyone verifies with ID card. No auto-verify. • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a> • <span id="appVersion" style="color:#999">v3</span></div>
+<div class="small">Everyone verifies with ID card. No auto-verify. • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a> • <span id="appVersion" style="color:#999">v4</span></div>
 </div>
-
-<!-- PRIVACY / TERMS MODALS -->
 <div id="policyOverlay" class="modalOverlay" onclick="if(event.target===this) closePolicy()">
 <div class="modalBox" id="policyBox"></div>
 </div>
-
 <div id="installBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0f7a3f;color:#fff;padding:12px;padding-bottom:max(12px, env(safe-area-inset-bottom));text-align:center;z-index:3000;font-size:13px">
 🛒 Add GamMarket to Home Screen for fast access!
 <button onclick="installApp()" style="background:#facc15;border:none;padding:8px 14px;border-radius:10px;font-weight:800;margin-left:8px">Install</button>
@@ -192,13 +187,11 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <div id="installHint" style="font-size:11px;margin-top:4px;opacity:.9"></div>
 </div>
 <script>
-// ===== FIX 1: PWA VERSION - CHANGE THIS EVERY UPDATE (v3 -> v4 -> v5) =====
-const GM_APP_VERSION = 'v3';
+const GM_APP_VERSION = 'v4';
 (function checkAppVersion(){
   try{
     const saved = localStorage.getItem('gm_app_version');
     if(saved && saved !== GM_APP_VERSION){
-      // Old version detected - clear cache and reload once with new version
       localStorage.setItem('gm_app_version', GM_APP_VERSION);
       if('caches' in window){ caches.keys().then(keys => keys.forEach(k => caches.delete(k))); }
       if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())); }
@@ -209,162 +202,39 @@ const GM_APP_VERSION = 'v3';
     }
     if(!saved) localStorage.setItem('gm_app_version', GM_APP_VERSION);
   }catch(e){}
-  // Always try to update service worker in background
   if('serviceWorker' in navigator){
     navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update()));
   }
 })();
-
 const SUPABASE_URL = "https://tfnhgzblgtmlsejukebw.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
 const HEADERS = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" };
 let pendingUser = null, pendingCode = "";
 let forgotUser = null, forgotCode = "", forgotExpiry = 0;
 let GM_SIGNUP_COUNTRY = 'GM';
-
-function isStandalone(){
-  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-}
+function isStandalone(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
 function hideInstallBanner(){ const b=document.getElementById('installBanner'); if(b){ b.style.display='none'; b.classList.remove('show'); } try{ sessionStorage.setItem('gm_hide_banner','1'); }catch(e){} }
-
-// --- PAYMENT METHODS CONFIG ---
 const PAYMENT_METHODS = [
   { id:"wave-gm", country:"GM", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:true },
   { id:"wave-sn", country:"SN", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:false }
 ];
 function getPaymentMethods(country){ return PAYMENT_METHODS.filter(m=>m.active && (!country || m.country===country)); }
-
-// --- PASSWORD STRENGTH CHECK ---
-function checkPasswordRules(value){
-  return {
-    length: value.length >= 8,
-    upper: /[A-Z]/.test(value),
-    lower: /[a-z]/.test(value),
-    number: /[0-9]/.test(value),
-    symbol: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(value)
-  };
-}
-function updateRuleEl(id, passed, label){
-  const el = document.getElementById(id);
-  if(!el) return;
-  el.textContent = (passed ? '✅ ' : '❌ ') + label;
-  el.className = passed ? 'rule ok' : 'rule';
-}
-function checkSignupStrength(){
-  const v = document.getElementById('suPass').value || '';
-  const r = checkPasswordRules(v);
-  updateRuleEl('su-rule-length', r.length, 'At least 8 characters');
-  updateRuleEl('su-rule-upper', r.upper, 'One UPPERCASE (A-Z)');
-  updateRuleEl('su-rule-lower', r.lower, 'One lowercase (a-z)');
-  updateRuleEl('su-rule-number', r.number, 'One number (0-9)');
-  updateRuleEl('su-rule-symbol', r.symbol, 'One symbol (! @ # $ % etc.)');
-  const inp = document.getElementById('suPass');
-  if(v && !(r.length && r.upper && r.lower && r.number && r.symbol)){ inp.style.borderColor = '#dc2626'; }
-  else if(v){ inp.style.borderColor = '#16a34a'; }
-  else { inp.style.borderColor = '#e2e8f0'; }
-  return r.length && r.upper && r.lower && r.number && r.symbol;
-}
-function checkForgotStrength(){
-  const v = document.getElementById('forgotNewPass').value || '';
-  const r = checkPasswordRules(v);
-  updateRuleEl('forgot-rule-length', r.length, 'At least 8 characters');
-  updateRuleEl('forgot-rule-upper', r.upper, 'One UPPERCASE (A-Z)');
-  updateRuleEl('forgot-rule-lower', r.lower, 'One lowercase (a-z)');
-  updateRuleEl('forgot-rule-number', r.number, 'One number (0-9)');
-  updateRuleEl('forgot-rule-symbol', r.symbol, 'One symbol (! @ # $ % etc.)');
-  const inp = document.getElementById('forgotNewPass');
-  if(v && !(r.length && r.upper && r.lower && r.number && r.symbol)){ inp.style.borderColor = '#dc2626'; }
-  else if(v){ inp.style.borderColor = '#16a34a'; }
-  else { inp.style.borderColor = '#e2e8f0'; }
-  return r.length && r.upper && r.lower && r.number && r.symbol;
-}
-function getPasswordError(value){
-  const r = checkPasswordRules(value);
-  if(!r.length) return "❌ Password must be at least 8 characters";
-  if(!r.upper) return "❌ Password must have one UPPERCASE letter (A-Z)";
-  if(!r.lower) return "❌ Password must have one lowercase letter (a-z)";
-  if(!r.number) return "❌ Password must have one number (0-9)";
-  if(!r.symbol) return "❌ Password must have one symbol (! @ # $ % etc.)";
-  return "";
-}
-
-function openPolicy(type){
-  const box = document.getElementById('policyBox');
-  if(type==='privacy'){
-    box.innerHTML = `<h2>🔒 GamMarket Privacy Policy</h2><p>Last updated: December 2026. GamMarket (Gambia & Senegal) protects your data.</p>
-    <h3>1. What we collect</h3><ul><li>Name, phone, email, date of birth, country</li><li>Profile photo, product photos, location (town)</li><li>Wallet balance, orders, chats for support</li><li>ID photo for verification only</li></ul>
-    <h3>2. What we NEVER collect</h3><ul><li>We never ask for your Wave PIN or bank PIN</li><li>We never share your phone number with other users without your permission</li><li>We never sell your data</li></ul>
-    <h3>3. Payments - Wave</h3><p>When you deposit, you send Wave to <b>Name: GamMarket</b>. We only see the sender name/number from your receipt. Your Wave PIN stays with Wave.</p>
-    <h3>4. Escrow</h3><p>Buyer payment is held by GamMarket until buyer confirms delivery, then released to seller. If not delivered / fake, buyer gets refund.</p>
-    <h3>5. ID Verification</h3><p>ID is checked by admin to prevent scams. ID photo is not shown publicly.</p>
-    <h3>6. Your rights</h3><p>You can ask to see, correct or delete your account by contacting Support in the app.</p>
-    <h3>7. Contact</h3><p>Support in app • support@gammarket.com</p>
-    <button class="closeModal" onclick="closePolicy()">Close</button>`;
-  } else {
-    box.innerHTML = `<h2>📜 GamMarket Terms of Service</h2><p>By creating an account you agree to these terms.</p>
-    <h3>1. Accounts</h3><p>You must be 18+ or have guardian permission. One account per phone. You must verify with ID card.</p>
-    <h3>2. Selling</h3><p>Sell only legal, real products. No fake, stolen or banned items. You are responsible for your listing.</p>
-    <h3>3. Escrow & Fees</h3><p>Monthly: First 2 months D300 / 3,600 CFA, then D1000 / 12,000 CFA. Withdrawal fee 1%. Escrow: 100% to merchant, GamMarket takes 0% from sales.</p>
-    <h3>4. Deposits / Withdrawals</h3><p>Deposit via Wave to Name: GamMarket. Admin approves deposit after checking receipt. Withdrawal is sent to your Wave number after admin approval. Never share PIN.</p>
-    <h3>5. Refunds / Disputes</h3><p>If product not delivered or not as described, buyer can open dispute within delivery window. Admin decides refund from escrow.</p>
-    <h3>6. Banned behaviour</h3><p>Scam, fake products, harassment, off-platform payment to avoid fees can lead to ban and loss of wallet if fraud proven.</p>
-    <h3>7. Changes</h3><p>We may update these terms. Continued use means you accept the new terms.</p>
-    <button class="closeModal" onclick="closePolicy()">Close</button>`;
-  }
-  document.getElementById('policyOverlay').classList.add('open');
-}
+function checkPasswordRules(value){ return { length: value.length >= 8, upper: /[A-Z]/.test(value), lower: /[a-z]/.test(value), number: /[0-9]/.test(value), symbol: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(value) }; }
+function updateRuleEl(id, passed, label){ const el = document.getElementById(id); if(!el) return; el.textContent = (passed ? '✅ ' : '❌ ') + label; el.className = passed ? 'rule ok' : 'rule'; }
+function checkSignupStrength(){ const v = document.getElementById('suPass').value || ''; const r = checkPasswordRules(v); updateRuleEl('su-rule-length', r.length, 'At least 8 characters'); updateRuleEl('su-rule-upper', r.upper, 'One UPPERCASE (A-Z)'); updateRuleEl('su-rule-lower', r.lower, 'One lowercase (a-z)'); updateRuleEl('su-rule-number', r.number, 'One number (0-9)'); updateRuleEl('su-rule-symbol', r.symbol, 'One symbol (! @ # $ % etc.)'); const inp = document.getElementById('suPass'); if(v && !(r.length && r.upper && r.lower && r.number && r.symbol)){ inp.style.borderColor = '#dc2626'; } else if(v){ inp.style.borderColor = '#16a34a'; } else { inp.style.borderColor = '#e2e8f0'; } return r.length && r.upper && r.lower && r.number && r.symbol; }
+function checkForgotStrength(){ const v = document.getElementById('forgotNewPass').value || ''; const r = checkPasswordRules(v); updateRuleEl('forgot-rule-length', r.length, 'At least 8 characters'); updateRuleEl('forgot-rule-upper', r.upper, 'One UPPERCASE (A-Z)'); updateRuleEl('forgot-rule-lower', r.lower, 'One lowercase (a-z)'); updateRuleEl('forgot-rule-number', r.number, 'One number (0-9)'); updateRuleEl('forgot-rule-symbol', r.symbol, 'One symbol (! @ # $ % etc.)'); const inp = document.getElementById('forgotNewPass'); if(v && !(r.length && r.upper && r.lower && r.number && r.symbol)){ inp.style.borderColor = '#dc2626'; } else if(v){ inp.style.borderColor = '#16a34a'; } else { inp.style.borderColor = '#e2e8f0'; } return r.length && r.upper && r.lower && r.number && r.symbol; }
+function getPasswordError(value){ const r = checkPasswordRules(value); if(!r.length) return "❌ Password must be at least 8 characters"; if(!r.upper) return "❌ Password must have one UPPERCASE letter (A-Z)"; if(!r.lower) return "❌ Password must have one lowercase letter (a-z)"; if(!r.number) return "❌ Password must have one number (0-9)"; if(!r.symbol) return "❌ Password must have one symbol (! @ # $ % etc.)"; return ""; }
+function openPolicy(type){ const box = document.getElementById('policyBox'); if(type==='privacy'){ box.innerHTML = `<h2>🔒 GamMarket Privacy Policy</h2><p>Last updated: December 2026. GamMarket (Gambia & Senegal) protects your data.</p><h3>1. What we collect</h3><ul><li>Name, phone, email, date of birth, country</li><li>Profile photo, product photos, location (town)</li><li>Wallet balance, orders, chats for support</li><li>ID photo for verification only</li></ul><h3>2. What we NEVER collect</h3><ul><li>We never ask for your Wave PIN or bank PIN</li><li>We never share your phone number with other users without your permission</li><li>We never sell your data</li></ul><h3>3. Payments - Wave</h3><p>When you deposit, you send Wave to <b>Name: GamMarket</b>. We only see the sender name/number from your receipt. Your Wave PIN stays with Wave.</p><h3>4. Escrow</h3><p>Buyer payment is held by GamMarket until buyer confirms delivery, then released to seller. If not delivered / fake, buyer gets refund.</p><h3>5. ID Verification</h3><p>ID is checked by admin to prevent scams. ID photo is not shown publicly.</p><h3>6. Your rights</h3><p>You can ask to see, correct or delete your account by contacting Support in the app.</p><h3>7. Contact</h3><p>Support in app • support@gammarket.com</p><button class="closeModal" onclick="closePolicy()">Close</button>`; } else { box.innerHTML = `<h2>📜 GamMarket Terms of Service</h2><p>By creating an account you agree to these terms.</p><h3>1. Accounts</h3><p>You must be 18+ or have guardian permission. One account per phone. You must verify with ID card.</p><h3>2. Selling</h3><p>Sell only legal, real products. No fake, stolen or banned items. You are responsible for your listing.</p><h3>3. Escrow & Fees</h3><p>Monthly: First 2 months D300 / 3,600 CFA, then D1000 / 12,000 CFA. Withdrawal fee 1%. Escrow: 100% to merchant, GamMarket takes 0% from sales.</p><h3>4. Deposits / Withdrawals</h3><p>Deposit via Wave to Name: GamMarket. Admin approves deposit after checking receipt. Withdrawal is sent to your Wave number after admin approval. Never share PIN.</p><h3>5. Refunds / Disputes</h3><p>If product not delivered or not as described, buyer can open dispute within delivery window. Admin decides refund from escrow.</p><h3>6. Banned behaviour</h3><p>Scam, fake products, harassment, off-platform payment to avoid fees can lead to ban and loss of wallet if fraud proven.</p><h3>7. Changes</h3><p>We may update these terms. Continued use means you accept the new terms.</p><button class="closeModal" onclick="closePolicy()">Close</button>`; } document.getElementById('policyOverlay').classList.add('open'); }
 function closePolicy(){ document.getElementById('policyOverlay').classList.remove('open'); }
-function selectSignupCountry(c){
-  GM_SIGNUP_COUNTRY = c;
-  document.getElementById('suCountryGM').className = c === 'GM' ? 'countryBtn active' : 'countryBtn';
-  document.getElementById('suCountrySN').className = c === 'SN' ? 'countryBtn active sn' : 'countryBtn';
-  let hint = document.getElementById('countryHint');
-  if(hint) hint.textContent = c === 'SN' ? 'You will see Senegal products • CFA' : 'You will see Gambia products • Dalasi (D)';
-  let ph = document.getElementById('suPhone');
-  if(ph) ph.placeholder = c === 'SN' ? 'e.g. 771234567' : 'e.g. 371234567';
-}
-function togglePass(inputId, eyeId){
-  let inp = document.getElementById(inputId);
-  let eye = document.getElementById(eyeId);
-  if(!inp) return;
-  if(inp.type === 'password'){ inp.type = 'text'; if(eye) eye.textContent = '👁️'; }
-  else { inp.type = 'password'; if(eye) eye.textContent = '🙈'; }
-}
-function checkPassMatch(){
-  let p1 = document.getElementById('suPass').value;
-  let p2 = document.getElementById('suPassConfirm').value;
-  let msg = document.getElementById('passMatchMsg');
-  let inp2 = document.getElementById('suPassConfirm');
-  if(!p2){ msg.textContent = ''; inp2.style.borderColor = '#e2e8f0'; return; }
-  if(p1 === p2){ msg.textContent = '✅ Passwords match'; msg.style.color = '#16a34a'; inp2.style.borderColor = '#16a34a'; }
-  else { msg.textContent = '❌ Passwords do not match'; msg.style.color = '#dc2626'; inp2.style.borderColor = '#dc2626'; }
-}
-function checkForgotMatch(){
-  let p1 = document.getElementById('forgotNewPass').value;
-  let p2 = document.getElementById('forgotConfirmPass').value;
-  let msg = document.getElementById('forgotMatchMsg');
-  let inp2 = document.getElementById('forgotConfirmPass');
-  if(!p2){ msg.textContent = ''; inp2.style.borderColor = '#e2e8f0'; return; }
-  if(p1 === p2){ msg.textContent = '✅ Passwords match'; msg.style.color = '#16a34a'; inp2.style.borderColor = '#16a34a'; }
-  else { msg.textContent = '❌ Passwords do not match'; msg.style.color = '#dc2626'; inp2.style.borderColor = '#dc2626'; }
-}
-function showTab(t){
-  document.getElementById('viewLogin').style.display = t==='login'?'block':'none';
-  document.getElementById('viewSignup').style.display = t==='signup'?'block':'none';
-  document.getElementById('viewForgot').style.display = t==='forgot'?'block':'none';
-  document.getElementById('tabLogin').className = t==='login'?'active':'';
-  document.getElementById('tabSignup').className = t==='signup'?'active':'';
-}
-function normPhone(p){
-  let s = (p||"").replace(/\D/g,"");
-  if(s.startsWith("221") && s.length > 9) s = s.slice(3);
-  if(s.startsWith("220") && s.length > 9) s = s.slice(3);
-  if(s.startsWith("0") && s.length > 9) s = s.slice(1);
-  return s;
-}
-function getLocalUsers(){
-  try{ return JSON.parse(localStorage.getItem('gm_users')||'[]'); }catch(e){ return []; }
-}
+function selectSignupCountry(c){ GM_SIGNUP_COUNTRY = c; document.getElementById('suCountryGM').className = c === 'GM' ? 'countryBtn active' : 'countryBtn'; document.getElementById('suCountrySN').className = c === 'SN' ? 'countryBtn active sn' : 'countryBtn'; let hint = document.getElementById('countryHint'); if(hint) hint.textContent = c === 'SN' ? 'You will see Senegal products • CFA' : 'You will see Gambia products • Dalasi (D)'; let ph = document.getElementById('suPhone'); if(ph) ph.placeholder = c === 'SN' ? 'e.g. 771234567' : 'e.g. 371234567'; }
+function togglePass(inputId, eyeId){ let inp = document.getElementById(inputId); let eye = document.getElementById(eyeId); if(!inp) return; if(inp.type === 'password'){ inp.type = 'text'; if(eye) eye.textContent = '👁️'; } else { inp.type = 'password'; if(eye) eye.textContent = '🙈'; } }
+function checkPassMatch(){ let p1 = document.getElementById('suPass').value; let p2 = document.getElementById('suPassConfirm').value; let msg = document.getElementById('passMatchMsg'); let inp2 = document.getElementById('suPassConfirm'); if(!p2){ msg.textContent = ''; inp2.style.borderColor = '#e2e8f0'; return; } if(p1 === p2){ msg.textContent = '✅ Passwords match'; msg.style.color = '#16a34a'; inp2.style.borderColor = '#16a34a'; } else { msg.textContent = '❌ Passwords do not match'; msg.style.color = '#dc2626'; inp2.style.borderColor = '#dc2626'; } }
+function checkForgotMatch(){ let p1 = document.getElementById('forgotNewPass').value; let p2 = document.getElementById('forgotConfirmPass').value; let msg = document.getElementById('forgotMatchMsg'); let inp2 = document.getElementById('forgotConfirmPass'); if(!p2){ msg.textContent = ''; inp2.style.borderColor = '#e2e8f0'; return; } if(p1 === p2){ msg.textContent = '✅ Passwords match'; msg.style.color = '#16a34a'; inp2.style.borderColor = '#16a34a'; } else { msg.textContent = '❌ Passwords do not match'; msg.style.color = '#dc2626'; inp2.style.borderColor = '#dc2626'; } }
+function showTab(t){ document.getElementById('viewLogin').style.display = t==='login'?'block':'none'; document.getElementById('viewSignup').style.display = t==='signup'?'block':'none'; document.getElementById('viewForgot').style.display = t==='forgot'?'block':'none'; document.getElementById('tabLogin').className = t==='login'?'active':''; document.getElementById('tabSignup').className = t==='signup'?'active':''; }
+function normPhone(p){ let s = (p||"").replace(/\D/g,""); if(s.startsWith("221") && s.length > 9) s = s.slice(3); if(s.startsWith("220") && s.length > 9) s = s.slice(3); if(s.startsWith("0") && s.length > 9) s = s.slice(1); return s; }
+function getLocalUsers(){ try{ return JSON.parse(localStorage.getItem('gm_users')||'[]'); }catch(e){ return []; } }
+function toggleAgree(e){ const cb = document.getElementById('agreeTerms'); cb.checked = !cb.checked; updateAgreeStyle(); }
+function updateAgreeStyle(){ const row = document.getElementById('agreeRow'); const cb = document.getElementById('agreeTerms'); if(row) row.classList.toggle('checked', cb.checked); }
 async function doSignup(){
   const first = document.getElementById('suFirst').value.trim();
   const last = document.getElementById('suLast').value.trim();
@@ -374,7 +244,7 @@ async function doSignup(){
   const pass = document.getElementById('suPass').value;
   const passConfirm = document.getElementById('suPassConfirm').value;
   const msg = document.getElementById('suMsg');
-  if(!document.getElementById('agreeTerms') || !document.getElementById('agreeTerms').checked){ msg.textContent="⚠️ Please tick 'I agree to Privacy Policy & Terms' to continue."; msg.className="msg"; return; }
+  if(!document.getElementById('agreeTerms') || !document.getElementById('agreeTerms').checked){ msg.textContent="⚠️ Please tick 'I agree' — tap the grey box to tick it."; msg.className="msg"; const r=document.getElementById('agreeRow'); if(r){ r.style.borderColor='#dc2626'; r.scrollIntoView({block:'center'}); } return; }
   if(!first || !last || !phone || !pass){ msg.textContent="Fill First, Last, Phone and Password"; return; }
   const passErr = getPasswordError(pass);
   if(passErr){ checkSignupStrength(); msg.textContent = passErr; msg.className="msg"; document.getElementById('suPass').style.borderColor = '#dc2626'; return; }
@@ -407,7 +277,7 @@ async function doSignup(){
   msg.textContent="Creating account...";
   const newUser = { name: first + " " + last, first_name: first, last_name: last, dob: dob || null, phone: phone, email: email || null, password: pass, role: "user", verification_status: "unverified", is_verified: false, verified: false, is_banned: false, country: GM_SIGNUP_COUNTRY, seller_country: GM_SIGNUP_COUNTRY, agreed_terms: true, agreed_terms_at: new Date().toISOString() };
   const res = await fetch(SUPABASE_URL + "/rest/v1/users", { method:"POST", headers: HEADERS, body: JSON.stringify(newUser) });
-  if(!res.ok){ const e = await res.text(); msg.textContent="Error: " + e.slice(0,100); document.getElementById('suBtn').disabled=false; return; }
+  if(!res.ok){ const e = await res.text(); msg.textContent="Error: " + e.slice(0,300); console.log(e); document.getElementById('suBtn').disabled=false; return; }
   const saved = await res.json();
   pendingUser = saved[0] || newUser;
   pendingCode = String(Math.floor(1000 + Math.random()*9000));
@@ -416,11 +286,7 @@ async function doSignup(){
   msg.textContent="Account created in Supabase! Enter code below."; msg.className="msg ok";
   document.getElementById('suBtn').disabled = false;
 }
-function verifyCode(){
-  const entered = document.getElementById('codeInput').value.trim();
-  if(entered !== pendingCode){ alert("Wrong code. Try again."); return; }
-  finishLogin(pendingUser);
-}
+function verifyCode(){ const entered = document.getElementById('codeInput').value.trim(); if(entered !== pendingCode){ alert("Wrong code. Try again."); return; } finishLogin(pendingUser); }
 async function doLogin(){
   const phone = normPhone(document.getElementById('loginPhone').value);
   const pass = document.getElementById('loginPass').value;
@@ -431,14 +297,8 @@ async function doLogin(){
   try{
     const res = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq." + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS });
     data = await res.json();
-    if(!data || data.length===0){
-      const res2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS });
-      data = await res2.json();
-    }
-    if(!data || data.length===0){
-      const res3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS });
-      data = await res3.json();
-    }
+    if(!data || data.length===0){ const res2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res2.json(); }
+    if(!data || data.length===0){ const res3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res3.json(); }
   }catch(e){}
   document.getElementById('loginBtn').disabled = false;
   if(!data || data.length === 0){ msg.textContent="Wrong phone or password."; return; }
@@ -451,15 +311,8 @@ async function doForgot(){
   if(!email || !email.includes('@')){ msg.textContent="Enter a valid email address"; return; }
   document.getElementById('forgotBtn').disabled = true; msg.textContent="Checking email..."; msg.className="msg";
   let user = null;
-  try{
-    const res = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email), { headers: HEADERS });
-    const data = await res.json();
-    if(data && data.length > 0) user = data[0];
-  }catch(e){}
-  if(!user){
-    let local = getLocalUsers().find(u => (u.email||'').toLowerCase() === email);
-    if(local) user = local;
-  }
+  try{ const res = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email), { headers: HEADERS }); const data = await res.json(); if(data && data.length > 0) user = data[0]; }catch(e){}
+  if(!user){ let local = getLocalUsers().find(u => (u.email||'').toLowerCase() === email); if(local) user = local; }
   document.getElementById('forgotBtn').disabled = false;
   if(!user){ msg.textContent="No account found with this email. Try a different email or Create Account."; return; }
   forgotUser = user;
@@ -482,13 +335,8 @@ async function doResetWithCode(){
   if(np !== cp){ msg.textContent="❌ Passwords do not match"; document.getElementById('forgotConfirmPass').style.borderColor = '#dc2626'; return; }
   msg.textContent="Resetting password...";
   try{
-    if(forgotUser.id){
-      const res = await fetch(SUPABASE_URL + "/rest/v1/users?id=eq." + forgotUser.id, { method:"PATCH", headers: HEADERS, body: JSON.stringify({ password: np }) });
-      if(!res.ok) throw new Error(await res.text());
-    }
-    let users = getLocalUsers();
-    let idx = users.findIndex(u => normPhone(u.phone) === normPhone(forgotUser.phone));
-    if(idx>=0){ users[idx].password = np; localStorage.setItem('gm_users', JSON.stringify(users)); }
+    if(forgotUser.id){ const res = await fetch(SUPABASE_URL + "/rest/v1/users?id=eq." + forgotUser.id, { method:"PATCH", headers: HEADERS, body: JSON.stringify({ password: np }) }); if(!res.ok) throw new Error(await res.text()); }
+    let users = getLocalUsers(); let idx = users.findIndex(u => normPhone(u.phone) === normPhone(forgotUser.phone)); if(idx>=0){ users[idx].password = np; localStorage.setItem('gm_users', JSON.stringify(users)); }
   }catch(e){ msg.textContent="Reset failed: " + e.message.slice(0,80); return; }
   msg.textContent="✅ Password reset! You can now login with your new password."; msg.className="msg ok";
   setTimeout(()=>{ showTab('login'); }, 1200);
@@ -510,44 +358,14 @@ function finishLogin(u){
   localStorage.setItem("gm_loginTime", Date.now().toString());
   localStorage.setItem("gm_country", country);
   localStorage.setItem("gm_location", JSON.stringify(loc));
-  try{
-    let users = JSON.parse(localStorage.getItem("gm_users") || "[]");
-    let idx = users.findIndex(x => normPhone(x.phone) === session.phone);
-    if(idx >= 0){ users[idx] = { ...users[idx], ...session }; }
-    else { users.push(session); }
-    localStorage.setItem("gm_users", JSON.stringify(users));
-  }catch(e){}
+  try{ let users = JSON.parse(localStorage.getItem("gm_users") || "[]"); let idx = users.findIndex(x => normPhone(x.phone) === session.phone); if(idx >= 0){ users[idx] = { ...users[idx], ...session }; } else { users.push(session); } localStorage.setItem("gm_users", JSON.stringify(users)); }catch(e){}
   window.location.href = "index.html?v=" + GM_APP_VERSION;
 }
-// ===== FIX 2: INSTALL BANNER - NEVER in PWA, NEVER blocking taps =====
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();
-  deferredPrompt=e;
-  if(isStandalone()) return;
-  try{ if(sessionStorage.getItem('gm_hide_banner')==='1') return; }catch(err){}
-  const b=document.getElementById('installBanner');
-  if(b){ b.style.display='block'; b.classList.add('show'); }
-});
-function installApp(){
-  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;hideInstallBanner();});}
-  else{
-    let isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
-    document.getElementById('installHint').innerText=isIOS?'iPhone: Tap Share ⬆️ → Add to Home Screen':'Android: Tap ⋮ Menu → Add to Home Screen / Install app';
-  }
-}
-// Only show banner in normal browser, never in standalone PWA
-if(!isStandalone()){
-  setTimeout(()=>{
-    try{ if(sessionStorage.getItem('gm_hide_banner')==='1') return; }catch(e){}
-    const b=document.getElementById('installBanner');
-    if(b && !deferredPrompt){ b.style.display='block'; b.classList.add('show'); }
-  },3000);
-}
-// ===== FIX 3: iPhone tap fix - scroll input into view when focused =====
-document.querySelectorAll('input').forEach(inp=>{
-  inp.addEventListener('focus', ()=>{ setTimeout(()=>{ inp.scrollIntoView({block:'center', behavior:'smooth'}); }, 300); });
-});
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; if(isStandalone()) return; try{ if(sessionStorage.getItem('gm_hide_banner')==='1') return; }catch(err){} const b=document.getElementById('installBanner'); if(b){ b.style.display='block'; b.classList.add('show'); } });
+function installApp(){ if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;hideInstallBanner();});} else { let isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent); document.getElementById('installHint').innerText=isIOS?'iPhone: Tap Share ⬆️ → Add to Home Screen':'Android: Tap ⋮ Menu → Add to Home Screen / Install app'; } }
+if(!isStandalone()){ setTimeout(()=>{ try{ if(sessionStorage.getItem('gm_hide_banner')==='1') return; }catch(e){} const b=document.getElementById('installBanner'); if(b && !deferredPrompt){ b.style.display='block'; b.classList.add('show'); } },3000); }
+document.querySelectorAll('input').forEach(inp=>{ inp.addEventListener('focus', ()=>{ setTimeout(()=>{ inp.scrollIntoView({block:'center', behavior:'smooth'}); }, 300); }); });
 document.getElementById('appVersion').textContent = GM_APP_VERSION;
 </script>
 </body>
