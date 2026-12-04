@@ -7,13 +7,13 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>GamMarket - Login</title>
-<link rel="manifest" href="/manifest.json?v=5">
+<link rel="manifest" href="/manifest.json?v=6">
 <meta name="theme-color" content="#0f7a3f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GamMarket">
-<link rel="apple-touch-icon" href="/logo.png?v=5">
+<link rel="apple-touch-icon" href="/logo.png?v=6">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 html{-webkit-text-size-adjust:100%}
@@ -21,7 +21,10 @@ body{background:#f5f5f5;min-height:100vh;min-height:100dvh;display:block;padding
 .card{background:#fff;width:100%;max-width:400px;border-radius:20px;padding:28px 24px;box-shadow:0 10px 30px rgba(0,0,0,.1);margin:0 auto;position:relative;z-index:1}
 .logo{text-align:center;font-size:32px;font-weight:900;margin-bottom:4px}
 .logo span{color:#2563eb}
-.sub{text-align:center;color:#666;font-size:14px;margin-bottom:20px}
+.sub{text-align:center;color:#666;font-size:14px;margin-bottom:12px}
+.langRow{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
+.langBtn{border:1.5px solid #e2e8f0;background:#f8fafc;padding:7px 16px;border-radius:20px;font-weight:800;font-size:13px;cursor:pointer}
+.langBtn.active{background:#0f7a3f;color:#fff;border-color:#0f7a3f}
 .tabs{display:flex;background:#f1f5f9;border-radius:12px;padding:4px;margin-bottom:20px}
 .tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;cursor:pointer}
 .tabs button.active{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);color:#2563eb}
@@ -69,89 +72,93 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <body>
 <div class="card">
 <div class="logo">Gam<span>Market</span></div>
-<div class="sub">Gambia &amp; Senegal Trusted Marketplace 🇬🇲🇸🇳</div>
+<div class="sub" id="lblSub">Gambia &amp; Senegal Trusted Marketplace 🇬🇲🇸🇳</div>
+<div class="langRow">
+<button type="button" id="langEN" class="langBtn active" onclick="setLang('en')">🇬🇧 English</button>
+<button type="button" id="langFR" class="langBtn" onclick="setLang('fr')">🇫🇷 Français</button>
+</div>
 <div class="tabs">
 <button id="tabLogin" class="active" onclick="showTab('login')">Login</button>
 <button id="tabSignup" onclick="showTab('signup')">Create Account</button>
 </div>
 <div id="viewLogin">
-<label>Phone Number</label>
+<label id="lblLoginPhone">Phone Number</label>
 <input id="loginPhone" type="tel" inputmode="tel" autocomplete="username" autocapitalize="off" placeholder="e.g. 371234567">
-<label>Password</label>
+<label id="lblLoginPass">Password</label>
 <div class="passWrap">
 <input id="loginPass" type="password" autocomplete="current-password" placeholder="Your password">
 <button type="button" class="eyeBtn" id="eyeLogin" onclick="togglePass('loginPass','eyeLogin')">🙈</button>
 </div>
 <button class="btn" id="loginBtn" onclick="doLogin()">Login</button>
-<div style="text-align:center"><button class="linkbtn" onclick="showTab('forgot')">Forgot Password?</button></div>
+<div style="text-align:center"><button class="linkbtn" id="btnForgotLink" onclick="showTab('forgot')">Forgot Password?</button></div>
 <div class="msg" id="loginMsg"></div>
 </div>
 <div id="viewForgot" style="display:none">
-<h3 style="text-align:center;font-size:20px">Forgot Password?</h3>
-<p style="text-align:center;color:#666;font-size:13px;margin:8px 0 12px">Enter your email and we'll send you a reset code</p>
-<label>Email Address</label>
+<h3 style="text-align:center;font-size:20px" id="lblForgotTitle">Forgot Password?</h3>
+<p style="text-align:center;color:#666;font-size:13px;margin:8px 0 12px" id="lblForgotSub">Enter your email and we'll send you a reset code</p>
+<label id="lblForgotEmail">Email Address</label>
 <input id="forgotEmail" type="email" autocomplete="email" placeholder="✉️ Enter your email">
 <button class="btn" id="forgotBtn" onclick="doForgot()">Send Reset Code</button>
 <div class="msg" id="forgotMsg"></div>
 <div class="codebox" id="forgotCodeBox">
-<div style="font-size:13px;color:#555">Your reset code (demo until company email is ready):</div>
+<div style="font-size:13px;color:#555" id="lblForgotCodeHint">Your reset code (demo until company email is ready):</div>
 <b id="forgotCodeText"></b><br>
-<label>Enter Code</label>
+<label id="lblForgotCode">Enter Code</label>
 <input id="forgotCodeInput" placeholder="Enter code above" style="text-align:center" inputmode="numeric" autocomplete="one-time-code">
-<label>New Password</label>
+<label id="lblForgotNew">New Password</label>
 <div class="passWrap">
 <input id="forgotNewPass" type="password" autocomplete="new-password" placeholder="New password (min 8)" oninput="checkForgotMatch();checkForgotStrength()">
 <button type="button" class="eyeBtn" id="eyeForgot1" onclick="togglePass('forgotNewPass','eyeForgot1')">🙈</button>
 </div>
 <div class="passRules" id="forgotRules">
-<div class="ruleTitle">Password must have:</div>
+<div class="ruleTitle" id="lblForgotRules">Password must have:</div>
 <div class="rule" id="forgot-rule-length">❌ At least 8 characters</div>
 <div class="rule" id="forgot-rule-upper">❌ One UPPERCASE (A-Z)</div>
 <div class="rule" id="forgot-rule-lower">❌ One lowercase (a-z)</div>
 <div class="rule" id="forgot-rule-number">❌ One number (0-9)</div>
 <div class="rule" id="forgot-rule-symbol">❌ One symbol (! @ # $ % etc.)</div>
 </div>
-<label>Confirm New Password</label>
+<label id="lblForgotConfirm">Confirm New Password</label>
 <div class="passWrap">
 <input id="forgotConfirmPass" type="password" autocomplete="new-password" placeholder="Confirm new password" oninput="checkForgotMatch()">
 <button type="button" class="eyeBtn" id="eyeForgot2" onclick="togglePass('forgotConfirmPass','eyeForgot2')">🙈</button>
 </div>
 <div id="forgotMatchMsg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
-<button class="btn" onclick="doResetWithCode()">Reset Password</button>
+<button class="btn" id="btnResetPass" onclick="doResetWithCode()">Reset Password</button>
 </div>
-<div style="text-align:center"><button class="linkbtn" onclick="showTab('login')">← Back to Login</button></div>
+<div style="text-align:center"><button class="linkbtn" id="btnBackLogin" onclick="showTab('login')">← Back to Login</button></div>
 </div>
 <div id="viewSignup" style="display:none">
-<label>🌍 Where are you? / Où êtes-vous ?</label>
+<label id="lblWhere">🌍 Where are you? / Où êtes-vous ?</label>
 <div class="countryRow">
 <button type="button" id="suCountryGM" class="countryBtn active" onclick="selectSignupCountry('GM')">🇬🇲 Gambia</button>
 <button type="button" id="suCountrySN" class="countryBtn" onclick="selectSignupCountry('SN')">🇸🇳 Senegal</button>
 </div>
 <p class="small" style="margin-top:6px" id="countryHint">You will see Gambia products • Dalasi (D)</p>
-<label>First Name</label>
+<label id="lblFirst">First Name</label>
 <input id="suFirst" placeholder="First Name" autocomplete="given-name">
-<label>Last Name</label>
+<label id="lblLast">Last Name</label>
 <input id="suLast" placeholder="Last Name" autocomplete="family-name">
-<label>Date of Birth</label>
+<label id="lblDob">Date of Birth</label>
 <input id="suDob" type="date">
-<label>Phone Number</label>
+<label id="lblSuPhone">Phone Number</label>
 <input id="suPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 371234567">
-<label>Email (optional - required for password reset)</label>
+<label id="lblSuEmail">Email (optional - required for password reset)</label>
 <input id="suEmail" type="email" autocomplete="email" placeholder="you@email.com">
-<label>Create Password</label>
+<label id="lblSuPass">Create Password</label>
 <div class="passWrap">
 <input id="suPass" type="password" autocomplete="new-password" placeholder="Create password (min 8)" oninput="checkPassMatch();checkSignupStrength()">
 <button type="button" class="eyeBtn" id="eyePass" onclick="togglePass('suPass','eyePass')">🙈</button>
 </div>
 <div class="passRules" id="signupRules">
-<div class="ruleTitle">For your safety, password must have:</div>
+<div class="ruleTitle" id="lblSuRules">For your safety, password must have:</div>
 <div class="rule" id="su-rule-length">❌ At least 8 characters</div>
 <div class="rule" id="su-rule-upper">❌ One UPPERCASE (A-Z)</div>
 <div class="rule" id="su-rule-lower">❌ One lowercase (a-z)</div>
 <div class="rule" id="su-rule-number">❌ One number (0-9)</div>
 <div class="rule" id="su-rule-symbol">❌ One symbol (! @ # $ % etc.)</div>
 </div>
-<label>Confirm Password</label>
+<label id="lblSuConfirm">Confirm Password</label>
 <div class="passWrap">
 <input id="suPassConfirm" type="password" autocomplete="new-password" placeholder="Confirm password" oninput="checkPassMatch()">
 <button type="button" class="eyeBtn" id="eyeConfirm" onclick="togglePass('suPassConfirm','eyeConfirm')">🙈</button>
@@ -160,37 +167,37 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <div class="agreeRow" id="agreeRow" onclick="toggleAgree(event)">
 <input type="checkbox" id="agreeTerms">
 <span class="checkBox" id="checkMark"></span>
-<span>I agree to the <a onclick="event.stopPropagation();openPolicy('privacy')">Privacy Policy</a> and <a onclick="event.stopPropagation();openPolicy('terms')">Terms of Service</a>. I understand GamMarket holds money in escrow until delivery is confirmed.</span>
+<span id="agreeText">I agree to the <a onclick="event.stopPropagation();openPolicy('privacy')">Privacy Policy</a> and <a onclick="event.stopPropagation();openPolicy('terms')">Terms of Service</a>. I understand GamMarket holds money in escrow until delivery is confirmed.</span>
 </div>
 <button class="btn" id="suBtn" onclick="doSignup()">Create Account</button>
 <div class="msg" id="suMsg"></div>
 <div class="codebox" id="codeBox">
-<div style="font-size:13px;color:#555">Your verification code (demo):</div>
+<div style="font-size:13px;color:#555" id="lblCodeHint">Your verification code (demo):</div>
 <b id="codeText"></b><br>
-<label>Enter Code</label>
+<label id="lblCodeEnter">Enter Code</label>
 <input id="codeInput" placeholder="Enter code above" style="text-align:center" inputmode="numeric">
-<button class="btn" onclick="verifyCode()">Verify &amp; Enter</button>
+<button class="btn" id="btnVerify" onclick="verifyCode()">Verify &amp; Enter</button>
 </div>
 </div>
-<div style="background:#fffbeb;border:1px solid #facc15;border-radius:10px;padding:12px;margin-top:14px;font-size:12px;line-height:1.6;color:#334155">
+<div style="background:#fffbeb;border:1px solid #facc15;border-radius:10px;padding:12px;margin-top:14px;font-size:12px;line-height:1.6;color:#334155" id="feesBox">
 <b>💰 GamMarket Fees:</b><br>
 - Monthly: First 2 months <b>D300 / month</b>, then <b>D1000 / month</b> • Senegal: <b>3,600 CFA</b> then <b>12,000 CFA</b><br>
 - Withdrawal: <b>1%</b> - D1 per D100. Withdraw D1000 = Fee D10<br>
 - Escrow: <b>100% to merchant</b> - GamMarket takes 0% from sales
 </div>
-<div class="small">Everyone verifies with ID card. No auto-verify. • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a> • <span id="appVersion" style="color:#999">v5</span></div>
+<div class="small"><span id="lblVerifyNote">Everyone verifies with ID card. No auto-verify.</span> • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a> • <span id="appVersion" style="color:#999">v6</span></div>
 </div>
 <div id="policyOverlay" class="modalOverlay" onclick="if(event.target===this) closePolicy()">
 <div class="modalBox" id="policyBox"></div>
 </div>
 <div id="installBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0f7a3f;color:#fff;padding:12px;padding-bottom:max(12px, env(safe-area-inset-bottom));text-align:center;z-index:3000;font-size:13px">
-🛒 Add GamMarket to Home Screen for fast access!
-<button onclick="installApp()" style="background:#facc15;border:none;padding:8px 14px;border-radius:10px;font-weight:800;margin-left:8px">Install</button>
+🛒 <span id="lblInstall">Add GamMarket to Home Screen for fast access!</span>
+<button onclick="installApp()" style="background:#facc15;border:none;padding:8px 14px;border-radius:10px;font-weight:800;margin-left:8px" id="btnInstall">Install</button>
 <button onclick="hideInstallBanner()" style="background:none;border:none;color:#fff;font-size:18px;margin-left:8px">✕</button>
 <div id="installHint" style="font-size:11px;margin-top:4px;opacity:.9"></div>
 </div>
 <script>
-const GM_APP_VERSION = 'v5';
+const GM_APP_VERSION = 'v6';
 (function checkAppVersion(){
   try{
     const saved = localStorage.getItem('gm_app_version');
@@ -207,8 +214,45 @@ const GM_APP_VERSION = 'v5';
   }catch(e){}
   if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update())); }
 })();
+let GM_LANG = 'en';
+try{ GM_LANG = localStorage.getItem('gm_lang') || (navigator.language||'en').startsWith('fr') ? 'fr' : 'en'; if(localStorage.getItem('gm_lang')) GM_LANG = localStorage.getItem('gm_lang'); }catch(e){}
+const LANG_TEXT = {
+  en: {
+    lblSub:'Gambia & Senegal Trusted Marketplace 🇬🇲🇸🇳', tabLogin:'Login', tabSignup:'Create Account',
+    lblLoginPhone:'Phone Number', lblLoginPass:'Password', loginBtn:'Login', btnForgotLink:'Forgot Password?',
+    lblForgotTitle:'Forgot Password?', lblForgotSub:"Enter your email and we'll send you a reset code", lblForgotEmail:'Email Address', forgotBtn:'Send Reset Code', lblForgotCodeHint:'Your reset code (demo until company email is ready):', lblForgotCode:'Enter Code', lblForgotNew:'New Password', lblForgotRules:'Password must have:', lblForgotConfirm:'Confirm New Password', btnResetPass:'Reset Password', btnBackLogin:'← Back to Login',
+    lblWhere:'🌍 Where are you? / Où êtes-vous ?', lblFirst:'First Name', lblLast:'Last Name', lblDob:'Date of Birth', lblSuPhone:'Phone Number', lblSuEmail:'Email (optional - required for password reset)', lblSuPass:'Create Password', lblSuRules:'For your safety, password must have:', lblSuConfirm:'Confirm Password', suBtn:'Create Account', lblCodeHint:'Your verification code (demo):', lblCodeEnter:'Enter Code', btnVerify:'Verify & Enter',
+    lblVerifyNote:'Everyone verifies with ID card. No auto-verify.', lblInstall:'Add GamMarket to Home Screen for fast access!', btnInstall:'Install'
+  },
+  fr: {
+    lblSub:'Marketplace de Confiance Gambie & Sénégal 🇬🇲🇸🇳', tabLogin:'Connexion', tabSignup:'Créer un compte',
+    lblLoginPhone:'Numéro de téléphone', lblLoginPass:'Mot de passe', loginBtn:'Se connecter', btnForgotLink:'Mot de passe oublié ?',
+    lblForgotTitle:'Mot de passe oublié ?', lblForgotSub:'Entrez votre email, nous vous enverrons un code', lblForgotEmail:'Adresse email', forgotBtn:'Envoyer le code', lblForgotCodeHint:'Votre code de réinitialisation (démo) :', lblForgotCode:'Entrez le code', lblForgotNew:'Nouveau mot de passe', lblForgotRules:'Le mot de passe doit contenir :', lblForgotConfirm:'Confirmer le nouveau mot de passe', btnResetPass:'Réinitialiser', btnBackLogin:'← Retour à la connexion',
+    lblWhere:'🌍 Où êtes-vous ?', lblFirst:'Prénom', lblLast:'Nom de famille', lblDob:'Date de naissance', lblSuPhone:'Numéro de téléphone', lblSuEmail:'Email (facultatif - requis pour réinitialiser)', lblSuPass:'Créer un mot de passe', lblSuRules:'Pour votre sécurité, le mot de passe doit contenir :', lblSuConfirm:'Confirmer le mot de passe', suBtn:'Créer un compte', lblCodeHint:'Votre code de vérification (démo) :', lblCodeEnter:'Entrez le code', btnVerify:'Vérifier & Entrer',
+    lblVerifyNote:'Tout le monde vérifie avec une carte d’identité. Pas de vérification auto.', lblInstall:'Ajoutez GamMarket à l’écran d’accueil !', btnInstall:'Installer'
+  }
+};
+const LANG_AGREE = {
+  en: 'I agree to the <a onclick="event.stopPropagation();openPolicy(\'privacy\')">Privacy Policy</a> and <a onclick="event.stopPropagation();openPolicy(\'terms\')">Terms of Service</a>. I understand GamMarket holds money in escrow until delivery is confirmed.',
+  fr: 'J’accepte la <a onclick="event.stopPropagation();openPolicy(\'privacy\')">Politique de Confidentialité</a> et les <a onclick="event.stopPropagation();openPolicy(\'terms\')">Conditions d’Utilisation</a>. Je comprends que GamMarket garde l’argent en séquestre jusqu’à confirmation de la livraison.'
+};
+const LANG_FEES = {
+  en: '<b>💰 GamMarket Fees:</b><br>- Monthly: First 2 months <b>D300 / month</b>, then <b>D1000 / month</b> • Senegal: <b>3,600 CFA</b> then <b>12,000 CFA</b><br>- Withdrawal: <b>1%</b> - D1 per D100. Withdraw D1000 = Fee D10<br>- Escrow: <b>100% to merchant</b> - GamMarket takes 0% from sales',
+  fr: '<b>💰 Frais GamMarket :</b><br>- Mensuel : 2 premiers mois <b>300 D / mois</b>, puis <b>1000 D / mois</b> • Sénégal : <b>3 600 CFA</b> puis <b>12 000 CFA</b><br>- Retrait : <b>1%</b> - 1 D pour 100 D. Retirez 1000 D = Frais 10 D<br>- Séquestre : <b>100% au vendeur</b> - GamMarket prend 0% sur les ventes'
+};
+function setLang(l){
+  GM_LANG = l;
+  try{ localStorage.setItem('gm_lang', l); localStorage.setItem('gm_language', l); }catch(e){}
+  document.getElementById('langEN').className = l==='en' ? 'langBtn active' : 'langBtn';
+  document.getElementById('langFR').className = l==='fr' ? 'langBtn active' : 'langBtn';
+  const t = LANG_TEXT[l] || LANG_TEXT.en;
+  Object.keys(t).forEach(k=>{ const el=document.getElementById(k); if(el) el.textContent=t[k]; });
+  const agree=document.getElementById('agreeText'); if(agree) agree.innerHTML=LANG_AGREE[l];
+  const fees=document.getElementById('feesBox'); if(fees) fees.innerHTML=LANG_FEES[l];
+  document.documentElement.lang=l;
+}
 const SUPABASE_URL = "https://tfnhgzblgtmlsejukebw.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjAsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
 const HEADERS = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" };
 let pendingUser = null, pendingCode = "";
 let forgotUser = null, forgotCode = "", forgotExpiry = 0;
@@ -242,8 +286,8 @@ async function doSignup(){
   const pass = document.getElementById('suPass').value;
   const passConfirm = document.getElementById('suPassConfirm').value;
   const msg = document.getElementById('suMsg');
-  if(!document.getElementById('agreeTerms') || !document.getElementById('agreeTerms').checked){ msg.textContent="⚠️ Please tick 'I agree' — tap the grey box to tick it."; msg.className="msg"; const r=document.getElementById('agreeRow'); if(r){ r.style.borderColor='#dc2626'; r.scrollIntoView({block:'center'}); } return; }
-  if(!first || !last || !phone || !pass){ msg.textContent="Fill First, Last, Phone and Password"; return; }
+  if(!document.getElementById('agreeTerms') || !document.getElementById('agreeTerms').checked){ msg.textContent = GM_LANG==='fr' ? "⚠️ Veuillez cocher 'J'accepte' — touchez la case grise." : "⚠️ Please tick 'I agree' — tap the grey box to tick it."; msg.className="msg"; const r=document.getElementById('agreeRow'); if(r){ r.style.borderColor='#dc2626'; r.scrollIntoView({block:'center'}); } return; }
+  if(!first || !last || !phone || !pass){ msg.textContent = GM_LANG==='fr' ? "Remplissez Prénom, Nom, Téléphone et Mot de passe" : "Fill First, Last, Phone and Password"; return; }
   const passErr = getPasswordError(pass);
   if(passErr){ checkSignupStrength(); msg.textContent = passErr; msg.className="msg"; document.getElementById('suPass').style.borderColor = '#dc2626'; return; }
   if(!passConfirm){ msg.textContent="❌ Please confirm your password"; document.getElementById('suPassConfirm').style.borderColor = '#dc2626'; return; }
@@ -282,25 +326,25 @@ async function doLogin(){
   const phone = normPhone(document.getElementById('loginPhone').value);
   const pass = document.getElementById('loginPass').value;
   const msg = document.getElementById('loginMsg');
-  if(!phone || !pass){ msg.textContent="Enter phone and password"; return; }
+  if(!phone || !pass){ msg.textContent = GM_LANG==='fr' ? "Entrez téléphone et mot de passe" : "Enter phone and password"; return; }
   document.getElementById('loginBtn').disabled = true; msg.textContent="Logging in...";
   let data = [];
   try{ const res = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq." + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res.json(); if(!data || data.length===0){ const res2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res2.json(); } if(!data || data.length===0){ const res3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res3.json(); } }catch(e){}
   document.getElementById('loginBtn').disabled = false;
-  if(!data || data.length === 0){ msg.textContent="Wrong phone or password."; return; }
+  if(!data || data.length === 0){ msg.textContent = GM_LANG==='fr' ? "Mauvais téléphone ou mot de passe." : "Wrong phone or password."; return; }
   if(data[0].is_banned){ msg.textContent="This account is banned."; return; }
   finishLogin(data[0]);
 }
 async function doForgot(){
   const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
   const msg = document.getElementById('forgotMsg');
-  if(!email || !email.includes('@')){ msg.textContent="Enter a valid email address"; return; }
+  if(!email || !email.includes('@')){ msg.textContent = GM_LANG==='fr' ? "Entrez une adresse email valide" : "Enter a valid email address"; return; }
   document.getElementById('forgotBtn').disabled = true; msg.textContent="Checking email..."; msg.className="msg";
   let user = null;
   try{ const res = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email), { headers: HEADERS }); const data = await res.json(); if(data && data.length > 0) user = data[0]; }catch(e){}
   if(!user){ let local = getLocalUsers().find(u => (u.email||'').toLowerCase() === email); if(local) user = local; }
   document.getElementById('forgotBtn').disabled = false;
-  if(!user){ msg.textContent="No account found with this email. Try a different email or Create Account."; return; }
+  if(!user){ msg.textContent = GM_LANG==='fr' ? "Aucun compte avec cet email." : "No account found with this email. Try a different email or Create Account."; return; }
   forgotUser = user;
   forgotCode = String(Math.floor(100000 + Math.random()*900000));
   forgotExpiry = Date.now() + 60*60*1000;
@@ -350,6 +394,7 @@ function installApp(){ if(deferredPrompt){deferredPrompt.prompt();deferredPrompt
 if(!isStandalone()){ setTimeout(()=>{ try{ if(sessionStorage.getItem('gm_hide_banner')==='1') return; }catch(e){} const b=document.getElementById('installBanner'); if(b && !deferredPrompt){ b.style.display='block'; b.classList.add('show'); } },3000); }
 document.querySelectorAll('input').forEach(inp=>{ inp.addEventListener('focus', ()=>{ setTimeout(()=>{ inp.scrollIntoView({block:'center', behavior:'smooth'}); }, 300); }); });
 document.getElementById('appVersion').textContent = GM_APP_VERSION;
+setLang(GM_LANG);
 </script>
 </body>
 </html>
