@@ -7,13 +7,13 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>GamMarket - Login</title>
-<link rel="manifest" href="/manifest.json?v=4">
+<link rel="manifest" href="/manifest.json?v=5">
 <meta name="theme-color" content="#0f7a3f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GamMarket">
-<link rel="apple-touch-icon" href="/logo.png?v=4">
+<link rel="apple-touch-icon" href="/logo.png?v=5">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 html{-webkit-text-size-adjust:100%}
@@ -45,7 +45,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .passWrap input{padding-right:44px}
 .eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;background:none;border:none;padding:4px;z-index:20}
 .agreeRow{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:13px;line-height:1.5;color:#334155;cursor:pointer}
-.agreeRow input{width:28px;height:28px;min-width:28px;margin-top:0;flex-shrink:0;accent-color:#2563eb;cursor:pointer;transform:scale(1.3)}
+.agreeRow input{display:none}
+.checkBox{width:30px;height:30px;min-width:30px;background:#fff;border:2.5px solid #94a3b8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;flex-shrink:0;margin-top:1px}
+.agreeRow.checked .checkBox{background:#16a34a;border-color:#16a34a}
 .agreeRow.checked{border-color:#16a34a;background:#dcfce7}
 .agreeRow a{color:#2563eb;font-weight:700;text-decoration:underline;cursor:pointer}
 .modalOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:5000;align-items:center;justify-content:center;padding:16px;visibility:hidden;pointer-events:none}
@@ -156,7 +158,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </div>
 <div id="passMatchMsg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
 <div class="agreeRow" id="agreeRow" onclick="toggleAgree(event)">
-<input type="checkbox" id="agreeTerms" onclick="event.stopPropagation(); updateAgreeStyle();">
+<input type="checkbox" id="agreeTerms">
+<span class="checkBox" id="checkMark"></span>
 <span>I agree to the <a onclick="event.stopPropagation();openPolicy('privacy')">Privacy Policy</a> and <a onclick="event.stopPropagation();openPolicy('terms')">Terms of Service</a>. I understand GamMarket holds money in escrow until delivery is confirmed.</span>
 </div>
 <button class="btn" id="suBtn" onclick="doSignup()">Create Account</button>
@@ -175,7 +178,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 - Withdrawal: <b>1%</b> - D1 per D100. Withdraw D1000 = Fee D10<br>
 - Escrow: <b>100% to merchant</b> - GamMarket takes 0% from sales
 </div>
-<div class="small">Everyone verifies with ID card. No auto-verify. • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a> • <span id="appVersion" style="color:#999">v4</span></div>
+<div class="small">Everyone verifies with ID card. No auto-verify. • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a> • <span id="appVersion" style="color:#999">v5</span></div>
 </div>
 <div id="policyOverlay" class="modalOverlay" onclick="if(event.target===this) closePolicy()">
 <div class="modalBox" id="policyBox"></div>
@@ -187,7 +190,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <div id="installHint" style="font-size:11px;margin-top:4px;opacity:.9"></div>
 </div>
 <script>
-const GM_APP_VERSION = 'v4';
+const GM_APP_VERSION = 'v5';
 (function checkAppVersion(){
   try{
     const saved = localStorage.getItem('gm_app_version');
@@ -202,9 +205,7 @@ const GM_APP_VERSION = 'v4';
     }
     if(!saved) localStorage.setItem('gm_app_version', GM_APP_VERSION);
   }catch(e){}
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update()));
-  }
+  if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update())); }
 })();
 const SUPABASE_URL = "https://tfnhgzblgtmlsejukebw.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
@@ -214,10 +215,7 @@ let forgotUser = null, forgotCode = "", forgotExpiry = 0;
 let GM_SIGNUP_COUNTRY = 'GM';
 function isStandalone(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
 function hideInstallBanner(){ const b=document.getElementById('installBanner'); if(b){ b.style.display='none'; b.classList.remove('show'); } try{ sessionStorage.setItem('gm_hide_banner','1'); }catch(e){} }
-const PAYMENT_METHODS = [
-  { id:"wave-gm", country:"GM", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:true },
-  { id:"wave-sn", country:"SN", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:false }
-];
+const PAYMENT_METHODS = [ { id:"wave-gm", country:"GM", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:true }, { id:"wave-sn", country:"SN", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:false } ];
 function getPaymentMethods(country){ return PAYMENT_METHODS.filter(m=>m.active && (!country || m.country===country)); }
 function checkPasswordRules(value){ return { length: value.length >= 8, upper: /[A-Z]/.test(value), lower: /[a-z]/.test(value), number: /[0-9]/.test(value), symbol: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(value) }; }
 function updateRuleEl(id, passed, label){ const el = document.getElementById(id); if(!el) return; el.textContent = (passed ? '✅ ' : '❌ ') + label; el.className = passed ? 'rule ok' : 'rule'; }
@@ -234,7 +232,7 @@ function showTab(t){ document.getElementById('viewLogin').style.display = t==='l
 function normPhone(p){ let s = (p||"").replace(/\D/g,""); if(s.startsWith("221") && s.length > 9) s = s.slice(3); if(s.startsWith("220") && s.length > 9) s = s.slice(3); if(s.startsWith("0") && s.length > 9) s = s.slice(1); return s; }
 function getLocalUsers(){ try{ return JSON.parse(localStorage.getItem('gm_users')||'[]'); }catch(e){ return []; } }
 function toggleAgree(e){ const cb = document.getElementById('agreeTerms'); cb.checked = !cb.checked; updateAgreeStyle(); }
-function updateAgreeStyle(){ const row = document.getElementById('agreeRow'); const cb = document.getElementById('agreeTerms'); if(row) row.classList.toggle('checked', cb.checked); }
+function updateAgreeStyle(){ const row = document.getElementById('agreeRow'); const cb = document.getElementById('agreeTerms'); const mark = document.getElementById('checkMark'); if(row) row.classList.toggle('checked', cb.checked); if(mark) mark.textContent = cb.checked ? '✅' : ''; }
 async function doSignup(){
   const first = document.getElementById('suFirst').value.trim();
   const last = document.getElementById('suLast').value.trim();
@@ -261,19 +259,12 @@ async function doSignup(){
     const check3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone, { headers: HEADERS });
     const exists3 = await check3.json();
     if(exists3 && exists3.length > 0){ msg.textContent="⛔ This phone number already has an account. Please Login or use a different number."; document.getElementById('suBtn').disabled=false; return; }
-    if(email){
-      const checkEmail = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email), { headers: HEADERS });
-      const existsEmail = await checkEmail.json();
-      if(existsEmail && existsEmail.length > 0){ msg.textContent="⛔ This email already has an account. Please Login or use a different email."; document.getElementById('suBtn').disabled=false; return; }
-    }
+    if(email){ const checkEmail = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email), { headers: HEADERS }); const existsEmail = await checkEmail.json(); if(existsEmail && existsEmail.length > 0){ msg.textContent="⛔ This email already has an account. Please Login or use a different email."; document.getElementById('suBtn').disabled=false; return; } }
   }catch(e){}
   let localUsers = getLocalUsers();
   let localDup = localUsers.find(u => normPhone(u.phone) === phone);
   if(localDup){ msg.textContent="⛔ This phone number already has an account ("+(localDup.name||'User')+"). Please Login or use a different number."; document.getElementById('suBtn').disabled=false; return; }
-  if(email){
-    let localDupEmail = localUsers.find(u => (u.email||'').toLowerCase() === email);
-    if(localDupEmail){ msg.textContent="⛔ This email already has an account. Please Login or use a different email."; document.getElementById('suBtn').disabled=false; return; }
-  }
+  if(email){ let localDupEmail = localUsers.find(u => (u.email||'').toLowerCase() === email); if(localDupEmail){ msg.textContent="⛔ This email already has an account. Please Login or use a different email."; document.getElementById('suBtn').disabled=false; return; } }
   msg.textContent="Creating account...";
   const newUser = { name: first + " " + last, first_name: first, last_name: last, dob: dob || null, phone: phone, email: email || null, password: pass, role: "user", verification_status: "unverified", is_verified: false, verified: false, is_banned: false, country: GM_SIGNUP_COUNTRY, seller_country: GM_SIGNUP_COUNTRY, agreed_terms: true, agreed_terms_at: new Date().toISOString() };
   const res = await fetch(SUPABASE_URL + "/rest/v1/users", { method:"POST", headers: HEADERS, body: JSON.stringify(newUser) });
@@ -294,12 +285,7 @@ async function doLogin(){
   if(!phone || !pass){ msg.textContent="Enter phone and password"; return; }
   document.getElementById('loginBtn').disabled = true; msg.textContent="Logging in...";
   let data = [];
-  try{
-    const res = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq." + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS });
-    data = await res.json();
-    if(!data || data.length===0){ const res2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res2.json(); }
-    if(!data || data.length===0){ const res3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res3.json(); }
-  }catch(e){}
+  try{ const res = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq." + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res.json(); if(!data || data.length===0){ const res2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res2.json(); } if(!data || data.length===0){ const res3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res3.json(); } }catch(e){}
   document.getElementById('loginBtn').disabled = false;
   if(!data || data.length === 0){ msg.textContent="Wrong phone or password."; return; }
   if(data[0].is_banned){ msg.textContent="This account is banned."; return; }
@@ -334,10 +320,7 @@ async function doResetWithCode(){
   if(passErr){ checkForgotStrength(); msg.textContent = passErr; msg.className="msg"; document.getElementById('forgotNewPass').style.borderColor = '#dc2626'; return; }
   if(np !== cp){ msg.textContent="❌ Passwords do not match"; document.getElementById('forgotConfirmPass').style.borderColor = '#dc2626'; return; }
   msg.textContent="Resetting password...";
-  try{
-    if(forgotUser.id){ const res = await fetch(SUPABASE_URL + "/rest/v1/users?id=eq." + forgotUser.id, { method:"PATCH", headers: HEADERS, body: JSON.stringify({ password: np }) }); if(!res.ok) throw new Error(await res.text()); }
-    let users = getLocalUsers(); let idx = users.findIndex(u => normPhone(u.phone) === normPhone(forgotUser.phone)); if(idx>=0){ users[idx].password = np; localStorage.setItem('gm_users', JSON.stringify(users)); }
-  }catch(e){ msg.textContent="Reset failed: " + e.message.slice(0,80); return; }
+  try{ if(forgotUser.id){ const res = await fetch(SUPABASE_URL + "/rest/v1/users?id=eq." + forgotUser.id, { method:"PATCH", headers: HEADERS, body: JSON.stringify({ password: np }) }); if(!res.ok) throw new Error(await res.text()); } let users = getLocalUsers(); let idx = users.findIndex(u => normPhone(u.phone) === normPhone(forgotUser.phone)); if(idx>=0){ users[idx].password = np; localStorage.setItem('gm_users', JSON.stringify(users)); } }catch(e){ msg.textContent="Reset failed: " + e.message.slice(0,80); return; }
   msg.textContent="✅ Password reset! You can now login with your new password."; msg.className="msg ok";
   setTimeout(()=>{ showTab('login'); }, 1200);
 }
