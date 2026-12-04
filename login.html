@@ -7,13 +7,13 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>GamMarket - Login</title>
-<link rel="manifest" href="/manifest.json?v=6">
+<link rel="manifest" href="/manifest.json?v=7">
 <meta name="theme-color" content="#0f7a3f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GamMarket">
-<link rel="apple-touch-icon" href="/logo.png?v=6">
+<link rel="apple-touch-icon" href="/logo.png?v=7">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 html{-webkit-text-size-adjust:100%}
@@ -185,7 +185,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 - Withdrawal: <b>1%</b> - D1 per D100. Withdraw D1000 = Fee D10<br>
 - Escrow: <b>100% to merchant</b> - GamMarket takes 0% from sales
 </div>
-<div class="small"><span id="lblVerifyNote">Everyone verifies with ID card. No auto-verify.</span> • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a> • <span id="appVersion" style="color:#999">v6</span></div>
+<div class="small"><span id="lblVerifyNote">Everyone verifies with ID card. No auto-verify.</span> • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a> • <span id="appVersion" style="color:#999">v7</span></div>
 </div>
 <div id="policyOverlay" class="modalOverlay" onclick="if(event.target===this) closePolicy()">
 <div class="modalBox" id="policyBox"></div>
@@ -197,7 +197,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <div id="installHint" style="font-size:11px;margin-top:4px;opacity:.9"></div>
 </div>
 <script>
-const GM_APP_VERSION = 'v6';
+const GM_APP_VERSION = 'v7';
 (function checkAppVersion(){
   try{
     const saved = localStorage.getItem('gm_app_version');
@@ -215,7 +215,7 @@ const GM_APP_VERSION = 'v6';
   if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update())); }
 })();
 let GM_LANG = 'en';
-try{ GM_LANG = localStorage.getItem('gm_lang') || (navigator.language||'en').startsWith('fr') ? 'fr' : 'en'; if(localStorage.getItem('gm_lang')) GM_LANG = localStorage.getItem('gm_lang'); }catch(e){}
+try{ if(localStorage.getItem('gm_lang')) GM_LANG = localStorage.getItem('gm_lang'); else if((navigator.language||'en').startsWith('fr')) GM_LANG='fr'; }catch(e){}
 const LANG_TEXT = {
   en: {
     lblSub:'Gambia & Senegal Trusted Marketplace 🇬🇲🇸🇳', tabLogin:'Login', tabSignup:'Create Account',
@@ -275,6 +275,17 @@ function checkForgotMatch(){ let p1 = document.getElementById('forgotNewPass').v
 function showTab(t){ document.getElementById('viewLogin').style.display = t==='login'?'block':'none'; document.getElementById('viewSignup').style.display = t==='signup'?'block':'none'; document.getElementById('viewForgot').style.display = t==='forgot'?'block':'none'; document.getElementById('tabLogin').className = t==='login'?'active':''; document.getElementById('tabSignup').className = t==='signup'?'active':''; }
 function normPhone(p){ let s = (p||"").replace(/\D/g,""); if(s.startsWith("221") && s.length > 9) s = s.slice(3); if(s.startsWith("220") && s.length > 9) s = s.slice(3); if(s.startsWith("0") && s.length > 9) s = s.slice(1); return s; }
 function getLocalUsers(){ try{ return JSON.parse(localStorage.getItem('gm_users')||'[]'); }catch(e){ return []; } }
+function saveLocalUser(u, pass){
+  try{
+    let users = getLocalUsers();
+    let idx = users.findIndex(x => normPhone(x.phone) === normPhone(u.phone));
+    let toSave = { ...u, phone: normPhone(u.phone) };
+    if(pass) toSave.password = pass;
+    else if(idx>=0 && users[idx].password) toSave.password = users[idx].password;
+    if(idx>=0) users[idx]=toSave; else users.push(toSave);
+    localStorage.setItem('gm_users', JSON.stringify(users));
+  }catch(e){}
+}
 function toggleAgree(e){ const cb = document.getElementById('agreeTerms'); cb.checked = !cb.checked; updateAgreeStyle(); }
 function updateAgreeStyle(){ const row = document.getElementById('agreeRow'); const cb = document.getElementById('agreeTerms'); const mark = document.getElementById('checkMark'); if(row) row.classList.toggle('checked', cb.checked); if(mark) mark.textContent = cb.checked ? '✅' : ''; }
 async function doSignup(){
@@ -294,16 +305,16 @@ async function doSignup(){
   if(pass !== passConfirm){ msg.textContent="❌ Passwords do not match"; document.getElementById('suPassConfirm').style.borderColor = '#dc2626'; return; }
   document.getElementById('suBtn').disabled = true; msg.textContent="Checking if number exists..."; msg.className="msg";
   try{
-    const check = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq." + phone, { headers: HEADERS });
+    const check = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq." + phone + "&select=id", { headers: HEADERS });
     const exists = await check.json();
     if(exists && exists.length > 0){ msg.textContent="⛔ This phone number already has an account. Please Login or use a different number."; document.getElementById('suBtn').disabled=false; return; }
-    const check2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone, { headers: HEADERS });
+    const check2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone + "&select=id", { headers: HEADERS });
     const exists2 = await check2.json();
     if(exists2 && exists2.length > 0){ msg.textContent="⛔ This phone number already has an account. Please Login or use a different number."; document.getElementById('suBtn').disabled=false; return; }
-    const check3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone, { headers: HEADERS });
+    const check3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone + "&select=id", { headers: HEADERS });
     const exists3 = await check3.json();
     if(exists3 && exists3.length > 0){ msg.textContent="⛔ This phone number already has an account. Please Login or use a different number."; document.getElementById('suBtn').disabled=false; return; }
-    if(email){ const checkEmail = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email), { headers: HEADERS }); const existsEmail = await checkEmail.json(); if(existsEmail && existsEmail.length > 0){ msg.textContent="⛔ This email already has an account. Please Login or use a different email."; document.getElementById('suBtn').disabled=false; return; } }
+    if(email){ const checkEmail = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=id", { headers: HEADERS }); const existsEmail = await checkEmail.json(); if(existsEmail && existsEmail.length > 0){ msg.textContent="⛔ This email already has an account. Please Login or use a different email."; document.getElementById('suBtn').disabled=false; return; } }
   }catch(e){}
   let localUsers = getLocalUsers();
   let localDup = localUsers.find(u => normPhone(u.phone) === phone);
@@ -315,25 +326,53 @@ async function doSignup(){
   if(!res.ok){ const e = await res.text(); msg.textContent="Error: " + e.slice(0,300); console.log(e); document.getElementById('suBtn').disabled=false; return; }
   const saved = await res.json();
   pendingUser = saved[0] || newUser;
+  pendingUser.password = pass;
+  saveLocalUser(pendingUser, pass);
   pendingCode = String(Math.floor(1000 + Math.random()*9000));
   document.getElementById('codeText').textContent = pendingCode;
   document.getElementById('codeBox').style.display = "block";
   msg.textContent="Account created in Supabase! Enter code below."; msg.className="msg ok";
   document.getElementById('suBtn').disabled = false;
 }
-function verifyCode(){ const entered = document.getElementById('codeInput').value.trim(); if(entered !== pendingCode){ alert("Wrong code. Try again."); return; } finishLogin(pendingUser); }
+function verifyCode(){ const entered = document.getElementById('codeInput').value.trim(); if(entered !== pendingCode){ alert("Wrong code. Try again."); return; } finishLogin(pendingUser, pendingUser.password); }
 async function doLogin(){
   const phone = normPhone(document.getElementById('loginPhone').value);
   const pass = document.getElementById('loginPass').value;
   const msg = document.getElementById('loginMsg');
   if(!phone || !pass){ msg.textContent = GM_LANG==='fr' ? "Entrez téléphone et mot de passe" : "Enter phone and password"; return; }
-  document.getElementById('loginBtn').disabled = true; msg.textContent="Logging in...";
-  let data = [];
-  try{ const res = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq." + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res.json(); if(!data || data.length===0){ const res2 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.220" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res2.json(); } if(!data || data.length===0){ const res3 = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq.221" + phone + "&password=eq." + encodeURIComponent(pass), { headers: HEADERS }); data = await res3.json(); } }catch(e){}
-  document.getElementById('loginBtn').disabled = false;
-  if(!data || data.length === 0){ msg.textContent = GM_LANG==='fr' ? "Mauvais téléphone ou mot de passe." : "Wrong phone or password."; return; }
-  if(data[0].is_banned){ msg.textContent="This account is banned."; return; }
-  finishLogin(data[0]);
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; msg.textContent = GM_LANG==='fr' ? "Connexion..." : "Logging in..."; msg.className="msg";
+  // FIX v7: NEVER put password in URL - fetch by phone only, compare in JS
+  let user = null;
+  // 1. Local first - instant
+  let local = getLocalUsers().find(u => normPhone(u.phone) === phone);
+  if(local && local.password === pass){ user = local; }
+  // 2. Supabase by phone only
+  if(!user){
+    const tries = [phone, "220"+phone, "221"+phone];
+    for(let p of tries){
+      try{
+        const controller = new AbortController();
+        const timer = setTimeout(()=>controller.abort(), 8000);
+        const res = await fetch(SUPABASE_URL + "/rest/v1/users?phone=eq." + p + "&select=*", { headers: HEADERS, signal: controller.signal });
+        clearTimeout(timer);
+        if(!res.ok) continue;
+        const data = await res.json();
+        if(data && data.length>0){
+          let found = data.find(d => (d.password||"") === pass);
+          if(found){ user = found; break; }
+          else { user = { __wrongPass: true, foundPhone: true }; break; }
+        }
+      }catch(e){ continue; }
+    }
+  }
+  btn.disabled = false;
+  if(!user){ msg.textContent = GM_LANG==='fr' ? "Aucun compte avec ce numéro. Créez un compte." : "No account with this number. Please Create Account."; return; }
+  if(user.__wrongPass){ msg.textContent = GM_LANG==='fr' ? "Mot de passe incorrect. Touchez 'Mot de passe oublié ?'" : "Wrong password. Tap 'Forgot Password?' to reset it."; return; }
+  if(user.is_banned){ msg.textContent="This account is banned."; return; }
+  // Save correct password locally so next login works even offline
+  saveLocalUser(user, pass);
+  finishLogin(user, pass);
 }
 async function doForgot(){
   const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
@@ -341,7 +380,7 @@ async function doForgot(){
   if(!email || !email.includes('@')){ msg.textContent = GM_LANG==='fr' ? "Entrez une adresse email valide" : "Enter a valid email address"; return; }
   document.getElementById('forgotBtn').disabled = true; msg.textContent="Checking email..."; msg.className="msg";
   let user = null;
-  try{ const res = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email), { headers: HEADERS }); const data = await res.json(); if(data && data.length > 0) user = data[0]; }catch(e){}
+  try{ const res = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=*", { headers: HEADERS }); const data = await res.json(); if(data && data.length > 0) user = data[0]; }catch(e){}
   if(!user){ let local = getLocalUsers().find(u => (u.email||'').toLowerCase() === email); if(local) user = local; }
   document.getElementById('forgotBtn').disabled = false;
   if(!user){ msg.textContent = GM_LANG==='fr' ? "Aucun compte avec cet email." : "No account found with this email. Try a different email or Create Account."; return; }
@@ -364,11 +403,11 @@ async function doResetWithCode(){
   if(passErr){ checkForgotStrength(); msg.textContent = passErr; msg.className="msg"; document.getElementById('forgotNewPass').style.borderColor = '#dc2626'; return; }
   if(np !== cp){ msg.textContent="❌ Passwords do not match"; document.getElementById('forgotConfirmPass').style.borderColor = '#dc2626'; return; }
   msg.textContent="Resetting password...";
-  try{ if(forgotUser.id){ const res = await fetch(SUPABASE_URL + "/rest/v1/users?id=eq." + forgotUser.id, { method:"PATCH", headers: HEADERS, body: JSON.stringify({ password: np }) }); if(!res.ok) throw new Error(await res.text()); } let users = getLocalUsers(); let idx = users.findIndex(u => normPhone(u.phone) === normPhone(forgotUser.phone)); if(idx>=0){ users[idx].password = np; localStorage.setItem('gm_users', JSON.stringify(users)); } }catch(e){ msg.textContent="Reset failed: " + e.message.slice(0,80); return; }
+  try{ if(forgotUser.id){ const res = await fetch(SUPABASE_URL + "/rest/v1/users?id=eq." + forgotUser.id, { method:"PATCH", headers: HEADERS, body: JSON.stringify({ password: np }) }); if(!res.ok) throw new Error(await res.text()); } saveLocalUser(forgotUser, np); }catch(e){ msg.textContent="Reset failed: " + e.message.slice(0,80); return; }
   msg.textContent="✅ Password reset! You can now login with your new password."; msg.className="msg ok";
   setTimeout(()=>{ showTab('login'); }, 1200);
 }
-function finishLogin(u){
+function finishLogin(u, pass){
   const isVer = !!(u.verified || u.is_verified || u.verification_status === 'verified');
   const verStatus = u.verification_status || (isVer ? 'verified' : 'unverified');
   let country = (u.country || u.seller_country || '').toString().toUpperCase().slice(0,2);
@@ -385,7 +424,7 @@ function finishLogin(u){
   localStorage.setItem("gm_loginTime", Date.now().toString());
   localStorage.setItem("gm_country", country);
   localStorage.setItem("gm_location", JSON.stringify(loc));
-  try{ let users = JSON.parse(localStorage.getItem("gm_users") || "[]"); let idx = users.findIndex(x => normPhone(x.phone) === session.phone); if(idx >= 0){ users[idx] = { ...users[idx], ...session }; } else { users.push(session); } localStorage.setItem("gm_users", JSON.stringify(users)); }catch(e){}
+  if(pass) saveLocalUser({ ...u, ...session }, pass);
   window.location.href = "index.html?v=" + GM_APP_VERSION;
 }
 let deferredPrompt=null;
