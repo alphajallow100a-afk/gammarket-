@@ -1,16 +1,26 @@
-<!DOCTYPE html><html><body style="font-family:sans-serif;padding:20px">
-<h2>Supabase Test</h2>
-<button onclick="run()" style="padding:12px 20px;font-size:16px">TEST CONNECTION</button>
-<pre id="out" style="white-space:pre-wrap;background:#f1f5f9;padding:12px;margin-top:12px">Press TEST</pre>
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Supabase Test</title></head>
+<body style="font-family:sans-serif;padding:20px">
+<h3>Supabase Test</h3>
+<button onclick="test()" style="padding:10px 16px;font-weight:800">TEST CONNECTION</button>
+<pre id="out" style="background:#f1f5f9;padding:12px;margin-top:12px;white-space:pre-wrap"></pre>
 <script>
-const URL="https://tfmhzbgtmlnsjukebw.supabase.co";
-const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
-async function run(){
-  document.getElementById('out').textContent="Testing...";
+const SUPABASE_URL = "https://tfmhzbgtmlnsjukebw.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
+async function test(){
+  const out = document.getElementById('out');
+  out.textContent = "Testing...";
   try{
-    const r=await fetch(URL+"/rest/v1/users?phone=eq.877859091&select=phone,password",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
-    const t=await r.text();
-    document.getElementById('out').textContent="STATUS: "+r.status+"\n\n"+t.slice(0,2000);
-  }catch(e){ document.getElementById('out').textContent="ERROR: "+e.message; }
+    const res = await fetch(SUPABASE_URL + "/rest/v1/users?select=id,phone&limit=5", {
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+    });
+    const txt = await res.text();
+    out.textContent = "STATUS: " + res.status + "\n\n" + txt.slice(0,2000);
+  }catch(e){
+    out.textContent = "ERROR: " + e.message;
+  }
 }
-</script></body></html>
+</script>
+</body>
+</html>
