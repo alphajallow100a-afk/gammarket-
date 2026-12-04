@@ -251,8 +251,8 @@ function setLang(l){
   const fees=document.getElementById('feesBox'); if(fees) fees.innerHTML=LANG_FEES[l];
   document.documentElement.lang=l;
 }
-const SUPABASE_URL = "https://tfnhgzblgtmlsejukebw.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjAsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
+const SUPABASE_URL = "https://tfmhzbgtmlnsjukebw.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
 const HEADERS = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" };
 let pendingUser = null, pendingCode = "";
 let forgotUser = null, forgotCode = "", forgotExpiry = 0;
@@ -342,12 +342,9 @@ async function doLogin(){
   if(!phone || !pass){ msg.textContent = GM_LANG==='fr' ? "Entrez téléphone et mot de passe" : "Enter phone and password"; return; }
   const btn = document.getElementById('loginBtn');
   btn.disabled = true; msg.textContent = GM_LANG==='fr' ? "Connexion..." : "Logging in..."; msg.className="msg";
-  // FIX v7: NEVER put password in URL - fetch by phone only, compare in JS
   let user = null;
-  // 1. Local first - instant
   let local = getLocalUsers().find(u => normPhone(u.phone) === phone);
   if(local && local.password === pass){ user = local; }
-  // 2. Supabase by phone only
   if(!user){
     const tries = [phone, "220"+phone, "221"+phone];
     for(let p of tries){
@@ -370,7 +367,6 @@ async function doLogin(){
   if(!user){ msg.textContent = GM_LANG==='fr' ? "Aucun compte avec ce numéro. Créez un compte." : "No account with this number. Please Create Account."; return; }
   if(user.__wrongPass){ msg.textContent = GM_LANG==='fr' ? "Mot de passe incorrect. Touchez 'Mot de passe oublié ?'" : "Wrong password. Tap 'Forgot Password?' to reset it."; return; }
   if(user.is_banned){ msg.textContent="This account is banned."; return; }
-  // Save correct password locally so next login works even offline
   saveLocalUser(user, pass);
   finishLogin(user, pass);
 }
