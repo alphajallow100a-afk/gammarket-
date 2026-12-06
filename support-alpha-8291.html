@@ -28,7 +28,6 @@ body{background:#f1f5f9;color:#0f172a;font-family:system-ui;padding:16px}
 .btn-yellow{background:#eab308;color:#000}
 .btn-blue{background:#3b82f6}
 .btn-gray{background:#475569}
-.btn-orange{background:#ea580c}
 input,textarea,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;color:#0f172a;margin-bottom:10px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:999}
 .modal-box{background:#fff;color:#0f172a;padding:20px;border-radius:16px;width:90%;max-width:400px}
@@ -43,7 +42,6 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-ra
 .pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}
 .pill-red{background:#fee2e2;color:#991b1b}
 .pill-green{background:#dcfce7;color:#166534}
-.pill-yellow{background:#fef9c3;color:#854d0e}
 .filterRow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .filterRow button{padding:8px 14px;border-radius:20px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;font-weight:700}
 .filterRow button.active{background:#0f172a;color:#fff}
@@ -55,113 +53,141 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-ra
 <body>
 <div id="loginScreen" class="login-box">
   <h2 style="color:#16a34a">GamMarket Support</h2>
-  <p style="color:#64748b;font-size:13px">By Alpha Jallow - Secure</p><br>
-  <input type="password" id="adminPass" placeholder="Enter Password" onkeydown="if(event.key==='Enter')checkLogin()">
-  <button onclick="checkLogin()">Login</button>
-  <p id="loginError" style="color:#ef4444;display:none">Wrong Password</p>
-  <p style="margin-top:12px;font-size:12px;color:#64748b">Forgot? <a href="#" onclick="resetPass();return false">Reset to default password</a></p>
+  <p style="color:#64748b;font-size:13px" data-i18n="by_secure">By Alpha Jallow - Secure</p><br>
+  <input type="password" id="adminPass" data-i18n-ph="enter_pass" placeholder="Enter Password" onkeydown="if(event.key==='Enter')checkLogin()">
+  <button onclick="checkLogin()" data-i18n="login">Login</button>
+  <p id="loginError" style="color:#ef4444;display:none" data-i18n="wrong_pass">Wrong Password</p>
+  <p style="margin-top:12px;font-size:12px;color:#64748b"><span data-i18n="forgot">Forgot?</span> <a href="#" onclick="resetPass();return false" data-i18n="reset_default">Reset to default password</a></p>
 </div>
 <div id="mainScreen" class="hidden">
   <div class="top-bar" style="position:relative">
-    <div><h2 style="color:#16a34a">Support Panel</h2><p style="color:#64748b;font-size:13px">By Alpha Jallow • Gambia 🇬🇲 • Senegal 🇸🇳</p></div>
+    <div><h2 style="color:#16a34a" data-i18n="support_panel">Support Panel</h2><p style="color:#64748b;font-size:13px">By Alpha Jallow • Gambia 🇬🇲 • Senegal 🇸🇳</p></div>
     <div style="display:flex;gap:8px;align-items:center">
       <div class="langRow"><button id="langEN" class="active" onclick="setSupportLang('en')">EN</button><button id="langFR" onclick="setSupportLang('fr')">FR</button></div>
       <div class="menu-btn" onclick="toggleMenu()">☰</div>
     </div>
     <div id="topMenu" class="dropdown hidden">
-      <button onclick="openChangePass()">🔑 Change Support Password</button>
-      <button onclick="exportData()">📥 Export All Data</button>
-      <button onclick="clearAllData()">🗑 Clear All Data</button>
-      <button onclick="logout()">🚪 Logout</button>
+      <button onclick="openChangePass()">🔑 <span data-i18n="change_pass">Change Support Password</span></button>
+      <button onclick="exportData()">📥 <span data-i18n="export">Export All Data</span></button>
+      <button onclick="clearAllData()">🗑 <span data-i18n="clear">Clear All Data</span></button>
+      <button onclick="logout()">🚪 <span data-i18n="logout">Logout</span></button>
     </div>
   </div>
-
   <div class="filterRow">
-    <button id="fAll" class="active" onclick="setCountryFilter('ALL')">🌍 All GM + SN</button>
-    <button id="fGM" onclick="setCountryFilter('GM')">🇬🇲 Gambia Only</button>
-    <button id="fSN" onclick="setCountryFilter('SN')">🇸🇳 Senegal Only</button>
-    <button onclick="loadAll()">🔄 Refresh</button>
+    <button id="fAll" class="active" onclick="setCountryFilter('ALL')" data-i18n="all_gm_sn">🌍 All GM + SN</button>
+    <button id="fGM" onclick="setCountryFilter('GM')" data-i18n="gm_only">🇬🇲 Gambia Only</button>
+    <button id="fSN" onclick="setCountryFilter('SN')" data-i18n="sn_only">🇸🇳 Senegal Only</button>
+    <button onclick="loadAll()">🔄 <span data-i18n="refresh">Refresh</span></button>
   </div>
-
   <div class="stats">
-    <div class="stat"><h2 id="totalProducts">0</h2><p>Products</p></div>
-    <div class="stat"><h2 id="pendingIds">0</h2><p>Pending IDs</p></div>
-    <div class="stat"><h2 id="totalPending">0</h2><p>Pending Products</p></div>
-    <div class="stat"><h2 id="totalMessages">0</h2><p>Messages</p></div>
-    <div class="stat red"><h2 id="totalReports">0</h2><p>🚨 Reports</p></div>
-    <div class="stat red"><h2 id="pendingReports">0</h2><p>⏳ Pending Reports</p></div>
+    <div class="stat"><h2 id="totalProducts">0</h2><p data-i18n="products">Products</p></div>
+    <div class="stat"><h2 id="pendingIds">0</h2><p data-i18n="pending_ids">Pending IDs</p></div>
+    <div class="stat"><h2 id="totalPending">0</h2><p data-i18n="pending_products">Pending Products</p></div>
+    <div class="stat"><h2 id="totalMessages">0</h2><p data-i18n="messages">Messages</p></div>
+    <div class="stat red"><h2 id="totalReports">0</h2><p data-i18n="reports">🚨 Reports</p></div>
+    <div class="stat red"><h2 id="pendingReports">0</h2><p data-i18n="pending_reports">⏳ Pending Reports</p></div>
   </div>
-
-  <!-- BROADCAST -->
   <div class="broadcast-box">
-    <h3>📣 Broadcast to ALL Users</h3>
-    <p style="font-size:13px;color:#166534;margin:6px 0">This message will appear in the 🔔 Notification Bell on every user's Main site.</p>
-    <textarea id="broadcastText" rows="3" placeholder="Example: Big Sale Today! 20% off all phones in GamMarket..."></textarea>
-    <button class="btn btn-green" style="width:100%" onclick="sendBroadcast()">📣 Send To All Users</button>
+    <h3 data-i18n="broadcast_title">📣 Broadcast to ALL Users</h3>
+    <p style="font-size:13px;color:#166534;margin:6px 0" data-i18n="broadcast_desc">This message will appear in the 🔔 Notification Bell on every user's Main site.</p>
+    <textarea id="broadcastText" rows="3" data-i18n-ph="broadcast_ph" placeholder="Example: Big Sale Today! 20% off all phones in GamMarket..."></textarea>
+    <button class="btn btn-green" style="width:100%" onclick="sendBroadcast()" data-i18n="send_all">📣 Send To All Users</button>
     <div id="broadcastList" style="margin-top:12px"></div>
   </div>
-
-  <!-- ✅ NEW: REPORTS - from ⋮ Report in main app -->
   <div class="report-box">
-    <h3>🚨 Reported Accounts — Take Action</h3>
-    <p style="font-size:13px;color:#991b1b;margin:6px 0">From main app: User profile → ⋮ → Report. Shows reporter + reported + reason. Ban / Warn / Dismiss here.</p>
+    <h3 data-i18n="reports_title">🚨 Reported Accounts — Take Action</h3>
+    <p style="font-size:13px;color:#991b1b;margin:6px 0" data-i18n="reports_desc">From main app: User profile → ⋮ → Report. Shows reporter + reported + reason. Ban / Warn / Dismiss here.</p>
     <div id="reportsList">Loading reports...</div>
   </div>
-
   <div class="card">
-    <h3>🪪 Customer ID Verification - Approve / Reject</h3>
+    <h3 data-i18n="id_title">🪪 Customer ID Verification - Approve / Reject</h3>
     <div id="pendingIdsList">Loading...</div>
   </div>
   <div class="card">
-    <h3>🛍️ Merchant Products - Accept / Delete</h3>
-    <button class="btn btn-yellow" style="margin-bottom:10px" onclick="deleteDuplicates()">🧹 Delete Duplicate Products</button>
+    <h3 data-i18n="merchant_title">🛍️ Merchant Products - Accept / Delete</h3>
+    <button class="btn btn-yellow" style="margin-bottom:10px" onclick="deleteDuplicates()">🧹 <span data-i18n="del_dup">Delete Duplicate Products</span></button>
     <div id="productApprovalList">Loading...</div>
   </div>
   <div class="card">
-    <h3>✅ Approved Products - Live in Shop / Delete</h3>
+    <h3 data-i18n="approved_title">✅ Approved Products - Live in Shop / Delete</h3>
     <div id="approvedProductsList">Loading...</div>
   </div>
   <div class="card">
-    <h3>💬 Customer Support Messages</h3>
+    <h3 data-i18n="support_msgs">💬 Customer Support Messages</h3>
     <div id="supportMsgsList">Loading...</div>
   </div>
   <div class="card">
-    <h3>✉️ Send Message to Customer</h3>
-    <input id="msgPhone" placeholder="Customer Phone Number">
-    <textarea id="msgText" rows="3" placeholder="Type message to customer..."></textarea>
-    <button class="btn btn-blue" style="width:100%" onclick="sendDirectMessage()">Send Message to Customer</button>
+    <h3 data-i18n="send_to_cust">✉️ Send Message to Customer</h3>
+    <input id="msgPhone" data-i18n-ph="cust_phone" placeholder="Customer Phone Number">
+    <textarea id="msgText" rows="3" data-i18n-ph="type_msg" placeholder="Type message to customer..."></textarea>
+    <button class="btn btn-blue" style="width:100%" onclick="sendDirectMessage()" data-i18n="send_msg">Send Message to Customer</button>
     <div id="sentMsgsList" style="margin-top:12px"></div>
   </div>
+  <!-- ✅ FINANCE BOX REMOVED - You already have Finance Panel -->
   <div class="card">
-    <h3>💰 Deposits / Withdrawals — Approve in Main App</h3>
-    <p style="font-size:13px;color:#64748b">Deposits / Withdrawals are stored in user browser (localStorage). Ask customer to send screenshot of Wave Tx ID if needed. In next update we will move them to Supabase.</p>
-    <div id="financeNote" style="margin-top:8px;font-size:13px">Check Support Messages for deposit requests — customers send Tx ID there.</div>
-  </div>
-  <div class="card">
-    <h3>🚫 Customer Management - Ban / Delete Account</h3>
+    <h3 data-i18n="cust_mgmt">🚫 Customer Management - Ban / Delete Account</h3>
     <div id="customerList">Loading...</div>
   </div>
 </div>
 <div id="passModal" class="modal">
   <div class="modal-box">
-    <h3>Change Support Password</h3><br>
-    <input type="password" id="oldPass" placeholder="Old Password">
-    <input type="password" id="newPass" placeholder="New Password">
-    <input type="password" id="confirmPass" placeholder="Confirm New Password">
-    <button class="btn btn-green" style="width:100%" onclick="changePass()">Save New Password</button>
-    <button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeChangePass()">Cancel</button>
+    <h3 data-i18n="change_pass">Change Support Password</h3><br>
+    <input type="password" id="oldPass" data-i18n-ph="old_pass" placeholder="Old Password">
+    <input type="password" id="newPass" data-i18n-ph="new_pass" placeholder="New Password">
+    <input type="password" id="confirmPass" data-i18n-ph="confirm_pass" placeholder="Confirm New Password">
+    <button class="btn btn-green" style="width:100%" onclick="changePass()" data-i18n="save_new">Save New Password</button>
+    <button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="closeChangePass()" data-i18n="cancel">Cancel</button>
   </div>
 </div>
-  <script>
+<script>
 const SUPABASE_URL = "https://tfnhgzblgtmlsejukebw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_uJcmKF7oV1Tw57AFP_4wig_MtFVk8Bz";
 const H = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
 const DEFAULT_PASS = "GamMarket@2026!Alpha#Secure";
-const WELCOME_MSG = "Welcome to GamMarket - The Gambia's trusted and leading marketplace. Thank you for joining us! Shop safely, sell easily, and enjoy fast delivery across Gambia. 🇬🇲";
 let SUP_COUNTRY = localStorage.getItem('gm_support_country') || 'ALL';
 let SUP_LANG = localStorage.getItem('gm_support_lang') || 'en';
+// ✅ REAL EN/FR DICTIONARY - THIS IS THE FIX
+const SUP_TXT = {
+en:{
+by_secure:"By Alpha Jallow - Secure",enter_pass:"Enter Password",login:"Login",wrong_pass:"Wrong Password",forgot:"Forgot?",reset_default:"Reset to default password",
+support_panel:"Support Panel",change_pass:"Change Support Password",export:"Export All Data",clear:"Clear All Data",logout:"Logout",
+all_gm_sn:"🌍 All GM + SN",gm_only:"🇬🇲 Gambia Only",sn_only:"🇸🇳 Senegal Only",refresh:"Refresh",
+products:"Products",pending_ids:"Pending IDs",pending_products:"Pending Products",messages:"Messages",reports:"🚨 Reports",pending_reports:"⏳ Pending Reports",
+broadcast_title:"📣 Broadcast to ALL Users",broadcast_desc:"This message will appear in the 🔔 Notification Bell on every user's Main site.",broadcast_ph:"Example: Big Sale Today! 20% off all phones in GamMarket...",send_all:"📣 Send To All Users",
+reports_title:"🚨 Reported Accounts — Take Action",reports_desc:"From main app: User profile → ⋮ → Report. Shows reporter + reported + reason. Ban / Warn / Dismiss here.",
+id_title:"🪪 Customer ID Verification - Approve / Reject",merchant_title:"🛍️ Merchant Products - Accept / Delete",del_dup:"Delete Duplicate Products",
+approved_title:"✅ Approved Products - Live in Shop / Delete",support_msgs:"💬 Customer Support Messages",send_to_cust:"✉️ Send Message to Customer",
+cust_phone:"Customer Phone Number",type_msg:"Type message to customer...",send_msg:"Send Message to Customer",cust_mgmt:"🚫 Customer Management - Ban / Delete Account",
+old_pass:"Old Password",new_pass:"New Password",confirm_pass:"Confirm New Password",save_new:"Save New Password",cancel:"Cancel",
+approve:"✓ Approve",reject:"✕ Reject",accept:"✓ Accept",delete:"Delete",ban:"Ban",unban:"Unban",reply:"Reply",message:"Message",warn:"⚠️ Warn User",ban_reported:"🚫 Ban Reported",dismiss:"✅ Dismiss / Solved",msg_reported:"💬 Message Reported",del_report:"🗑 Delete Report",
+no_pending_id:"No pending IDs - all verified",no_pending_prod:"No pending products",no_approved:"No approved products - shop is empty",no_msgs:"No customer messages yet",no_customers:"No customers found",
+no_reports:"No reports yet. When a user taps ⋮ → Report on any profile, it will appear here.",no_reports_country:"No reports for this country filter.",
+pending:"pending",verified:"✅ Verified",not_verified:"❌ Not Verified",banned:"🚫 Banned",live:"✅ Live",merchant:"Merchant",reporter:"Reporter",reported_phone:"Reported Phone",
+reason:"Reason",details:"Details",customer:"Customer",your_reply:"Your reply",your_msg:"Your message",no_reply:"⏳ No reply yet",front:"Front - Tap to zoom",back:"Back - Tap to zoom",no_photo:"⚠️ No photo uploaded - Ask user to re-submit ID.",
+duplicates:"duplicates",phone:"Phone"
+},
+fr:{
+by_secure:"Par Alpha Jallow - Sécurisé",enter_pass:"Entrer le mot de passe",login:"Connexion",wrong_pass:"Mot de passe incorrect",forgot:"Oublié ?",reset_default:"Réinitialiser le mot de passe par défaut",
+support_panel:"Panneau d'Assistance",change_pass:"Changer le mot de passe d'assistance",export:"Exporter toutes les données",clear:"Effacer toutes les données",logout:"Déconnexion",
+all_gm_sn:"🌍 Tous GM + SN",gm_only:"🇬🇲 Gambie uniquement",sn_only:"🇸🇳 Sénégal uniquement",refresh:"Actualiser",
+products:"Produits",pending_ids:"CNI en attente",pending_products:"Produits en attente",messages:"Messages",reports:"🚨 Signalements",pending_reports:"⏳ Signalements en attente",
+broadcast_title:"📣 Diffusion à TOUS les utilisateurs",broadcast_desc:"Ce message apparaîtra dans la cloche 🔔 de notification sur le site principal de chaque utilisateur.",broadcast_ph:"Exemple : Grande vente aujourd'hui ! 20% de réduction sur tous les téléphones...",send_all:"📣 Envoyer à tous les utilisateurs",
+reports_title:"🚨 Comptes signalés — Agir",reports_desc:"Depuis l'app principale : Profil utilisateur → ⋮ → Signaler. Affiche le signaleur + le signalé + la raison. Bannir / Avertir / Rejeter ici.",
+id_title:"🪪 Vérification CNI client - Approuver / Rejeter",merchant_title:"🛍️ Produits marchands - Accepter / Supprimer",del_dup:"Supprimer les produits en double",
+approved_title:"✅ Produits approuvés - En ligne / Supprimer",support_msgs:"💬 Messages d'assistance client",send_to_cust:"✉️ Envoyer un message au client",
+cust_phone:"Numéro de téléphone du client",type_msg:"Tapez le message au client...",send_msg:"Envoyer le message au client",cust_mgmt:"🚫 Gestion des clients - Bannir / Supprimer le compte",
+old_pass:"Ancien mot de passe",new_pass:"Nouveau mot de passe",confirm_pass:"Confirmer le nouveau mot de passe",save_new:"Enregistrer le nouveau mot de passe",cancel:"Annuler",
+approve:"✓ Approuver",reject:"✕ Rejeter",accept:"✓ Accepter",delete:"Supprimer",ban:"Bannir",unban:"Débannir",reply:"Répondre",message:"Message",warn:"⚠️ Avertir",ban_reported:"🚫 Bannir le signalé",dismiss:"✅ Rejeter / Résolu",msg_reported:"💬 Message au signalé",del_report:"🗑 Supprimer le signalement",
+no_pending_id:"Aucune CNI en attente - tout est vérifié",no_pending_prod:"Aucun produit en attente",no_approved:"Aucun produit approuvé - la boutique est vide",no_msgs:"Aucun message client pour le moment",no_customers:"Aucun client trouvé",
+no_reports:"Aucun signalement pour le moment. Quand un utilisateur appuie sur ⋮ → Signaler sur un profil, il apparaîtra ici.",no_reports_country:"Aucun signalement pour ce filtre de pays.",
+pending:"en attente",verified:"✅ Vérifié",not_verified:"❌ Non vérifié",banned:"🚫 Banni",live:"✅ En ligne",merchant:"Marchand",reporter:"Signaleur",reported_phone:"Téléphone signalé",
+reason:"Raison",details:"Détails",customer:"Client",your_reply:"Votre réponse",your_msg:"Votre message",no_reply:"⏳ Pas encore de réponse",front:"Recto - Appuyez pour zoomer",back:"Verso - Appuyez pour zoomer",no_photo:"⚠️ Aucune photo envoyée - Demandez à l'utilisateur de renvoyer sa CNI.",
+duplicates:"doublons",phone:"Téléphone"
+}
+};
+function T(k){ return (SUP_TXT[SUP_LANG] && SUP_TXT[SUP_LANG][k]) || (SUP_TXT.en[k]||k); }
 function getAdminPass(){ return localStorage.getItem('gamAdminPass') || DEFAULT_PASS; }
-function resetPass(){ if(confirm('Reset password to new default?')){ localStorage.removeItem('gamAdminPass'); alert('Reset done. New password is: GamMarket@2026!Alpha#Secure'); location.reload(); } }
+function resetPass(){ if(confirm(SUP_LANG==='fr'?'Réinitialiser le mot de passe par défaut ?':'Reset password to new default?')){ localStorage.removeItem('gamAdminPass'); alert(SUP_LANG==='fr'?'Réinitialisé. Nouveau mot de passe : GamMarket@2026!Alpha#Secure':'Reset done. New password is: GamMarket@2026!Alpha#Secure'); location.reload(); } }
 function checkLogin(){
   if(document.getElementById('adminPass').value === getAdminPass()){
     document.getElementById('loginScreen').classList.add('hidden');
@@ -177,16 +203,19 @@ function changePass(){
   let oldP=document.getElementById('oldPass').value;
   let newP=document.getElementById('newPass').value;
   let conf=document.getElementById('confirmPass').value;
-  if(oldP!==getAdminPass()){ alert('Old password wrong'); return; }
-  if(newP.length<8){ alert('New password must be 8+ chars for strong security'); return; }
-  if(newP!==conf){ alert('Not matching'); return; }
-  localStorage.setItem('gamAdminPass', newP); alert('Password Changed - remember it, it is only saved on this phone'); closeChangePass();
+  if(oldP!==getAdminPass()){ alert(SUP_LANG==='fr'?'Ancien mot de passe incorrect':'Old password wrong'); return; }
+  if(newP.length<8){ alert(SUP_LANG==='fr'?'Le nouveau mot de passe doit avoir 8+ caractères':'New password must be 8+ chars for strong security'); return; }
+  if(newP!==conf){ alert(SUP_LANG==='fr'?'Ne correspond pas':'Not matching'); return; }
+  localStorage.setItem('gamAdminPass', newP); alert(SUP_LANG==='fr'?'Mot de passe changé':'Password Changed - remember it, it is only saved on this phone'); closeChangePass();
 }
-function setSupportLang(l){ SUP_LANG=l; localStorage.setItem('gm_support_lang',l); applySupportLang(); }
+function setSupportLang(l){ SUP_LANG=l; localStorage.setItem('gm_support_lang',l); applySupportLang(); let ms=document.getElementById('mainScreen'); if(ms && !ms.classList.contains('hidden')) loadAll(); }
 function applySupportLang(){
   let en=document.getElementById('langEN'), fr=document.getElementById('langFR');
   if(en) en.className = SUP_LANG==='en' ? 'active' : '';
   if(fr) fr.className = SUP_LANG==='fr' ? 'active' : '';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ let k=el.getAttribute('data-i18n'); el.textContent=T(k); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ let k=el.getAttribute('data-i18n-ph'); el.placeholder=T(k); });
+  document.documentElement.lang = SUP_LANG;
 }
 function setCountryFilter(c){ SUP_COUNTRY=c; localStorage.setItem('gm_support_country',c); applyCountryFilterUI(); loadAll(); }
 function applyCountryFilterUI(){
@@ -222,26 +251,17 @@ async function supa(table, query="select=*"){
   let r = await fetch(SUPABASE_URL + "/rest/v1/" + table + "?" + query, { headers: H });
   return await r.json();
 }
-async function supaUpdate(table, id, data){
-  await fetch(SUPABASE_URL + "/rest/v1/" + table + "?id=eq." + id, { method:"PATCH", headers:H, body: JSON.stringify(data) });
-}
-async function supaUpdateByPhone(table, phone, data){
-  await fetch(SUPABASE_URL + "/rest/v1/" + table + "?phone=eq." + encodeURIComponent(phone), { method:"PATCH", headers:H, body: JSON.stringify(data) });
-}
-async function supaDelete(table, id){
-  await fetch(SUPABASE_URL + "/rest/v1/" + table + "?id=eq." + id, { method:"DELETE", headers:H });
-}
-async function supaInsert(table, data){
-  await fetch(SUPABASE_URL + "/rest/v1/" + table, { method:"POST", headers:H, body: JSON.stringify(data) });
-}
+async function supaUpdate(table, id, data){ await fetch(SUPABASE_URL + "/rest/v1/" + table + "?id=eq." + id, { method:"PATCH", headers:H, body: JSON.stringify(data) }); }
+async function supaUpdateByPhone(table, phone, data){ await fetch(SUPABASE_URL + "/rest/v1/" + table + "?phone=eq." + encodeURIComponent(phone), { method:"PATCH", headers:H, body: JSON.stringify(data) }); }
+async function supaDelete(table, id){ await fetch(SUPABASE_URL + "/rest/v1/" + table + "?id=eq." + id, { method:"DELETE", headers:H }); }
+async function supaInsert(table, data){ await fetch(SUPABASE_URL + "/rest/v1/" + table, { method:"POST", headers:H, body: JSON.stringify(data) }); }
 async function sendBroadcast(){
   let text = document.getElementById('broadcastText').value.trim();
-  if(!text){ alert('Type a broadcast message first'); return; }
-  if(!confirm('Send this to ALL GamMarket users?')) return;
+  if(!text){ alert(SUP_LANG==='fr'?'Tapez d’abord un message de diffusion':'Type a broadcast message first'); return; }
+  if(!confirm(SUP_LANG==='fr'?'Envoyer à TOUS les utilisateurs ?':'Send this to ALL GamMarket users?')) return;
   await supaInsert("support_messages", {phone: "ALL_USERS", name: "Broadcast", message: "Broadcast", reply: text});
-  alert('Broadcast Sent to ALL Users ✅ They will see it in their 🔔 bell');
-  document.getElementById('broadcastText').value='';
-  loadAll();
+  alert(SUP_LANG==='fr'?'Diffusion envoyée ✅':'Broadcast Sent to ALL Users ✅');
+  document.getElementById('broadcastText').value=''; loadAll();
 }
 async function getAllUsers(){
   let profiles = await supa("profiles", "select=*&order=created_at.desc").catch(()=>[]);
@@ -300,14 +320,14 @@ async function renderVerifications(){
   let pending = users.filter(u => u.verification_status === 'pending' && passesCountry(u));
   document.getElementById('pendingIds').innerText = pending.length;
   let el = document.getElementById('pendingIdsList');
-  if(pending.length===0){ el.innerHTML='<p style="color:#64748b">No pending IDs - all verified</p>'; return; }
+  if(pending.length===0){ el.innerHTML='<p style="color:#64748b">'+T('no_pending_id')+'</p>'; return; }
   el.innerHTML = pending.map(u=>{
     let front = u.id_front_url || u.id_photo;
     let back = u.id_back_url || u.id_back_photo;
     let photos = '';
-    if(front || back){ photos = `<div class="id-photos">${front?`<div><img src="${front}" onclick="window.open('${front}','_blank')"><br><small>Front - Tap to zoom</small></div>`:''}${back?`<div><img class="back" src="${back}" onclick="window.open('${back}','_blank')"><br><small>Back - Tap to zoom</small></div>`:''}</div>`; }
-    else { photos = `<div style="background:#fef3c7;padding:8px;border-radius:8px;font-size:12px;color:#92400e">⚠️ No photo uploaded - Ask user to re-submit ID.</div>`; }
-    return `<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:10px"><div style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>${u.name||'Unknown'}</b> ${gmCountryOf(u)==='SN'?'🇸🇳 Senegal':'🇬🇲 Gambia'}<br><small>Phone: ${u.phone||'Unknown'} ${u.businessName?'• 🏪 '+u.businessName:''}</small><br><span style="background:#eab308;color:#000;padding:2px 8px;border-radius:20px;font-size:11px">pending</span></div><button class="btn btn-green" onclick="approveUser('${u.id}','${u.phone}')">✓ Approve</button><button class="btn btn-red" onclick="rejectUser('${u.id}','${u.phone}')">✕ Reject</button></div>${photos}</div>`;
+    if(front || back){ photos = `<div class="id-photos">${front?`<div><img src="${front}" onclick="window.open('${front}','_blank')"><br><small>${T('front')}</small></div>`:''}${back?`<div><img class="back" src="${back}" onclick="window.open('${back}','_blank')"><br><small>${T('back')}</small></div>`:''}</div>`; }
+    else { photos = `<div style="background:#fef3c7;padding:8px;border-radius:8px;font-size:12px;color:#92400e">${T('no_photo')}</div>`; }
+    return `<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:10px"><div style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>${u.name||'Unknown'}</b> ${gmCountryOf(u)==='SN'?'🇸🇳 Senegal':'🇬🇲 Gambia'}<br><small>${T('phone')}: ${u.phone||'Unknown'} ${u.businessName?'• 🏪 '+u.businessName:''}</small><br><span style="background:#eab308;color:#000;padding:2px 8px;border-radius:20px;font-size:11px">${T('pending')}</span></div><button class="btn btn-green" onclick="approveUser('${u.id}','${u.phone}')">${T('approve')}</button><button class="btn btn-red" onclick="rejectUser('${u.id}','${u.phone}')">${T('reject')}</button></div>${photos}</div>`;
   }).join('');
 }
 async function approveUser(id, phone){
@@ -315,7 +335,7 @@ async function approveUser(id, phone){
     const d = { verification_status:"verified", verified:true, is_verified:true };
     if(id){ await fetch(SUPABASE_URL+"/rest/v1/profiles?id=eq."+id, {method:"PATCH", headers:H, body: JSON.stringify(d)}).catch(()=>{}); await fetch(SUPABASE_URL+"/rest/v1/users?id=eq."+id, {method:"PATCH", headers:H, body: JSON.stringify(d)}).catch(()=>{}); }
     if(phone){ await supaUpdateByPhone("profiles", phone, d); await supaUpdateByPhone("users", phone, d); }
-    alert('✅ Approved! User is now Verified.'); loadAll();
+    alert(SUP_LANG==='fr'?'✅ Approuvé ! Utilisateur vérifié.':'✅ Approved! User is now Verified.'); loadAll();
   }catch(e){ alert('Approve failed: '+e.message.slice(0,200)); }
 }
 async function rejectUser(id, phone){
@@ -323,25 +343,25 @@ async function rejectUser(id, phone){
     const d = { verification_status:"unverified", verified:false, is_verified:false };
     if(id){ await fetch(SUPABASE_URL+"/rest/v1/profiles?id=eq."+id, {method:"PATCH", headers:H, body: JSON.stringify(d)}).catch(()=>{}); await fetch(SUPABASE_URL+"/rest/v1/users?id=eq."+id, {method:"PATCH", headers:H, body: JSON.stringify(d)}).catch(()=>{}); }
     if(phone){ await supaUpdateByPhone("profiles", phone, d); await supaUpdateByPhone("users", phone, d); }
-    alert('❌ Rejected - user can re-submit ID.'); loadAll();
+    alert(SUP_LANG==='fr'?'❌ Rejeté - l’utilisateur peut renvoyer sa CNI.':'❌ Rejected - user can re-submit ID.'); loadAll();
   }catch(e){ alert('Reject failed: '+e.message.slice(0,200)); }
 }
 async function renderProductApprovals(){
   let prods = await getAllProducts();
-  let {map, users} = await getUserMap();
+  let {map} = await getUserMap();
   document.getElementById('totalProducts').innerText = prods.length;
   let pending = prods.filter(p => !p.approved && passesCountry(null, p));
   let shown = dedupeProducts(pending);
   document.getElementById('totalPending').innerText = pending.length;
   let el = document.getElementById('productApprovalList');
-  if(pending.length===0){ el.innerHTML='<p style="color:#64748b">No pending products</p>'; return; }
+  if(pending.length===0){ el.innerHTML='<p style="color:#64748b">'+T('no_pending_prod')+'</p>'; return; }
   el.innerHTML = shown.map(p=>{
     let title = p.title || p.name || 'Product';
     let img = p.image ? `<img src="${p.image}">` : `<div style="width:50px;height:50px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;border-radius:8px">🛍️</div>`;
     let merch = resolveMerchant(p, map);
     let dupCount = pending.filter(q=>((q.title||q.name||'').toLowerCase().trim())+"|"+(q.price||0)+"|"+(q.image||'')===((p.title||p.name||'').toLowerCase().trim())+"|"+(p.price||0)+"|"+(p.image||'')).length;
     let pc = String(p.country||p.seller_country||'').toUpperCase().startsWith('SN')?'🇸🇳 Senegal':'🇬🇲 Gambia';
-    return `<div class="user-row">${img}<div style="flex:1"><b>${title} - ${gmFmtSupport(p.price||0)}</b><br><small>Merchant: ${merch} • ${pc} ${dupCount>1?`• ⚠️ ${dupCount} duplicates`:''}</small></div><button class="btn btn-green" onclick="approveProduct('${p.id}')">✓ Accept</button><button class="btn btn-red" onclick="deleteProduct('${p.id}')">Delete</button></div>`;
+    return `<div class="user-row">${img}<div style="flex:1"><b>${title} - ${gmFmtSupport(p.price||0)}</b><br><small>${T('merchant')}: ${merch} • ${pc} ${dupCount>1?`• ⚠️ ${dupCount} ${T('duplicates')}`:''}</small></div><button class="btn btn-green" onclick="approveProduct('${p.id}')">${T('accept')}</button><button class="btn btn-red" onclick="deleteProduct('${p.id}')">${T('delete')}</button></div>`;
   }).join('');
 }
 async function renderApprovedProducts(){
@@ -350,28 +370,25 @@ async function renderApprovedProducts(){
   let approved = prods.filter(p => p.approved && passesCountry(null, p));
   let el = document.getElementById('approvedProductsList');
   if(!el) return;
-  if(approved.length===0){ el.innerHTML='<p style="color:#64748b">No approved products - shop is empty</p>'; return; }
+  if(approved.length===0){ el.innerHTML='<p style="color:#64748b">'+T('no_approved')+'</p>'; return; }
   el.innerHTML = approved.map(p=>{
     let title = p.title || p.name || 'Product';
     let img = p.image ? `<img src="${p.image}">` : `<div style="width:50px;height:50px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;border-radius:8px">🛍️</div>`;
     let merch = resolveMerchant(p, map);
     let pc = String(p.country||p.seller_country||'').toUpperCase().startsWith('SN')?'🇸🇳':'🇬🇲';
-    return `<div class="user-row">${img}<div style="flex:1"><b>${title} - ${gmFmtSupport(p.price||0)}</b><br><small>Merchant: ${merch} • ${pc} | ✅ Live</small></div><button class="btn btn-red" onclick="deleteProduct('${p.id}')">Delete</button></div>`;
+    return `<div class="user-row">${img}<div style="flex:1"><b>${title} - ${gmFmtSupport(p.price||0)}</b><br><small>${T('merchant')}: ${merch} • ${pc} | ${T('live')}</small></div><button class="btn btn-red" onclick="deleteProduct('${p.id}')">${T('delete')}</button></div>`;
   }).join('');
 }
-async function approveProduct(id){ await supaUpdate("products", id, {approved:true}); loadAll(); }
-async function deleteProduct(id){ if(!confirm('Delete this product?')) return; await supaDelete("products", id); loadAll(); }
+  async function approveProduct(id){ await supaUpdate("products", id, {approved:true}); loadAll(); }
+async function deleteProduct(id){ if(!confirm(SUP_LANG==='fr'?'Supprimer ce produit ?':'Delete this product?')) return; await supaDelete("products", id); loadAll(); }
 async function deleteDuplicates(){
-  if(!confirm('Delete duplicate products? Keeps 1 copy of each.')) return;
+  if(!confirm(SUP_LANG==='fr'?'Supprimer les produits en double ? Garde 1 copie de chaque.':'Delete duplicate products? Keeps 1 copy of each.')) return;
   let prods = await getAllProducts();
   let seen = new Set();
   for(let p of prods){ let k = ((p.title||p.name||'').toLowerCase().trim()) + "|" + (p.price||0) + "|" + (p.image||''); if(seen.has(k)){ await supaDelete("products", p.id); } else seen.add(k); }
-  alert('Duplicates deleted'); loadAll();
+  alert(SUP_LANG==='fr'?'Doublons supprimés':'Duplicates deleted'); loadAll();
 }
-/* ===== ✅ NEW: REPORTS =====
-Main app sends: support_messages { phone: reporterPhone, name: reporterName, message: "🚨 REPORT USER <reportedPhone> | Reason: X | Details: Y" }
-Also localStorage gm_reports on same phone is merged if Support opens on same device.
-*/
+/* ===== REPORTS ===== */
 function parseReportFromMessage(m){
   let txt = String(m.message||'');
   if(!txt.includes('REPORT USER') && !txt.includes('REPORT')) return null;
@@ -388,16 +405,11 @@ async function getAllReports(){
   let reports = [];
   try{
     let msgs = await getMessages();
-    msgs.forEach(m=>{
-      let r = parseReportFromMessage(m);
-      if(r) reports.push(r);
-    });
+    msgs.forEach(m=>{ let r = parseReportFromMessage(m); if(r) reports.push(r); });
   }catch(e){}
   try{
     let local = JSON.parse(localStorage.getItem('gm_reports')||'[]');
-    local.forEach((r,i)=>{
-      reports.push({ id:'local-'+i, source:'local', reporterPhone: r.from, reporterName: r.from, reportedPhone: r.reported, reason: r.reason||'Report', details: r.msg||'', time: r.time||Date.now(), raw: r.msg||'', status: r.status||'pending', localIndex:i });
-    });
+    local.forEach((r,i)=>{ reports.push({ id:'local-'+i, source:'local', reporterPhone: r.from, reporterName: r.from, reportedPhone: r.reported, reason: r.reason||'Report', details: r.msg||'', time: r.time||Date.now(), raw: r.msg||'', status: r.status||'pending', localIndex:i }); });
   }catch(e){}
   reports.sort((a,b)=>b.time-a.time);
   return reports;
@@ -411,7 +423,7 @@ async function renderReports(){
   document.getElementById('totalReports').innerText = reports.length;
   let pending = reports.filter(r=>r.status==='pending');
   document.getElementById('pendingReports').innerText = pending.length;
-  if(reports.length===0){ el.innerHTML='<p style="color:#64748b">No reports yet. When a user taps ⋮ → Report on any profile, it will appear here.</p>'; return; }
+  if(reports.length===0){ el.innerHTML='<p style="color:#64748b">'+T('no_reports')+'</p>'; return; }
   el.innerHTML = reports.filter(r=>{
     if(SUP_COUNTRY==='ALL') return true;
     let rep = byPhone[r.reportedPhone]; let reporter = byPhone[r.reporterPhone];
@@ -426,61 +438,50 @@ async function renderReports(){
     let repCountry = rep.phone ? (gmCountryOf(rep)==='SN'?'🇸🇳 Senegal':'🇬🇲 Gambia') : '';
     let date = new Date(r.time).toLocaleString();
     return `<div class="report-card">
-      <div style="display:flex;justify-content:space-between;gap:8px"><b>🚨 Reported: ${repName}${repBiz}</b><span class="pill ${r.status==='pending'?'pill-red':'pill-green'}">${r.status}</span></div>
-      <small>Reported Phone: <b>${r.reportedPhone||'Unknown'}</b> • ${repCountry} ${rep.is_verified?'• ✅ Verified':''} ${rep.is_banned?'• 🚫 Banned':''}</small><br>
-      <small>Reporter: ${reporter.name||r.reporterPhone} (${r.reporterPhone}) • ${date}</small><br>
-      <div style="background:#fef2f2;padding:8px;border-radius:8px;margin:8px 0;font-size:13px"><b>Reason:</b> ${r.reason}<br><b>Details:</b> ${r.details}</div>
+      <div style="display:flex;justify-content:space-between;gap:8px"><b>🚨 ${SUP_LANG==='fr'?'Signalé :':'Reported:'} ${repName}${repBiz}</b><span class="pill ${r.status==='pending'?'pill-red':'pill-green'}">${r.status==='pending'?T('pending'):(SUP_LANG==='fr'?'traité':'handled')}</span></div>
+      <small>${T('reported_phone')}: <b>${r.reportedPhone||'Unknown'}</b> • ${repCountry} ${rep.is_verified?'• '+T('verified'):''} ${rep.is_banned?'• '+T('banned'):''}</small><br>
+      <small>${T('reporter')}: ${reporter.name||r.reporterPhone} (${r.reporterPhone}) • ${date}</small><br>
+      <div style="background:#fef2f2;padding:8px;border-radius:8px;margin:8px 0;font-size:13px"><b>${T('reason')}:</b> ${r.reason}<br><b>${T('details')}:</b> ${r.details}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btn-blue" onclick="messageCustomer('${r.reportedPhone}')">💬 Message Reported</button>
-        <button class="btn btn-yellow" onclick="warnReportedUser('${r.reportedPhone}','${(r.reason||'').replace(/'/g,'')}')">⚠️ Warn User</button>
-        <button class="btn btn-red" onclick="banReportedUser('${r.reportedPhone}','${r.id}')">🚫 Ban Reported</button>
-        <button class="btn btn-green" onclick="dismissReport('${r.id}','${r.source}',${r.localIndex??-1})">✅ Dismiss / Solved</button>
-        <button class="btn btn-gray" onclick="deleteReportMsg('${r.id}','${r.source}')">🗑 Delete Report</button>
+        <button class="btn btn-blue" onclick="messageCustomer('${r.reportedPhone}')">💬 ${T('msg_reported')}</button>
+        <button class="btn btn-yellow" onclick="warnReportedUser('${r.reportedPhone}','${(r.reason||'').replace(/'/g,'')}')">${T('warn')}</button>
+        <button class="btn btn-red" onclick="banReportedUser('${r.reportedPhone}','${r.id}')">${T('ban_reported')}</button>
+        <button class="btn btn-green" onclick="dismissReport('${r.id}','${r.source}',${r.localIndex??-1})">${T('dismiss')}</button>
+        <button class="btn btn-gray" onclick="deleteReportMsg('${r.id}','${r.source}')">🗑 ${T('del_report')}</button>
       </div>
     </div>`;
-  }).join('') || '<p style="color:#64748b">No reports for this country filter.</p>';
+  }).join('') || '<p style="color:#64748b">'+T('no_reports_country')+'</p>';
 }
 async function warnReportedUser(phone, reason){
   if(!phone) return alert('No phone');
-  let text = prompt('Warn message to '+phone+':', 'Warning from GamMarket Support: Your account was reported for '+ (reason||'misconduct') +'. Please follow rules or your account will be banned.');
+  let text = prompt((SUP_LANG==='fr'?'Message d’avertissement à ':'Warn message to ')+phone+':', SUP_LANG==='fr'?'Avertissement de GamMarket Support : Votre compte a été signalé pour '+(reason||'mauvaise conduite')+'. Veuillez respecter les règles sinon votre compte sera banni.':'Warning from GamMarket Support: Your account was reported for '+ (reason||'misconduct') +'. Please follow rules or your account will be banned.');
   if(!text) return;
   await supaInsert("support_messages", {phone: phone, name: "Admin", message: "Support message", reply: text});
-  alert('⚠️ Warning sent to '+phone);
+  alert('⚠️ '+(SUP_LANG==='fr'?'Avertissement envoyé à ':'Warning sent to ')+phone);
   loadAll();
 }
 async function banReportedUser(phone, reportId){
   if(!phone) return alert('No phone');
-  if(!confirm('BAN '+phone+' ? They will not be able to use GamMarket.')) return;
+  if(!confirm((SUP_LANG==='fr'?'BANNIR ':'BAN ')+phone+' ?')) return;
   let users = await getAllUsers();
   let u = users.find(x=>String(x.phone)===String(phone));
-  if(u && u.id){
-    await supaUpdate("profiles", u.id, {is_banned:true});
-    await supaUpdate("users", u.id, {is_banned:true}).catch(()=>{});
-  }
+  if(u && u.id){ await supaUpdate("profiles", u.id, {is_banned:true}); await supaUpdate("users", u.id, {is_banned:true}).catch(()=>{}); }
   await supaUpdateByPhone("profiles", phone, {is_banned:true});
   await supaUpdateByPhone("users", phone, {is_banned:true});
-  await supaInsert("support_messages", {phone: phone, name: "Admin", message: "Support message", reply: "🚫 Your GamMarket account has been banned by Support due to a report. Contact Support if you think this is a mistake."});
-  if(reportId && !String(reportId).startsWith('local-')){
-    await supaUpdate("support_messages", reportId, {reply: "✅ Handled: User banned by Support"});
-  }
-  alert('🚫 Banned '+phone);
+  await supaInsert("support_messages", {phone: phone, name: "Admin", message: "Support message", reply: SUP_LANG==='fr'?"🚫 Votre compte GamMarket a été banni par l'assistance suite à un signalement. Contactez l'assistance si vous pensez que c'est une erreur.":"🚫 Your GamMarket account has been banned by Support due to a report. Contact Support if you think this is a mistake."});
+  if(reportId && !String(reportId).startsWith('local-')){ await supaUpdate("support_messages", reportId, {reply: "✅ Handled: User banned by Support"}); }
+  alert('🚫 '+(SUP_LANG==='fr'?'Banni ':'Banned ')+phone);
   loadAll();
 }
 async function dismissReport(reportId, source, localIndex){
   if(source==='local' && localIndex>=0){
-    try{
-      let arr = JSON.parse(localStorage.getItem('gm_reports')||'[]');
-      if(arr[localIndex]) arr[localIndex].status='solved';
-      localStorage.setItem('gm_reports', JSON.stringify(arr));
-    }catch(e){}
-  } else if(reportId && !String(reportId).startsWith('local-')){
-    await supaUpdate("support_messages", reportId, {reply: "✅ Solved / Dismissed by Support"});
-  }
-  alert('✅ Report marked Solved');
+    try{ let arr = JSON.parse(localStorage.getItem('gm_reports')||'[]'); if(arr[localIndex]) arr[localIndex].status='solved'; localStorage.setItem('gm_reports', JSON.stringify(arr)); }catch(e){}
+  } else if(reportId && !String(reportId).startsWith('local-')){ await supaUpdate("support_messages", reportId, {reply: "✅ Solved / Dismissed by Support"}); }
+  alert('✅ '+(SUP_LANG==='fr'?'Signalement marqué Résolu':'Report marked Solved'));
   loadAll();
 }
 async function deleteReportMsg(reportId, source){
-  if(!confirm('Delete this report?')) return;
+  if(!confirm(SUP_LANG==='fr'?'Supprimer ce signalement ?':'Delete this report?')) return;
   if(source==='local'){ try{ let arr=JSON.parse(localStorage.getItem('gm_reports')||'[]'); arr=arr.filter((_,i)=>'local-'+i!==reportId); localStorage.setItem('gm_reports', JSON.stringify(arr)); }catch(e){} }
   else if(reportId) await supaDelete("support_messages", reportId);
   loadAll();
@@ -492,31 +493,31 @@ async function renderSupportMessages(){
   let el = document.getElementById('supportMsgsList');
   let broadcasts = msgs.filter(m=>m.phone==='ALL_USERS');
   let bEl = document.getElementById('broadcastList');
-  if(bEl) bEl.innerHTML = broadcasts.slice(0,3).map(m=>`<div style="background:#fff;padding:8px;border-radius:8px;margin-top:6px;font-size:13px">📣 ${m.reply} <button onclick="deleteMessage('${m.id}')" style="float:right;border:none;background:#ef4444;color:#fff;padding:4px 8px;border-radius:6px">Delete</button></div>`).join('');
+  if(bEl) bEl.innerHTML = broadcasts.slice(0,3).map(m=>`<div style="background:#fff;padding:8px;border-radius:8px;margin-top:6px;font-size:13px">📣 ${m.reply} <button onclick="deleteMessage('${m.id}')" style="float:right;border:none;background:#ef4444;color:#fff;padding:4px 8px;border-radius:6px">${T('delete')}</button></div>`).join('');
   let normal = nonReport.filter(m=>m.phone!=='ALL_USERS');
-  if(normal.length===0){ el.innerHTML='<p style="color:#64748b">No customer messages yet</p>'; return; }
+  if(normal.length===0){ el.innerHTML='<p style="color:#64748b">'+T('no_msgs')+'</p>'; return; }
   el.innerHTML = normal.map((m,i)=>{
     let isAdminMsg = (m.name==='Admin');
-    let label = isAdminMsg ? '📤 YOU (Admin) → Customer '+m.phone : '📩 Customer '+(m.name||m.phone)+' ('+m.phone+')';
-    let showMsg = isAdminMsg ? '' : `<p><b>Customer:</b> ${m.message||''}</p>`;
-    let showReply = m.reply ? `<p style="color:#16a34a"><b>${isAdminMsg?'Your message:':'Your reply:'}</b> ${m.reply}</p>` : '<p style="color:#eab308">⏳ No reply yet</p>';
-    return `<div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:8px"><b>${label}</b>${showMsg}${showReply}<button class="btn btn-blue" onclick="replyMessage('${m.id}')">Reply</button> <button class="btn btn-red" onclick="deleteMessage('${m.id}')">Delete</button> <button class="btn btn-gray" onclick="messageCustomer('${m.phone}')">Message</button></div>`;
+    let label = isAdminMsg ? '📤 '+(SUP_LANG==='fr'?'VOUS (Admin) → Client ':'YOU (Admin) → Customer ')+m.phone : '📩 '+(SUP_LANG==='fr'?'Client ':'Customer ')+(m.name||m.phone)+' ('+m.phone+')';
+    let showMsg = isAdminMsg ? '' : `<p><b>${T('customer')}:</b> ${m.message||''}</p>`;
+    let showReply = m.reply ? `<p style="color:#16a34a"><b>${isAdminMsg?T('your_msg'):T('your_reply')}:</b> ${m.reply}</p>` : '<p style="color:#eab308">'+T('no_reply')+'</p>';
+    return `<div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:8px"><b>${label}</b>${showMsg}${showReply}<button class="btn btn-blue" onclick="replyMessage('${m.id}')">${T('reply')}</button> <button class="btn btn-red" onclick="deleteMessage('${m.id}')">${T('delete')}</button> <button class="btn btn-gray" onclick="messageCustomer('${m.phone}')">${T('message')}</button></div>`;
   }).join('');
 }
 async function replyMessage(id){
-  let txt = prompt('Reply to customer:');
+  let txt = prompt(SUP_LANG==='fr'?'Répondre au client :':'Reply to customer:');
   if(!txt) return;
   await supaUpdate("support_messages", id, {reply: txt});
-  alert('Reply sent ✅');
+  alert(SUP_LANG==='fr'?'Réponse envoyée ✅':'Reply sent ✅');
   loadAll();
 }
-async function deleteMessage(id){ if(confirm('Delete message?')){ await supaDelete("support_messages", id); loadAll(); } }
+async function deleteMessage(id){ if(confirm(SUP_LANG==='fr'?'Supprimer le message ?':'Delete message?')){ await supaDelete("support_messages", id); loadAll(); } }
 async function sendDirectMessage(){
   let phone = document.getElementById('msgPhone').value.trim();
   let text = document.getElementById('msgText').value.trim();
-  if(!phone || !text){ alert('Enter phone and message'); return; }
+  if(!phone || !text){ alert(SUP_LANG==='fr'?'Entrez le téléphone et le message':'Enter phone and message'); return; }
   await supaInsert("support_messages", {phone: phone, name: "Admin", message: "Support message", reply: text});
-  alert('Message Sent to '+phone+' ✅');
+  alert((SUP_LANG==='fr'?'Message envoyé à ':'Message Sent to ')+phone+' ✅');
   document.getElementById('msgPhone').value=''; document.getElementById('msgText').value='';
   loadAll();
 }
@@ -524,8 +525,8 @@ async function renderCustomers(){
   let users = await getAllUsers();
   let filtered = users.filter(u=>passesCountry(u));
   let el = document.getElementById('customerList');
-  if(filtered.length===0){ el.innerHTML='<p style="color:#64748b">No customers found</p>'; return; }
-  el.innerHTML = filtered.map(u=>`<div class="user-row"><div style="flex:1"><b>${u.name||'Unknown'}</b> ${gmCountryOf(u)==='SN'?'🇸🇳':'🇬🇲'} ${u.businessName?'• 🏪 '+u.businessName:''}<br><small>📞 ${u.phone||'Unknown'} | ✉️ ${u.email||''}</small><br><small>${u.is_verified?'✅ Verified':'❌ Not Verified'} ${u.is_banned?'| 🚫 Banned':''} | ${u.verification_status}</small></div><button class="btn ${u.is_banned?'btn-green':'btn-yellow'}" onclick="toggleBan('${u.id}', ${u.is_banned?false:true}, '${u.phone}')">${u.is_banned?'Unban':'Ban'}</button><button class="btn btn-red" onclick="deleteCustomer('${u.id}')">Delete Account</button><button class="btn btn-blue" onclick="messageCustomer('${u.phone}')">Message</button></div>`).join('');
+  if(filtered.length===0){ el.innerHTML='<p style="color:#64748b">'+T('no_customers')+'</p>'; return; }
+  el.innerHTML = filtered.map(u=>`<div class="user-row"><div style="flex:1"><b>${u.name||'Unknown'}</b> ${gmCountryOf(u)==='SN'?'🇸🇳':'🇬🇲'} ${u.businessName?'• 🏪 '+u.businessName:''}<br><small>📞 ${u.phone||'Unknown'} | ✉️ ${u.email||''}</small><br><small>${u.is_verified?T('verified'):T('not_verified')} ${u.is_banned?'| '+T('banned'):''} | ${u.verification_status}</small></div><button class="btn ${u.is_banned?'btn-green':'btn-yellow'}" onclick="toggleBan('${u.id}', ${u.is_banned?false:true}, '${u.phone}')">${u.is_banned?T('unban'):T('ban')}</button><button class="btn btn-red" onclick="deleteCustomer('${u.id}')">${SUP_LANG==='fr'?'Supprimer le compte':'Delete Account'}</button><button class="btn btn-blue" onclick="messageCustomer('${u.phone}')">${T('message')}</button></div>`).join('');
 }
 async function toggleBan(id, ban, phone){
   if(id) { await supaUpdate("profiles", id, {is_banned: ban}); await supaUpdate("users", id, {is_banned: ban}).catch(()=>{}); }
@@ -533,7 +534,7 @@ async function toggleBan(id, ban, phone){
   loadAll();
 }
 async function deleteCustomer(id){
-  if(!confirm('DELETE account permanently?')) return;
+  if(!confirm(SUP_LANG==='fr'?'SUPPRIMER le compte définitivement ?':'DELETE account permanently?')) return;
   await supaDelete("profiles", id); await supaDelete("users", id).catch(()=>{}); loadAll();
 }
 function messageCustomer(phone){
@@ -547,8 +548,8 @@ async function exportData(){
   let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='gammarket-data.json'; a.click();
 }
 async function clearAllData(){
-  if(!confirm('Clear ALL? This deletes from Supabase!')) return;
-  if(!confirm('Are you REALLY sure? This cannot be undone!')) return;
+  if(!confirm(SUP_LANG==='fr'?'Tout effacer ? Cela supprime de Supabase !':'Clear ALL? This deletes from Supabase!')) return;
+  if(!confirm(SUP_LANG==='fr'?'Êtes-vous VRAIMENT sûr ? Cela ne peut pas être annulé !':'Are you REALLY sure? This cannot be undone!')) return;
   let users = await getAllUsers(); let prods = await getAllProducts(); let msgs = await getMessages();
   for(let u of users) await supaDelete("profiles", u.id);
   for(let p of prods) await supaDelete("products", p.id);
@@ -556,6 +557,7 @@ async function clearAllData(){
   loadAll();
 }
 async function loadAll(){
+  applySupportLang();
   await renderVerifications();
   await renderProductApprovals();
   await renderApprovedProducts();
@@ -568,6 +570,8 @@ document.addEventListener('click', function(e){
   let m = document.getElementById('topMenu');
   if(m && !e.target.closest('.top-bar')) m.classList.add('hidden');
 });
+// Apply saved language on load (even before login)
+applySupportLang();
 </script>
 </body>
 </html>
