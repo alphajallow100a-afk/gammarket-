@@ -22,6 +22,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .logo span{color:#16a34a}
 .topIcons{display:flex;gap:6px;align-items:center;flex-shrink:0;flex-wrap:nowrap}
 .iconBtn{width:36px;height:36px;min-width:36px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative;flex-shrink:0;padding:0}
+.topWalletBtn{background:#16a34a!important;box-shadow:0 2px 8px rgba(22,163,74,.35)}
 .cartCount{position:absolute;top:-2px;right:-2px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .walletBtn{background:#16a34a;color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px}
 .walletBtn small{font-weight:600;opacity:.9}
@@ -127,7 +128,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 .walletStat{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
 .walletStat b{font-size:14px;display:block}
 .walletStat span{font-size:11px;color:#64748b}
-/* === FIX 1: BOTTOM NAV - PROFESSIONAL SIZE LIKE YOUR PIC === */
 .bottomNav{height:62px !important;padding:6px 0 calc(10px + env(safe-area-inset-bottom)) !important}
 .navItem{padding:2px 4px !important;font-size:11px !important;gap:2px !important;line-height:1.1 !important}
 .navItem svg{width:23px !important;height:23px !important}
@@ -136,335 +136,331 @@ button{font-family:inherit;cursor:pointer;border:none}
 </head>
 <body>
 <header class="topHeader">
-  <div class="topRow">
-    <div class="logo">Gam<span>Market</span></div>
-    <div class="topIcons">
-      <button class="iconBtn" onclick="openNotifications()">🔔<span class="cartCount" id="bellCount" style="display:none">0</span></button>
-      <button class="iconBtn" onclick="showSection('cart')">🛒<span class="cartCount" id="cartCount" style="display:none">0</span></button>
-      <button class="iconBtn" onclick="showSection('wallet')" style="background:#16a34a">💳</button>
-      <button class="iconBtn" onclick="toggleMenu()">☰</button>
-    </div>
-  </div>
-  <div class="walletBalanceRow">
-    <span class="small">💳 <span id="walletLabel" data-t="wallet">Wallet</span>: <b id="topWallet">••••••</b> <span id="walletEye" onclick="toggleWalletEye()" style="cursor:pointer">🙈</span></span>
-    <span class="small" style="color:#16a34a;font-weight:700" onclick="showSection('wallet')" data-t="viewWallet">View Wallet →</span>
-  </div>
-  <div class="langRow">
-    <button id="btnEN" class="langBtn active" onclick="setLang('en')">EN</button>
-    <button id="btnFR" class="langBtn" onclick="setLang('fr')">FR</button>
-  </div>
-  <div class="verifyRow">
-    <span id="verifyBadge" class="badge red" onclick="onBadgeTap()">🔴 Unverified</span>
-    <span class="userChip"><img id="topAvatar" src="https://via.placeholder.com/100"><span id="topName">User</span> • <span id="topBiz"></span></span>
-  </div>
+<div class="topRow">
+<div class="logo">Gam<span>Market</span></div>
+<div class="topIcons">
+<button class="iconBtn" onclick="openNotifications()">🔔<span class="cartCount" id="bellCount" style="display:none">0</span></button>
+<button class="iconBtn" onclick="showSection('cart')">🛒<span class="cartCount" id="cartCount" style="display:none">0</span></button>
+<button class="iconBtn topWalletBtn" onclick="showSection('wallet')" title="Wallet" aria-label="Wallet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></button>
+<button class="iconBtn" onclick="toggleMenu()">☰</button>
+</div>
+</div>
+<div class="walletBalanceRow">
+<span class="small">👛 <span id="walletLabel" data-t="wallet">Wallet</span>: <b id="topWallet">••••••</b> <span id="walletEye" onclick="toggleWalletEye()" style="cursor:pointer">🙈</span></span>
+<span class="small" style="color:#16a34a;font-weight:700" onclick="showSection('wallet')" data-t="viewWallet">View Wallet →</span>
+</div>
+<div class="langRow">
+<button id="btnEN" class="langBtn active" onclick="setLang('en')">EN</button>
+<button id="btnFR" class="langBtn" onclick="setLang('fr')">FR</button>
+</div>
+<div class="verifyRow">
+<span id="verifyBadge" class="badge red" onclick="onBadgeTap()">🔴 Unverified</span>
+<span class="userChip"><img id="topAvatar" src="https://via.placeholder.com/100"><span id="topName">User</span> • <span id="topBiz"></span></span>
+</div>
 </header>
 <div class="searchWrap" id="searchWrap">
-  <div class="searchBox"><span>🔍</span><input id="searchInput" data-ph="search" placeholder="Search for products, shops..." oninput="renderProducts()"><span onclick="document.getElementById('searchInput').value='';renderProducts()">✕</span></div>
+<div class="searchBox"><span>🔍</span><input id="searchInput" data-ph="search" placeholder="Search for products, shops..." oninput="renderProducts()"><span onclick="document.getElementById('searchInput').value='';renderProducts()">✕</span></div>
 </div>
 <div class="installBanner" id="installBanner"><div><b data-t="installTitle">Install GamMarket App</b><div class="small" style="color:#cbd5e1" data-t="installSub">Fast, offline, full screen</div></div><button class="btn" style="width:auto;padding:9px 16px" onclick="installApp()" data-t="install">Install</button></div>
 <div id="homeSection">
-  <div class="bannerCarousel" id="bannerCarousel">
-    <div class="bannerTrack" id="bannerTrack">
-      <div class="bannerSlide" onclick="showDiscount()"><small data-t="banner1small">GAMBIA • SENEGAL • ONE MARKETPLACE</small><h2><span data-t="banner1h1">Everything You Need,</span><br><em data-t="banner1h2">One Marketplace.</em></h2><p data-t="banner1p">Shop verified sellers across Gambia &amp; Senegal. Escrow protected.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDiscounts">Shop Discounts →</button><div class="bannerRight">🛍️</div></div>
-      <div class="bannerSlide slide2" onclick="showDiscount()"><small data-t="banner2small">🔥 DISCOUNT • LIMITED TIME</small><h2><span data-t="banner2h1">Up to 20% OFF</span><br><em data-t="banner2h2">Shoes &amp; Fashion.</em></h2><p data-t="banner2p">Tap to see all discounted products near you.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="seeDiscounts">See Discounts →</button><div class="bannerRight">👟</div></div>
-      <div class="bannerSlide slide3" onclick="showDiscount()"><small data-t="banner3small">📱 PHONES • ELECTRONICS</small><h2><span data-t="banner3h1">Phones Under D5,000</span><br><em data-t="banner3h2">Verified Sellers.</em></h2><p data-t="banner3p">Escrow protected. Pay only when you receive.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDeals">Shop Deals →</button><div class="bannerRight">📱</div></div>
-    </div>
-  </div>
-  <div class="bannerDots" id="bannerDots"><button class="bannerDot active" onclick="goBanner(0)"></button><button class="bannerDot" onclick="goBanner(1)"></button><button class="bannerDot" onclick="goBanner(2)"></button></div>
-  <div id="countryBanner" class="countryBanner"><span id="countryBannerText">🇬🇲 Showing Gambia stores only</span><span id="countryBannerCount"></span></div>
-  <div class="catRow" id="catRow">
-    <button class="catPill active" onclick="setCat('All',this)" data-t="catAll">All</button>
-    <button class="catPill" onclick="setCat('Men',this)" data-t="catMen">Men</button>
-    <button class="catPill" onclick="setCat('Women',this)" data-t="catWomen">Women</button>
-    <button class="catPill" onclick="setCat('Shoes',this)" data-t="catShoes">Shoes</button>
-    <button class="catPill" onclick="setCat('Kids',this)" data-t="catKids">Kids</button>
-    <button class="catPill" onclick="setCat('Cars',this)" data-t="catCars">Cars</button>
-    <button class="catPill" onclick="setCat('House',this)" data-t="catHouse">House</button>
-    <button class="catPill green" onclick="setCat('Discount',this)" data-t="catDiscount">🔥 Discount</button>
-    <button class="locPill" id="locPill" onclick="openLocationPicker()">📍 <span id="locPillText">Sukuta, Gambia</span> ▼</button>
-  </div>
-  <div class="secHead"><h3 data-t="popular">Popular Products</h3><a href="#" onclick="setCat('All');return false" data-t="viewAll">View all →</a></div>
-  <div class="grid" id="productGrid"></div>
-  <p id="noProducts" class="center small" style="padding:20px;display:none" data-t="noProducts">No products yet. Be first to sell!</p>
-  <div class="secHead"><h3 data-t="nearbyShops">Nearby Shops on Map</h3><a href="#" onclick="showSection('mapSec');return false" data-t="openMap">Open Map →</a></div>
-  <div class="card" style="margin:0 14px"><div id="mapList" class="small" data-t="loadingShops">Loading shops...</div></div>
+<div class="bannerCarousel" id="bannerCarousel">
+<div class="bannerTrack" id="bannerTrack">
+<div class="bannerSlide" onclick="showDiscount()"><small data-t="banner1small">GAMBIA • SENEGAL • ONE MARKETPLACE</small><h2><span data-t="banner1h1">Everything You Need,</span><br><em data-t="banner1h2">One Marketplace.</em></h2><p data-t="banner1p">Shop verified sellers across Gambia &amp; Senegal. Escrow protected.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDiscounts">Shop Discounts →</button><div class="bannerRight">🛍️</div></div>
+<div class="bannerSlide slide2" onclick="showDiscount()"><small data-t="banner2small">🔥 DISCOUNT • LIMITED TIME</small><h2><span data-t="banner2h1">Up to 20% OFF</span><br><em data-t="banner2h2">Shoes &amp; Fashion.</em></h2><p data-t="banner2p">Tap to see all discounted products near you.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="seeDiscounts">See Discounts →</button><div class="bannerRight">👟</div></div>
+<div class="bannerSlide slide3" onclick="showDiscount()"><small data-t="banner3small">📱 PHONES • ELECTRONICS</small><h2><span data-t="banner3h1">Phones Under D5,000</span><br><em data-t="banner3h2">Verified Sellers.</em></h2><p data-t="banner3p">Escrow protected. Pay only when you receive.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDeals">Shop Deals →</button><div class="bannerRight">📱</div></div>
+</div>
+</div>
+<div class="bannerDots" id="bannerDots"><button class="bannerDot active" onclick="goBanner(0)"></button><button class="bannerDot" onclick="goBanner(1)"></button><button class="bannerDot" onclick="goBanner(2)"></button></div>
+<div id="countryBanner" class="countryBanner"><span id="countryBannerText">🇬🇲 Showing Gambia stores only</span><span id="countryBannerCount"></span></div>
+<div class="catRow" id="catRow">
+<button class="catPill active" onclick="setCat('All',this)" data-t="catAll">All</button>
+<button class="catPill" onclick="setCat('Men',this)" data-t="catMen">Men</button>
+<button class="catPill" onclick="setCat('Women',this)" data-t="catWomen">Women</button>
+<button class="catPill" onclick="setCat('Shoes',this)" data-t="catShoes">Shoes</button>
+<button class="catPill" onclick="setCat('Kids',this)" data-t="catKids">Kids</button>
+<button class="catPill" onclick="setCat('Cars',this)" data-t="catCars">Cars</button>
+<button class="catPill" onclick="setCat('House',this)" data-t="catHouse">House</button>
+<button class="catPill green" onclick="setCat('Discount',this)" data-t="catDiscount">🔥 Discount</button>
+<button class="locPill" id="locPill" onclick="openLocationPicker()">📍 <span id="locPillText">Sukuta, Gambia</span> ▼</button>
+</div>
+<div class="secHead"><h3 data-t="popular">Popular Products</h3><a href="#" onclick="setCat('All');return false" data-t="viewAll">View all →</a></div>
+<div class="grid" id="productGrid"></div>
+<p id="noProducts" class="center small" style="padding:20px;display:none" data-t="noProducts">No products yet. Be first to sell!</p>
+<div class="secHead"><h3 data-t="nearbyShops">Nearby Shops on Map</h3><a href="#" onclick="showSection('mapSec');return false" data-t="openMap">Open Map →</a></div>
+<div class="card" style="margin:0 14px"><div id="mapList" class="small" data-t="loadingShops">Loading shops...</div></div>
 </div>
 <div id="mapSec" class="page hidden">
-  <h3 data-t="shopsNear">📍 Shops Near You</h3>
-  <p class="small" style="margin:6px 0 10px" data-t="tapPin">Tap a pin to chat or view shop.</p>
-  <div id="map"></div>
-  <div class="card" style="margin-top:12px"><div id="mapList2" class="small"></div></div>
+<h3 data-t="shopsNear">📍 Shops Near You</h3>
+<p class="small" style="margin:6px 0 10px" data-t="tapPin">Tap a pin to chat or view shop.</p>
+<div id="map"></div>
+<div class="card" style="margin-top:12px"><div id="mapList2" class="small"></div></div>
 </div>
 <div id="sellSection" class="page hidden">
-  <h3 data-t="sellTitle">💼 Sell on GamMarket</h3>
-  <div class="card" style="background:#fffbeb;border:1px solid #fde68a">
-    <b id="sellBizName">🏪 My Store</b><br>
-    <span class="small"><span data-t="status">Status</span>: <b id="sellSubStatus">Checking...</b></span><br>
-    <span class="small"><span data-t="nextDue">Next Due</span>: <b id="sellNextDue">-</b> • <span data-t="wallet">Wallet</span>: <span id="sellWallet">••••••</span> • <span data-t="fee">Fee</span>: <span id="sellDue">300</span></span><br>
-    <button class="btn" style="margin-top:10px" onclick="simulatePay()" data-t="payFee">💰 Pay Fee - Activate 31 Days</button>
-  </div>
-  <div id="sellPayGate"></div>
-  <div id="sellInner">
-    <div class="card">
-      <h3 data-t="addProduct">Add Product</h3>
-      <label class="small">Size Type - Buyer must pick size:</label>
-      <select id="prodSizeType" class="input">
-        <option value="">No Size - e.g. Phone, Food</option>
-        <option value="shoes">Shoes - 39,40,41,42,43,44,45</option>
-        <option value="cloth">Cloth - S,M,L,XL,XXL</option>
-        <option value="kaftan">Kaftan / Abaya - S,M,L,XL,Custom,52,54,56</option>
-        <option value="custom">Custom Sizes - type below</option>
-      </select>
-      <input id="prodSizes" class="input" placeholder="Custom sizes e.g. 39,40,41 or S,M,L - leave empty for auto">
-      <select id="prodCategory" class="input">
-        <option>Men</option><option>Women</option><option>Shoes</option><option>Kids</option><option>Cars</option><option>House</option><option>Electronics</option><option>Food</option><option>Other</option>
-      </select>
-      <input id="prodName" class="input" data-ph="prodName" placeholder="Product name e.g. Jordan 1">
-      <input id="prodPrice" class="input" type="number" data-ph="price" placeholder="Price">
-      <input id="prodOldPrice" class="input" type="number" data-ph="oldPrice" placeholder="Old Price (for discount, optional)">
-      <input id="prodImage" class="input" data-ph="imgUrl" placeholder="Image URL (optional)">
-      <label class="small" data-t="orUpload">Or upload photo:</label>
-      <input type="file" accept="image/*" class="input" onchange="handleProductPhoto(event)" id="prodFile">
-      <img id="prodPreview" style="width:100%;border-radius:12px;display:none;margin-bottom:10px">
-      <div id="prodFileName" class="small" style="margin-bottom:10px"></div>
-      <div style="display:flex;gap:8px">
-        <input id="prodLat" class="input" placeholder="Lat 13.4432">
-        <input id="prodLng" class="input" placeholder="Lng -15.3101">
-      </div>
-      <button class="btn" onclick="addProduct()" data-t="publish">📤 Publish for Approval</button>
-    </div>
-    <div class="card"><h3 data-t="myProducts">My Products</h3><div id="myProducts"></div></div>
-  </div>
+<h3 data-t="sellTitle">💼 Sell on GamMarket</h3>
+<div class="card" style="background:#fffbeb;border:1px solid #fde68a">
+<b id="sellBizName">🏪 My Store</b><br>
+<span class="small"><span data-t="status">Status</span>: <b id="sellSubStatus">Checking...</b></span><br>
+<span class="small"><span data-t="nextDue">Next Due</span>: <b id="sellNextDue">-</b> • <span data-t="wallet">Wallet</span>: <span id="sellWallet">••••••</span> • <span data-t="fee">Fee</span>: <span id="sellDue">300</span></span><br>
+<button class="btn" style="margin-top:10px" onclick="simulatePay()" data-t="payFee">💰 Pay Fee - Activate 31 Days</button>
+</div>
+<div id="sellPayGate"></div>
+<div id="sellInner">
+<div class="card">
+<h3 data-t="addProduct">Add Product</h3>
+<label class="small">Size Type - Buyer must pick size:</label>
+<select id="prodSizeType" class="input">
+<option value="">No Size - e.g. Phone, Food</option>
+<option value="shoes">Shoes - 39,40,41,42,43,44,45</option>
+<option value="cloth">Cloth - S,M,L,XL,XXL</option>
+<option value="kaftan">Kaftan / Abaya - S,M,L,XL,Custom,52,54,56</option>
+<option value="custom">Custom Sizes - type below</option>
+</select>
+<input id="prodSizes" class="input" placeholder="Custom sizes e.g. 39,40,41 or S,M,L - leave empty for auto">
+<select id="prodCategory" class="input">
+<option>Men</option><option>Women</option><option>Shoes</option><option>Kids</option><option>Cars</option><option>House</option><option>Electronics</option><option>Food</option><option>Other</option>
+</select>
+<input id="prodName" class="input" data-ph="prodName" placeholder="Product name e.g. Jordan 1">
+<input id="prodPrice" class="input" type="number" data-ph="price" placeholder="Price">
+<input id="prodOldPrice" class="input" type="number" data-ph="oldPrice" placeholder="Old Price (for discount, optional)">
+<input id="prodImage" class="input" data-ph="imgUrl" placeholder="Image URL (optional)">
+<label class="small" data-t="orUpload">Or upload photo:</label>
+<input type="file" accept="image/*" class="input" onchange="handleProductPhoto(event)" id="prodFile">
+<img id="prodPreview" style="width:100%;border-radius:12px;display:none;margin-bottom:10px">
+<div id="prodFileName" class="small" style="margin-bottom:10px"></div>
+<div style="display:flex;gap:8px">
+<input id="prodLat" class="input" placeholder="Lat 13.4432">
+<input id="prodLng" class="input" placeholder="Lng -15.3101">
+</div>
+<button class="btn" onclick="addProduct()" data-t="publish">📤 Publish for Approval</button>
+</div>
+<div class="card"><h3 data-t="myProducts">My Products</h3><div id="myProducts"></div></div>
+</div>
 </div>
 <div id="cartSection" class="page hidden">
-  <h3 data-t="myCart">🛒 My Cart</h3>
-  <div id="cartList"></div>
-  <div class="card">
-    <b><span data-t="total">Total</span>: <span id="cartTotal">0</span></b><br>
-    <span class="small" data-t="checkoutEscrowNote">Checkout uses Escrow - money held until you tap Received.</span><br>
-    <button class="btn" style="margin-top:10px" onclick="checkoutCart()" data-t="checkout">✅ Checkout with Escrow</button>
-  </div>
+<h3 data-t="myCart">🛒 My Cart</h3>
+<div id="cartList"></div>
+<div class="card">
+<b><span data-t="total">Total</span>: <span id="cartTotal">0</span></b><br>
+<span class="small" data-t="checkoutEscrowNote">Checkout uses Escrow - money held until you tap Received.</span><br>
+<button class="btn" style="margin-top:10px" onclick="checkoutCart()" data-t="checkout">✅ Checkout with Escrow</button>
+</div>
 </div>
 <div id="ordersSection" class="page hidden">
-  <h3 data-t="myOrders">📦 My Orders</h3>
-  <div id="ordersList"></div>
-  <div class="card"><h3 data-t="escrow">🔒 Escrow</h3><div id="escrowList" class="small"></div></div>
+<h3 data-t="myOrders">📦 My Orders</h3>
+<div id="ordersList"></div>
+<div class="card"><h3 data-t="escrow">🔒 Escrow</h3><div id="escrowList" class="small"></div></div>
 </div>
 <div id="chatsSection" class="page hidden">
-  <h3 data-t="chats">💬 Chats</h3>
-  <div style="display:flex;gap:8px;margin:10px 0">
-    <button id="tabAll" class="catPill active" onclick="setChatTab('all')" data-t="chatAll">All</button>
-    <button id="tabActive" class="catPill" onclick="setChatTab('active')" data-t="chatActive">Active</button>
-    <button id="tabReq" class="catPill" onclick="setChatTab('req')" data-t="chatShops">Shops</button>
-  </div>
-  <div id="chatListView"><div id="chatListBox"></div></div>
-  <div id="chatOneView" class="hidden">
-    <div class="card" style="display:flex;align-items:center;gap:10px">
-      <button onclick="backToChatList()">←</button>
-      <img id="chatHeadPic" src="https://via.placeholder.com/100" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
-      <b id="chatHeadName">Shop</b>
-    </div>
-    <div class="chatBox" id="chatBox"></div>
-    <div style="display:flex;gap:8px;margin-top:10px">
-      <input id="chatMsg" class="input" style="margin:0" data-ph="typeMsg" placeholder="Type message...">
-      <button class="btn" style="width:80px" onclick="sendChatNew()" data-t="send">Send</button>
-    </div>
-  </div>
-  <div id="merchantProfileView" class="hidden">
-    <button class="btnGray btn" style="margin-bottom:10px" onclick="backToChatList()" data-t="back">← Back</button>
-    <div id="merchantProfileBox"></div>
-  </div>
+<h3 data-t="chats">💬 Chats</h3>
+<div style="display:flex;gap:8px;margin:10px 0">
+<button id="tabAll" class="catPill active" onclick="setChatTab('all')" data-t="chatAll">All</button>
+<button id="tabActive" class="catPill" onclick="setChatTab('active')" data-t="chatActive">Active</button>
+<button id="tabReq" class="catPill" onclick="setChatTab('req')" data-t="chatShops">Shops</button>
+</div>
+<div id="chatListView"><div id="chatListBox"></div></div>
+<div id="chatOneView" class="hidden">
+<div class="card" style="display:flex;align-items:center;gap:10px">
+<button onclick="backToChatList()">←</button>
+<img id="chatHeadPic" src="https://via.placeholder.com/100" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+<b id="chatHeadName">Shop</b>
+</div>
+<div class="chatBox" id="chatBox"></div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<input id="chatMsg" class="input" style="margin:0" data-ph="typeMsg" placeholder="Type message...">
+<button class="btn" style="width:80px" onclick="sendChatNew()" data-t="send">Send</button>
+</div>
+</div>
+<div id="merchantProfileView" class="hidden">
+<button class="btnGray btn" style="margin-bottom:10px" onclick="backToChatList()" data-t="back">← Back</button>
+<div id="merchantProfileBox"></div>
+</div>
 </div>
 <div id="walletSection" class="page hidden">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="font-size:20px">💳 <span id="walletTitle" data-t="wallet">Wallet</span></h3><span onclick="toggleWalletEye()" style="cursor:pointer;font-size:20px" id="walletEye2">🙈</span></div>
-  <!-- === FIX 2: WHITE WALLET CARD LIKE YOUR PIC (was dark green walletPro) === -->
-  <div style="background:#fff;border-radius:20px;padding:20px 14px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.06);margin-bottom:12px">
-    <div style="width:64px;height:64px;margin:0 auto;background:#dcfce7;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px">👛</div>
-    <div style="color:#16a34a;font-weight:900;font-size:16px;margin-top:8px">Wallet</div>
-    <div style="font-size:32px;font-weight:900;margin-top:2px"><span id="wBalance">••••••</span></div>
-    <div class="small"><span data-t="subscription">Subscription</span>: <span id="wSubStatus">-</span> • <span data-t="next">Next</span>: <span id="wNextDue">-</span></div>
-    <div style="display:flex;gap:8px;margin-top:14px"><button style="flex:1;padding:12px;border-radius:12px;font-weight:800;background:#16a34a;color:#fff" onclick="document.getElementById('depositAmount').focus()">＋ Deposit</button><button style="flex:1;padding:12px;border-radius:12px;font-weight:800;background:#f1f5f9;color:#0f172a" onclick="document.getElementById('withdrawAmount').focus()">Withdraw ↗</button></div>
-  </div>
-  <div class="walletStatRow">
-    <div class="walletStat"><span data-t="escrowHeld">Escrow Held</span><b id="wEscrow">0</b></div>
-    <div class="walletStat"><span data-t="totalPaid">Total Paid</span><b id="wTotal">0</b></div>
-    <div class="walletStat"><span data-t="due">Due</span><b id="wDue">300</b></div>
-    <div class="walletStat"><span data-t="status">Status</span><b id="wStatus">-</b></div>
-  </div>
-  <div class="card">
-    <h3 data-t="depositWave">Deposit via Wave</h3>
-    <div class="waveBox">
-      <b>🏦 GamMarket Wave Account</b><br>
-      <span data-t="waveNameLabel">Name:</span> <b>GamMarket</b><br>
-      <span data-t="waveNumberLabel">Number:</span> <b id="waveNumberText">+220877859091</b> <button onclick="copyWaveNumber()">📋 <span data-t="copy">Copy</span></button><br>
-      <span class="small" data-t="waveNameHint">⚠️ When Wave asks for name, type exactly: <b>GamMarket</b></span>
-    </div>
-    <input id="depositAmount" class="input" type="number" data-ph="amtMin400" placeholder="Amount min 400">
-    <input id="depositTxId" class="input" data-ph="waveTx" placeholder="Wave Transaction ID">
-    <button class="btn" onclick="simulateDeposit()" data-t="reqDeposit">Request Deposit</button>
-    <div id="depositMsg" class="small" style="margin-top:8px"></div>
-  </div>
-  <div class="card">
-    <h3 data-t="withdraw">Withdraw</h3>
-    <input id="withdrawAmount" class="input" type="number" data-ph="withdrawPh" placeholder="Min 400, 1% fee">
-    <button class="btnDark btn" onclick="simulateWithdraw()" data-t="reqWithdraw">Request Withdraw</button>
-    <div id="withdrawMsg" class="small" style="margin-top:8px"></div>
-    <div id="myWithdraws" class="small" style="margin-top:10px"></div>
-  </div>
-  <div class="card">
-    <h3 data-t="transferEscrow">Transfer to Merchant (Escrow)</h3>
-    <input id="transferPhone" class="input" data-ph="merchantPhone" placeholder="Merchant phone">
-    <input id="transferAmount" class="input" type="number" data-ph="amount" placeholder="Amount">
-    <input id="transferNote" class="input" data-ph="note" placeholder="Note e.g. 2 bags rice">
-    <button class="btnBlue btn" onclick="transferToMerchant()" data-t="sendEscrow">Send to Escrow</button>
-    <div id="transferMsg" class="small" style="margin-top:8px"></div>
-  </div>
-  <div class="card">
-    <div class="small"><span data-t="lastPaid">Last Paid</span>: <span id="wLastPaid">Never</span> • <span data-t="totalPaid">Total Paid</span>: <span id="wTotal2">0</span> • <span data-t="due">Due</span>: <span id="wDue2">300</span></div>
-  </div>
-  <div class="card">
-    <h3 data-t="postOffice">📮 Post Office Delivery</h3>
-    <p class="small" data-t="postOffice1">Gambia Post Office ↔ La Poste Senegal. 2-3 days. Fee: D150 / 1,800 CFA. Buyer picks up with ID at Post Office.</p>
-    <p class="small" data-t="postOffice2">Use the 📮 button in Orders (seller) to send an order via Post Office.</p>
-  </div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="font-size:20px">💳 <span id="walletTitle" data-t="wallet">Wallet</span></h3><span onclick="toggleWalletEye()" style="cursor:pointer;font-size:20px" id="walletEye2">🙈</span></div>
+<div class="walletPro">
+<small>WALLET BALANCE</small>
+<div class="walletProBal"><span id="wBalance">••••••</span></div>
+<div class="walletProSub"><span data-t="subscription">Subscription</span>: <span id="wSubStatus">-</span> • <span data-t="next">Next</span>: <span id="wNextDue">-</span></div>
+<div class="walletProActions"><button class="wDep" onclick="document.getElementById('depositAmount').focus()">＋ Deposit</button><button class="wWith" onclick="document.getElementById('withdrawAmount').focus()">Withdraw ↗</button></div>
+</div>
+<div class="walletStatRow">
+<div class="walletStat"><span data-t="escrowHeld">Escrow Held</span><b id="wEscrow">0</b></div>
+<div class="walletStat"><span data-t="totalPaid">Total Paid</span><b id="wTotal">0</b></div>
+<div class="walletStat"><span data-t="due">Due</span><b id="wDue">300</b></div>
+<div class="walletStat"><span data-t="status">Status</span><b id="wStatus">-</b></div>
+</div>
+<div class="card">
+<h3 data-t="depositWave">Deposit via Wave</h3>
+<div class="waveBox">
+<b>🏦 GamMarket Wave Account</b><br>
+<span data-t="waveNameLabel">Name:</span> <b>GamMarket</b><br>
+<span data-t="waveNumberLabel">Number:</span> <b id="waveNumberText">+220877859091</b> <button onclick="copyWaveNumber()">📋 <span data-t="copy">Copy</span></button><br>
+<span class="small" data-t="waveNameHint">⚠️ When Wave asks for name, type exactly: <b>GamMarket</b></span>
+</div>
+<input id="depositAmount" class="input" type="number" data-ph="amtMin400" placeholder="Amount min 400">
+<input id="depositTxId" class="input" data-ph="waveTx" placeholder="Wave Transaction ID">
+<button class="btn" onclick="simulateDeposit()" data-t="reqDeposit">Request Deposit</button>
+<div id="depositMsg" class="small" style="margin-top:8px"></div>
+</div>
+<div class="card">
+<h3 data-t="withdraw">Withdraw</h3>
+<input id="withdrawAmount" class="input" type="number" data-ph="withdrawPh" placeholder="Min 400, 1% fee">
+<button class="btnDark btn" onclick="simulateWithdraw()" data-t="reqWithdraw">Request Withdraw</button>
+<div id="withdrawMsg" class="small" style="margin-top:8px"></div>
+<div id="myWithdraws" class="small" style="margin-top:10px"></div>
+</div>
+<div class="card">
+<h3 data-t="transferEscrow">Transfer to Merchant (Escrow)</h3>
+<input id="transferPhone" class="input" data-ph="merchantPhone" placeholder="Merchant phone">
+<input id="transferAmount" class="input" type="number" data-ph="amount" placeholder="Amount">
+<input id="transferNote" class="input" data-ph="note" placeholder="Note e.g. 2 bags rice">
+<button class="btnBlue btn" onclick="transferToMerchant()" data-t="sendEscrow">Send to Escrow</button>
+<div id="transferMsg" class="small" style="margin-top:8px"></div>
+</div>
+<div class="card">
+<div class="small"><span data-t="lastPaid">Last Paid</span>: <span id="wLastPaid">Never</span> • <span data-t="totalPaid">Total Paid</span>: <span id="wTotal2">0</span> • <span data-t="due">Due</span>: <span id="wDue2">300</span></div>
+</div>
+<div class="card">
+<h3 data-t="postOffice">📮 Post Office Delivery</h3>
+<p class="small" data-t="postOffice1">Gambia Post Office ↔ La Poste Senegal. 2-3 days. Fee: D150 / 1,800 CFA. Buyer picks up with ID at Post Office.</p>
+<p class="small" data-t="postOffice2">Use the 📮 button in Orders (seller) to send an order via Post Office.</p>
+</div>
 </div>
 <div id="profileSection" class="page hidden">
-  <div class="card center">
-    <div class="profile-pic-wrap"><img id="profilePicPreview" src="https://via.placeholder.com/100"></div><br>
-    <label class="btnGray btn" style="display:block;padding:10px;border-radius:10px;margin-top:8px"><span data-t="changePhoto">📸 Change Photo</span><input type="file" accept="image/*" hidden onchange="uploadProfilePic(event)"></label>
-    <h3 id="pName" style="margin-top:10px">User</h3>
-    <p class="small" id="pPhone"></p>
-    <p class="small">🏪 <b id="pBiz"></b></p>
-    <p class="small"><span data-t="status">Status</span>: <b id="pStatus"></b> • <span data-t="joined">Joined</span>: <span id="pJoined"></span></p>
-  </div>
-  <!-- === FIX 3: FOLLOWERS / FOLLOWING / PRODUCTS === -->
-  <div class="card" style="margin-top:-2px"><div style="display:flex;justify-content:space-around;text-align:center"><div><b id="statProducts">0</b><br><span class="small">Products</span></div><div onclick="showFollowList('followers')" style="cursor:pointer"><b id="statFollowers">0</b><br><span class="small">Followers</span></div><div onclick="showFollowList('following')" style="cursor:pointer"><b id="statFollowing">0</b><br><span class="small">Following</span></div></div></div>
-  <div class="card">
-    <h3 data-t="editProfile">Edit Profile</h3>
-    <input id="fullNameInput" class="input" data-ph="fullName" placeholder="Full Name">
-    <input id="bizNameInput" class="input" data-ph="bizName" placeholder="Business Name e.g. Alpha Store">
-    <button class="btn" onclick="updateProfile()" data-t="saveProfile">Save Profile</button>
-  </div>
-  <div class="card">
-    <h3 data-t="changePass">🔐 Change Password</h3>
-    <input id="oldPass" type="password" class="input" data-ph="oldPass" placeholder="Old Password">
-    <input id="newPass" type="password" class="input" data-ph="newPass" placeholder="New Password">
-    <input id="confirmPass" type="password" class="input" data-ph="confirmPass" placeholder="Confirm New Password">
-    <button class="btnDark btn" onclick="changePassword()" data-t="updatePass">Update Password</button>
-    <div id="passMsg" class="small" style="margin-top:8px"></div>
-  </div>
-  <div class="card">
-    <h3 data-t="subscription">Subscription</h3>
-    <div class="small"><span data-t="lastPaid">Last Paid</span>: <span id="pLastPaid"></span><br><span data-t="nextDue">Next Due</span>: <span id="pNextDue"></span><br><span data-t="hasPaid">Has Paid</span>: <span id="pHasPaid"></span><br><span data-t="dueNow">Due Now</span>: <span id="pDue"></span><br><span data-t="location">Location</span>: <span id="pLoc"></span></div>
-    <button class="btn" style="margin-top:10px" onclick="showSection('wallet')" data-t="goWallet">💰 Go to Wallet</button>
-  </div>
-  <button class="btnRed btn" onclick="doLogout()" data-t="logout">Logout</button>
+<div class="card center">
+<div class="profile-pic-wrap"><img id="profilePicPreview" src="https://via.placeholder.com/100"></div><br>
+<label class="btnGray btn" style="display:block;padding:10px;border-radius:10px;margin-top:8px"><span data-t="changePhoto">📸 Change Photo</span><input type="file" accept="image/*" hidden onchange="uploadProfilePic(event)"></label>
+<h3 id="pName" style="margin-top:10px">User</h3>
+<p class="small" id="pPhone"></p>
+<p class="small">🏪 <b id="pBiz"></b></p>
+<p class="small"><span data-t="status">Status</span>: <b id="pStatus"></b> • <span data-t="joined">Joined</span>: <span id="pJoined"></span></p>
 </div>
-  <div id="supportChatSection" class="page hidden">
-  <h3 data-t="support">🆘 Support</h3>
-  <div class="card">
-    <div class="small"><span data-t="started">Started</span>: <span id="supportStarted"></span></div>
-    <div class="chatBox" id="supportChatBox" style="height:280px"></div>
-    <div style="display:flex;gap:8px;margin-top:10px">
-      <input id="supportMsg" class="input" style="margin:0" data-ph="type" placeholder="Type..." maxlength="400" oninput="document.getElementById('supportCount').innerText=this.value.length+'/400'">
-      <button class="btn" style="width:70px" onclick="sendSupportChat()" data-t="send">Send</button>
-    </div>
-    <div class="small"><span id="supportCount">0/400</span> • <span onclick="supportQuick('I need help with my order')" style="color:#16a34a;font-weight:700" data-t="orderHelp">Order Help</span> • <span onclick="supportQuick('My deposit is not showing')" style="color:#16a34a;font-weight:700" data-t="depositHelp">Deposit</span></div>
-  </div>
+<div class="card" style="margin-top:-2px"><div style="display:flex;justify-content:space-around;text-align:center"><div><b id="statProducts">0</b><br><span class="small">Products</span></div><div onclick="showFollowList('followers')" style="cursor:pointer"><b id="statFollowers">0</b><br><span class="small">Followers</span></div><div onclick="showFollowList('following')" style="cursor:pointer"><b id="statFollowing">0</b><br><span class="small">Following</span></div></div></div>
+<div class="card">
+<h3 data-t="editProfile">Edit Profile</h3>
+<input id="fullNameInput" class="input" data-ph="fullName" placeholder="Full Name">
+<input id="bizNameInput" class="input" data-ph="bizName" placeholder="Business Name e.g. Alpha Store">
+<button class="btn" onclick="updateProfile()" data-t="saveProfile">Save Profile</button>
+</div>
+<div class="card">
+<h3 data-t="changePass">🔐 Change Password</h3>
+<input id="oldPass" type="password" class="input" data-ph="oldPass" placeholder="Old Password">
+<input id="newPass" type="password" class="input" data-ph="newPass" placeholder="New Password">
+<input id="confirmPass" type="password" class="input" data-ph="confirmPass" placeholder="Confirm New Password">
+<button class="btnDark btn" onclick="changePassword()" data-t="updatePass">Update Password</button>
+<div id="passMsg" class="small" style="margin-top:8px"></div>
+</div>
+<div class="card">
+<h3 data-t="subscription">Subscription</h3>
+<div class="small"><span data-t="lastPaid">Last Paid</span>: <span id="pLastPaid"></span><br><span data-t="nextDue">Next Due</span>: <span id="pNextDue"></span><br><span data-t="hasPaid">Has Paid</span>: <span id="pHasPaid"></span><br><span data-t="dueNow">Due Now</span>: <span id="pDue"></span><br><span data-t="location">Location</span>: <span id="pLoc"></span></div>
+<button class="btn" style="margin-top:10px" onclick="showSection('wallet')" data-t="goWallet">💰 Go to Wallet</button>
+</div>
+<button class="btnRed btn" onclick="doLogout()" data-t="logout">Logout</button>
+</div>
+<div id="supportChatSection" class="page hidden">
+<h3 data-t="support">🆘 Support</h3>
+<div class="card">
+<div class="small"><span data-t="started">Started</span>: <span id="supportStarted"></span></div>
+<div class="chatBox" id="supportChatBox" style="height:280px"></div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<input id="supportMsg" class="input" style="margin:0" data-ph="type" placeholder="Type..." maxlength="400" oninput="document.getElementById('supportCount').innerText=this.value.length+'/400'">
+<button class="btn" style="width:70px" onclick="sendSupportChat()" data-t="send">Send</button>
+</div>
+<div class="small"><span id="supportCount">0/400</span> • <span onclick="supportQuick('I need help with my order')" style="color:#16a34a;font-weight:700" data-t="orderHelp">Order Help</span> • <span onclick="supportQuick('My deposit is not showing')" style="color:#16a34a;font-weight:700" data-t="depositHelp">Deposit</span></div>
+</div>
 </div>
 <div id="financeSection" class="page hidden">
-  <h3 data-t="finance">Finance</h3>
-  <div class="card"><div id="escrowList2" class="small"></div></div>
+<h3 data-t="finance">Finance</h3>
+<div class="card"><div id="escrowList2" class="small"></div></div>
 </div>
 <div id="helpSection" class="page hidden">
-  <h3 data-t="help">Help</h3>
-  <div class="card small" style="line-height:1.8">
-    <div data-t="help1">1. Verify ID to sell/buy</div>
-    <div data-t="help2">2. Deposit via Wave to Wallet - Name: GamMarket - Number: +220877859091</div>
-    <div data-t="help3">3. Pay D300 first month, then D1000 monthly (auto-deduct after 31 days) - Senegal: 3,600 CFA first, 12,000 CFA monthly</div>
-    <div data-t="help4">4. Buy with Escrow - tap Received to release money</div>
-    <div data-t="help5">5. Support is in Chats → Support</div>
-    <div data-t="help6">6. Delivery: Merchant → Orders → Share Delivery → Send WhatsApp link OR 📮 Post Office Delivery Gambia ↔ Senegal</div>
-    <div data-t="help7">7. Tap 👁️ eye to show/hide Wallet balance</div>
-  </div>
+<h3 data-t="help">Help</h3>
+<div class="card small" style="line-height:1.8">
+<div data-t="help1">1. Verify ID to sell/buy</div>
+<div data-t="help2">2. Deposit via Wave to Wallet - Name: GamMarket - Number: +220877859091</div>
+<div data-t="help3">3. Pay D300 first month, then D1000 monthly (auto-deduct after 31 days) - Senegal: 3,600 CFA first, 12,000 CFA monthly</div>
+<div data-t="help4">4. Buy with Escrow - tap Received to release money</div>
+<div data-t="help5">5. Support is in Chats → Support</div>
+<div data-t="help6">6. Delivery: Merchant → Orders → Share Delivery → Send WhatsApp link OR 📮 Post Office Delivery Gambia ↔ Senegal</div>
+<div data-t="help7">7. Tap 👁️ eye to show/hide Wallet balance</div>
+</div>
 </div>
 <div id="privacySection" class="page hidden">
-  <h3 data-t="privacy">Privacy</h3>
-  <div class="card small" style="line-height:1.8" data-t="privacyText">Your ID photos are only for verification. We never share your password. Escrow protects both buyer &amp; seller.<br><br>1. We collect only name, phone, business name, location and ID photos for verification.<br>2. ID photos are only seen by GamMarket Admin for approval. They are never shared with other users.<br>3. Your password is never shared. Change it in Profile.<br>4. Your phone is shown to buyer/seller only after an order or chat starts.<br>5. We never sell your data.</div>
+<h3 data-t="privacy">Privacy</h3>
+<div class="card small" style="line-height:1.8" data-t="privacyText">Your ID photos are only for verification. We never share your password. Escrow protects both buyer &amp; seller.<br><br>1. We collect only name, phone, business name, location and ID photos for verification.<br>2. ID photos are only seen by GamMarket Admin for approval. They are never shared with other users.<br>3. Your password is never shared. Change it in Profile.<br>4. Your phone is shown to buyer/seller only after an order or chat starts.<br>5. We never sell your data.</div>
 </div>
 <div id="termsSection" class="page hidden">
-  <h3 data-t="terms">Terms of Service</h3>
-  <div class="card small" style="line-height:1.8" data-t="termsText">
-    <b>1. GamMarket</b><br>GamMarket is a marketplace for Gambia &amp; Senegal. We connect buyers and sellers. We do not own products.<br><br>
-    <b>2. Escrow</b><br>Money is held in Escrow until buyer taps Received. Then 100% goes to seller. Do not pay outside Escrow.<br><br>
-    <b>3. Subscription</b><br>Sellers pay D300 first month, then D1000 monthly (Senegal: 3,600 CFA first, 12,000 CFA monthly). Auto-deduct after 31 days if wallet has balance. Unpaid stores are hidden.<br><br>
-    <b>4. Deposits / Withdrawals</b><br>Deposit via Wave to GamMarket +220877859091. Withdraw min 400, 1% fee. Admin confirms deposits/withdrawals.<br><br>
-    <b>5. Verification</b><br>You must verify ID to sell/buy. Fake ID = ban.<br><br>
-    <b>6. Prohibited</b><br>No fake products, no fraud, no harassment. Admin can remove products or ban users.<br><br>
-    <b>7. Delivery</b><br>Seller arranges delivery or Post Office (D150 / 1,800 CFA, 2-3 days). Buyer picks up with ID.<br><br>
-    <b>8. Refunds</b><br>If product not received or wrong, contact Support before tapping Received.
-  </div>
+<h3 data-t="terms">Terms of Service</h3>
+<div class="card small" style="line-height:1.8" data-t="termsText">
+<b>1. GamMarket</b><br>GamMarket is a marketplace for Gambia &amp; Senegal. We connect buyers and sellers. We do not own products.<br><br>
+<b>2. Escrow</b><br>Money is held in Escrow until buyer taps Received. Then 100% goes to seller. Do not pay outside Escrow.<br><br>
+<b>3. Subscription</b><br>Sellers pay D300 first month, then D1000 monthly (Senegal: 3,600 CFA first, 12,000 CFA monthly). Auto-deduct after 31 days if wallet has balance. Unpaid stores are hidden.<br><br>
+<b>4. Deposits / Withdrawals</b><br>Deposit via Wave to GamMarket +220877859091. Withdraw min 400, 1% fee. Admin confirms deposits/withdrawals.<br><br>
+<b>5. Verification</b><br>You must verify ID to sell/buy. Fake ID = ban.<br><br>
+<b>6. Prohibited</b><br>No fake products, no fraud, no harassment. Admin can remove products or ban users.<br><br>
+<b>7. Delivery</b><br>Seller arranges delivery or Post Office (D150 / 1,800 CFA, 2-3 days). Buyer picks up with ID.<br><br>
+<b>8. Refunds</b><br>If product not received or wrong, contact Support before tapping Received.
+</div>
 </div>
 <div id="overlay" onclick="toggleMenu()" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:299;display:none"></div>
 <div id="sideMenu" style="position:fixed;top:0;left:-280px;width:270px;height:100%;background:#fff;z-index:300;transition:.3s;padding:20px;overflow-y:auto">
-  <div style="display:flex;align-items:center;gap:10px">
-    <img id="menuPic" src="https://via.placeholder.com/100" style="width:50px;height:50px;border-radius:50%;object-fit:cover">
-    <div><b id="mName">User</b><br><small id="mPhone"></small><br><small id="mBiz"></small></div>
-  </div>
-  <hr style="margin:14px 0">
-  <div onclick="toggleMenu();showSection('home')" style="padding:12px;font-weight:700" data-t="menuHome">🏠 Home</div>
-  <div onclick="toggleMenu();showSection('profile')" style="padding:12px;font-weight:700" data-t="menuProfile">👤 Profile</div>
-  <div onclick="toggleMenu();showSection('wallet')" style="padding:12px;font-weight:700" data-t="menuWallet">💳 Wallet</div>
-  <div onclick="toggleMenu();showSection('sell')" style="padding:12px;font-weight:700" data-t="menuSell">💼 Sell</div>
-  <div onclick="toggleMenu();showSection('orders')" style="padding:12px;font-weight:700" data-t="menuOrders">📦 Orders</div>
-  <div onclick="toggleMenu();showSection('chats')" style="padding:12px;font-weight:700" data-t="menuChats">💬 Chats</div>
-  <div onclick="toggleMenu();showSection('supportChat')" style="padding:12px;font-weight:700" data-t="menuSupport">🆘 Support</div>
-  <div onclick="toggleMenu();showSection('help')" style="padding:12px;font-weight:700" data-t="menuHelp">❓ Help</div>
-  <div onclick="toggleMenu();showSection('privacy')" style="padding:12px;font-weight:700" data-t="menuPrivacy">🔒 Privacy</div>
-  <div onclick="toggleMenu();showSection('terms')" style="padding:12px;font-weight:700" data-t="menuTerms">📜 Terms</div>
-  <div onclick="doLogout()" style="padding:12px;font-weight:700;color:#dc2626" data-t="menuLogout">🚪 Logout</div>
+<div style="display:flex;align-items:center;gap:10px">
+<img id="menuPic" src="https://via.placeholder.com/100" style="width:50px;height:50px;border-radius:50%;object-fit:cover">
+<div><b id="mName">User</b><br><small id="mPhone"></small><br><small id="mBiz"></small></div>
+</div>
+<hr style="margin:14px 0">
+<div onclick="toggleMenu();showSection('home')" style="padding:12px;font-weight:700" data-t="menuHome">🏠 Home</div>
+<div onclick="toggleMenu();showSection('profile')" style="padding:12px;font-weight:700" data-t="menuProfile">👤 Profile</div>
+<div onclick="toggleMenu();showSection('wallet')" style="padding:12px;font-weight:700" data-t="menuWallet">💳 Wallet</div>
+<div onclick="toggleMenu();showSection('sell')" style="padding:12px;font-weight:700" data-t="menuSell">💼 Sell</div>
+<div onclick="toggleMenu();showSection('orders')" style="padding:12px;font-weight:700" data-t="menuOrders">📦 Orders</div>
+<div onclick="toggleMenu();showSection('chats')" style="padding:12px;font-weight:700" data-t="menuChats">💬 Chats</div>
+<div onclick="toggleMenu();showSection('supportChat')" style="padding:12px;font-weight:700" data-t="menuSupport">🆘 Support</div>
+<div onclick="toggleMenu();showSection('help')" style="padding:12px;font-weight:700" data-t="menuHelp">❓ Help</div>
+<div onclick="toggleMenu();showSection('privacy')" style="padding:12px;font-weight:700" data-t="menuPrivacy">🔒 Privacy</div>
+<div onclick="toggleMenu();showSection('terms')" style="padding:12px;font-weight:700" data-t="menuTerms">📜 Terms</div>
+<div onclick="doLogout()" style="padding:12px;font-weight:700;color:#dc2626" data-t="menuLogout">🚪 Logout</div>
 </div>
 <div class="modal" id="notifModal">
-  <div class="modalBox">
-    <h3 data-t="notifications">🔔 Notifications</h3>
-    <div id="notifList" style="margin:12px 0">Loading...</div>
-    <button class="btnGray btn" onclick="closeNotifications()" data-t="close">Close</button>
-  </div>
+<div class="modalBox">
+<h3 data-t="notifications">🔔 Notifications</h3>
+<div id="notifList" style="margin:12px 0">Loading...</div>
+<button class="btnGray btn" onclick="closeNotifications()" data-t="close">Close</button>
+</div>
 </div>
 <div class="modal" id="locationModal">
-  <div class="modalBox">
-    <h3 data-t="chooseLoc">📍 Choose a location</h3>
-    <p class="small" id="locCurrentLabel" style="margin:8px 0">Current: Sukuta, Gambia</p>
-    <button class="btnBlue btn" onclick="locateMe()" data-t="locateMe">➤ Locate me</button>
-    <input id="locSearch" class="input" style="margin-top:10px" data-ph="searchTown" placeholder="🔍 Search by town / city..." oninput="renderLocList()">
-    <div id="locList"></div>
-    <p class="small" id="locBlockedMsg" style="display:none;color:#dc2626;margin-top:8px" data-t="onlyGMSN">GamMarket is only available in Gambia &amp; Senegal.</p>
-    <button class="btn" style="margin-top:10px" onclick="applyLocation()" data-t="apply">✅ Apply</button>
-    <button class="btnGray btn" style="margin-top:8px" onclick="closeLocationPicker()" data-t="cancel">Cancel</button>
-  </div>
+<div class="modalBox">
+<h3 data-t="chooseLoc">📍 Choose a location</h3>
+<p class="small" id="locCurrentLabel" style="margin:8px 0">Current: Sukuta, Gambia</p>
+<button class="btnBlue btn" onclick="locateMe()" data-t="locateMe">➤ Locate me</button>
+<input id="locSearch" class="input" style="margin-top:10px" data-ph="searchTown" placeholder="🔍 Search by town / city..." oninput="renderLocList()">
+<div id="locList"></div>
+<p class="small" id="locBlockedMsg" style="display:none;color:#dc2626;margin-top:8px" data-t="onlyGMSN">GamMarket is only available in Gambia &amp; Senegal.</p>
+<button class="btn" style="margin-top:10px" onclick="applyLocation()" data-t="apply">✅ Apply</button>
+<button class="btnGray btn" style="margin-top:8px" onclick="closeLocationPicker()" data-t="cancel">Cancel</button>
+</div>
 </div>
 <nav class="bottomNav">
-  <button class="navItem active" onclick="navTo('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span>Home</span></button>
-  <button class="navItem" onclick="navTo('mapSec',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg><span>Map</span></button>
-  <button class="navItem" onclick="navTo('sell',this)"><span class="sell-circle">+</span><span>Sell</span></button>
-  <button class="navItem" onclick="navTo('orders',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h6"/></svg><span>Orders</span></button>
-  <button class="navItem" onclick="navTo('chats',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1121 11.5z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Chat</span></button>
-  <button class="navItem" onclick="navTo('profile',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Profile</span></button>
+<button class="navItem active" onclick="navTo('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span>Home</span></button>
+<button class="navItem" onclick="navTo('mapSec',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg><span>Map</span></button>
+<button class="navItem" onclick="navTo('sell',this)"><span class="sell-circle">+</span><span>Sell</span></button>
+<button class="navItem" onclick="navTo('orders',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h6"/></svg><span>Orders</span></button>
+<button class="navItem" onclick="navTo('chats',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1121 11.5z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Chat</span></button>
+<button class="navItem" onclick="navTo('profile',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Profile</span></button>
 </nav>
 <div class="modal" id="verifyModal">
-  <div class="modalBox">
-    <h3 data-t="verifyId">Verify Your ID</h3>
-    <p class="small" style="margin:8px 0" data-t="verifySub">Upload front + back of ID. Admin approves in 24h.</p>
-    <label class="small" data-t="idFront">ID Front</label>
-    <input type="file" id="idFront" accept="image/*" class="input">
-    <label class="small" data-t="idBack">ID Back</label>
-    <input type="file" id="idBack" accept="image/*" class="input">
-    <div id="verifyMsg" class="small"></div>
-    <button class="btn" onclick="submitVerification()" data-t="submitApproval">Submit for Approval</button>
-    <button class="btnGray btn" style="margin-top:8px" onclick="closeVerifyModal()" data-t="cancel">Cancel</button>
-  </div>
+<div class="modalBox">
+<h3 data-t="verifyId">Verify Your ID</h3>
+<p class="small" style="margin:8px 0" data-t="verifySub">Upload front + back of ID. Admin approves in 24h.</p>
+<label class="small" data-t="idFront">ID Front</label>
+<input type="file" id="idFront" accept="image/*" class="input">
+<label class="small" data-t="idBack">ID Back</label>
+<input type="file" id="idBack" accept="image/*" class="input">
+<div id="verifyMsg" class="small"></div>
+<button class="btn" onclick="submitVerification()" data-t="submitApproval">Submit for Approval</button>
+<button class="btnGray btn" style="margin-top:8px" onclick="closeVerifyModal()" data-t="cancel">Cancel</button>
 </div>
-<!-- === FIX 4: REPORT + FOLLOW LIST MODALS === -->
+</div>
 <div class="modal" id="reportModal"><div class="modalBox"><h3>🚨 Report Account</h3><p class="small" style="margin:8px 0">Why are you reporting this account? It will go directly to Support.</p><select id="reportReason" class="input"><option>Fraud / Scam</option><option>Fake Product</option><option>Harassment</option><option>Fake Account</option><option>Other</option></select><textarea id="reportMsg" class="input" rows="4" placeholder="Explain why you are reporting this account... What did he do?"></textarea><button class="btn" style="background:#dc2626" onclick="submitReport()">Submit Report to Support</button><button class="btnGray btn" style="margin-top:8px" onclick="closeReportModal()">Cancel</button></div></div>
 <div class="modal" id="followListModal"><div class="modalBox"><h3 id="followListTitle">Followers</h3><div id="followListBody" style="margin:12px 0"></div><button class="btnGray btn" onclick="document.getElementById('followListModal').classList.remove('open')">Close</button></div></div>
 <script>
@@ -510,15 +506,8 @@ let GM_PENDING_LOC = null;
 let GM_BANNER_IDX = 0;
 let GM_BANNER_TIMER = null;
 function gmRate(){ return GM_COUNTRY === 'SN' ? 12 : 1; }
-function gmFmt(amount){
-  let v = Math.round(Number(amount || 0) * gmRate());
-  if(GM_COUNTRY === 'SN'){ return v.toLocaleString() + ' CFA'; }
-  return 'D' + v.toLocaleString();
-}
-function gmFmtShort(amount){
-  let v = Math.round(Number(amount || 0) * gmRate());
-  return v.toLocaleString();
-}
+function gmFmt(amount){ let v = Math.round(Number(amount || 0) * gmRate()); if(GM_COUNTRY === 'SN'){ return v.toLocaleString() + ' CFA'; } return 'D' + v.toLocaleString(); }
+function gmFmtShort(amount){ let v = Math.round(Number(amount || 0) * gmRate()); return v.toLocaleString(); }
 function gmT(en, fr){ if(GM_LANG === 'fr' && fr) return fr; if(GM_LANG === 'en' && en) return en; return GM_LANG === 'fr' ? (fr || en) : en; }
 function t(key){ let d = GM_DICT[GM_LANG] || GM_DICT.en; return d[key] || GM_DICT.en[key] || key; }
 function applyLang(){
@@ -532,7 +521,7 @@ function applyLang(){
   if(typeof renderWallet === 'function') renderWallet();
   if(typeof renderSell === 'function') renderSell();
 }
-  function countryFromPhone(phone){
+function countryFromPhone(phone){
   let p = String(phone || '').replace(/[^0-9+]/g, '');
   if(p.startsWith('+221') || p.startsWith('221')) return 'SN';
   if(p.startsWith('+220') || p.startsWith('220')) return 'GM';
@@ -548,162 +537,38 @@ function getProductCountry(p, sellerUser){
   if(fromPhone) return fromPhone;
   return 'GM';
 }
-function isMyProduct(sellerPhone){
-  let cur = getCurrent();
-  if(!cur || !cur.phone || !sellerPhone) return false;
-  return String(cur.phone).trim() === String(sellerPhone).trim();
-}
+function isMyProduct(sellerPhone){ let cur = getCurrent(); if(!cur || !cur.phone || !sellerPhone) return false; return String(cur.phone).trim() === String(sellerPhone).trim(); }
 function updateCountryBanner(count){
-  let b = document.getElementById('countryBanner');
-  let tEl = document.getElementById('countryBannerText');
-  let c = document.getElementById('countryBannerCount');
+  let b = document.getElementById('countryBanner'); let tEl = document.getElementById('countryBannerText'); let c = document.getElementById('countryBannerCount');
   if(!b || !tEl) return;
-  if(GM_COUNTRY === 'SN'){
-    b.className = 'countryBanner sn';
-    tEl.textContent = GM_LANG === 'fr' ? '🇸🇳 Boutiques Sénégal uniquement • 📍 ' + (GM_LOCATION.label || 'Sénégal') : '🇸🇳 Showing Senegal stores only • 📍 ' + (GM_LOCATION.label || 'Senegal');
-  } else {
-    b.className = 'countryBanner';
-    tEl.textContent = GM_LANG === 'fr' ? '🇬🇲 Boutiques Gambie uniquement • 📍 ' + (GM_LOCATION.label || 'Gambie') : '🇬🇲 Showing Gambia stores only • 📍 ' + (GM_LOCATION.label || 'Gambia');
-  }
+  if(GM_COUNTRY === 'SN'){ b.className = 'countryBanner sn'; tEl.textContent = GM_LANG === 'fr' ? '🇸🇳 Boutiques Sénégal uniquement • 📍 ' + (GM_LOCATION.label || 'Sénégal') : '🇸🇳 Showing Senegal stores only • 📍 ' + (GM_LOCATION.label || 'Senegal'); }
+  else { b.className = 'countryBanner'; tEl.textContent = GM_LANG === 'fr' ? '🇬🇲 Boutiques Gambie uniquement • 📍 ' + (GM_LOCATION.label || 'Gambie') : '🇬🇲 Showing Gambia stores only • 📍 ' + (GM_LOCATION.label || 'Gambia'); }
   if(c) c.textContent = (typeof count === 'number' ? count + (GM_LANG === 'fr' ? ' produits' : ' products') : '');
 }
-function updateLocPill(){
-  let el = document.getElementById('locPillText');
-  if(el) el.textContent = GM_LOCATION.label || 'Sukuta, Gambia';
-  let cur = document.getElementById('locCurrentLabel');
-  if(cur) cur.textContent = (GM_LANG === 'fr' ? 'Actuel : ' : 'Current: ') + (GM_LOCATION.label || '');
-}
-function setCountry(c){
-  let loc = GM_TOWNS.find(x => x.country === c && (c==='GM' ? x.town==='Sukuta' : x.town==='Dakar')) || GM_LOCATION;
-  setLocation(loc);
-}
-function setLocation(loc){
-  GM_LOCATION = loc;
-  GM_COUNTRY = loc.country;
-  localStorage.setItem('gm_location', JSON.stringify(loc));
-  localStorage.setItem('gm_country', loc.country);
-  updateLocPill();
-  applyGlobalUI();
-  updateCountryBanner();
-  renderBadge();
-  if(typeof renderProducts === 'function') renderProducts();
-  if(typeof renderWallet === 'function') renderWallet();
-}
-function openLocationPicker(){
-  GM_PENDING_LOC = {...GM_LOCATION};
-  let inp = document.getElementById('locSearch');
-  if(inp) inp.value = '';
-  let blocked = document.getElementById('locBlockedMsg');
-  if(blocked) blocked.style.display = 'none';
-  updateLocPill();
-  renderLocList();
-  document.getElementById('locationModal').classList.add('open');
-}
+function updateLocPill(){ let el = document.getElementById('locPillText'); if(el) el.textContent = GM_LOCATION.label || 'Sukuta, Gambia'; let cur = document.getElementById('locCurrentLabel'); if(cur) cur.textContent = (GM_LANG === 'fr' ? 'Actuel : ' : 'Current: ') + (GM_LOCATION.label || ''); }
+function setCountry(c){ let loc = GM_TOWNS.find(x => x.country === c && (c==='GM' ? x.town==='Sukuta' : x.town==='Dakar')) || GM_LOCATION; setLocation(loc); }
+function setLocation(loc){ GM_LOCATION = loc; GM_COUNTRY = loc.country; localStorage.setItem('gm_location', JSON.stringify(loc)); localStorage.setItem('gm_country', loc.country); updateLocPill(); applyGlobalUI(); updateCountryBanner(); renderBadge(); if(typeof renderProducts === 'function') renderProducts(); if(typeof renderWallet === 'function') renderWallet(); }
+function openLocationPicker(){ GM_PENDING_LOC = {...GM_LOCATION}; let inp = document.getElementById('locSearch'); if(inp) inp.value = ''; let blocked = document.getElementById('locBlockedMsg'); if(blocked) blocked.style.display = 'none'; updateLocPill(); renderLocList(); document.getElementById('locationModal').classList.add('open'); }
 function closeLocationPicker(){ document.getElementById('locationModal').classList.remove('open'); }
 function renderLocList(){
-  let q = (document.getElementById('locSearch').value || '').toLowerCase().trim();
-  let list = document.getElementById('locList');
-  let blocked = document.getElementById('locBlockedMsg');
-  let recents = [];
-  try{ recents = JSON.parse(localStorage.getItem('gm_recent_locs') || '[]'); }catch(e){}
+  let q = (document.getElementById('locSearch').value || '').toLowerCase().trim(); let list = document.getElementById('locList'); let blocked = document.getElementById('locBlockedMsg'); let recents = []; try{ recents = JSON.parse(localStorage.getItem('gm_recent_locs') || '[]'); }catch(e){}
   let filtered = GM_TOWNS.filter(x => !q || x.label.toLowerCase().includes(q) || x.town.toLowerCase().includes(q));
-  if(q && filtered.length === 0){
-    if(blocked) blocked.style.display = 'block';
-    list.innerHTML = '<p class="small" style="padding:12px">' + (GM_LANG==='fr' ? 'Aucun résultat en Gambie / Sénégal pour "' + q + '". Essayez Dakar, Touba, Sukuta, Banjul...' : 'No results in Gambia / Senegal for "' + q + '". Try Dakar, Touba, Sukuta, Banjul...') + '</p>';
-    return;
-  }
-  if(blocked) blocked.style.display = 'none';
-  let html = '';
-  if(!q && recents.length){
-    html += '<p class="small" style="padding:10px 0 4px">' + (GM_LANG==='fr' ? 'Lieux récents' : 'Recent locations') + '</p>';
-    recents.slice(0,3).forEach(r => { html += '<div class="locItem" onclick="pickLoc(\''+r.label.replace(/'/g,'')+'\')"><div><b>🕒 '+r.label+'</b></div><span>›</span></div>'; });
-    html += '<p class="small" style="padding:10px 0 4px">' + (GM_LANG==='fr' ? 'Tous les lieux' : 'All locations') + '</p>';
-  }
-  html += filtered.map(x => '<div class="locItem" onclick="pickLoc(\''+x.label+'\')"><div><b>📍 '+x.label+'</b><br><span class="small">'+(x.country==='SN' ? (GM_LANG==='fr' ? 'Sénégal • CFA' : 'Senegal • CFA') : (GM_LANG==='fr' ? 'Gambie • Dalasi' : 'Gambia • Dalasi'))+'</span></div><span>›</span></div>').join('');
-  list.innerHTML = html;
+  if(q && filtered.length === 0){ if(blocked) blocked.style.display = 'block'; list.innerHTML = '<p class="small" style="padding:12px">' + (GM_LANG==='fr' ? 'Aucun résultat en Gambie / Sénégal pour "' + q + '". Essayez Dakar, Touba, Sukuta, Banjul...' : 'No results in Gambia / Senegal for "' + q + '". Try Dakar, Touba, Sukuta, Banjul...') + '</p>'; return; }
+  if(blocked) blocked.style.display = 'none'; let html = '';
+  if(!q && recents.length){ html += '<p class="small" style="padding:10px 0 4px">' + (GM_LANG==='fr' ? 'Lieux récents' : 'Recent locations') + '</p>'; recents.slice(0,3).forEach(r => { html += '<div class="locItem" onclick="pickLoc(\''+r.label.replace(/'/g,'')+'\')"><div><b>🕒 '+r.label+'</b></div><span>›</span></div>'; }); html += '<p class="small" style="padding:10px 0 4px">' + (GM_LANG==='fr' ? 'Tous les lieux' : 'All locations') + '</p>'; }
+  html += filtered.map(x => '<div class="locItem" onclick="pickLoc(\''+x.label+'\')"><div><b>📍 '+x.label+'</b><br><span class="small">'+(x.country==='SN' ? (GM_LANG==='fr' ? 'Sénégal • CFA' : 'Senegal • CFA') : (GM_LANG==='fr' ? 'Gambie • Dalasi' : 'Gambia • Dalasi'))+'</span></div><span>›</span></div>').join(''); list.innerHTML = html;
 }
-function pickLoc(label){
-  let found = GM_TOWNS.find(x => x.label === label);
-  if(found) GM_PENDING_LOC = {...found};
-  let inp = document.getElementById('locSearch');
-  if(inp) inp.value = label;
-}
-function locateMe(){
-  if(!navigator.geolocation){ alert(GM_LANG==='fr' ? 'GPS non disponible' : 'GPS not available'); return; }
-  navigator.geolocation.getCurrentPosition(pos => {
-    let lat = pos.coords.latitude, lng = pos.coords.longitude;
-    let nearest = GM_TOWNS.reduce((a,b) => {
-      let da = Math.hypot(a.lat-lat, a.lng-lng), db = Math.hypot(b.lat-lat, b.lng-lng);
-      return da < db ? a : b;
-    });
-    GM_PENDING_LOC = {...nearest};
-    let inp = document.getElementById('locSearch');
-    if(inp) inp.value = nearest.label;
-    renderLocList();
-  }, () => alert(GM_LANG==='fr' ? 'Impossible d’obtenir la localisation. Recherchez manuellement.' : 'Could not get location. Search manually.'), {timeout:8000});
-}
-function applyLocation(){
-  if(!GM_PENDING_LOC) GM_PENDING_LOC = {...GM_LOCATION};
-  let recents = [];
-  try{ recents = JSON.parse(localStorage.getItem('gm_recent_locs') || '[]'); }catch(e){}
-  recents = [GM_PENDING_LOC, ...recents.filter(r => r.label !== GM_PENDING_LOC.label)].slice(0,5);
-  localStorage.setItem('gm_recent_locs', JSON.stringify(recents));
-  closeLocationPicker();
-  setLocation(GM_PENDING_LOC);
-}
-function goBanner(i){
-  GM_BANNER_IDX = i;
-  let track = document.getElementById('bannerTrack');
-  if(track) track.style.transform = 'translateX(-' + (i*100) + '%)';
-  document.querySelectorAll('.bannerDot').forEach((d,idx) => d.className = 'bannerDot' + (idx===i ? ' active' : ''));
-}
-function startBanner(){
-  if(GM_BANNER_TIMER) clearInterval(GM_BANNER_TIMER);
-  GM_BANNER_TIMER = setInterval(() => { goBanner((GM_BANNER_IDX+1)%3); }, 4000);
-}
-(function(){
-  let sx = 0;
-  document.addEventListener('touchstart', e => { let c = document.getElementById('bannerCarousel'); if(c && c.contains(e.target)) sx = e.touches[0].clientX; }, {passive:true});
-  document.addEventListener('touchend', e => { let c = document.getElementById('bannerCarousel'); if(c && c.contains(e.target)){ let dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 40){ goBanner(dx < 0 ? (GM_BANNER_IDX+1)%3 : (GM_BANNER_IDX+2)%3); } } }, {passive:true});
-})();
-function setLang(l){
-  GM_LANG = l;
-  localStorage.setItem('gm_lang', l);
-  document.getElementById('btnEN').className = l === 'en' ? 'langBtn active' : 'langBtn';
-  document.getElementById('btnFR').className = l === 'fr' ? 'langBtn active' : 'langBtn';
-  applyGlobalUI();
-  applyLang();
-}
-function applyGlobalUI(){
-  let w = document.getElementById('walletLabel');
-  if(w) w.textContent = gmT('Wallet', 'Portefeuille');
-  let wt = document.getElementById('walletTitle');
-  if(wt) wt.textContent = gmT('Wallet', 'Portefeuille');
-  let s = document.getElementById('searchInput');
-  if(s) s.placeholder = GM_COUNTRY === 'SN' ? gmT('Search Senegal products, shops...', 'Rechercher produits Sénégal...') : gmT('Search Gambia products, shops...', 'Rechercher produits Gambie...');
-  updateCountryBanner();
-  updateLocPill();
-}
-function toggleWalletEye(){
-  GM_WALLET_HIDDEN = !GM_WALLET_HIDDEN;
-  localStorage.setItem('gm_wallet_hidden', GM_WALLET_HIDDEN ? '1' : '0');
-  updateWalletDisplay();
-}
-function updateWalletDisplay(){
-  let cur = getCurrent();
-  if(!cur) return;
-  let bal = cur.wallet || 0;
-  let eye = document.getElementById('walletEye');
-  if(eye) eye.textContent = GM_WALLET_HIDDEN ? '🙈' : '👁️';
-  let eye2 = document.getElementById('walletEye2');
-  if(eye2) eye2.textContent = GM_WALLET_HIDDEN ? '🙈' : '👁️';
-  let topW = document.getElementById('topWallet');
-  if(topW) topW.textContent = GM_WALLET_HIDDEN ? '••••••' : gmFmt(bal);
-  let wBal = document.getElementById('wBalance');
-  if(wBal){ if(GM_WALLET_HIDDEN){ wBal.textContent = '••••••'; } else { wBal.textContent = gmFmtShort(bal) + (GM_COUNTRY === 'SN' ? ' CFA' : ''); } }
-  let sw = document.getElementById('sellWallet');
-  if(sw) sw.textContent = GM_WALLET_HIDDEN ? '••••••' : bal;
-}
+function pickLoc(label){ let found = GM_TOWNS.find(x => x.label === label); if(found) GM_PENDING_LOC = {...found}; let inp = document.getElementById('locSearch'); if(inp) inp.value = label; }
+function locateMe(){ if(!navigator.geolocation){ alert(GM_LANG==='fr' ? 'GPS non disponible' : 'GPS not available'); return; } navigator.geolocation.getCurrentPosition(pos => { let lat = pos.coords.latitude, lng = pos.coords.longitude; let nearest = GM_TOWNS.reduce((a,b) => { let da = Math.hypot(a.lat-lat, a.lng-lng), db = Math.hypot(b.lat-lat, b.lng-lng); return da < db ? a : b; }); GM_PENDING_LOC = {...nearest}; let inp = document.getElementById('locSearch'); if(inp) inp.value = nearest.label; renderLocList(); }, () => alert(GM_LANG==='fr' ? 'Impossible d’obtenir la localisation. Recherchez manuellement.' : 'Could not get location. Search manually.'), {timeout:8000}); }
+function applyLocation(){ if(!GM_PENDING_LOC) GM_PENDING_LOC = {...GM_LOCATION}; let recents = []; try{ recents = JSON.parse(localStorage.getItem('gm_recent_locs') || '[]'); }catch(e){} recents = [GM_PENDING_LOC, ...recents.filter(r => r.label !== GM_PENDING_LOC.label)].slice(0,5); localStorage.setItem('gm_recent_locs', JSON.stringify(recents)); closeLocationPicker(); setLocation(GM_PENDING_LOC); }
+function goBanner(i){ GM_BANNER_IDX = i; let track = document.getElementById('bannerTrack'); if(track) track.style.transform = 'translateX(-' + (i*100) + '%)'; document.querySelectorAll('.bannerDot').forEach((d,idx) => d.className = 'bannerDot' + (idx===i ? ' active' : '')); }
+function startBanner(){ if(GM_BANNER_TIMER) clearInterval(GM_BANNER_TIMER); GM_BANNER_TIMER = setInterval(() => { goBanner((GM_BANNER_IDX+1)%3); }, 4000); }
+(function(){ let sx = 0; document.addEventListener('touchstart', e => { let c = document.getElementById('bannerCarousel'); if(c && c.contains(e.target)) sx = e.touches[0].clientX; }, {passive:true}); document.addEventListener('touchend', e => { let c = document.getElementById('bannerCarousel'); if(c && c.contains(e.target)){ let dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 40){ goBanner(dx < 0 ? (GM_BANNER_IDX+1)%3 : (GM_BANNER_IDX+2)%3); } } }, {passive:true}); })();
+function setLang(l){ GM_LANG = l; localStorage.setItem('gm_lang', l); document.getElementById('btnEN').className = l === 'en' ? 'langBtn active' : 'langBtn'; document.getElementById('btnFR').className = l === 'fr' ? 'langBtn active' : 'langBtn'; applyGlobalUI(); applyLang(); }
+function applyGlobalUI(){ let w = document.getElementById('walletLabel'); if(w) w.textContent = gmT('Wallet', 'Portefeuille'); let wt = document.getElementById('walletTitle'); if(wt) wt.textContent = gmT('Wallet', 'Portefeuille'); let s = document.getElementById('searchInput'); if(s) s.placeholder = GM_COUNTRY === 'SN' ? gmT('Search Senegal products, shops...', 'Rechercher produits Sénégal...') : gmT('Search Gambia products, shops...', 'Rechercher produits Gambie...'); updateCountryBanner(); updateLocPill(); }
+function toggleWalletEye(){ GM_WALLET_HIDDEN = !GM_WALLET_HIDDEN; localStorage.setItem('gm_wallet_hidden', GM_WALLET_HIDDEN ? '1' : '0'); updateWalletDisplay(); }
+function updateWalletDisplay(){ let cur = getCurrent(); if(!cur) return; let bal = cur.wallet || 0; let eye = document.getElementById('walletEye'); if(eye) eye.textContent = GM_WALLET_HIDDEN ? '🙈' : '👁️'; let eye2 = document.getElementById('walletEye2'); if(eye2) eye2.textContent = GM_WALLET_HIDDEN ? '🙈' : '👁️'; let topW = document.getElementById('topWallet'); if(topW) topW.textContent = GM_WALLET_HIDDEN ? '••••••' : gmFmt(bal); let wBal = document.getElementById('wBalance'); if(wBal){ if(GM_WALLET_HIDDEN){ wBal.textContent = '••••••'; } else { wBal.textContent = gmFmtShort(bal) + (GM_COUNTRY === 'SN' ? ' CFA' : ''); } } let sw = document.getElementById('sellWallet'); if(sw) sw.textContent = GM_WALLET_HIDDEN ? '••••••' : bal; }
+  <script>
 function sendPostOffice(orderId){
   let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
   let o = orders.find(x => x.id === orderId);
@@ -713,10 +578,7 @@ function sendPostOffice(orderId){
   let fee = GM_COUNTRY === 'GM' ? 'D150' : '1,800 CFA';
   let days = '2-3 days';
   if(!confirm(gmT('Send via Post Office?', 'Envoyer par La Poste?') + '\n\n' + from + ' → ' + to + '\n' + gmT('Fee: ', 'Frais: ') + fee + ' • ' + days + '\n\n' + gmT('Customer picks up at Post Office with ID.', 'Le client retire au bureau de poste avec sa pièce.'))) return;
-  o.deliveryMethod = 'Post Office';
-  o.postOfficeFrom = from;
-  o.postOfficeTo = to;
-  o.postOfficeFee = fee;
+  o.deliveryMethod = 'Post Office'; o.postOfficeFrom = from; o.postOfficeTo = to; o.postOfficeFee = fee;
   o.status = GM_LANG==='fr' ? '📮 À La Poste - Prêt pour retrait' : '📮 At Post Office - Ready for pickup';
   localStorage.setItem('gm_orders', JSON.stringify(orders));
   let msg = 'GamMarket 📮 POST OFFICE\nOrder: ' + o.id + ' - ' + o.product + '\nFrom: ' + from + '\nTo: ' + to + '\nFee: ' + fee + ' • ' + days + '\nBuyer: ' + (o.buyerName || o.buyer) + ' (' + o.buyer + ')\nPickup with ID at Post Office.';
@@ -745,14 +607,7 @@ function requireVerified(action){
   }
   return true;
 }
-function getDueFee(u){
-  if(!u) return FIRST_MONTH_FEE;
-  let c = u.createdAt || u.joinedAt || Date.now();
-  let age = Math.floor((Date.now() - c) / 86400000);
-  let paid = u.hasPaidBefore || (u.totalPaid && u.totalPaid > 0);
-  if(!paid || age <= 60) return FIRST_MONTH_FEE;
-  return MONTHLY_FEE;
-}
+function getDueFee(u){ if(!u) return FIRST_MONTH_FEE; let c = u.createdAt || u.joinedAt || Date.now(); let age = Math.floor((Date.now() - c) / 86400000); let paid = u.hasPaidBefore || (u.totalPaid && u.totalPaid > 0); if(!paid || age <= 60) return FIRST_MONTH_FEE; return MONTHLY_FEE; }
 function getNextDueDate(u){ if(!u || !u.lastPaid) return null; return new Date(u.lastPaid + SUB_CYCLE_DAYS * 86400000); }
 function getDaysSincePaid(u){ if(!u || !u.lastPaid) return 9999; return Math.floor((Date.now() - u.lastPaid) / 86400000); }
 function isSubscriptionActive(u){ if(!u) return false; if(!u.hasPaidBefore || !u.lastPaid) return false; return getDaysSincePaid(u) < SUB_CYCLE_DAYS; }
@@ -767,81 +622,27 @@ function compressImage(file, maxSize, quality, callback){
   reader.onload = function(e){
     let img = new Image();
     img.onload = function(){
-      let canvas = document.createElement('canvas');
-      let w = img.width, h = img.height;
-      if(w > h){ if(w > maxSize){ h *= maxSize / w; w = maxSize; } }
-      else { if(h > maxSize){ w *= maxSize / h; h = maxSize; } }
-      canvas.width = w; canvas.height = h;
-      let ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-      callback(canvas.toDataURL('image/jpeg', quality));
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
+      let canvas = document.createElement('canvas'); let w = img.width, h = img.height;
+      if(w > h){ if(w > maxSize){ h *= maxSize / w; w = maxSize; } } else { if(h > maxSize){ w *= maxSize / h; h = maxSize; } }
+      canvas.width = w; canvas.height = h; let ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, w, h); callback(canvas.toDataURL('image/jpeg', quality));
+    }; img.src = e.target.result;
+  }; reader.readAsDataURL(file);
 }
 function syncCurrent(){
-  let cur = getCurrent();
-  if(!cur) return null;
-  let users = getUsers();
-  let fresh = users.find(x => x.phone === cur.phone);
-  if(fresh){
-    cur.verified = !!fresh.verified;
-    if(fresh.verification_status) cur.verification_status = fresh.verification_status;
-    cur.wallet = fresh.wallet ?? cur.wallet;
-    cur.lastPaid = fresh.lastPaid ?? cur.lastPaid;
-    cur.hasPaidBefore = fresh.hasPaidBefore ?? cur.hasPaidBefore;
-    cur.createdAt = fresh.createdAt || fresh.joinedAt || cur.createdAt;
-    cur.name = fresh.name || cur.name;
-    cur.businessName = fresh.businessName || fresh.business_name || cur.businessName || "";
-    cur.profilePic = fresh.profilePic || cur.profilePic;
-    cur.lat = fresh.lat ?? cur.lat;
-    cur.lng = fresh.lng ?? cur.lng;
-    cur.country = fresh.country || cur.country || GM_COUNTRY;
-    setCurrent(cur);
-  }
+  let cur = getCurrent(); if(!cur) return null; let users = getUsers(); let fresh = users.find(x => x.phone === cur.phone);
+  if(fresh){ cur.verified = !!fresh.verified; if(fresh.verification_status) cur.verification_status = fresh.verification_status; cur.wallet = fresh.wallet ?? cur.wallet; cur.lastPaid = fresh.lastPaid ?? cur.lastPaid; cur.hasPaidBefore = fresh.hasPaidBefore ?? cur.hasPaidBefore; cur.createdAt = fresh.createdAt || fresh.joinedAt || cur.createdAt; cur.name = fresh.name || cur.name; cur.businessName = fresh.businessName || fresh.business_name || cur.businessName || ""; cur.profilePic = fresh.profilePic || cur.profilePic; cur.lat = fresh.lat ?? cur.lat; cur.lng = fresh.lng ?? cur.lng; cur.country = fresh.country || cur.country || GM_COUNTRY; setCurrent(cur); }
   return cur;
 }
 function saveUserUpdate(cur){
-  setCurrent(cur);
-  let users = getUsers();
-  let idx = users.findIndex(u => u.phone === cur.phone);
-  if(idx >= 0){
-    users[idx].wallet = cur.wallet;
-    users[idx].lastPaid = cur.lastPaid;
-    users[idx].hasPaidBefore = cur.hasPaidBefore;
-    users[idx].totalPaid = cur.totalPaid;
-    users[idx].businessName = cur.businessName || users[idx].businessName || "";
-    users[idx].name = cur.name;
-    users[idx].subscriptionStart = cur.subscriptionStart;
-    users[idx].nextDue = cur.nextDue;
-    if(cur.country) users[idx].country = cur.country;
-    setUsers(users);
-  }
+  setCurrent(cur); let users = getUsers(); let idx = users.findIndex(u => u.phone === cur.phone);
+  if(idx >= 0){ users[idx].wallet = cur.wallet; users[idx].lastPaid = cur.lastPaid; users[idx].hasPaidBefore = cur.hasPaidBefore; users[idx].totalPaid = cur.totalPaid; users[idx].businessName = cur.businessName || users[idx].businessName || ""; users[idx].name = cur.name; users[idx].subscriptionStart = cur.subscriptionStart; users[idx].nextDue = cur.nextDue; if(cur.country) users[idx].country = cur.country; setUsers(users); }
 }
 function checkAutoDeduct(){
-  let cur = getCurrent();
-  if(!cur || !cur.hasPaidBefore || !cur.lastPaid) return;
-  let days = getDaysSincePaid(cur);
-  if(days < SUB_CYCLE_DAYS) return;
-  let cycles = Math.floor(days / SUB_CYCLE_DAYS);
-  let due = getDueFee(cur);
-  let totalDue = due * cycles;
-  if((cur.wallet || 0) >= totalDue){
-    cur.wallet -= totalDue;
-    cur.lastPaid = Date.now();
-    cur.subscriptionStart = cur.lastPaid;
-    cur.nextDue = cur.lastPaid + SUB_CYCLE_DAYS * 86400000;
-    cur.totalPaid = (cur.totalPaid || 0) + totalDue;
-    cur.hasPaidBefore = true;
-    saveUserUpdate(cur);
-    setTimeout(() => alert((GM_LANG==='fr' ? '🔁 Déduit auto ' : '🔁 Auto-Deducted ') + gmFmt(totalDue) + (GM_LANG==='fr' ? ' pour abonnement (' : ' for subscription (') + cycles + ' cycle(s) x ' + gmFmt(due) + ').'), 800);
-  } else { cur.subscriptionExpired = true; saveUserUpdate(cur); }
+  let cur = getCurrent(); if(!cur || !cur.hasPaidBefore || !cur.lastPaid) return; let days = getDaysSincePaid(cur); if(days < SUB_CYCLE_DAYS) return; let cycles = Math.floor(days / SUB_CYCLE_DAYS); let due = getDueFee(cur); let totalDue = due * cycles;
+  if((cur.wallet || 0) >= totalDue){ cur.wallet -= totalDue; cur.lastPaid = Date.now(); cur.subscriptionStart = cur.lastPaid; cur.nextDue = cur.lastPaid + SUB_CYCLE_DAYS * 86400000; cur.totalPaid = (cur.totalPaid || 0) + totalDue; cur.hasPaidBefore = true; saveUserUpdate(cur); setTimeout(() => alert((GM_LANG==='fr' ? '🔁 Déduit auto ' : '🔁 Auto-Deducted ') + gmFmt(totalDue) + (GM_LANG==='fr' ? ' pour abonnement (' : ' for subscription (') + cycles + ' cycle(s) x ' + gmFmt(due) + ').'), 800); } else { cur.subscriptionExpired = true; saveUserUpdate(cur); }
 }
 function renderBadge(){
-  let cur = syncCurrent() || getCurrent();
-  if(!cur) return;
-  let badge = document.getElementById('verifyBadge');
+  let cur = syncCurrent() || getCurrent(); if(!cur) return; let badge = document.getElementById('verifyBadge');
   let tn = document.getElementById('topName'); if(tn) tn.textContent = cur.name || 'User';
   let tb = document.getElementById('topBiz'); if(tb) tb.textContent = getBiz(cur) || cur.phone || '';
   let ta = document.getElementById('topAvatar'); if(ta && cur.profilePic) ta.src = cur.profilePic;
@@ -852,98 +653,43 @@ function renderBadge(){
   let pPrev = document.getElementById('profilePicPreview'); if(pPrev && cur.profilePic) pPrev.src = cur.profilePic;
   let sellDue = document.getElementById('sellDue'); if(sellDue) sellDue.textContent = gmFmt(getDueFee(cur));
   let wNum = document.getElementById('waveNumberText'); if(wNum) wNum.textContent = WAVE_NUMBER;
-  if(badge){
-    if(isVerifiedUser(cur)){ badge.textContent = GM_LANG==='fr' ? '✅ Vérifié' : '✅ Verified'; badge.className = 'badge green'; badge.onclick = null; }
-    else if(cur.verification_status === 'pending'){ badge.textContent = GM_LANG==='fr' ? '🟡 En attente' : '🟡 Pending'; badge.className = 'badge yellow'; badge.onclick = null; }
-    else { badge.textContent = GM_LANG==='fr' ? '🔴 Non vérifié' : '🔴 Unverified'; badge.className = 'badge red'; badge.onclick = onBadgeTap; }
-  }
+  if(badge){ if(isVerifiedUser(cur)){ badge.textContent = GM_LANG==='fr' ? '✅ Vérifié' : '✅ Verified'; badge.className = 'badge green'; badge.onclick = null; } else if(cur.verification_status === 'pending'){ badge.textContent = GM_LANG==='fr' ? '🟡 En attente' : '🟡 Pending'; badge.className = 'badge yellow'; badge.onclick = null; } else { badge.textContent = GM_LANG==='fr' ? '🔴 Non vérifié' : '🔴 Unverified'; badge.className = 'badge red'; badge.onclick = onBadgeTap; } }
   renderCartCount(); updateWalletDisplay(); updateLocPill();
 }
-function toggleMenu(){
-  let m = document.getElementById('sideMenu');
-  let o = document.getElementById('overlay');
-  let open = m.style.left === '0px';
-  m.style.left = open ? '-280px' : '0px';
-  o.style.display = open ? 'none' : 'block';
-}
-function navTo(sec, el){
-  document.querySelectorAll('.navItem').forEach(n => n.classList.remove('active'));
-  if(el) el.classList.add('active');
-  showSection(sec);
-}
+function toggleMenu(){ let m = document.getElementById('sideMenu'); let o = document.getElementById('overlay'); let open = m.style.left === '0px'; m.style.left = open ? '-280px' : '0px'; o.style.display = open ? 'none' : 'block'; }
+function navTo(sec, el){ document.querySelectorAll('.navItem').forEach(n => n.classList.remove('active')); if(el) el.classList.add('active'); showSection(sec); }
 function showSection(s){
   let map = {home:'homeSection',mapSec:'mapSec',sell:'sellSection',cart:'cartSection',profile:'profileSection',wallet:'walletSection',orders:'ordersSection',chats:'chatsSection',supportChat:'supportChatSection',finance:'financeSection',help:'helpSection',privacy:'privacySection',terms:'termsSection'};
   for(let k in map){ let el = document.getElementById(map[k]); if(el) el.classList.toggle('hidden', k !== s); }
   let sw = document.getElementById('searchWrap'); if(sw) sw.style.display = (s === 'home') ? 'block' : 'none';
-  let navOrder = ['home','mapSec','sell','orders','chats','profile'];
-  let activeIdx = navOrder.indexOf(s);
+  let navOrder = ['home','mapSec','sell','orders','chats','profile']; let activeIdx = navOrder.indexOf(s);
   document.querySelectorAll('.navItem').forEach((n,i) => { n.classList.toggle('active', i === activeIdx); });
-  if(s === 'sell') renderSell();
-  if(s === 'profile') renderProfile();
-  if(s === 'wallet') renderWallet();
-  if(s === 'home') renderProducts();
-  if(s === 'mapSec') initMap();
-  if(s === 'chats') loadChat();
-  if(s === 'supportChat') loadSupportChat();
-  if(s === 'orders') renderOrders();
-  if(s === 'finance') renderEscrowList();
-  if(s === 'cart') renderCart();
-  window.scrollTo({top:0});
+  if(s === 'sell') renderSell(); if(s === 'profile') renderProfile(); if(s === 'wallet') renderWallet(); if(s === 'home') renderProducts(); if(s === 'mapSec') initMap(); if(s === 'chats') loadChat(); if(s === 'supportChat') loadSupportChat(); if(s === 'orders') renderOrders(); if(s === 'finance') renderEscrowList(); if(s === 'cart') renderCart(); window.scrollTo({top:0});
 }
 function setCat(c, el){ activeCat = c; document.querySelectorAll('.catPill').forEach(p => p.classList.remove('active')); if(el) el.classList.add('active'); renderProducts(); }
 function showDiscount(){ setCat('Discount', document.querySelector('.catPill.green')); showSection('home'); }
-function normProduct(p){
-  return { id: p.id, country: p.country || p.seller_country || '', seller_country: p.seller_country || p.country || '', category: p.category || 'Other', name: p.title || p.name || 'Product', price: p.price || 0, oldPrice: p.old_price || p.oldPrice || 0, image: p.image || 'https://via.placeholder.com/300', seller: p.merchant_name || p.seller || '', biz: p.business_name || p.businessName || p.merchant_name || '', sellerPhone: p.merchant_phone || p.seller_phone || p.sellerPhone || p.phone || '', lat: p.lat, lng: p.lng, approved: p.approved, size_type: p.size_type || '', sizes: p.sizes || '' };
-}
-async function fetchApprovedProducts(){
-  try{
-    let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&approved=eq.true&order=created_at.desc", {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
-    if(!res.ok) return [];
-    let d = await res.json();
-    if(!Array.isArray(d)) return [];
-    return d.map(normProduct);
-  }catch(e){ return []; }
-}
+function normProduct(p){ return { id: p.id, country: p.country || p.seller_country || '', seller_country: p.seller_country || p.country || '', category: p.category || 'Other', name: p.title || p.name || 'Product', price: p.price || 0, oldPrice: p.old_price || p.oldPrice || 0, image: p.image || 'https://via.placeholder.com/300', seller: p.merchant_name || p.seller || '', biz: p.business_name || p.businessName || p.merchant_name || '', sellerPhone: p.merchant_phone || p.seller_phone || p.sellerPhone || p.phone || '', lat: p.lat, lng: p.lng, approved: p.approved, size_type: p.size_type || '', sizes: p.sizes || '' }; }
+async function fetchApprovedProducts(){ try{ let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&approved=eq.true&order=created_at.desc", {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}); if(!res.ok) return []; let d = await res.json(); if(!Array.isArray(d)) return []; return d.map(normProduct); }catch(e){ return []; } }
 function pickSize(pid,el){ el.parentElement.querySelectorAll('span').forEach(s=>{s.style.background='';s.style.color=''}); el.style.background='#16a34a'; el.style.color='#fff'; }
 async function renderProducts(){
-  let grid = document.getElementById('productGrid');
-  if(!grid) return;
-  let noP = document.getElementById('noProducts');
-  let products = await fetchApprovedProducts();
-  let q = (document.getElementById('searchInput').value || '').toLowerCase();
-  let users = getUsers();
+  let grid = document.getElementById('productGrid'); if(!grid) return; let noP = document.getElementById('noProducts'); let products = await fetchApprovedProducts(); let q = (document.getElementById('searchInput').value || '').toLowerCase(); let users = getUsers();
   let f = products.filter(p => {
     let sellerUser = users.find(x => x.phone === p.sellerPhone) || {};
     if(getProductCountry(p, sellerUser) !== GM_COUNTRY) return false;
     if(q && !(p.name || '').toLowerCase().includes(q) && !(p.biz || '').toLowerCase().includes(q)) return false;
     if(activeCat === 'All') return true;
     if(activeCat === 'Discount'){ let o = Number(p.oldPrice || 0); return o > 0 && o > Number(p.price); }
-    let cat = (p.category || '').toLowerCase();
-    let name = (p.name || '').toLowerCase();
-    let a = activeCat.toLowerCase();
+    let cat = (p.category || '').toLowerCase(); let name = (p.name || '').toLowerCase(); let a = activeCat.toLowerCase();
     return cat === a || name.includes(a) || (a === 'shoes' && (name.includes('jordan') || name.includes('sneaker')));
   });
   updateCountryBanner(f.length);
-  if(f.length === 0){
-    grid.innerHTML = '';
-    if(noP){
-      noP.style.display = 'block';
-      noP.textContent = GM_COUNTRY === 'SN' ? (GM_LANG==='fr' ? 'Aucun produit à ' + (GM_LOCATION.label || 'Sénégal') + ' pour le moment. Soyez le premier à vendre ! 🇸🇳' : 'No products in ' + (GM_LOCATION.label || 'Senegal') + ' yet. Be first to sell! 🇸🇳') : (GM_LANG==='fr' ? 'Aucun produit à ' + (GM_LOCATION.label || 'Gambie') + ' pour le moment. Soyez le premier à vendre ! 🇬🇲' : 'No products in ' + (GM_LOCATION.label || 'Gambia') + ' yet. Be first to sell! 🇬🇲');
-    }
-    return;
-  }
+  if(f.length === 0){ grid.innerHTML = ''; if(noP){ noP.style.display = 'block'; noP.textContent = GM_COUNTRY === 'SN' ? (GM_LANG==='fr' ? 'Aucun produit à ' + (GM_LOCATION.label || 'Sénégal') + ' pour le moment. Soyez le premier à vendre ! 🇸🇳' : 'No products in ' + (GM_LOCATION.label || 'Senegal') + ' yet. Be first to sell! 🇸🇳') : (GM_LANG==='fr' ? 'Aucun produit à ' + (GM_LOCATION.label || 'Gambie') + ' pour le moment. Soyez le premier à vendre ! 🇬🇲' : 'No products in ' + (GM_LOCATION.label || 'Gambia') + ' yet. Be first to sell! 🇬🇲'); } return; }
   if(noP) noP.style.display = 'none';
   grid.innerHTML = f.map(p => {
-    let u = users.find(x => x.phone === p.sellerPhone) || {};
-    let biz = p.biz || getBiz(u) || p.seller;
-    let disc = p.oldPrice && Number(p.oldPrice) > Number(p.price) ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-    let mine = isMyProduct(p.sellerPhone);
-    let btns = '';
-    if(mine){
-      btns = '<div class="ownTag">'+t('ownProduct')+'</div>';
-    } else {
-      let sizeHtml = '';
-      let sizesArr = [];
+    let u = users.find(x => x.phone === p.sellerPhone) || {}; let biz = p.biz || getBiz(u) || p.seller; let disc = p.oldPrice && Number(p.oldPrice) > Number(p.price) ? Math.round((1 - p.price / p.oldPrice) * 100) : 0; let mine = isMyProduct(p.sellerPhone); let btns = '';
+    if(mine){ btns = '<div class="ownTag">'+t('ownProduct')+'</div>'; }
+    else {
+      let sizeHtml = ''; let sizesArr = [];
       if(p.sizes) sizesArr = String(p.sizes).split(',').map(s=>s.trim()).filter(Boolean);
       else if(p.size_type==='shoes' || p.category==='Shoes') sizesArr = ['39','40','41','42','43','44','45'];
       else if(p.size_type==='cloth' || p.category==='Men' || p.category==='Women') sizesArr = ['S','M','L','XL','XXL'];
@@ -954,162 +700,70 @@ async function renderProducts(){
     return '<div class="product">'+(disc ? '<span class="discTag">-'+disc+'%</span>' : '')+'<img src="'+p.image+'" onclick="openMerchantProfile(\''+p.sellerPhone+'\')"><div class="prodBody"><b>'+p.name+'</b><div class="biz">🏪 '+biz+'</div><div class="priceRow"><span class="price">'+gmFmt(p.price)+'</span>'+(p.oldPrice && Number(p.oldPrice) > Number(p.price) ? '<span class="oldPrice">'+gmFmt(p.oldPrice)+'</span>' : '')+'</div>'+btns+'</div></div>';
   }).join('');
 }
-  function getCart(){ try{ return JSON.parse(localStorage.getItem('gm_cart') || '[]'); } catch(e){ return []; } }
+function getCart(){ try{ return JSON.parse(localStorage.getItem('gm_cart') || '[]'); } catch(e){ return []; } }
 function setCart(c){ localStorage.setItem('gm_cart', JSON.stringify(c)); renderCartCount(); }
-function renderCartCount(){
-  let c = getCart();
-  let el = document.getElementById('cartCount');
-  if(el){ el.textContent = c.length; el.style.display = c.length ? 'flex' : 'none'; }
-}
+function renderCartCount(){ let c = getCart(); let el = document.getElementById('cartCount'); if(el){ el.textContent = c.length; el.style.display = c.length ? 'flex' : 'none'; } }
 function addToCart(id, name, price, sellerPhone, image){
-  let cur = getCurrent();
-  if(!cur) return alert(GM_LANG==='fr' ? 'Connectez-vous d’abord' : 'Login first');
+  let cur = getCurrent(); if(!cur) return alert(GM_LANG==='fr' ? 'Connectez-vous d’abord' : 'Login first');
   if(isMyProduct(sellerPhone)){ alert(GM_LANG==='fr' ? 'Ceci est votre produit !' : 'This is your product!'); return; }
-  let cart = getCart();
-  if(cart.find(x => x.id === id)){ alert(GM_LANG==='fr' ? 'Déjà dans le panier' : 'Already in cart'); showSection('cart'); return; }
-  cart.push({id, name, price, sellerPhone, image, qty:1});
-  setCart(cart);
-  alert('✅ ' + (GM_LANG==='fr' ? 'Ajouté au panier : ' : 'Added to cart: ') + name);
-  renderCartCount();
+  let cart = getCart(); if(cart.find(x => x.id === id)){ alert(GM_LANG==='fr' ? 'Déjà dans le panier' : 'Already in cart'); showSection('cart'); return; }
+  cart.push({id, name, price, sellerPhone, image, qty:1}); setCart(cart); alert('✅ ' + (GM_LANG==='fr' ? 'Ajouté au panier : ' : 'Added to cart: ') + name); renderCartCount();
 }
 function removeFromCart(id){ let cart = getCart().filter(x => x.id !== id); setCart(cart); renderCart(); }
 function renderCart(){
-  let div = document.getElementById('cartList');
-  if(!div) return;
-  let cart = getCart();
-  let total = cart.reduce((s,x) => s + Number(x.price) * (x.qty || 1), 0);
-  let t = document.getElementById('cartTotal');
-  if(t) t.textContent = gmFmt(total);
+  let div = document.getElementById('cartList'); if(!div) return; let cart = getCart(); let total = cart.reduce((s,x) => s + Number(x.price) * (x.qty || 1), 0); let t = document.getElementById('cartTotal'); if(t) t.textContent = gmFmt(total);
   if(cart.length === 0){ div.innerHTML = '<p class="small center" style="padding:20px">' + (GM_LANG==='fr' ? 'Le panier est vide. Ajoutez des produits depuis l’Accueil.' : 'Cart is empty. Add products from Home.') + '</p>'; return; }
   div.innerHTML = cart.map(x => '<div class="card" style="display:flex;gap:10px;align-items:center"><img src="'+x.image+'" style="width:60px;height:60px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>'+x.name+'</b><br><b>'+gmFmt(x.price)+'</b><br><small>'+(GM_LANG==='fr' ? 'Vendeur ' : 'Seller ')+x.sellerPhone+'</small></div><button class="btnRed btn" style="width:auto;padding:8px 12px" onclick="removeFromCart(\''+x.id+'\')">✕</button></div>').join('');
 }
 function checkoutCart(){
-  let cart = getCart();
-  if(cart.length === 0) return alert(GM_LANG==='fr' ? 'Panier vide' : 'Cart empty');
-  let cur = getCurrent();
-  if(!requireVerified(GM_LANG==='fr' ? 'payer' : 'checkout')) return;
-  let total = cart.reduce((s,x) => s + Number(x.price), 0);
-  if((cur.wallet || 0) < total){
-    if(confirm((GM_LANG==='fr' ? 'Solde faible ! Solde ' : 'Low balance! Balance ') + gmFmt(cur.wallet || 0) + ', total ' + gmFmt(total) + (GM_LANG==='fr' ? '. Déposer ?' : '. Deposit?'))) showSection('wallet');
-    return;
-  }
+  let cart = getCart(); if(cart.length === 0) return alert(GM_LANG==='fr' ? 'Panier vide' : 'Cart empty'); let cur = getCurrent(); if(!requireVerified(GM_LANG==='fr' ? 'payer' : 'checkout')) return; let total = cart.reduce((s,x) => s + Number(x.price), 0);
+  if((cur.wallet || 0) < total){ if(confirm((GM_LANG==='fr' ? 'Solde faible ! Solde ' : 'Low balance! Balance ') + gmFmt(cur.wallet || 0) + ', total ' + gmFmt(total) + (GM_LANG==='fr' ? '. Déposer ?' : '. Deposit?'))) showSection('wallet'); return; }
   if(!confirm((GM_LANG==='fr' ? 'Payer ' : 'Checkout ') + cart.length + (GM_LANG==='fr' ? ' articles pour ' : ' items for ') + gmFmt(total) + (GM_LANG==='fr' ? ' ? L’argent sera retenu en Escrow jusqu’à ce que vous appuyez sur Reçu.' : '? Money held in Escrow until you tap Received.'))) return;
-  askCustomerLocation();
-  cur.wallet -= total;
-  saveUserUpdate(cur);
-  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
-  let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
-  cart.forEach(item => {
-    let users = getUsers();
-    let m = users.find(u => u.phone === item.sellerPhone) || {};
-    let order = {id: Date.now().toString() + Math.random().toString().slice(2,6), product: item.name, price: item.price, buyer: cur.phone, seller: item.sellerPhone, buyerName: cur.name || cur.phone, buyerBiz: getBiz(cur), sellerName: m.name || item.sellerPhone, sellerBiz: getBiz(m), status: 'escrow - waiting delivery', created: Date.now(), escrowAmount: item.price, customerLat: cur.lat || '', customerLng: cur.lng || ''};
-    orders.push(order);
-    escrows.push({orderId: order.id, amount: item.price, buyer: cur.phone, seller: item.sellerPhone, status: 'held', created: Date.now()});
-  });
-  localStorage.setItem('gm_orders', JSON.stringify(orders));
-  localStorage.setItem('gm_escrow', JSON.stringify(escrows));
-  setCart([]);
-  alert(GM_LANG==='fr' ? '✅ Paiement fait ! Allez dans Commandes → Appuyez sur Reçu.' : '✅ Checkout done! Go to Orders → Tap Received.');
-  renderWallet(); showSection('orders');
+  askCustomerLocation(); cur.wallet -= total; saveUserUpdate(cur);
+  let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]'); let escrows = JSON.parse(localStorage.getItem('gm_escrow') || '[]');
+  cart.forEach(item => { let users = getUsers(); let m = users.find(u => u.phone === item.sellerPhone) || {}; let order = {id: Date.now().toString() + Math.random().toString().slice(2,6), product: item.name, price: item.price, buyer: cur.phone, seller: item.sellerPhone, buyerName: cur.name || cur.phone, buyerBiz: getBiz(cur), sellerName: m.name || item.sellerPhone, sellerBiz: getBiz(m), status: 'escrow - waiting delivery', created: Date.now(), escrowAmount: item.price, customerLat: cur.lat || '', customerLng: cur.lng || ''}; orders.push(order); escrows.push({orderId: order.id, amount: item.price, buyer: cur.phone, seller: item.sellerPhone, status: 'held', created: Date.now()}); });
+  localStorage.setItem('gm_orders', JSON.stringify(orders)); localStorage.setItem('gm_escrow', JSON.stringify(escrows)); setCart([]); alert(GM_LANG==='fr' ? '✅ Paiement fait ! Allez dans Commandes → Appuyez sur Reçu.' : '✅ Checkout done! Go to Orders → Tap Received.'); renderWallet(); showSection('orders');
 }
 function initMap(){
   setTimeout(() => {
-    let mapEl = document.getElementById('map');
-    if(!mapEl || mapEl._leaflet_id) return;
-    let centerLat = (GM_LOCATION && GM_LOCATION.lat) || 13.4432;
-    let centerLng = (GM_LOCATION && GM_LOCATION.lng) || -15.3101;
-    let map = L.map('map').setView([centerLat, centerLng], 7);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-    let users = getUsers();
-    let html = '';
-    users.forEach(u => {
-      let uCountry = u.country || countryFromPhone(u.phone) || 'GM';
-      if(String(uCountry).toUpperCase().slice(0,2) !== GM_COUNTRY) return;
-      if(u.lat && u.lng){
-        L.marker([u.lat, u.lng]).addTo(map).bindPopup('<b>'+getBizDisplay(u)+'</b><br><button onclick="viewUser(\''+u.phone+'\')">'+(GM_LANG==='fr' ? 'Profil & Discussion' : 'Profile & Chat')+'</button>');
-        html += '🏪 ' + getBizDisplay(u) + ' - ' + Number(u.lat).toFixed(3) + ',' + Number(u.lng).toFixed(3) + '<br>';
-      }
-    });
+    let mapEl = document.getElementById('map'); if(!mapEl || mapEl._leaflet_id) return; let centerLat = (GM_LOCATION && GM_LOCATION.lat) || 13.4432; let centerLng = (GM_LOCATION && GM_LOCATION.lng) || -15.3101; let map = L.map('map').setView([centerLat, centerLng], 7); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map); let users = getUsers(); let html = '';
+    users.forEach(u => { let uCountry = u.country || countryFromPhone(u.phone) || 'GM'; if(String(uCountry).toUpperCase().slice(0,2) !== GM_COUNTRY) return; if(u.lat && u.lng){ L.marker([u.lat, u.lng]).addTo(map).bindPopup('<b>'+getBizDisplay(u)+'</b><br><button onclick="viewUser(\''+u.phone+'\')">'+(GM_LANG==='fr' ? 'Profil & Discussion' : 'Profile & Chat')+'</button>'); html += '🏪 ' + getBizDisplay(u) + ' - ' + Number(u.lat).toFixed(3) + ',' + Number(u.lng).toFixed(3) + '<br>'; } });
     let l1 = document.getElementById('mapList'); if(l1) l1.innerHTML = html || (GM_COUNTRY==='SN' ? (GM_LANG==='fr' ? 'Aucune boutique Sénégal sur la carte pour le moment.' : 'No Senegal shops on map yet.') : (GM_LANG==='fr' ? 'Aucune boutique sur la carte pour le moment.' : 'No merchant locations yet.'));
     let l2 = document.getElementById('mapList2'); if(l2) l2.innerHTML = html || (GM_COUNTRY==='SN' ? (GM_LANG==='fr' ? 'Aucune boutique Sénégal sur la carte pour le moment.' : 'No Senegal shops on map yet.') : (GM_LANG==='fr' ? 'Aucune boutique sur la carte pour le moment.' : 'No merchant locations yet.'));
   }, 400);
 }
-function handleProductPhoto(e){
-  let file = e.target.files[0];
-  if(!file) return;
-  compressImage(file, 600, 0.7, function(c){
-    tempProductImageBase64 = c;
-    let p = document.getElementById('prodPreview');
-    p.src = c; p.style.display = 'block';
-    document.getElementById('prodFileName').textContent = '✅ ' + (GM_LANG==='fr' ? 'Compressé à ' : 'Compressed to ') + Math.round(c.length/1024) + 'KB - ' + (GM_LANG==='fr' ? 'Prêt' : 'Ready');
-  });
-}
+function handleProductPhoto(e){ let file = e.target.files[0]; if(!file) return; compressImage(file, 600, 0.7, function(c){ tempProductImageBase64 = c; let p = document.getElementById('prodPreview'); p.src = c; p.style.display = 'block'; document.getElementById('prodFileName').textContent = '✅ ' + (GM_LANG==='fr' ? 'Compressé à ' : 'Compressed to ') + Math.round(c.length/1024) + 'KB - ' + (GM_LANG==='fr' ? 'Prêt' : 'Ready'); }); }
 function viewUser(phone){ openMerchantProfile(phone); }
 function viewProduct(phone){ openMerchantProfile(phone); }
 function renderSell(){
-  let cur = syncCurrent() || getCurrent();
-  if(!cur) return;
-  checkAutoDeduct(); cur = getCurrent();
-  let biz = getBiz(cur);
+  let cur = syncCurrent() || getCurrent(); if(!cur) return; checkAutoDeduct(); cur = getCurrent(); let biz = getBiz(cur);
   let bn = document.getElementById('sellBizName'); if(bn) bn.textContent = "🏪 " + (biz || (GM_LANG==='fr' ? 'Ma Boutique - Définissez le nom dans Profil' : 'My Store - Set Business Name in Profile'));
   let ss = document.getElementById('sellSubStatus'); if(ss) ss.textContent = getSubStatusText(cur);
   let nd = document.getElementById('sellNextDue'); if(nd){ let d = getNextDueDate(cur); nd.textContent = d ? d.toLocaleDateString() : (GM_LANG==='fr' ? 'Payez d’abord pour démarrer 31 jours' : 'Pay first to start 31 days'); }
   if(document.getElementById('sellDue')) document.getElementById('sellDue').textContent = gmFmt(getDueFee(cur));
   if(document.getElementById('sellWallet')) document.getElementById('sellWallet').textContent = GM_WALLET_HIDDEN ? '••••••' : cur.wallet || 0;
-  let gate = document.getElementById('sellPayGate');
-  let inner = document.getElementById('sellInner');
-  if(!isVerifiedUser(cur)){
-    if(gate){ gate.style.display = 'block'; gate.innerHTML = '<div class="card" style="background:#fef2f2;border:1px solid #fecaca">' + (GM_LANG==='fr' ? '🔴 Non vérifié - Appuyez sur 🔴 Non vérifié pour vérifier avant de vendre.' : '🔴 Unverified - Tap 🔴 Unverified badge to verify before you can sell.') + '</div>'; }
-    if(inner) inner.style.display = 'none';
-    return;
-  }
-  if(!isSubscriptionActive(cur)){
-    if(gate){
-      gate.style.display = 'block';
-      let due = getDueFee(cur);
-      gate.innerHTML = '<div class="card" style="background:#fffbeb;border:1px solid #fde68a">' + (GM_LANG==='fr' ? '💰 Payez Avant de Vendre !<br>Payez ' + gmFmt(due) + ' maintenant pour activer votre boutique pour 31 jours.<br>Portefeuille: ' + (GM_WALLET_HIDDEN ? '••••••' : gmFmt(cur.wallet || 0)) + '<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Payer ' + gmFmt(due) + ' Maintenant - Activer la Boutique</button><br><small>Besoin d’argent ? Allez Portefeuille → Déposez via Wave d’abord.</small>' : '💰 Pay Before You Can Sell!<br>Pay ' + gmFmt(due) + ' now to activate your store for 31 days.<br>Wallet: ' + (GM_WALLET_HIDDEN ? '••••••' : gmFmt(cur.wallet || 0)) + '<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Pay ' + gmFmt(due) + ' Now - Activate Store</button><br><small>Need money? Go Wallet → Deposit via Wave first.</small>') + '</div>';
-    }
-    if(inner) inner.style.display = 'none';
-    return;
-  }
-  if(gate) gate.style.display = 'none';
-  if(inner) inner.style.display = 'block';
-  renderMyProducts();
+  let gate = document.getElementById('sellPayGate'); let inner = document.getElementById('sellInner');
+  if(!isVerifiedUser(cur)){ if(gate){ gate.style.display = 'block'; gate.innerHTML = '<div class="card" style="background:#fef2f2;border:1px solid #fecaca">' + (GM_LANG==='fr' ? '🔴 Non vérifié - Appuyez sur 🔴 Non vérifié pour vérifier avant de vendre.' : '🔴 Unverified - Tap 🔴 Unverified badge to verify before you can sell.') + '</div>'; } if(inner) inner.style.display = 'none'; return; }
+  if(!isSubscriptionActive(cur)){ if(gate){ gate.style.display = 'block'; let due = getDueFee(cur); gate.innerHTML = '<div class="card" style="background:#fffbeb;border:1px solid #fde68a">' + (GM_LANG==='fr' ? '💰 Payez Avant de Vendre !<br>Payez ' + gmFmt(due) + ' maintenant pour activer votre boutique pour 31 jours.<br>Portefeuille: ' + (GM_WALLET_HIDDEN ? '••••••' : gmFmt(cur.wallet || 0)) + '<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Payer ' + gmFmt(due) + ' Maintenant - Activer la Boutique</button><br><small>Besoin d’argent ? Allez Portefeuille → Déposez via Wave d’abord.</small>' : '💰 Pay Before You Can Sell!<br>Pay ' + gmFmt(due) + ' now to activate your store for 31 days.<br>Wallet: ' + (GM_WALLET_HIDDEN ? '••••••' : gmFmt(cur.wallet || 0)) + '<br><button class="btn" style="margin-top:8px" onclick="simulatePay()">💰 Pay ' + gmFmt(due) + ' Now - Activate Store</button><br><small>Need money? Go Wallet → Deposit via Wave first.</small>') + '</div>'; } if(inner) inner.style.display = 'none'; return; }
+  if(gate) gate.style.display = 'none'; if(inner) inner.style.display = 'block'; renderMyProducts();
 }
 function simulatePay(){
-  if(!requireVerified(GM_LANG==='fr' ? 'payer l’abonnement' : 'pay subscription')) return;
-  let cur = getCurrent();
-  let due = getDueFee(cur);
-  if((cur.wallet || 0) < due){
-    alert((GM_LANG==='fr' ? 'Solde faible ! Déposez d’abord.\nPortefeuille ' : 'Low balance! Deposit first.\nWallet ') + gmFmt(cur.wallet || 0) + (GM_LANG==='fr' ? ' - Besoin ' : ' - Need ') + gmFmt(due));
-    showSection('wallet'); return;
-  }
-  cur.wallet -= due;
-  cur.lastPaid = Date.now(); cur.subscriptionStart = Date.now(); cur.nextDue = Date.now() + SUB_CYCLE_DAYS * 86400000;
-  cur.hasPaidBefore = true; cur.totalPaid = (cur.totalPaid || 0) + due; cur.subscriptionExpired = false;
-  saveUserUpdate(cur);
+  if(!requireVerified(GM_LANG==='fr' ? 'payer l’abonnement' : 'pay subscription')) return; let cur = getCurrent(); let due = getDueFee(cur);
+  if((cur.wallet || 0) < due){ alert((GM_LANG==='fr' ? 'Solde faible ! Déposez d’abord.\nPortefeuille ' : 'Low balance! Deposit first.\nWallet ') + gmFmt(cur.wallet || 0) + (GM_LANG==='fr' ? ' - Besoin ' : ' - Need ') + gmFmt(due)); showSection('wallet'); return; }
+  cur.wallet -= due; cur.lastPaid = Date.now(); cur.subscriptionStart = Date.now(); cur.nextDue = Date.now() + SUB_CYCLE_DAYS * 86400000; cur.hasPaidBefore = true; cur.totalPaid = (cur.totalPaid || 0) + due; cur.subscriptionExpired = false; saveUserUpdate(cur);
   alert('✅ ' + (GM_LANG==='fr' ? 'Payé ' : 'Paid ') + gmFmt(due) + (GM_LANG==='fr' ? ' !\nVotre boutique est ACTIVE pour 31 jours.\nProchaine déduction auto : ' : '!\nYour store is ACTIVE for 31 days.\nNext auto-deduct: ') + new Date(cur.nextDue).toLocaleDateString());
   renderBadge(); renderWallet(); renderSell(); showSection('sell');
 }
-function copyWaveNumber(){
-  try{ navigator.clipboard.writeText(WAVE_NUMBER); alert((GM_LANG==='fr' ? 'Copié : ' : 'Copied: ') + WAVE_NUMBER + ' - Nom: GamMarket'); }
-  catch(e){ prompt(GM_LANG==='fr' ? 'Copiez le numéro Wave (Nom: GamMarket) :' : 'Copy Wave number (Name: GamMarket):', WAVE_NUMBER); }
-}
+function copyWaveNumber(){ try{ navigator.clipboard.writeText(WAVE_NUMBER); alert((GM_LANG==='fr' ? 'Copié : ' : 'Copied: ') + WAVE_NUMBER + ' - Nom: GamMarket'); } catch(e){ prompt(GM_LANG==='fr' ? 'Copiez le numéro Wave (Nom: GamMarket) :' : 'Copy Wave number (Name: GamMarket):', WAVE_NUMBER); } }
 function simulateDeposit(){
-  if(!requireVerified(GM_LANG==='fr' ? 'déposer de l’argent' : 'deposit money')) return;
-  let msg = document.getElementById('depositMsg');
-  let amount = parseInt(document.getElementById('depositAmount').value);
-  let txId = (document.getElementById('depositTxId').value || '').trim();
+  if(!requireVerified(GM_LANG==='fr' ? 'déposer de l’argent' : 'deposit money')) return; let msg = document.getElementById('depositMsg'); let amount = parseInt(document.getElementById('depositAmount').value); let txId = (document.getElementById('depositTxId').value || '').trim();
   if(!amount || amount < MIN_DEPOSIT){ if(msg){ msg.textContent = (GM_LANG==='fr' ? 'Dépôt minimum : ' : 'Minimum deposit is ') + gmFmt(MIN_DEPOSIT); msg.style.color = '#dc2626'; } return; }
   if(!txId){ if(msg){ msg.textContent = (GM_LANG==='fr' ? 'Envoyez ' : 'Send ') + gmFmt(amount) + (GM_LANG==='fr' ? ' via Wave à GamMarket ' : ' via Wave to GamMarket ') + WAVE_NUMBER + (GM_LANG==='fr' ? ' d’abord, puis entrez l’ID Tx.' : ' first, then enter Tx ID.'); msg.style.color = '#dc2626'; } return; }
-  let cur = getCurrent();
-  let reqs = JSON.parse(localStorage.getItem('gm_deposit_requests') || '[]');
-  reqs.push({phone: cur.phone, name: cur.name || cur.phone, biz: getBiz(cur), amount: amount, txId: txId, waveTo: WAVE_NUMBER, waveName: WAVE_NAME, time: Date.now(), status: 'pending'});
-  localStorage.setItem('gm_deposit_requests', JSON.stringify(reqs));
+  let cur = getCurrent(); let reqs = JSON.parse(localStorage.getItem('gm_deposit_requests') || '[]'); reqs.push({phone: cur.phone, name: cur.name || cur.phone, biz: getBiz(cur), amount: amount, txId: txId, waveTo: WAVE_NUMBER, waveName: WAVE_NAME, time: Date.now(), status: 'pending'}); localStorage.setItem('gm_deposit_requests', JSON.stringify(reqs));
   if(msg){ msg.style.color = '#16a34a'; msg.textContent = '✅ ' + (GM_LANG==='fr' ? 'Demande de dépôt ' : 'Deposit request ') + gmFmt(amount) + (GM_LANG==='fr' ? ' envoyée ! L’admin confirmera.' : ' sent! Admin will confirm.'); }
-  document.getElementById('depositAmount').value = ''; document.getElementById('depositTxId').value = '';
-  alert((GM_LANG==='fr' ? 'Demande de dépôt envoyée ! Envoyez ' : 'Deposit request sent! Send ') + gmFmt(amount) + (GM_LANG==='fr' ? ' à Wave GamMarket : ' : ' to Wave GamMarket: ') + WAVE_NUMBER + ' Tx: ' + txId);
+  document.getElementById('depositAmount').value = ''; document.getElementById('depositTxId').value = ''; alert((GM_LANG==='fr' ? 'Demande de dépôt envoyée ! Envoyez ' : 'Deposit request sent! Send ') + gmFmt(amount) + (GM_LANG==='fr' ? ' à Wave GamMarket : ' : ' to Wave GamMarket: ') + WAVE_NUMBER + ' Tx: ' + txId);
 }
+ <script>
 function simulateWithdraw(){
   if(!requireVerified(GM_LANG==='fr' ? 'retirer de l’argent' : 'withdraw money')) return;
   let amount = parseInt(document.getElementById('withdrawAmount').value);
@@ -1791,4 +1445,5 @@ setTimeout(fixWhiteGap, 500);
 setTimeout(fixWhiteGap, 1500);
 </script>
 </body>
-</html>
+</html> 
+
