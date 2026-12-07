@@ -559,7 +559,7 @@ function renderLocList(){
   if(!q && recents.length){ html += '<p class="small" style="padding:10px 0 4px">' + (GM_LANG==='fr' ? 'Lieux récents' : 'Recent locations') + '</p>'; recents.slice(0,3).forEach(r => { html += '<div class="locItem" onclick="pickLoc(\''+r.label.replace(/'/g,'')+'\')"><div><b>🕒 '+r.label+'</b></div><span>›</span></div>'; }); html += '<p class="small" style="padding:10px 0 4px">' + (GM_LANG==='fr' ? 'Tous les lieux' : 'All locations') + '</p>'; }
   html += filtered.map(x => '<div class="locItem" onclick="pickLoc(\''+x.label+'\')"><div><b>📍 '+x.label+'</b><br><span class="small">'+(x.country==='SN' ? (GM_LANG==='fr' ? 'Sénégal • CFA' : 'Senegal • CFA') : (GM_LANG==='fr' ? 'Gambie • Dalasi' : 'Gambia • Dalasi'))+'</span></div><span>›</span></div>').join(''); list.innerHTML = html;
 }
- function pickLoc(label){ let found = GM_TOWNS.find(x => x.label === label); if(found) GM_PENDING_LOC = {...found}; let inp = document.getElementById('locSearch'); if(inp) inp.value = label; }
+  function pickLoc(label){ let found = GM_TOWNS.find(x => x.label === label); if(found) GM_PENDING_LOC = {...found}; let inp = document.getElementById('locSearch'); if(inp) inp.value = label; }
 function locateMe(){ if(!navigator.geolocation){ alert(GM_LANG==='fr' ? 'GPS non disponible' : 'GPS not available'); return; } navigator.geolocation.getCurrentPosition(pos => { let lat = pos.coords.latitude, lng = pos.coords.longitude; let nearest = GM_TOWNS.reduce((a,b) => { let da = Math.hypot(a.lat-lat, a.lng-lng), db = Math.hypot(b.lat-lat, b.lng-lng); return da < db ? a : b; }); GM_PENDING_LOC = {...nearest}; let inp = document.getElementById('locSearch'); if(inp) inp.value = nearest.label; renderLocList(); }, () => alert(GM_LANG==='fr' ? 'Impossible d’obtenir la localisation. Recherchez manuellement.' : 'Could not get location. Search manually.'), {timeout:8000}); }
 function applyLocation(){ if(!GM_PENDING_LOC) GM_PENDING_LOC = {...GM_LOCATION}; let recents = []; try{ recents = JSON.parse(localStorage.getItem('gm_recent_locs') || '[]'); }catch(e){} recents = [GM_PENDING_LOC, ...recents.filter(r => r.label !== GM_PENDING_LOC.label)].slice(0,5); localStorage.setItem('gm_recent_locs', JSON.stringify(recents)); closeLocationPicker(); setLocation(GM_PENDING_LOC); }
 function goBanner(i){ GM_BANNER_IDX = i; let track = document.getElementById('bannerTrack'); if(track) track.style.transform = 'translateX(-' + (i*100) + '%)'; document.querySelectorAll('.bannerDot').forEach((d,idx) => d.className = 'bannerDot' + (idx===i ? ' active' : '')); }
@@ -607,7 +607,15 @@ function requireVerified(action){
   }
   return true;
 }
-function getSubStart(u){ if(!u) return Date.now(); return u.subscriptionStart || u.createdAt || u.joinedAt || Date.now(); }
+function ensureSubStart(u){
+  if(!u) return Date.now();
+  if(u.subscriptionStart) return u.subscriptionStart;
+  if(u.hasPaidBefore) return u.createdAt || u.joinedAt || Date.now();
+  u.subscriptionStart = Date.now();
+  try{ setCurrent(u); let users = getUsers(); let idx = users.findIndex(x => x.phone === u.phone); if(idx >= 0){ users[idx].subscriptionStart = u.subscriptionStart; setUsers(users); } }catch(e){}
+  return u.subscriptionStart;
+}
+function getSubStart(u){ if(!u) return Date.now(); if(u.subscriptionStart) return u.subscriptionStart; return ensureSubStart(u); }
 function getSubAge(u){ return Math.floor((Date.now() - getSubStart(u)) / 86400000); }
 function getDueFee(u){ if(!u) return 0; let age = getSubAge(u); if(age <= 150) return 0; if(age <= 210) return MID_FEE; return MONTHLY_FEE; }
 function getNextDueDate(u){ if(!u || !u.lastPaid) return null; return new Date(u.lastPaid + SUB_CYCLE_DAYS * 86400000); }
@@ -633,17 +641,18 @@ function compressImage(file, maxSize, quality, callback){
 }
 function syncCurrent(){
   let cur = getCurrent(); if(!cur) return null; let users = getUsers(); let fresh = users.find(x => x.phone === cur.phone);
-  if(fresh){ cur.verified = !!fresh.verified; if(fresh.verification_status) cur.verification_status = fresh.verification_status; cur.wallet = fresh.wallet ?? cur.wallet; cur.lastPaid = fresh.lastPaid ?? cur.lastPaid; cur.hasPaidBefore = fresh.hasPaidBefore ?? cur.hasPaidBefore; cur.createdAt = fresh.createdAt || fresh.joinedAt || cur.createdAt; cur.subscriptionStart = fresh.subscriptionStart || cur.subscriptionStart || cur.createdAt; cur.name = fresh.name || cur.name; cur.businessName = fresh.businessName || fresh.business_name || cur.businessName || ""; cur.profilePic = fresh.profilePic || cur.profilePic; cur.lat = fresh.lat ?? cur.lat; cur.lng = fresh.lng ?? cur.lng; cur.country = fresh.country || cur.country || GM_COUNTRY; setCurrent(cur); }
+  if(fresh){ cur.verified = !!fresh.verified; if(fresh.verification_status) cur.verification_status = fresh.verification_status; cur.wallet = fresh.wallet ?? cur.wallet; cur.lastPaid = fresh.lastPaid ?? cur.lastPaid; cur.hasPaidBefore = fresh.hasPaidBefore ?? cur.hasPaidBefore; cur.createdAt = fresh.createdAt || fresh.joinedAt || cur.createdAt; if(fresh.subscriptionStart) cur.subscriptionStart = fresh.subscriptionStart; if(!cur.subscriptionStart && !cur.hasPaidBefore){ cur.subscriptionStart = Date.now(); } cur.name = fresh.name || cur.name; cur.businessName = fresh.businessName || fresh.business_name || cur.businessName || ""; cur.profilePic = fresh.profilePic || cur.profilePic; cur.lat = fresh.lat ?? cur.lat; cur.lng = fresh.lng ?? cur.lng; cur.country = fresh.country || cur.country || GM_COUNTRY; setCurrent(cur); }
+  else { if(!cur.subscriptionStart && !cur.hasPaidBefore){ cur.subscriptionStart = Date.now(); setCurrent(cur); } }
   return cur;
 }
 function saveUserUpdate(cur){
   setCurrent(cur); let users = getUsers(); let idx = users.findIndex(u => u.phone === cur.phone);
-  if(idx >= 0){ users[idx].wallet = cur.wallet; users[idx].lastPaid = cur.lastPaid; users[idx].hasPaidBefore = cur.hasPaidBefore; users[idx].totalPaid = cur.totalPaid; users[idx].businessName = cur.businessName || users[idx].businessName || ""; users[idx].name = cur.name; users[idx].subscriptionStart = cur.subscriptionStart; users[idx].nextDue = cur.nextDue; if(cur.country) users[idx].country = cur.country; setUsers(users); }
+  if(idx >= 0){ users[idx].wallet = cur.wallet; users[idx].lastPaid = cur.lastPaid; users[idx].hasPaidBefore = cur.hasPaidBefore; users[idx].totalPaid = cur.totalPaid; users[idx].businessName = cur.businessName || users[idx].businessName || ""; users[idx].name = cur.name; if(cur.subscriptionStart) users[idx].subscriptionStart = cur.subscriptionStart; users[idx].nextDue = cur.nextDue; if(cur.country) users[idx].country = cur.country; setUsers(users); }
 }
 function checkAutoDeduct(){
   let cur = getCurrent(); if(!cur || !cur.hasPaidBefore || !cur.lastPaid) return; if(getSubAge(cur) <= 150) return;
   let days = getDaysSincePaid(cur); if(days < SUB_CYCLE_DAYS) return; let cycles = Math.floor(days / SUB_CYCLE_DAYS); let due = getDueFee(cur); let totalDue = due * cycles;
-  if((cur.wallet || 0) >= totalDue){ cur.wallet -= totalDue; cur.lastPaid = Date.now(); cur.subscriptionStart = cur.lastPaid; cur.nextDue = cur.lastPaid + SUB_CYCLE_DAYS * 86400000; cur.totalPaid = (cur.totalPaid || 0) + totalDue; cur.hasPaidBefore = true; saveUserUpdate(cur); setTimeout(() => alert((GM_LANG==='fr' ? '🔁 Déduit auto ' : '🔁 Auto-Deducted ') + gmFmt(totalDue) + (GM_LANG==='fr' ? ' pour abonnement (' : ' for subscription (') + cycles + ' cycle(s) x ' + gmFmt(due) + ').'), 800); } else { cur.subscriptionExpired = true; saveUserUpdate(cur); }
+  if((cur.wallet || 0) >= totalDue){ cur.wallet -= totalDue; cur.lastPaid = Date.now(); cur.nextDue = cur.lastPaid + SUB_CYCLE_DAYS * 86400000; cur.totalPaid = (cur.totalPaid || 0) + totalDue; cur.hasPaidBefore = true; saveUserUpdate(cur); setTimeout(() => alert((GM_LANG==='fr' ? '🔁 Déduit auto ' : '🔁 Auto-Deducted ') + gmFmt(totalDue) + (GM_LANG==='fr' ? ' pour abonnement (' : ' for subscription (') + cycles + ' cycle(s) x ' + gmFmt(due) + ').'), 800); } else { cur.subscriptionExpired = true; saveUserUpdate(cur); }
 }
 function renderBadge(){
   let cur = syncCurrent() || getCurrent(); if(!cur) return; let badge = document.getElementById('verifyBadge');
@@ -755,7 +764,7 @@ function simulatePay(){
   if(!requireVerified(GM_LANG==='fr' ? 'payer l’abonnement' : 'pay subscription')) return; let cur = getCurrent(); let due = getDueFee(cur);
   if(due===0){ alert(GM_LANG==='fr' ? '✅ Vous êtes en période GRATUITE ! Pas besoin de payer maintenant.' : '✅ You are in FREE period! No need to pay now.'); showSection('sell'); return; }
   if((cur.wallet || 0) < due){ alert((GM_LANG==='fr' ? 'Solde faible ! Déposez d’abord.\nPortefeuille ' : 'Low balance! Deposit first.\nWallet ') + gmFmt(cur.wallet || 0) + (GM_LANG==='fr' ? ' - Besoin ' : ' - Need ') + gmFmt(due)); showSection('wallet'); return; }
-  cur.wallet -= due; cur.lastPaid = Date.now(); cur.subscriptionStart = Date.now(); cur.nextDue = Date.now() + SUB_CYCLE_DAYS * 86400000; cur.hasPaidBefore = true; cur.totalPaid = (cur.totalPaid || 0) + due; cur.subscriptionExpired = false; saveUserUpdate(cur);
+  cur.wallet -= due; cur.lastPaid = Date.now(); cur.nextDue = Date.now() + SUB_CYCLE_DAYS * 86400000; cur.hasPaidBefore = true; cur.totalPaid = (cur.totalPaid || 0) + due; cur.subscriptionExpired = false; saveUserUpdate(cur);
   alert('✅ ' + (GM_LANG==='fr' ? 'Payé ' : 'Paid ') + gmFmt(due) + (GM_LANG==='fr' ? ' !\nVotre boutique est ACTIVE pour 30 jours.\nProchaine déduction auto : ' : '!\nYour store is ACTIVE for 30 days.\nNext auto-deduct: ') + new Date(cur.nextDue).toLocaleDateString());
   renderBadge(); renderWallet(); renderSell(); showSection('sell');
 }
@@ -846,7 +855,7 @@ function buyProduct(sellerPhone, productName, price){
   alert('✅ ' + (GM_LANG==='fr' ? 'Acheté ! ' : 'Bought! ') + gmFmt(price) + (GM_LANG==='fr' ? ' retenu en escrow. Allez dans Commandes → Appuyez sur Reçu.' : ' held in escrow. Go to Orders → Tap Received.'));
   renderWallet(); renderOrders(); showSection('orders');
 }
- function markAsReceived(orderId){
+  function markAsReceived(orderId){
   let cur = getCurrent();
   let orders = JSON.parse(localStorage.getItem('gm_orders') || '[]');
   let order = orders.find(o => o.id === orderId);
@@ -907,7 +916,7 @@ async function addProduct(){
     if(!res.ok) throw new Error(await res.text());
   }catch(e){ alert((GM_LANG==='fr' ? 'Échec de l’enregistrement : ' : 'Save failed: ') + e.message); return; }
   alert((GM_LANG==='fr' ? 'Produit envoyé pour approbation ! Il apparaîtra en ' : 'Product sent for approval! It will appear in ') + (GM_COUNTRY==='SN' ? (GM_LANG==='fr' ? 'Sénégal 🇸🇳 • ' : 'Senegal 🇸🇳 • ') + (GM_LOCATION.label || '') : (GM_LANG==='fr' ? 'Gambie 🇬🇲 • ' : 'Gambia 🇬🇲 • ') + (GM_LOCATION.label || '')) + (GM_LANG==='fr' ? ' avec votre nom de boutique : ' : ' with your Business Name: ') + (getBiz(cur) || cur.name));
-  try{ let cu = getCurrent(); if(cu && !cu.subscriptionStart){ cu.subscriptionStart = Date.now(); saveUserUpdate(cu); } }catch(e){}
+  try{ let cu = getCurrent(); if(cu && !cu.subscriptionStart && !cu.hasPaidBefore){ cu.subscriptionStart = Date.now(); saveUserUpdate(cu); } }catch(e){}
   tempProductImageBase64 = null;
   document.getElementById('prodPreview').style.display = 'none';
   document.getElementById('prodFileName').textContent = '';
