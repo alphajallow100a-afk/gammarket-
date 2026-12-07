@@ -616,7 +616,6 @@ function ensureSubStart(u){
   try{ localStorage.setItem(key, '1'); setCurrent(u); let users = getUsers(); let idx = users.findIndex(x => x.phone === u.phone); if(idx >= 0){ users[idx].subscriptionStart = u.subscriptionStart; setUsers(users); } }catch(e){}
   return u.subscriptionStart;
 }
-}
 function getSubStart(u){ if(!u) return Date.now(); if(u.subscriptionStart) return u.subscriptionStart; return ensureSubStart(u); }
 function getSubAge(u){ return Math.floor((Date.now() - getSubStart(u)) / 86400000); }
 function getDueFee(u){ if(!u) return 0; let age = getSubAge(u); if(age <= 150) return 0; if(age <= 210) return MID_FEE; return MONTHLY_FEE; }
