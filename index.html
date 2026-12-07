@@ -612,7 +612,7 @@ function ensureSubStart(u){
   if(u.hasPaidBefore && u.subscriptionStart) return u.subscriptionStart;
   let key = 'gm_free_reset_' + u.phone;
   if(localStorage.getItem(key) === '1' && u.subscriptionStart) return u.subscriptionStart;
-  u.subscriptionStart = Date.now();
+  u.subscriptionStart = Date.now);
   try{ localStorage.setItem(key, '1'); setCurrent(u); let users = getUsers(); let idx = users.findIndex(x => x.phone === u.phone); if(idx >= 0){ users[idx].subscriptionStart = u.subscriptionStart; setUsers(users); } }catch(e){}
   return u.subscriptionStart;
 }
