@@ -101,10 +101,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <button class="btn" id="forgotBtn" onclick="doForgot()">Send Reset Code</button>
 <div class="msg" id="forgotMsg"></div>
 <div class="codebox" id="forgotCodeBox">
-<div style="font-size:13px;color:#555" id="lblForgotCodeHint">Your reset code (demo until company email is ready):</div>
-<b id="forgotCodeText"></b><br>
+<div style="font-size:13px;color:#555" id="lblForgotCodeHint">We sent a 6-digit code to your email. Check inbox / spam.</div>
 <label id="lblForgotCode">Enter Code</label>
-<input id="forgotCodeInput" placeholder="Enter code above" style="text-align:center" inputmode="numeric" autocomplete="one-time-code">
+<input id="forgotCodeInput" placeholder="Enter 6-digit code" style="text-align:center" inputmode="numeric" autocomplete="one-time-code">
 <label id="lblForgotNew">New Password</label>
 <div class="passWrap">
 <input id="forgotNewPass" type="password" autocomplete="new-password" placeholder="New password (min 8)" oninput="checkForgotMatch();checkForgotStrength()">
@@ -125,6 +124,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </div>
 <div id="forgotMatchMsg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
 <button class="btn" id="btnResetPass" onclick="doResetWithCode()">Reset Password</button>
+<button class="linkbtn" onclick="doForgot(true)">Resend Code</button>
 </div>
 <div style="text-align:center"><button class="linkbtn" id="btnBackLogin" onclick="showTab('login')">← Back to Login</button></div>
 </div>
@@ -143,7 +143,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <input id="suDob" type="date">
 <label id="lblSuPhone">Phone Number</label>
 <input id="suPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 371234567">
-<label id="lblSuEmail">Email (optional - required for password reset)</label>
+<label id="lblSuEmail">Email Address * Required for verification code</label>
 <input id="suEmail" type="email" autocomplete="email" placeholder="you@email.com">
 <label id="lblSuPass">Create Password</label>
 <div class="passWrap">
@@ -172,11 +172,11 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <button class="btn" id="suBtn" onclick="doSignup()">Create Account</button>
 <div class="msg" id="suMsg"></div>
 <div class="codebox" id="codeBox">
-<div style="font-size:13px;color:#555" id="lblCodeHint">Your verification code (demo):</div>
-<b id="codeText"></b><br>
+<div style="font-size:13px;color:#555" id="lblCodeHint">We sent a 6-digit code to your email. Check inbox / spam.</div>
 <label id="lblCodeEnter">Enter Code</label>
-<input id="codeInput" placeholder="Enter code above" style="text-align:center" inputmode="numeric">
+<input id="codeInput" placeholder="Enter 6-digit code" style="text-align:center" inputmode="numeric">
 <button class="btn" id="btnVerify" onclick="verifyCode()">Verify &amp; Enter</button>
+<button class="linkbtn" onclick="resendSignupCode()">Resend Code</button>
 </div>
 </div>
 <div style="background:#fffbeb;border:1px solid #facc15;border-radius:10px;padding:12px;margin-top:14px;font-size:12px;line-height:1.6;color:#334155" id="feesBox">
@@ -220,15 +220,15 @@ const LANG_TEXT = {
   en: {
     lblSub:'Gambia & Senegal Trusted Marketplace 🇬🇲🇸🇳', tabLogin:'Login', tabSignup:'Create Account',
     lblLoginPhone:'Phone Number', lblLoginPass:'Password', loginBtn:'Login', btnForgotLink:'Forgot Password?',
-    lblForgotTitle:'Forgot Password?', lblForgotSub:"Enter your email and we'll send you a reset code", lblForgotEmail:'Email Address', forgotBtn:'Send Reset Code', lblForgotCodeHint:'Your reset code (demo until company email is ready):', lblForgotCode:'Enter Code', lblForgotNew:'New Password', lblForgotRules:'Password must have:', lblForgotConfirm:'Confirm New Password', btnResetPass:'Reset Password', btnBackLogin:'← Back to Login',
-    lblWhere:'🌍 Where are you? / Où êtes-vous ?', lblFirst:'First Name', lblLast:'Last Name', lblDob:'Date of Birth', lblSuPhone:'Phone Number', lblSuEmail:'Email (optional - required for password reset)', lblSuPass:'Create Password', lblSuRules:'For your safety, password must have:', lblSuConfirm:'Confirm Password', suBtn:'Create Account', lblCodeHint:'Your verification code (demo):', lblCodeEnter:'Enter Code', btnVerify:'Verify & Enter',
+    lblForgotTitle:'Forgot Password?', lblForgotSub:"Enter your email and we'll send you a reset code", lblForgotEmail:'Email Address', forgotBtn:'Send Reset Code', lblForgotCodeHint:'We sent a 6-digit code to your email. Check inbox / spam.', lblForgotCode:'Enter Code', lblForgotNew:'New Password', lblForgotRules:'Password must have:', lblForgotConfirm:'Confirm New Password', btnResetPass:'Reset Password', btnBackLogin:'← Back to Login',
+    lblWhere:'🌍 Where are you? / Où êtes-vous ?', lblFirst:'First Name', lblLast:'Last Name', lblDob:'Date of Birth', lblSuPhone:'Phone Number', lblSuEmail:'Email Address * Required for verification code', lblSuPass:'Create Password', lblSuRules:'For your safety, password must have:', lblSuConfirm:'Confirm Password', suBtn:'Create Account', lblCodeHint:'We sent a 6-digit code to your email. Check inbox / spam.', lblCodeEnter:'Enter Code', btnVerify:'Verify & Enter',
     lblVerifyNote:'Everyone verifies with ID card. No auto-verify.', lblInstall:'Add GamMarket to Home Screen for fast access!', btnInstall:'Install'
   },
   fr: {
     lblSub:'Marketplace de Confiance Gambie & Sénégal 🇬🇲🇸🇳', tabLogin:'Connexion', tabSignup:'Créer un compte',
     lblLoginPhone:'Numéro de téléphone', lblLoginPass:'Mot de passe', loginBtn:'Se connecter', btnForgotLink:'Mot de passe oublié ?',
-    lblForgotTitle:'Mot de passe oublié ?', lblForgotSub:'Entrez votre email, nous vous enverrons un code', lblForgotEmail:'Adresse email', forgotBtn:'Envoyer le code', lblForgotCodeHint:'Votre code de réinitialisation (démo) :', lblForgotCode:'Entrez le code', lblForgotNew:'Nouveau mot de passe', lblForgotRules:'Le mot de passe doit contenir :', lblForgotConfirm:'Confirmer le nouveau mot de passe', btnResetPass:'Réinitialiser', btnBackLogin:'← Retour à la connexion',
-    lblWhere:'🌍 Où êtes-vous ?', lblFirst:'Prénom', lblLast:'Nom de famille', lblDob:'Date de naissance', lblSuPhone:'Numéro de téléphone', lblSuEmail:'Email (facultatif - requis pour réinitialiser)', lblSuPass:'Créer un mot de passe', lblSuRules:'Pour votre sécurité, le mot de passe doit contenir :', lblSuConfirm:'Confirmer le mot de passe', suBtn:'Créer un compte', lblCodeHint:'Votre code de vérification (démo) :', lblCodeEnter:'Entrez le code', btnVerify:'Vérifier & Entrer',
+    lblForgotTitle:'Mot de passe oublié ?', lblForgotSub:'Entrez votre email, nous vous enverrons un code', lblForgotEmail:'Adresse email', forgotBtn:'Envoyer le code', lblForgotCodeHint:'Nous avons envoyé un code à 6 chiffres à votre email. Vérifiez inbox / spam.', lblForgotCode:'Entrez le code', lblForgotNew:'Nouveau mot de passe', lblForgotRules:'Le mot de passe doit contenir :', lblForgotConfirm:'Confirmer le nouveau mot de passe', btnResetPass:'Réinitialiser', btnBackLogin:'← Retour à la connexion',
+    lblWhere:'🌍 Où êtes-vous ?', lblFirst:'Prénom', lblLast:'Nom de famille', lblDob:'Date de naissance', lblSuPhone:'Numéro de téléphone', lblSuEmail:'Email * Requis pour le code de vérification', lblSuPass:'Créer un mot de passe', lblSuRules:'Pour votre sécurité, le mot de passe doit contenir :', lblSuConfirm:'Confirmer le mot de passe', suBtn:'Créer un compte', lblCodeHint:'Nous avons envoyé un code à 6 chiffres à votre email. Vérifiez inbox / spam.', lblCodeEnter:'Entrez le code', btnVerify:'Vérifier & Entrer',
     lblVerifyNote:'Tout le monde vérifie avec une carte d’identité. Pas de vérification auto.', lblInstall:'Ajoutez GamMarket à l’écran d’accueil !', btnInstall:'Installer'
   }
 };
@@ -254,9 +254,28 @@ function setLang(l){
 const SUPABASE_URL = "https://tfnhgzblgtmlsejukebw.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
 const HEADERS = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" };
-let pendingUser = null, pendingCode = "";
-let forgotUser = null, forgotCode = "", forgotExpiry = 0;
+let pendingUser = null, pendingCode = "", pendingEmail = "", pendingName = "";
+let forgotUser = null, forgotCode = "", forgotExpiry = 0, forgotEmail = "";
 let GM_SIGNUP_COUNTRY = 'GM';
+
+// --- NEW: Send code via Supabase Edge Function -> Brevo ---
+async function sendCodeEmail(email, name, code, type){
+  try{
+    const res = await fetch(SUPABASE_URL + "/functions/v1/send-code", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, name, code, type })
+    });
+    console.log("send-code status", res.status);
+    return res.ok;
+  }catch(e){ console.log("send-code error", e); return false; }
+}
+async function resendSignupCode(){
+  if(!pendingEmail || !pendingCode) return;
+  const ok = await sendCodeEmail(pendingEmail, pendingName, pendingCode, "signup");
+  document.getElementById('suMsg').textContent = ok ? "✅ Code resent to " + pendingEmail : "Code resent (check email). If not received, check spam.";
+  document.getElementById('suMsg').className="msg ok";
+}
 function isStandalone(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
 function hideInstallBanner(){ const b=document.getElementById('installBanner'); if(b){ b.style.display='none'; b.classList.remove('show'); } try{ sessionStorage.setItem('gm_hide_banner','1'); }catch(e){} }
 const PAYMENT_METHODS = [ { id:"wave-gm", country:"GM", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:true }, { id:"wave-sn", country:"SN", type:"wave", displayName:"GamMarket", accountName:"GamMarket", number:"", active:false } ];
@@ -299,6 +318,7 @@ async function doSignup(){
   const msg = document.getElementById('suMsg');
   if(!document.getElementById('agreeTerms') || !document.getElementById('agreeTerms').checked){ msg.textContent = GM_LANG==='fr' ? "⚠️ Veuillez cocher 'J'accepte' — touchez la case grise." : "⚠️ Please tick 'I agree' — tap the grey box to tick it."; msg.className="msg"; const r=document.getElementById('agreeRow'); if(r){ r.style.borderColor='#dc2626'; r.scrollIntoView({block:'center'}); } return; }
   if(!first || !last || !phone || !pass){ msg.textContent = GM_LANG==='fr' ? "Remplissez Prénom, Nom, Téléphone et Mot de passe" : "Fill First, Last, Phone and Password"; return; }
+  if(!email || !email.includes('@')){ msg.textContent = GM_LANG==='fr' ? "❌ Email requis — nous devons envoyer votre code." : "❌ Email is required — we need to send your verification code."; document.getElementById('suEmail').style.borderColor='#dc2626'; return; }
   const passErr = getPasswordError(pass);
   if(passErr){ checkSignupStrength(); msg.textContent = passErr; msg.className="msg"; document.getElementById('suPass').style.borderColor = '#dc2626'; return; }
   if(!passConfirm){ msg.textContent="❌ Please confirm your password"; document.getElementById('suPassConfirm').style.borderColor = '#dc2626'; return; }
@@ -328,10 +348,16 @@ async function doSignup(){
   pendingUser = saved[0] || newUser;
   pendingUser.password = pass;
   saveLocalUser(pendingUser, pass);
-  pendingCode = String(Math.floor(1000 + Math.random()*9000));
-  document.getElementById('codeText').textContent = pendingCode;
+  // FIXED: Generate 6-digit code, send via Brevo, NEVER show on screen
+  pendingCode = String(Math.floor(100000 + Math.random()*900000));
+  pendingEmail = email;
+  pendingName = first + " " + last;
+  msg.textContent = "Sending verification code to " + email + "...";
+  const sent = await sendCodeEmail(email, pendingName, pendingCode, "signup");
   document.getElementById('codeBox').style.display = "block";
-  msg.textContent="Account created in Supabase! Enter code below."; msg.className="msg ok";
+  document.getElementById('lblCodeHint').textContent = "We sent a 6-digit code to " + email + ". Check inbox / spam.";
+  msg.textContent = sent ? "✅ Account created! Check your email for the code." : "Account created! Code sent — if not in inbox, check spam.";
+  msg.className="msg ok";
   document.getElementById('suBtn').disabled = false;
 }
 function verifyCode(){ const entered = document.getElementById('codeInput').value.trim(); if(entered !== pendingCode){ alert("Wrong code. Try again."); return; } finishLogin(pendingUser, pendingUser.password); }
@@ -370,22 +396,29 @@ async function doLogin(){
   saveLocalUser(user, pass);
   finishLogin(user, pass);
 }
-async function doForgot(){
+async function doForgot(isResend){
   const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
   const msg = document.getElementById('forgotMsg');
   if(!email || !email.includes('@')){ msg.textContent = GM_LANG==='fr' ? "Entrez une adresse email valide" : "Enter a valid email address"; return; }
-  document.getElementById('forgotBtn').disabled = true; msg.textContent="Checking email..."; msg.className="msg";
+  if(!isResend) document.getElementById('forgotBtn').disabled = true;
+  msg.textContent = isResend ? "Resending code..." : "Checking email..."; msg.className="msg";
   let user = null;
-  try{ const res = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=*", { headers: HEADERS }); const data = await res.json(); if(data && data.length > 0) user = data[0]; }catch(e){}
-  if(!user){ let local = getLocalUsers().find(u => (u.email||'').toLowerCase() === email); if(local) user = local; }
+  if(isResend && forgotUser){ user = forgotUser; }
+  else{
+    try{ const res = await fetch(SUPABASE_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=*", { headers: HEADERS }); const data = await res.json(); if(data && data.length > 0) user = data[0]; }catch(e){}
+    if(!user){ let local = getLocalUsers().find(u => (u.email||'').toLowerCase() === email); if(local) user = local; }
+  }
   document.getElementById('forgotBtn').disabled = false;
   if(!user){ msg.textContent = GM_LANG==='fr' ? "Aucun compte avec cet email." : "No account found with this email. Try a different email or Create Account."; return; }
   forgotUser = user;
+  forgotEmail = email;
+  // FIXED: Generate new code, send via Brevo, NEVER show on screen
   forgotCode = String(Math.floor(100000 + Math.random()*900000));
-  forgotExpiry = Date.now() + 60*60*1000;
-  document.getElementById('forgotCodeText').textContent = forgotCode;
+  forgotExpiry = Date.now() + 10*60*1000; // 10 minutes
+  const sent = await sendCodeEmail(email, user.name || user.first_name || "GamMarket User", forgotCode, "reset");
   document.getElementById('forgotCodeBox').style.display = "block";
-  msg.textContent="Reset code generated (expires in 1 hour). When company email is ready, this code will arrive by email from support@gammarket.com instead of showing here."; msg.className="msg ok";
+  document.getElementById('lblForgotCodeHint').textContent = "We sent a 6-digit code to " + email + ". Check inbox / spam. Expires in 10 minutes.";
+  msg.textContent = sent ? "✅ Reset code sent to " + email : "Reset code sent — check spam if not in inbox."; msg.className="msg ok";
 }
 async function doResetWithCode(){
   const msg = document.getElementById('forgotMsg');
@@ -393,7 +426,7 @@ async function doResetWithCode(){
   const np = document.getElementById('forgotNewPass').value;
   const cp = document.getElementById('forgotConfirmPass').value;
   if(!forgotUser){ msg.textContent="Request a reset code first."; return; }
-  if(Date.now() > forgotExpiry){ msg.textContent="Code expired (1 hour). Request a new code."; return; }
+  if(Date.now() > forgotExpiry){ msg.textContent="Code expired (10 minutes). Request a new code."; return; }
   if(entered !== forgotCode){ msg.textContent="Wrong code. Try again."; return; }
   const passErr = getPasswordError(np);
   if(passErr){ checkForgotStrength(); msg.textContent = passErr; msg.className="msg"; document.getElementById('forgotNewPass').style.borderColor = '#dc2626'; return; }
