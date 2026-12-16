@@ -132,7 +132,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 .navItem{padding:2px 4px !important;font-size:11px !important;gap:2px !important;line-height:1.1 !important}
 .navItem svg{width:23px !important;height:23px !important}
 .sell-circle{width:28px !important;height:28px !important;font-size:18px !important}
-/* --- INSTAGRAM PROFILE PATCH --- */
 .ig-menu-item{display:flex;align-items:center;gap:14px;padding:13px 16px;font-size:15px;font-weight:400;cursor:pointer;border-bottom:1px solid #f1f5f9}
 .ig-menu-item svg{width:24px;height:24px;flex-shrink:0}
 .ig-menu-item .chev{margin-left:auto;color:#a1a1aa;font-size:18px}
@@ -359,9 +358,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 </div>
 </div>
 <div class="card" style="margin-top:-2px"><div style="display:flex;justify-content:space-around;text-align:center"><div><b id="statProducts">0</b><br><span class="small">Products</span></div><div onclick="showFollowList('followers')" style="cursor:pointer"><b id="statFollowers">0</b><br><span class="small">Followers</span></div><div onclick="showFollowList('following')" style="cursor:pointer"><b id="statFollowing">0</b><br><span class="small">Following</span></div></div></div>
-<div class="card"><h3 data-t="subscription">Subscription</h3><div class="small"><span data-t="lastPaid">Last Paid</span>: <span id="pLastPaid"></span><br><span data-t="nextDue">Next Due</span>: <span id="pNextDue"></span><br><span data-t="hasPaid">Has Paid</span>: <span id="pHasPaid"></span><br><span data-t="dueNow">Due Now</span>: <span id="pDue"></span><br><span data-t="location">Location</span>: <span id="pLoc"></span></div><button class="btn" style="margin-top:10px" onclick="showSection('wallet')" data-t="goWallet">💰 Go to Wallet</button></div>
-<div class="card"><h3>My Products - Tap to Open</h3><div id="myProducts"></div></div>
-<button class="btnRed btn" onclick="doLogout()" data-t="logout">Logout</button>
+<div class="card"><h3>My Products - Tap to Open</h3><div id="profileProducts"></div></div>
 </div>
 <div id="supportChatSection" class="page hidden">
 <h3 data-t="support">🆘 Support</h3>
@@ -602,7 +599,7 @@ function sendPostOffice(orderId){
   alert(gmT('✅ Sent to Post Office! Share WhatsApp to buyer.', '✅ Envoyé à La Poste! Partagez WhatsApp à l’acheteur.'));
   renderOrders();
 }
-    let activeCat = 'All';
+let activeCat = 'All';
 let tempProductImageBase64 = null;
 function getUsers(){ try{ return JSON.parse(localStorage.getItem('gm_users') || '[]'); } catch(e){ return []; } }
 function setUsers(u){ try{ localStorage.setItem('gm_users', JSON.stringify(u)); }catch(e){} }
@@ -730,7 +727,7 @@ async function renderProducts(){
     return '<div class="product">'+(disc ? '<span class="discTag">-'+disc+'%</span>' : '')+'<img src="'+p.image+'" onclick="openProductDetail(\''+p.id+'\')" style="cursor:pointer"><div class="prodBody"><b onclick="openProductDetail(\''+p.id+'\')" style="cursor:pointer">'+p.name+'</b><div class="biz">🏪 '+biz+'</div><div class="priceRow"><span class="price">'+gmFmt(p.price)+'</span>'+(p.oldPrice && Number(p.oldPrice) > Number(p.price) ? '<span class="oldPrice">'+gmFmt(p.oldPrice)+'</span>' : '')+'</div>'+btns+'</div></div>';
   }).join('');
 }
-function getCart(){ try{ return JSON.parse(localStorage.getItem('gm_cart') || '[]'); } catch(e){ return []; } }
+    function getCart(){ try{ return JSON.parse(localStorage.getItem('gm_cart') || '[]'); } catch(e){ return []; } }
 function setCart(c){ localStorage.setItem('gm_cart', JSON.stringify(c)); renderCartCount(); }
 function renderCartCount(){ let c = getCart(); let el = document.getElementById('cartCount'); if(el){ el.textContent = c.length; el.style.display = c.length ? 'flex' : 'none'; } }
 function addToCart(id, name, price, sellerPhone, image){
@@ -948,16 +945,20 @@ async function deleteMyProduct(id){
   try{ await fetch(SUPABASE_URL + "/rest/v1/products?id=eq." + id, {method:"DELETE", headers: SUPA_H}); }catch(e){}
   renderMyProducts(); renderProducts();
 }
-/* --- FIXED: renderMyProducts - TAP OPENS DETAIL --- */
+/* --- FIXED: renderMyProducts - FILLS BOTH SELL + PROFILE --- */
 async function renderMyProducts(){
-  let div = document.getElementById('myProducts'); if(!div) return;
   let cur = getCurrent(); if(!cur) return; let list = [];
   try{ let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&seller_phone=eq." + encodeURIComponent(cur.phone) + "&order=created_at.desc", {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}); if(res.ok) list = await res.json(); }catch(e){}
-  if(!Array.isArray(list) || list.length === 0){ div.innerHTML = '<p class="small">' + (GM_LANG==='fr' ? 'Aucun produit pour le moment.' : 'No products yet.') + '</p>'; return; }
-  div.innerHTML = '<b class="small">' + (GM_LANG==='fr' ? 'Mes Produits (' : 'My Products (') + list.length + ') - Tap to open</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">' + list.map(p => {
-    let nm = p.title || p.name || 'Product'; let op = p.old_price || 0; let pc = getProductCountry(p, cur); let flag = pc === 'SN' ? '🇸🇳 Senegal' : '🇬🇲 Gambia';
-    return '<div style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer" onclick="openProductDetail(\''+p.id+'\')"><img src="'+p.image+'" style="width:100%;height:110px;object-fit:cover"><div style="padding:8px"><b style="font-size:13px">'+nm+'</b><br><b style="color:#16a34a">'+gmFmt(p.price)+'</b><br><small>'+flag+' • '+(p.approved ? '✅ Approved' : '⏳ Pending')+'</small></div></div>';
-  }).join('') + '</div>';
+  let html = '';
+  if(!Array.isArray(list) || list.length === 0){ html = '<p class="small">' + (GM_LANG==='fr' ? 'Aucun produit pour le moment.' : 'No products yet.') + '</p>'; }
+  else {
+    html = '<b class="small">' + (GM_LANG==='fr' ? 'Mes Produits (' : 'My Products (') + list.length + ') - Tap to open</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">' + list.map(p => {
+      let nm = p.title || p.name || 'Product'; let pc = getProductCountry(p, cur); let flag = pc === 'SN' ? '🇸🇳 Senegal' : '🇬🇲 Gambia';
+      return '<div style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer" onclick="openProductDetail(\''+p.id+'\')"><img src="'+p.image+'" style="width:100%;height:110px;object-fit:cover"><div style="padding:8px"><b style="font-size:13px">'+nm+'</b><br><b style="color:#16a34a">'+gmFmt(p.price)+'</b><br><small>'+flag+' • '+(p.approved ? '✅ Approved' : '⏳ Pending')+'</small></div></div>';
+    }).join('') + '</div>';
+  }
+  let sellDiv = document.getElementById('myProducts'); if(sellDiv) sellDiv.innerHTML = html;
+  let profDiv = document.getElementById('profileProducts'); if(profDiv) profDiv.innerHTML = html;
 }
 function openProductDetail(id){
   fetch(SUPABASE_URL + "/rest/v1/products?select=*&id=eq." + id, {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}).then(r=>r.json()).then(d=>{
@@ -996,7 +997,7 @@ function renderProfile(){
   let pd=document.getElementById('pDue'); if(pd) pd.textContent = gmFmt(getDueFee(cur));
   if(cur.profilePic){ document.getElementById('profilePicPreview').src = cur.profilePic; let mp=document.getElementById('menuPic'); if(mp) mp.src = cur.profilePic; }
   let pl = document.getElementById('pLoc'); if(pl) pl.textContent = (GM_LOCATION && GM_LOCATION.label) || (cur.lat ? Number(cur.lat).toFixed(4) + ', ' + Number(cur.lng).toFixed(4) : (GM_LANG==='fr' ? 'Aucun point pour le moment' : 'No pin yet'));
-  renderBadge(); updateFollowStats();
+  renderBadge(); updateFollowStats(); renderMyProducts();
 }
 function renderWallet(){
   let cur = syncCurrent() || getCurrent(); if(!cur) return;
@@ -1027,7 +1028,6 @@ function updateProfile(){
   alert('✅ ' + (GM_LANG==='fr' ? 'Profil mis à jour ! Boutique : ' : 'Profile updated! Business: ') + (getBiz(cur) || (GM_LANG==='fr' ? 'Non défini' : 'Not set')));
   renderBadge(); renderProducts(); renderSell();
 }
-/* --- NEW: Instagram Edit Profile + Change Password in Menu --- */
 function openChangePassword(){ document.getElementById('changePassModal').classList.add('open'); }
 function closeChangePassword(){ document.getElementById('changePassModal').classList.remove('open'); }
 function openEditProfile(){ let cur=getCurrent(); if(!cur) return; let n=document.getElementById('editNameVal'); if(n) n.textContent=cur.name||''; let b=document.getElementById('editBizVal'); if(b) b.textContent=getBiz(cur)||''; let p=document.getElementById('editPhoneVal'); if(p) p.textContent=cur.phone||''; if(cur.profilePic){ let ep=document.getElementById('editProfilePic'); if(ep) ep.src=cur.profilePic; } document.getElementById('editProfileModal').classList.add('open'); }
@@ -1210,7 +1210,6 @@ function updateFollowStats(){
     .then(d => { let el = document.getElementById('statProducts'); if(el) el.textContent = Array.isArray(d) ? d.length : 0; })
     .catch(() => {});
 }
-/* --- FIXED: Followers / Following Instagram style --- */
 let GM_FOLLOW_TAB='followers';
 function showFollowList(type){
   GM_FOLLOW_TAB=type; let cur=getCurrent(); if(!cur) return;
@@ -1463,7 +1462,7 @@ function installApp(){
     deferredPrompt.userChoice.then(() => { deferredPrompt = null; document.getElementById('installBanner').style.display = 'none'; });
   } else {
     let isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-    alert(isIOS ? (GM_LANG==='fr' ? 'iPhone : Appuyez sur Partager ⬆️ → Ajouter à l’écran d’accueil' : 'iPhone: Tap Share ⬆️ → Add to Home Screen') : (GM_LANG==='fr' ? 'Android : Appuyez sur ⋮ Menu → Ajouter à l’écran d’accueil / Installer l’appli' : 'Android: Tap ⋮ Menu → Add to Home Screen / Install app'));
+    alert(isIOS ? (GM_LANG==='fr' ? 'iPhone : Appuyez sur Partager ⬆️ → Ajouter à l’écran d’accueil' : 'iPhone: Tap Share ⬆️ → Add to Home Screen') : (GM_LANG==='fr' ? 'Android : Appuyez sur ⋮ Menu → Add to Home Screen / Install app' : 'Android: Tap ⋮ Menu → Add to Home Screen / Install app'));
   }
 }
 setTimeout(() => {
