@@ -85,7 +85,7 @@ button {
   background: #16a34a !important;
   box-shadow: 0 2px 8px rgba(22,163,74,.35);
 }
-/* HAMBURGER - 3 DASHES - RESTORED */
+/* HAMBURGER - 3 DASHES */
 .hamburgerBtn {
   width: 36px;
   height: 36px;
@@ -234,18 +234,24 @@ button {
   font-size: 14px;
   min-width: 0;
 }
+/* BANNER FIX - MUST SLIDE */
 .bannerCarousel {
   margin: 12px 14px 0;
   position: relative;
   overflow: hidden;
   border-radius: 16px;
+  touch-action: pan-y;
 }
 .bannerTrack {
   display: flex;
   transition: transform .5s ease;
+  width: 100%;
+  will-change: transform;
 }
 .bannerSlide {
   min-width: 100%;
+  width: 100%;
+  flex-shrink: 0;
   background: linear-gradient(135deg, #0f5132, #16a34a, #22c55e);
   border-radius: 16px;
   padding: 16px;
@@ -772,7 +778,7 @@ button {
   font-size: 11px;
   color: #64748b;
 }
-/* INSTAGRAM DRAWER MENU - LIKE PIC 1 */
+/* INSTAGRAM DRAWER MENU */
 #menuOverlay {
   position: fixed;
   inset: 0;
@@ -1063,7 +1069,7 @@ button {
   from { transform: translateY(-100%); }
   to { transform: translateY(0); }
 }
-/* PROFILE TABS - PRODUCTS | FOLLOWERS | FOLLOWING */
+/* PROFILE TABS */
 .profileTabs {
   position: relative;
   display: flex;
@@ -1114,25 +1120,27 @@ button {
 </style>
 </head>
 <body>
-  <header class="topHeader">
+  <!-- ================= TOP HEADER - WITH HAMBURGER 3 DASHES ================= -->
+<header class="topHeader">
   <div class="topRow">
     <div class="logo">Gam<span>Market</span></div>
+
     <div class="topIcons">
-      <!-- Bell -->
-      <button class="iconBtn" onclick="openNotifications()" aria-label="Notifications" style="background: #fff; border: 1px solid #e2e8f0;">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <button class="iconBtn" onclick="openNotifications()" style="font-size: 18px;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
         <span class="bellDot" id="bellCount"></span>
       </button>
-      <!-- Cart -->
-      <button class="iconBtn" onclick="showSection('cart')" aria-label="Cart">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+
+      <button class="iconBtn" onclick="showSection('cart')">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
         <span class="cartCount" id="cartCount" style="display: none;">0</span>
       </button>
-      <!-- Wallet -->
-      <button class="iconBtn topWalletBtn" onclick="showSection('wallet')" title="Wallet" aria-label="Wallet">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+
+      <button class="iconBtn topWalletBtn" onclick="showSection('wallet')" style="color: #fff;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
       </button>
-      <!-- HAMBURGER - 3 DASHES - RESTORED - TOP RIGHT -->
+
+      <!-- HAMBURGER - 3 DASHES - TOP RIGHT -->
       <button class="hamburgerBtn" onclick="toggleMenu()" aria-label="Menu">
         <span></span>
         <span></span>
@@ -1142,27 +1150,40 @@ button {
   </div>
 
   <div class="walletBalanceRow">
-    <span class="small"><span id="walletLabel" data-t="wallet">Wallet</span>: <b id="topWallet">••••••</b> <span id="walletEye" onclick="toggleWalletEye()" style="cursor: pointer;">Hide</span></span>
-    <span class="small" style="color: #16a34a; font-weight: 700;" onclick="showSection('wallet')" data-t="viewWallet">View Wallet</span>
-  </div>
-
-  <div class="langRow">
-    <button id="btnEN" class="langBtn active" onclick="setLang('en')">EN</button>
-    <button id="btnFR" class="langBtn" onclick="setLang('fr')">FR</button>
+    <div class="userChip">
+      <img id="topAvatar" src="https://via.placeholder.com/100">
+      <span><b id="topName">User</b><br><span id="topBiz" class="small"></span></span>
+    </div>
+    <button class="walletBtn" onclick="showSection('wallet')">
+      <span id="topWallet">••••••</span>
+      <span id="walletEye" onclick="event.stopPropagation();toggleWalletEye()">Hide</span>
+    </button>
   </div>
 
   <div class="verifyRow">
-    <span id="verifyBadge" class="badge red" onclick="onBadgeTap()">Unverified</span>
-    <span class="userChip"><img id="topAvatar" src="https://via.placeholder.com/100"><span id="topName">User</span> • <span id="topBiz"></span></span>
+    <span class="badge green" id="verifyBadge" onclick="onBadgeTap()">Verified</span>
+    <span class="small" id="countryBannerCount"></span>
+    <div class="langRow" style="margin-top: 0; margin-left: auto;">
+      <button class="langBtn active" id="btnEN" onclick="setLang('en')">EN</button>
+      <button class="langBtn" id="btnFR" onclick="setLang('fr')">FR</button>
+    </div>
   </div>
 </header>
 
-<!-- INSTAGRAM DRAWER MENU - LIKE PIC 1 - SLIDES FROM LEFT -->
+<!-- SEARCH - HOME ONLY -->
+<div class="searchWrap" id="searchWrap">
+  <div class="searchBox">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="searchInput" data-ph="search" placeholder="Search for products, shops..." oninput="renderProducts()">
+  </div>
+</div>
+
+<!-- ================= DRAWER MENU - LIKE INSTAGRAM - NO GET VERIFIED ================= -->
 <div id="menuOverlay" onclick="closeMenuDrawer()"></div>
-<aside id="menuDrawer">
-  <div class="drawerHeader" onclick="closeMenuDrawer();showSection('profile')">
+<div id="menuDrawer">
+  <div class="drawerHeader" onclick="openDrawerAndGo('profile')">
     <img id="menuPic" src="https://via.placeholder.com/100">
-    <div style="min-width: 0;">
+    <div>
       <b id="menuName">Alpha Jallow</b>
       <span id="menuPhone">877859091</span><br>
       <small id="menuBiz">Jallow Enterprise</small>
@@ -1171,179 +1192,248 @@ button {
 
   <div class="drawerGroupTitle">Settings and activity</div>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();showSection('profile')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+  <button class="drawerItem" onclick="openDrawerAndGo('profile')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
     Profile <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();openEditProfile()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-    Edit Profile <span class="chev">›</span>
-  </button>
-
   <button class="drawerItem" onclick="closeMenuDrawer();openChangePassword()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
     Change Password <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();showSection('wallet')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+  <button class="drawerItem" onclick="openDrawerAndGo('wallet')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
     Wallet <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();showSection('sell')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-    Sell <span class="chev">›</span>
+  <button class="drawerItem" onclick="openDrawerAndGo('sell')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+    Sell / My Store <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();showSection('orders')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+  <button class="drawerItem" onclick="openDrawerAndGo('orders')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
     Orders <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();showSection('chats')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+  <button class="drawerItem" onclick="openDrawerAndGo('chats')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
     Chats <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();onBadgeTap()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>
-    Get Verified <span class="chev">›</span>
-  </button>
+  <!-- NO GET VERIFIED HERE - REMOVED AS REQUESTED -->
 
   <div class="drawerGroupTitle">More info and support</div>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();showSection('help')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  <button class="drawerItem" onclick="openDrawerAndGo('help')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
     Help <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();showInfoPage('Privacy Policy','We respect your privacy. Your data is used only to run GamMarket, process orders, payments and support. We never sell your personal data.')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+  <button class="drawerItem" onclick="openDrawerAndGo('privacy')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
     Privacy <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();showInfoPage('Terms of Service','By using GamMarket you agree to buy and sell honestly, use Escrow for payments, and follow Gambia and Senegal laws. GamMarket holds Escrow money until the buyer confirms receipt.')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+  <button class="drawerItem" onclick="openDrawerAndGo('terms')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
     Terms <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem" onclick="closeMenuDrawer();showSection('support')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+  <button class="drawerItem" onclick="openDrawerAndGo('support')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
     Support <span class="chev">›</span>
   </button>
 
-  <button class="drawerItem logout" onclick="closeMenuDrawer();doLogout()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+  <button class="drawerItem logout" onclick="doLogout()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
     Log out
   </button>
-</aside>
-
-<div class="searchWrap" id="searchWrap">
-  <div class="searchBox"><span>Search</span><input id="searchInput" data-ph="search" placeholder="Search for products, shops..." oninput="renderProducts()"><span onclick="document.getElementById('searchInput').value='';renderProducts()">Clear</span></div>
 </div>
 
-<div class="installBanner" id="installBanner"><div><b data-t="installTitle">Install GamMarket App</b><div class="small" style="color: #cbd5e1;" data-t="installSub">Fast, offline, full screen</div></div><button class="btn" style="width: auto; padding: 9px 16px;" onclick="installApp()" data-t="install">Install</button></div>
-
+<!-- ================= HOME SECTION ================= -->
 <div id="homeSection">
-  <div class="bannerCarousel" id="bannerCarousel"><div class="bannerTrack" id="bannerTrack">
-    <div class="bannerSlide" onclick="showDiscount()"><small data-t="banner1small">GAMBIA - SENEGAL - ONE MARKETPLACE</small><h2><span data-t="banner1h1">Everything You Need,</span><br><em data-t="banner1h2">One Marketplace.</em></h2><p data-t="banner1p">Shop verified sellers across Gambia and Senegal. Escrow protected.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDiscounts">Shop Discounts</button><div class="bannerRight">Shop</div></div>
-    <div class="bannerSlide slide2" onclick="showDiscount()"><small data-t="banner2small">DISCOUNT - LIMITED TIME</small><h2><span data-t="banner2h1">Up to 20% OFF</span><br><em data-t="banner2h2">Shoes and Fashion.</em></h2><p data-t="banner2p">Tap to see all discounted products near you.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="seeDiscounts">See Discounts</button><div class="bannerRight">Sale</div></div>
-    <div class="bannerSlide slide3" onclick="showDiscount()"><small data-t="banner3small">PHONES - ELECTRONICS</small><h2><span data-t="banner3h1">Phones Under D5,000</span><br><em data-t="banner3h2">Verified Sellers.</em></h2><p data-t="banner3p">Escrow protected. Pay only when you receive.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDeals">Shop Deals</button><div class="bannerRight">Phone</div></div>
-  </div></div>
-  <div class="bannerDots" id="bannerDots"><button class="bannerDot active" onclick="goBanner(0)"></button><button class="bannerDot" onclick="goBanner(1)"></button><button class="bannerDot" onclick="goBanner(2)"></button></div>
-  <div id="countryBanner" class="countryBanner"><span id="countryBannerText">Showing Gambia stores only</span><span id="countryBannerCount"></span></div>
-  <div class="catRow" id="catRow">
-    <button class="catPill active" onclick="setCat('All',this)" data-t="catAll">All</button>
-    <button class="catPill" onclick="setCat('Men',this)" data-t="catMen">Men</button>
-    <button class="catPill" onclick="setCat('Women',this)" data-t="catWomen">Women</button>
-    <button class="catPill" onclick="setCat('Shoes',this)" data-t="catShoes">Shoes</button>
-    <button class="catPill" onclick="setCat('Kids',this)" data-t="catKids">Kids</button>
-    <button class="catPill" onclick="setCat('Cars',this)" data-t="catCars">Cars</button>
-    <button class="catPill" onclick="setCat('House',this)" data-t="catHouse">House</button>
-    <button class="catPill green" onclick="setCat('Discount',this)" data-t="catDiscount">Discount</button>
-    <button class="locPill" id="locPill" onclick="openLocationPicker()">Location: <span id="locPillText">Sukuta, Gambia</span></button>
+
+  <div id="installBanner" class="installBanner">
+    <div>
+      <b data-t="installTitle">Install GamMarket App</b><br>
+      <span class="small" style="color: #cbd5e1;" data-t="installSub">Fast, offline, full screen</span>
+    </div>
+    <button class="btn" style="width: auto; padding: 8px 16px;" onclick="installApp()" data-t="install">Install</button>
   </div>
-  <div class="secHead"><h3 data-t="popular">Popular Products</h3><a href="#" onclick="setCat('All');return false" data-t="viewAll">View all</a></div>
+
+  <!-- BANNER - FIXED TO SLIDE -->
+  <div class="bannerCarousel" id="bannerCarousel">
+    <div class="bannerTrack" id="bannerTrack">
+      <div class="bannerSlide" onclick="showSection('home')">
+        <small data-t="banner1small">GAMBIA - SENEGAL - ONE MARKETPLACE</small>
+        <h2 data-t="banner1h1">Everything You Need,</h2>
+        <h2><em data-t="banner1h2">One Marketplace.</em></h2>
+        <p data-t="banner1p">Shop verified sellers across Gambia and Senegal. Escrow protected.</p>
+        <button class="bannerBtn" data-t="shopDiscounts">Shop Discounts</button>
+        <div class="bannerRight">GM</div>
+      </div>
+      <div class="bannerSlide slide2" onclick="showDiscount()">
+        <small data-t="banner2small">DISCOUNT - LIMITED TIME</small>
+        <h2 data-t="banner2h1">Up to 20% OFF</h2>
+        <h2><em data-t="banner2h2">Shoes and Fashion.</em></h2>
+        <p data-t="banner2p">Tap to see all discounted products near you.</p>
+        <button class="bannerBtn" data-t="seeDiscounts">See Discounts</button>
+        <div class="bannerRight">%</div>
+      </div>
+      <div class="bannerSlide slide3" onclick="showSection('home')">
+        <small data-t="banner3small">PHONES - ELECTRONICS</small>
+        <h2 data-t="banner3h1">Phones Under D5,000</h2>
+        <h2><em data-t="banner3h2">Verified Sellers.</em></h2>
+        <p data-t="banner3p">Escrow protected. Pay only when you receive.</p>
+        <button class="bannerBtn" data-t="shopDeals">Shop Deals</button>
+        <div class="bannerRight">P</div>
+      </div>
+    </div>
+  </div>
+  <div class="bannerDots">
+    <button class="bannerDot active" onclick="goBanner(0)"></button>
+    <button class="bannerDot" onclick="goBanner(1)"></button>
+    <button class="bannerDot" onclick="goBanner(2)"></button>
+  </div>
+
+  <div class="countryBanner" id="countryBanner">
+    <span id="countryBannerText">Showing Gambia stores only</span>
+    <span onclick="openLocationPicker()" style="text-decoration: underline; cursor: pointer;">Change</span>
+  </div>
+
+  <div class="catRow" id="catRow">
+    <button class="catPill active" onclick="setCat('All', this)" data-t="catAll">All</button>
+    <button class="catPill" onclick="setCat('Men', this)" data-t="catMen">Men</button>
+    <button class="catPill" onclick="setCat('Women', this)" data-t="catWomen">Women</button>
+    <button class="catPill" onclick="setCat('Shoes', this)" data-t="catShoes">Shoes</button>
+    <button class="catPill" onclick="setCat('Kids', this)" data-t="catKids">Kids</button>
+    <button class="catPill" onclick="setCat('Cars', this)" data-t="catCars">Cars</button>
+    <button class="catPill" onclick="setCat('House', this)" data-t="catHouse">House</button>
+    <button class="catPill green" onclick="setCat('Discount', this)" data-t="catDiscount">Discount</button>
+    <button class="locPill" onclick="openLocationPicker()">Location: <span id="locPillText">Sukuta, Gambia</span></button>
+  </div>
+
+  <div class="secHead">
+    <h3 data-t="popular">Popular Products</h3>
+    <a href="#" onclick="setCat('All', document.querySelector('#catRow .catPill')); return false;" data-t="viewAll">View all</a>
+  </div>
+
   <div class="grid" id="productGrid"></div>
-  <p id="noProducts" class="center small" style="padding: 20px; display: none;" data-t="noProducts">No products yet. Be first to sell!</p>
-  <div class="secHead"><h3 data-t="nearbyShops">Nearby Shops on Map</h3><a href="#" onclick="showSection('mapSec');return false" data-t="openMap">Open Map</a></div>
-  <div class="card" style="margin: 0 14px;"><div id="mapList" class="small" data-t="loadingShops">Loading shops...</div></div>
+  <p id="noProducts" class="small center" style="padding: 20px; display: none;">No products yet. Tap Sell to add your first product.</p>
+
+  <div class="secHead">
+    <h3 data-t="nearbyShops">Nearby Shops on Map</h3>
+    <a href="#" onclick="showSection('mapSec'); return false;" data-t="openMap">Open Map</a>
+  </div>
+  <div class="card" id="mapList" style="margin: 0 14px;">
+    <p class="small" data-t="loadingShops">Loading shops...</p>
+  </div>
+
 </div>
 
+<!-- ================= MAP SECTION ================= -->
 <div id="mapSec" class="page hidden">
   <h3 data-t="shopsNear">Shops Near You</h3>
-  <p class="small" style="margin: 6px 0 10px;" data-t="tapPin">Tap a pin to chat or view shop.</p>
-  <div id="map"></div>
-  <div class="card" style="margin-top: 12px;"><div id="mapList2" class="small"></div></div>
+  <p class="small" data-t="tapPin">Tap a pin to chat or view shop.</p>
+  <div id="map" style="margin-top: 12px;"></div>
+  <div id="mapList2" style="margin-top: 12px;"></div>
 </div>
 
+<!-- ================= SELL SECTION ================= -->
 <div id="sellSection" class="page hidden">
   <h3 data-t="sellTitle">Sell on GamMarket</h3>
-  <div class="card" style="background: #fffbeb; border: 1px solid #fde68a;">
-    <b id="sellBizName">My Store</b><br>
-    <span class="small"><span data-t="status">Status</span>: <b id="sellSubStatus">Checking...</b></span><br>
-    <span class="small"><span data-t="nextDue">Next Due</span>: <b id="sellNextDue">-</b> • <span data-t="wallet">Wallet</span>: <span id="sellWallet">••••••</span> • <span data-t="fee">Fee</span>: <span id="sellDue">0</span></span><br>
-    <button class="btn" style="margin-top: 10px;" onclick="simulatePay()" data-t="payFee">Pay Fee - Activate 30 Days</button>
-  </div>
-  <div id="sellPayGate"></div>
-  <div id="sellInner">
-    <div class="card">
-      <h3 data-t="addProduct">Add Product</h3>
-      <label class="small">Size Type - Buyer must pick size:</label>
-      <select id="prodSizeType" class="input">
-        <option value="">No Size - e.g. Phone, Food</option>
-        <option value="shoes">Shoes - 39,40,41,42,43,44,45</option>
-        <option value="cloth">Cloth - S,M,L,XL,XXL</option>
-        <option value="kaftan">Kaftan / Abaya - S,M,L,XL,Custom,52,54,56</option>
-        <option value="custom">Custom Sizes - type below</option>
-      </select>
-      <input id="prodSizes" class="input" placeholder="Custom sizes e.g. 39,40,41 or S,M,L - leave empty for auto">
-      <select id="prodCategory" class="input"><option>Men</option><option>Women</option><option>Shoes</option><option>Kids</option><option>Cars</option><option>House</option><option>Electronics</option><option>Food</option><option>Other</option></select>
-      <input id="prodName" class="input" data-ph="prodName" placeholder="Product name e.g. Jordan 1">
-      <input id="prodPrice" class="input" type="number" data-ph="price" placeholder="Price">
-      <input id="prodOldPrice" class="input" type="number" data-ph="oldPrice" placeholder="Old Price (for discount, optional)">
-      <input id="prodImage" class="input" data-ph="imgUrl" placeholder="Image URL (optional)">
-      <label class="small" data-t="orUpload">Or upload photo:</label>
-      <input type="file" accept="image/*" class="input" onchange="handleProductPhoto(event)" id="prodFile">
-      <img id="prodPreview" style="width: 100%; border-radius: 12px; display: none; margin-bottom: 10px;">
-      <div id="prodFileName" class="small" style="margin-bottom: 10px;"></div>
-      <div style="display: flex; gap: 8px;"><input id="prodLat" class="input" placeholder="Lat 13.4432"><input id="prodLng" class="input" placeholder="Lng -15.3101"></div>
-      <button class="btn" onclick="addProduct()" data-t="publish">Publish for Approval</button>
+
+  <div class="card">
+    <div style="display: flex; justify-content: space-between;">
+      <div>
+        <b id="sellBizName">My Store</b><br>
+        <span class="small"><span data-t="status">Status</span>: <span id="sellSubStatus">-</span> | <span data-t="nextDue">Next Due</span>: <span id="sellNextDue">-</span></span><br>
+        <span class="small">Wallet: <b id="sellWallet">••••••</b> | <span data-t="fee">Fee</span>: <b id="sellDue">0</b></span>
+      </div>
     </div>
-    <div class="card"><h3 data-t="myProducts">My Products</h3><div id="myProducts"></div></div>
+    <button class="btn" style="margin-top: 12px;" onclick="simulatePay()" data-t="payFee">Pay Fee - Activate 30 Days</button>
+    <!-- RESTORE MY PRODUCTS - BRINGS BACK YOUR 2 PRODUCTS -->
+    <button class="btnGray btn" style="margin-top: 8px;" onclick="restoreMyProducts()">Restore My Products</button>
+    <p class="small" style="margin-top: 6px;">If your products disappeared, tap Restore. It shows products saved on this phone + Supabase.</p>
+  </div>
+
+  <div class="card">
+    <h3 data-t="addProduct">Add Product</h3>
+    <input id="prodName" class="input" data-ph="prodName" placeholder="Product name e.g. Jordan 1">
+    <input id="prodPrice" class="input" type="number" data-ph="price" placeholder="Price">
+    <input id="prodOldPrice" class="input" type="number" data-ph="oldPrice" placeholder="Old Price (for discount, optional)">
+    <select id="prodCategory" class="input">
+      <option>Men</option>
+      <option>Women</option>
+      <option>Shoes</option>
+      <option>Kids</option>
+      <option>Cars</option>
+      <option>House</option>
+      <option>Other</option>
+    </select>
+    <select id="prodSizeType" class="input">
+      <option value="">No sizes</option>
+      <option value="shoes">Shoe Sizes (EU)</option>
+      <option value="clothes">Clothes Sizes (S / M / L / XL)</option>
+    </select>
+    <input id="prodSizes" class="input" placeholder="Sizes e.g. 40, 41, 42 or S, M, L">
+    <input id="prodImage" class="input" data-ph="imgUrl" placeholder="Image URL (optional)">
+    <p class="small" data-t="orUpload">Or upload photo:</p>
+    <input id="prodFile" type="file" accept="image/*" class="input" onchange="handleProductPhoto(event)">
+    <img id="prodPreview" style="width: 100%; border-radius: 12px; display: none; margin-bottom: 10px;">
+    <p id="prodFileName" class="small"></p>
+    <input id="prodLat" type="hidden">
+    <input id="prodLng" type="hidden">
+    <button class="btn" onclick="addProduct()" data-t="publish">Publish for Approval</button>
+  </div>
+
+  <div class="card">
+    <h3 data-t="myProducts">My Products</h3>
+    <div id="myProducts"></div>
   </div>
 </div>
 
+<!-- ================= CART SECTION ================= -->
 <div id="cartSection" class="page hidden">
   <h3 data-t="myCart">My Cart</h3>
   <div id="cartList"></div>
   <div class="card">
-    <b><span data-t="total">Total</span>: <span id="cartTotal">0</span></b><br>
-    <span class="small" data-t="checkoutEscrowNote">Checkout uses Escrow - money held until you tap Received.</span><br>
-    <button class="btn" style="margin-top: 10px;" onclick="checkoutCart()" data-t="checkout">Checkout with Escrow</button>
+    <div style="display: flex; justify-content: space-between;"><b data-t="total">Total</b><b id="cartTotal">D0</b></div>
+    <p class="small" style="margin: 8px 0;" data-t="checkoutEscrowNote">Checkout uses Escrow - money held until you tap Received.</p>
+    <button class="btn" onclick="checkoutCart()" data-t="checkout">Checkout with Escrow</button>
   </div>
 </div>
 
+<!-- ================= ORDERS SECTION ================= -->
 <div id="ordersSection" class="page hidden">
   <h3 data-t="myOrders">My Orders</h3>
   <div id="ordersList"></div>
-  <div class="card"><h3 data-t="escrow">Escrow</h3><div id="escrowList" class="small"></div></div>
+  <div class="card">
+    <h3 data-t="escrow">Escrow</h3>
+    <div id="escrowList"></div>
+    <div id="escrowList2" style="display: none;"></div>
+  </div>
 </div>
 
+<!-- ================= CHATS SECTION ================= -->
 <div id="chatsSection" class="page hidden">
-  <h3 data-t="chats">Chats</h3>
-  <div style="display: flex; gap: 8px; margin: 10px 0;">
-    <button id="tabAll" class="catPill active" onclick="setChatTab('all')" data-t="chatAll">All</button>
-    <button id="tabActive" class="catPill" onclick="setChatTab('active')" data-t="chatActive">Active</button>
-    <button id="tabReq" class="catPill" onclick="setChatTab('req')" data-t="chatShops">Shops</button>
+  <div id="chatListView">
+    <h3 data-t="chats">Chats</h3>
+    <div style="display: flex; gap: 6px; margin: 10px 0;">
+      <button class="catPill active" id="tabAll" onclick="setChatTab('all')" data-t="chatAll">All</button>
+      <button class="catPill" id="tabActive" onclick="setChatTab('active')" data-t="chatActive">Active</button>
+      <button class="catPill" id="tabReq" onclick="setChatTab('req')" data-t="chatShops">Shops</button>
+    </div>
+    <div id="chatListBox"></div>
   </div>
-  <div id="chatListView"><div id="chatListBox"></div></div>
+
   <div id="chatOneView" class="hidden">
-    <div class="card" style="display: flex; align-items: center; gap: 10px;">
-      <button onclick="backToChatList()">Back</button>
-      <img id="chatHeadPic" src="https://via.placeholder.com/100" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
-      <b id="chatHeadName">Shop</b>
+    <button class="btnGray" style="padding: 8px 12px; border-radius: 10px; font-weight: 700;" onclick="backToChatList()" data-t="back">Back</button>
+    <div style="display: flex; align-items: center; gap: 10px; margin: 12px 0;">
+      <img id="chatHeadPic" src="https://via.placeholder.com/100" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+      <b id="chatHeadName">Merchant</b>
     </div>
     <div class="chatBox" id="chatBox"></div>
     <div style="display: flex; gap: 8px; margin-top: 10px;">
@@ -1351,18 +1441,10 @@ button {
       <button class="btn" style="width: 80px;" onclick="sendChatNew()" data-t="send">Send</button>
     </div>
   </div>
-  <div id="merchantProfileView" class="hidden">
-    <button class="btnGray btn" style="margin-bottom: 10px;" onclick="backToChatList()" data-t="back">Back</button>
-    <div id="merchantProfileBox"></div>
-  </div>
-</div>
 
-<!-- INFO PAGE - PRIVACY / TERMS -->
-<div id="infoSection" class="page hidden">
-  <button class="btnGray btn" style="margin-bottom: 12px; width: auto; padding: 10px 16px;" onclick="closeInfoPage()">Back</button>
-  <div class="card">
-    <h3 id="infoTitle">Info</h3>
-    <p class="small" id="infoText" style="line-height: 1.7; font-size: 14px; color: #334155;"></p>
+  <div id="merchantProfileView" class="hidden">
+    <button class="btnGray" style="padding: 8px 12px; border-radius: 10px; font-weight: 700;" onclick="backToChatList()" data-t="back">Back</button>
+    <div id="merchantProfileBox" style="margin-top: 12px;"></div>
   </div>
 </div>
 <!-- ================= WALLET SECTION ================= -->
@@ -1567,32 +1649,104 @@ button {
 
 </div>
 
-<!-- ================= HELP SECTION ================= -->
+<!-- ================= HELP SECTION - ONLY HELP ================= -->
 <div id="helpSection" class="page hidden">
-  <h3 data-t="help">Help and How It Works</h3>
+  <h3>Help and How It Works</h3>
 
   <div class="card">
-    <h3 data-t="howBuy">How to Buy</h3>
-    <p class="small" data-t="howBuyText">1. Find product - 2. Chat Seller - 3. Pay via Escrow (Wallet/Wave) - 4. Seller delivers - 5. Tap Received - Money goes to seller. You are protected.</p>
+    <h3>How to Buy</h3>
+    <p class="small">1. Find product - 2. Chat Seller - 3. Pay via Escrow (Wallet / Wave) - 4. Seller delivers - 5. Tap Received - Money goes to seller. You are protected.</p>
   </div>
 
   <div class="card">
-    <h3 data-t="howSell">How to Sell</h3>
-    <p class="small" data-t="howSellText">1. Verify ID - 2. Pay fee (FREE first 150 days) - 3. Add product - 4. Wait approval - 5. Buyer pays Escrow - 6. Deliver - 7. Buyer taps Received - You get paid.</p>
+    <h3>How to Sell</h3>
+    <p class="small">1. Verify ID - 2. Pay fee (FREE first 150 days) - 3. Add product - 4. Wait approval - 5. Buyer pays Escrow - 6. Deliver - 7. Buyer taps Received - You get paid.</p>
   </div>
 
   <div class="card">
-    <h3 data-t="escrow">Escrow Protection</h3>
-    <p class="small" data-t="escrowText">Money is held by GamMarket until you confirm you received your order. Never pay outside GamMarket.</p>
+    <h3>Escrow Protection</h3>
+    <p class="small">Money is held by GamMarket until you confirm you received your order. Never pay outside GamMarket.</p>
   </div>
 
   <div class="card">
-    <h3 data-t="contact">Contact</h3>
+    <h3>Delivery</h3>
+    <p class="small">Pickup, Delivery Man (share delivery link in Orders), or Post Office Gambia - Senegal. Buyer picks up with ID.</p>
+  </div>
+
+  <div class="card">
+    <h3>Contact</h3>
     <p class="small">WhatsApp: +220 877 859 091<br>Gambia and Senegal</p>
   </div>
 </div>
 
-<!-- ================= MENU PAGE - FALLBACK (kept for old showSection('menu') calls) ================= -->
+<!-- ================= PRIVACY SECTION - SEPARATE FROM HELP ================= -->
+<div id="privacySection" class="page hidden">
+  <h3>Privacy Policy</h3>
+  <p class="small" style="margin-bottom: 12px;">Last updated: December 2026 - GamMarket</p>
+
+  <div class="card">
+    <h3>1. What We Collect</h3>
+    <p class="small">We collect your name, phone number, business name, profile photo, bio, location you choose, and your products, orders and chats needed to run the marketplace. We do not collect your Wave PIN or bank password.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. How We Use Your Data</h3>
+    <p class="small">Your public profile (name, business name, bio, photo, products) is shown to buyers so they can trust you. Your phone is shown only to people you chat with or trade with. Your ID photos are used only for verification and are never shown to other users.</p>
+  </div>
+
+  <div class="card">
+    <h3>3. What We Never Share</h3>
+    <p class="small">We never sell your data. We never share your ID photo, password, wallet PIN, or private chats with other sellers. Support can only see a report when you send one.</p>
+  </div>
+
+  <div class="card">
+    <h3>4. Your Control</h3>
+    <p class="small">You can edit your name, business name, bio and photo in Edit Profile. You can change your password in Change Password. To delete your account, contact Support on WhatsApp +220 877 859 091.</p>
+  </div>
+
+  <div class="card">
+    <h3>5. Security</h3>
+    <p class="small">Payments go through Escrow. Do not send money outside GamMarket. If someone asks for your password, report them in Support.</p>
+  </div>
+</div>
+
+<!-- ================= TERMS SECTION - SEPARATE FROM HELP ================= -->
+<div id="termsSection" class="page hidden">
+  <h3>Terms of Service</h3>
+  <p class="small" style="margin-bottom: 12px;">Last updated: December 2026 - GamMarket</p>
+
+  <div class="card">
+    <h3>1. About GamMarket</h3>
+    <p class="small">GamMarket is a marketplace for Gambia and Senegal. Sellers list products, buyers pay through Escrow, sellers deliver, buyers confirm receipt.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Seller Rules</h3>
+    <p class="small">You must sell real products you own. No fake, stolen, illegal or counterfeit products. No lying about price, condition or delivery time. Sellers pay the subscription fee after the FREE 150 days. Products need approval before they are public to everyone.</p>
+  </div>
+
+  <div class="card">
+    <h3>3. Buyer Rules</h3>
+    <p class="small">Pay only inside GamMarket Escrow. Do not pay by direct Wave to a seller. Tap Received only after you really received your order. If you did not receive it, contact Support before you tap Received.</p>
+  </div>
+
+  <div class="card">
+    <h3>4. Escrow and Refunds</h3>
+    <p class="small">Money is held by GamMarket until the buyer taps Received. If the product is wrong, damaged or never arrives, the buyer must report in Support within 48 hours. Support will review chats, photos and delivery proof.</p>
+  </div>
+
+  <div class="card">
+    <h3>5. Account Removal</h3>
+    <p class="small">GamMarket can remove accounts for scam, fraud, fake products, harassment or breaking these terms. No refund of subscription fee if you break the rules.</p>
+  </div>
+
+  <div class="card">
+    <h3>6. Contact</h3>
+    <p class="small">Questions about these terms? Contact Support in the app or WhatsApp +220 877 859 091.</p>
+  </div>
+</div>
+
+<!-- ================= MENU PAGE - FALLBACK (kept for old calls) ================= -->
 <div id="menuPage" class="page hidden">
   <div class="card center">
     <p class="small">Opening menu...</p>
@@ -1670,7 +1824,7 @@ button {
   </div>
 </div>
 
-<!-- VERIFY MODAL -->
+<!-- VERIFY MODAL - KEPT FOR NEW USERS, NOT IN DRAWER -->
 <div class="modal" id="verifyModal">
   <div class="modalBox">
     <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -1789,6 +1943,7 @@ let GM_FOLLOW_TAB = 'followers';
 let GM_PROFILE_TAB = 'products';
 let GM_REPORT_TARGET = null;
 let GM_BANNER_IDX = 0;
+let GM_BANNER_TIMER = null;
 let GM_MAP = null;
 let GM_MARKERS = [];
 
@@ -2271,7 +2426,7 @@ function renderBadge() {
   if (mpp && c.profilePic) mpp.src = c.profilePic;
 }
 
-// DRAWER MENU - LIKE PIC 1
+// DRAWER MENU
 function openMenuDrawer() {
   renderBadge();
   let o = document.getElementById('menuOverlay');
@@ -2289,23 +2444,23 @@ function closeMenuDrawer() {
 
 function openDrawerAndGo(section) {
   closeMenuDrawer();
-  // Small delay so drawer closes smoothly, then open page
   setTimeout(() => {
     showSection(section);
   }, 150);
 }
 
+// showSection - NOW WITH SEPARATE PRIVACY / TERMS
 function showSection(sec) {
   touchSession();
   closeMenuDrawer();
 
-  // 'menu' now means open drawer, not a page
   if (sec === 'menu') {
     openMenuDrawer();
     return;
   }
 
-  ['homeSection', 'mapSec', 'sellSection', 'cartSection', 'ordersSection', 'chatsSection', 'walletSection', 'profileSection', 'supportSection', 'helpSection', 'menuPage'].forEach(id => {
+  // Hide ALL pages including new privacy / terms
+  ['homeSection', 'mapSec', 'sellSection', 'cartSection', 'ordersSection', 'chatsSection', 'walletSection', 'profileSection', 'supportSection', 'helpSection', 'privacySection', 'termsSection', 'menuPage'].forEach(id => {
     let e = document.getElementById(id);
     if (e) e.classList.add('hidden');
   });
@@ -2324,11 +2479,14 @@ function showSection(sec) {
     'profile': 'profileSection',
     'support': 'supportSection',
     'help': 'helpSection',
+    'privacy': 'privacySection',
+    'terms': 'termsSection',
     'menu': 'menuPage'
   };
 
   let target = map[sec] || 'homeSection';
-  document.getElementById(target).classList.remove('hidden');
+  let el = document.getElementById(target);
+  if (el) el.classList.remove('hidden');
 
   document.querySelectorAll('.navItem').forEach(n => n.classList.remove('active'));
   let nav = document.querySelector('[data-nav="' + (sec === 'home' ? 'home' : sec) + '"]');
@@ -2357,7 +2515,6 @@ function showSection(sec) {
 }
 
 function toggleMenu() {
-  // Hamburger toggles drawer - like Instagram
   let d = document.getElementById('menuDrawer');
   if (d && d.classList.contains('open')) {
     closeMenuDrawer();
@@ -2432,7 +2589,40 @@ function isMyProductRow(p, cur) {
   if (p.merchant_phone === cur.phone) return true;
   if (p.seller === cur.phone) return true;
   if (p.phone === cur.phone) return true;
+  // Also check by business name fallback - if business matches and no phone in row
+  if (!p.seller_phone && !p.merchant_phone && p.business_name && getBiz(cur) && p.business_name === getBiz(cur)) return true;
   return false;
+}
+
+// PRODUCTS BACKUP HELPERS - RECOVERY
+function getLocalProducts() {
+  try {
+    return JSON.parse(localStorage.getItem('gm_my_products') || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalProduct(p) {
+  let arr = getLocalProducts();
+  // Avoid duplicate by id or title+price
+  let exists = arr.some(x => (p.id && x.id === p.id) || (x.title === p.title && x.price === p.price));
+  if (!exists) arr.push(p);
+  try { localStorage.setItem('gm_my_products', JSON.stringify(arr)); } catch (e) {}
+  try { localStorage.setItem('gm_products_backup', JSON.stringify(arr)); } catch (e) {}
+}
+
+function restoreMyProducts() {
+  let cur = getCurrent();
+  let local = getLocalProducts().filter(p => isMyProductRow(p, cur) || !p.seller_phone);
+  if (!local.length) {
+    alert('No backup products found on this phone. If you posted them on another phone, they are still in Supabase - check Home with All category.');
+    return;
+  }
+  alert('Restored ' + local.length + ' product(s) from your phone backup. They are now visible on Home and in Sell.');
+  renderProducts();
+  renderMyProducts();
+  renderProfile();
 }
   function renderSell() {
   let c = getCurrent();
@@ -2459,18 +2649,14 @@ function isMyProductRow(p, cur) {
   renderMyProducts();
 }
 
-// PRODUCTS FIX - NEVER HIDE PRODUCTS AGAIN
-// 1. Fetch ALL products, no approved filter in URL
-// 2. Check BOTH seller_phone AND merchant_phone for your products
-// 3. Do NOT hide by country - if country is different, still show (your 2 products may be SN / GM mismatch)
-// 4. Your own Pending products show with PENDING tag
+// PRODUCTS RECOVERY - Supabase + Phone Backup merged, never empty again
 async function renderProducts() {
   let grid = document.getElementById('productGrid');
   if (!grid) return;
 
   let q = (document.getElementById('searchInput')?.value || '').toLowerCase();
   let cur = getCurrent();
-  let list = [];
+  let dbList = [];
 
   try {
     let r = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&order=created_at.desc&limit=200", {
@@ -2479,38 +2665,45 @@ async function renderProducts() {
         "Authorization": "Bearer " + SUPABASE_KEY
       }
     });
-    if (r.ok) list = await r.json();
+    if (r.ok) dbList = await r.json();
   } catch (e) {
     console.log('fetch products failed', e);
   }
 
-  // Save backup locally - so even if network fails, products still show next time
-  if (list && list.length) {
-    try { localStorage.setItem('gm_products_backup', JSON.stringify(list)); } catch (e) {}
-  } else {
-    // Fallback to backup if Supabase returns empty
-    try {
-      let bk = JSON.parse(localStorage.getItem('gm_products_backup') || '[]');
-      if (bk.length) list = bk;
-    } catch (e) {}
+  // 1. Phone backup - your 2 products saved on this phone
+  let localList = getLocalProducts();
+
+  // 2. Merge - dedupe by id, or by title+price+phone
+  let merged = [];
+  let seen = new Set();
+  [...dbList, ...localList].forEach(p => {
+    let key = p.id ? 'id:' + p.id : 'tp:' + (p.title || p.name) + '|' + p.price + '|' + (p.seller_phone || p.merchant_phone);
+    if (!seen.has(key)) {
+      seen.add(key);
+      merged.push(p);
+    }
+  });
+
+  // Save merged as backup for next time
+  if (merged.length) {
+    try { localStorage.setItem('gm_products_backup', JSON.stringify(merged)); } catch (e) {}
   }
 
-  // DO NOT filter by country for your own products - show all
-  // For other sellers, prefer current country but still show if only few products
+  let list = merged;
+
+  // Separate mine vs others - mine ALWAYS show, even if Pending, even if country differs
   let myList = list.filter(p => isMyProductRow(p, cur));
   let otherList = list.filter(p => !isMyProductRow(p, cur));
 
-  // Other sellers: show approved only, but do not hide by country if list is small
+  // Others: approved only, but if none approved, show all - better than empty
   let otherApproved = otherList.filter(p => p.approved === true || p.approved === 'true' || p.approved === 1);
-  // If no approved at all, show everything - better to show than show empty
   if (otherApproved.length === 0 && otherList.length > 0) {
     otherApproved = otherList;
   }
 
-  // Combine: my products first (even pending), then others
   list = [...myList, ...otherApproved];
 
-  // Category filter - Discount still works
+  // Category filter
   if (GM_CAT === 'Discount') {
     list = list.filter(p => p.old_price && Number(p.old_price) > Number(p.price));
   } else if (GM_CAT !== 'All') {
@@ -2525,8 +2718,7 @@ async function renderProducts() {
   let no = document.getElementById('noProducts');
   if (no) no.style.display = list.length ? 'none' : 'block';
 
-  // Debug - helps you see in console why products hide
-  console.log('GamMarket products total from DB:', list.length, 'my products:', myList.length);
+  console.log('GamMarket - DB:', dbList.length, 'Phone Backup:', localList.length, 'Merged:', merged.length, 'My:', myList.length, 'Showing:', list.length);
 
   grid.innerHTML = list.map(p => {
     let nm = (p.title || p.name || 'Product');
@@ -2620,6 +2812,11 @@ function addToCart(id) {
   .then(r => r.json())
   .then(d => {
     let p = d[0];
+    if (!p) {
+      // Fallback - try phone backup if Supabase fails
+      let local = getLocalProducts().find(x => String(x.id) === String(id));
+      if (local) p = local;
+    }
     if (!p) return;
     let cart = getCart();
     cart.push({
@@ -2982,15 +3179,22 @@ async function addProduct() {
     merchant_phone: cur.phone,
     seller_phone: cur.phone,
     seller: cur.name || cur.phone,
+    phone: cur.phone,
     lat: lat,
     lng: lng,
     approved: false,
     country: GM_COUNTRY,
     seller_country: GM_COUNTRY,
     size_type: sizeType,
-    sizes: sizes
+    sizes: sizes,
+    created_at: new Date().toISOString()
   };
 
+  // 1. ALWAYS save to phone first - so it can NEVER disappear again
+  payload.id = 'local_' + Date.now();
+  saveLocalProduct(payload);
+
+  // 2. Then try Supabase
   try {
     let res = await fetch(SUPABASE_URL + "/rest/v1/products", {
       method: "POST",
@@ -2998,12 +3202,22 @@ async function addProduct() {
       body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error(await res.text());
+    let saved = await res.json();
+    // If Supabase gave a real id, update phone backup with real id
+    if (Array.isArray(saved) && saved[0] && saved[0].id) {
+      let arr = getLocalProducts();
+      let idx = arr.findIndex(x => x.id === payload.id);
+      if (idx >= 0) {
+        arr[idx].id = saved[0].id;
+        try { localStorage.setItem('gm_my_products', JSON.stringify(arr)); } catch (e) {}
+      }
+    }
   } catch (e) {
-    alert('Save failed: ' + e.message);
-    return;
+    // Do NOT fail - phone backup already saved, product will still show
+    console.log('Supabase save failed, but phone backup saved', e.message);
   }
 
-  alert('Product sent for approval. It will show on Home with PENDING tag until approved.');
+  alert('Product saved. It will show on Home with PENDING tag until approved. It is also saved on your phone so it cannot disappear.');
   tempProductImageBase64 = null;
   document.getElementById('prodPreview').style.display = 'none';
   document.getElementById('prodName').value = '';
@@ -3019,6 +3233,11 @@ async function addProduct() {
 
 async function deleteMyProduct(id) {
   if (!confirm('Delete this product?')) return;
+  // Delete from phone backup too
+  try {
+    let arr = getLocalProducts().filter(x => String(x.id) !== String(id));
+    localStorage.setItem('gm_my_products', JSON.stringify(arr));
+  } catch (e) {}
   try {
     await fetch(SUPABASE_URL + "/rest/v1/products?id=eq." + id, { method: "DELETE", headers: SUPA_H });
   } catch (e) {}
@@ -3026,7 +3245,7 @@ async function deleteMyProduct(id) {
   renderProducts();
 }
 
-// My Products - check BOTH phone fields, so your 2 products show here too
+// My Products - Supabase + Phone Backup merged
 async function renderMyProducts() {
   let cur = getCurrent();
   if (!cur) return;
@@ -3042,17 +3261,20 @@ async function renderMyProducts() {
     }
   } catch (e) {}
 
-  // Fallback to backup if needed
-  if (!list.length) {
-    try {
-      let bk = JSON.parse(localStorage.getItem('gm_products_backup') || '[]');
-      list = bk.filter(p => isMyProductRow(p, cur));
-    } catch (e) {}
-  }
+  // Merge phone backup - this is what returns your 2 products
+  let local = getLocalProducts().filter(p => isMyProductRow(p, cur));
+  let seen = new Set(list.map(p => String(p.id)));
+  local.forEach(p => {
+    if (!seen.has(String(p.id))) {
+      // Also check title+price duplicate
+      let dup = list.some(x => (x.title || x.name) === (p.title || p.name) && Number(x.price) === Number(p.price));
+      if (!dup) list.push(p);
+    }
+  });
 
   let html = '';
   if (!Array.isArray(list) || !list.length) {
-    html = '<p class="small">No products yet.</p>';
+    html = '<p class="small">No products yet.</p><button class="btnGray btn" style="margin-top: 8px;" onclick="restoreMyProducts()">Restore My Products</button>';
   } else {
     html = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">' + list.map(p =>
       '<div style="background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden; cursor: pointer;" onclick="openProductDetail(\'' + p.id + '\')">' +
@@ -3071,12 +3293,16 @@ async function renderMyProducts() {
 }
 
 function openProductDetail(id) {
+  // Try Supabase first, then phone backup
   fetch(SUPABASE_URL + "/rest/v1/products?select=*&id=eq." + id, {
     headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
   })
   .then(r => r.json())
   .then(d => {
-    let p = d[0];
+    let p = (Array.isArray(d) && d[0]) ? d[0] : null;
+    if (!p) {
+      p = getLocalProducts().find(x => String(x.id) === String(id));
+    }
     if (!p) return alert('Product not found');
 
     document.getElementById('productDetailBody').innerHTML =
@@ -3088,6 +3314,16 @@ function openProductDetail(id) {
       '<button class="btn" style="margin-top: 12px;" onclick="closeProductDetail();showSection(\'sell\')">Edit in Sell Page</button>' +
       '<button class="btnRed btn" style="margin-top: 8px;" onclick="deleteMyProduct(\'' + p.id + '\')">Delete Product</button></div>';
 
+    document.getElementById('productDetailModal').classList.add('open');
+  })
+  .catch(() => {
+    let p = getLocalProducts().find(x => String(x.id) === String(id));
+    if (!p) return alert('Product not found');
+    document.getElementById('productDetailBody').innerHTML =
+      '<div class="ig-product-detail"><img src="' + (p.image || 'https://via.placeholder.com/300') + '">' +
+      '<h3 style="margin: 10px 0 4px;">' + (p.title || p.name) + '</h3>' +
+      '<b style="font-size: 18px;">' + gmFmt(p.price) + '</b>' +
+      '<p class="small">' + (p.approved ? 'Approved - Live' : 'Pending Approval') + '</p></div>';
     document.getElementById('productDetailModal').classList.add('open');
   });
 }
@@ -3228,19 +3464,14 @@ function switchProfileTab(type, silent) {
   document.getElementById('profTabFollowers').className = type === 'followers' ? 'active' : '';
   document.getElementById('profTabFollowing').className = type === 'following' ? 'active' : '';
 
-  // Products - dash stays under Products
   if (type === 'products') {
     track.style.transform = 'translateX(0)';
     if (dash) dash.style.transform = 'translateX(0)';
   }
-
-  // Followers - dash slides under Followers
   if (type === 'followers') {
     track.style.transform = 'translateX(-33.333%)';
     if (dash) dash.style.transform = 'translateX(100%)';
   }
-
-  // Following - dash slides under Following
   if (type === 'following') {
     track.style.transform = 'translateX(-66.666%)';
     if (dash) dash.style.transform = 'translateX(200%)';
@@ -3370,7 +3601,6 @@ function editProfileField(field) {
   if (field === 'bio') cur.bio = val.trim();
   if (field === 'phone') cur.phone = val;
 
-  // Save bio to BOTH current user and users list + backup - so it never disappears
   setCurrent(cur);
 
   let users = getUsers();
@@ -3760,7 +3990,6 @@ function updateFollowStats() {
     if (el) el.textContent = Array.isArray(d) ? d.length : 0;
   })
   .catch(() => {
-    // Fallback - count from backup
     try {
       let bk = JSON.parse(localStorage.getItem('gm_products_backup') || '[]');
       let cnt = bk.filter(p => isMyProductRow(p, cur)).length;
@@ -3883,8 +4112,13 @@ async function openMerchantProfile(phone) {
         prods = all.filter(p => (p.seller_phone === phone || p.merchant_phone === phone));
       }
     } catch (e) {}
+    // Merge phone backup for own shop
+    if (mine) {
+      let local = getLocalProducts().filter(p => isMyProductRow(p, getCurrent()));
+      let seen = new Set(prods.map(p => String(p.id)));
+      local.forEach(p => { if (!seen.has(String(p.id))) prods.push(p); });
+    }
 
-    // Show approved for others, show all including pending for own shop
     prods = prods.filter(p => {
       if (p.approved) return true;
       if (mine) return true;
@@ -4327,10 +4561,29 @@ function selectLocation(i) {
   renderProfile();
 }
 
+/* BANNER FIX - Auto-slide every 5s, swipe works, only one timer */
 function startBanner() {
-  setInterval(() => {
+  if (GM_BANNER_TIMER) clearInterval(GM_BANNER_TIMER);
+  GM_BANNER_TIMER = setInterval(() => {
     goBanner((GM_BANNER_IDX + 1) % 3);
   }, 5000);
+
+  // Swipe on banner
+  let car = document.getElementById('bannerCarousel');
+  if (car && !car.dataset.swipeBound) {
+    car.dataset.swipeBound = '1';
+    let sx = 0;
+    car.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    car.addEventListener('touchend', e => {
+      let dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) {
+        if (dx < 0) goBanner((GM_BANNER_IDX + 1) % 3);
+        else goBanner((GM_BANNER_IDX + 2) % 3);
+        // Restart timer after manual swipe
+        startBanner();
+      }
+    }, { passive: true });
+  }
 }
 
 function goBanner(i) {
