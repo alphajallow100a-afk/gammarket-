@@ -4736,6 +4736,18 @@ async function checkMyProducts(){
     alert('TOTAL in Supabase: '+all.length+'\nYOURS: '+mine.length+'\n'+mine.map(p=>' - '+(p.title||p.name)+' | '+p.price+' | approved='+p.approved).join('\n'));
   }catch(e){ alert('Fetch failed: '+e.message); }
 }
+  // Auto-add the button
+setTimeout(()=>{
+  let box = document.getElementById('myProducts');
+  if(box && !document.getElementById('debugBtn')){
+    let b = document.createElement('button');
+    b.id='debugBtn';
+    b.textContent='Check My Products - Debug';
+    b.style.cssText='width:100%;padding:12px;border-radius:12px;background:#f1f5f9;font-weight:800;margin-bottom:10px;';
+    b.onclick = checkMyProducts;
+    box.parentNode.insertBefore(b, box);
+  }
+}, 1500);
 </script>
 </body>
 </html>
