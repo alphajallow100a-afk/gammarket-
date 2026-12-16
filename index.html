@@ -4749,5 +4749,52 @@ setTimeout(()=>{
   }
 }, 1500);
 </script>
+  <script>
+// ==== EYE TOGGLE - replaces big Hide button ====
+function setupEyeToggle(){
+  // 1. Hide ALL old big "Hide" buttons
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.textContent.trim()==='Hide'){
+      b.style.display='none';
+    }
+  });
+
+  // 2. Find balance dots - header + wallet card
+  let balances = document.querySelectorAll('[id*="walletBalance"], [id*="WalletBalance"], [id*="balance"]');
+  // Fallback: find any element that shows ••••••
+  if(!balances.length){
+    document.querySelectorAll('div, span, b').forEach(el=>{
+      if(el.textContent.trim()==='••••••' && el.children.length===0) balances = [el];
+    });
+  }
+
+  balances.forEach(bal=>{
+    if(bal.parentNode.querySelector('.eyeToggle')) return;
+    let eye = document.createElement('span');
+    eye.className='eyeToggle';
+    eye.textContent='👁️';
+    eye.style.cssText='cursor:pointer;font-size:18px;margin-left:8px;vertical-align:middle;';
+    eye.onclick = function(e){
+      e.stopPropagation();
+      walletVisible = !walletVisible;
+      eye.textContent = walletVisible ? '🙈' : '👁️';
+      if(typeof updateWalletDisplay==='function') updateWalletDisplay();
+      if(typeof renderWallet==='function') renderWallet();
+      // Re-setup because renderWallet rebuilds the dots
+      setTimeout(setupEyeToggle, 200);
+    };
+    bal.style.display='inline-block';
+    bal.parentNode.insertBefore(eye, bal.nextSibling);
+  });
+}
+setTimeout(setupEyeToggle, 1000);
+setInterval(()=>{
+  // Keep Hide buttons hidden if page re-renders
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.textContent.trim()==='Hide') b.style.display='none';
+  });
+  if(!document.querySelector('.eyeToggle')) setupEyeToggle();
+}, 2000);
+</script>
 </body>
 </html>
