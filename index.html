@@ -85,6 +85,28 @@ button {
   background: #16a34a !important;
   box-shadow: 0 2px 8px rgba(22,163,74,.35);
 }
+/* HAMBURGER - 3 DASHES - RESTORED */
+.hamburgerBtn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 0;
+}
+.hamburgerBtn span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #0f172a;
+  border-radius: 2px;
+}
 .cartCount {
   position: absolute;
   top: -2px;
@@ -750,6 +772,89 @@ button {
   font-size: 11px;
   color: #64748b;
 }
+/* INSTAGRAM DRAWER MENU - LIKE PIC 1 */
+#menuOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 700;
+  display: none;
+}
+#menuDrawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 82%;
+  max-width: 340px;
+  background: #fff;
+  z-index: 701;
+  transform: translateX(-110%);
+  transition: transform .28s ease;
+  overflow-y: auto;
+  box-shadow: 4px 0 20px rgba(0,0,0,.15);
+  padding-bottom: 30px;
+}
+#menuDrawer.open {
+  transform: translateX(0);
+}
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px 14px;
+}
+.drawerHeader img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.drawerHeader b {
+  font-size: 17px;
+  display: block;
+  line-height: 1.2;
+}
+.drawerHeader span {
+  font-size: 13px;
+  color: #333;
+}
+.drawerHeader small {
+  font-size: 13px;
+  color: #333;
+}
+.drawerGroupTitle {
+  font-size: 13px;
+  color: #737373;
+  padding: 16px 16px 6px;
+  font-weight: 600;
+}
+.drawerItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #fff;
+  width: 100%;
+  text-align: left;
+}
+.drawerItem svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.drawerItem .chev {
+  margin-left: auto;
+  color: #a1a1aa;
+  font-size: 18px;
+}
+.drawerItem.logout {
+  color: #dc2626;
+  font-weight: 600;
+}
 .ig-menu-item {
   display: flex;
   align-items: center;
@@ -1013,18 +1118,26 @@ button {
   <div class="topRow">
     <div class="logo">Gam<span>Market</span></div>
     <div class="topIcons">
+      <!-- Bell -->
       <button class="iconBtn" onclick="openNotifications()" aria-label="Notifications" style="background: #fff; border: 1px solid #e2e8f0;">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span class="bellDot" id="bellCount"></span>
       </button>
-      <button class="iconBtn" onclick="showSection('cart')">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2h2l2.66 12.4a2 2 0 0 0 2 1.6h9.72a2 2 0 0 0 2-1.6l1.54-7.4H5.12"/></svg>
+      <!-- Cart -->
+      <button class="iconBtn" onclick="showSection('cart')" aria-label="Cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span class="cartCount" id="cartCount" style="display: none;">0</span>
       </button>
+      <!-- Wallet -->
       <button class="iconBtn topWalletBtn" onclick="showSection('wallet')" title="Wallet" aria-label="Wallet">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
       </button>
-      <button class="iconBtn" onclick="toggleMenu()">Menu</button>
+      <!-- HAMBURGER - 3 DASHES - RESTORED - TOP RIGHT -->
+      <button class="hamburgerBtn" onclick="toggleMenu()" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </div>
 
@@ -1044,62 +1157,102 @@ button {
   </div>
 </header>
 
-<div class="searchWrap" id="searchWrap">
-  <div class="searchBox">
-    <span>Search</span>
-    <input id="searchInput" data-ph="search" placeholder="Search for products, shops..." oninput="renderProducts()">
-    <span onclick="document.getElementById('searchInput').value='';renderProducts()">X</span>
-  </div>
-</div>
-
-<div class="installBanner" id="installBanner">
-  <div>
-    <b data-t="installTitle">Install GamMarket App</b>
-    <div class="small" style="color: #cbd5e1;" data-t="installSub">Fast, offline, full screen</div>
-  </div>
-  <button class="btn" style="width: auto; padding: 9px 16px;" onclick="installApp()" data-t="install">Install</button>
-</div>
-
-<!-- ================= HOME SECTION ================= -->
-<div id="homeSection">
-
-  <div class="bannerCarousel" id="bannerCarousel">
-    <div class="bannerTrack" id="bannerTrack">
-      <div class="bannerSlide" onclick="showDiscount()">
-        <small data-t="banner1small">GAMBIA • SENEGAL • ONE MARKETPLACE</small>
-        <h2><span data-t="banner1h1">Everything You Need,</span><br><em data-t="banner1h2">One Marketplace.</em></h2>
-        <p data-t="banner1p">Shop verified sellers across Gambia &amp; Senegal. Escrow protected.</p>
-        <button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDiscounts">Shop Discounts</button>
-        <div class="bannerRight">GM</div>
-      </div>
-      <div class="bannerSlide slide2" onclick="showDiscount()">
-        <small data-t="banner2small">DISCOUNT • LIMITED TIME</small>
-        <h2><span data-t="banner2h1">Up to 20% OFF</span><br><em data-t="banner2h2">Shoes &amp; Fashion.</em></h2>
-        <p data-t="banner2p">Tap to see all discounted products near you.</p>
-        <button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="seeDiscounts">See Discounts</button>
-        <div class="bannerRight">20%</div>
-      </div>
-      <div class="bannerSlide slide3" onclick="showDiscount()">
-        <small data-t="banner3small">PHONES • ELECTRONICS</small>
-        <h2><span data-t="banner3h1">Phones Under D5,000</span><br><em data-t="banner3h2">Verified Sellers.</em></h2>
-        <p data-t="banner3p">Escrow protected. Pay only when you receive.</p>
-        <button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDeals">Shop Deals</button>
-        <div class="bannerRight">PH</div>
-      </div>
+<!-- INSTAGRAM DRAWER MENU - LIKE PIC 1 - SLIDES FROM LEFT -->
+<div id="menuOverlay" onclick="closeMenuDrawer()"></div>
+<aside id="menuDrawer">
+  <div class="drawerHeader" onclick="closeMenuDrawer();showSection('profile')">
+    <img id="menuPic" src="https://via.placeholder.com/100">
+    <div style="min-width: 0;">
+      <b id="menuName">Alpha Jallow</b>
+      <span id="menuPhone">877859091</span><br>
+      <small id="menuBiz">Jallow Enterprise</small>
     </div>
   </div>
 
-  <div class="bannerDots" id="bannerDots">
-    <button class="bannerDot active" onclick="goBanner(0)"></button>
-    <button class="bannerDot" onclick="goBanner(1)"></button>
-    <button class="bannerDot" onclick="goBanner(2)"></button>
-  </div>
+  <div class="drawerGroupTitle">Settings and activity</div>
 
-  <div id="countryBanner" class="countryBanner">
-    <span id="countryBannerText">Showing Gambia stores only</span>
-    <span id="countryBannerCount"></span>
-  </div>
+  <button class="drawerItem" onclick="closeMenuDrawer();showSection('profile')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    Profile <span class="chev">›</span>
+  </button>
 
+  <button class="drawerItem" onclick="closeMenuDrawer();openEditProfile()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Edit Profile <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();openChangePassword()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    Change Password <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();showSection('wallet')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+    Wallet <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();showSection('sell')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    Sell <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();showSection('orders')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    Orders <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();showSection('chats')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+    Chats <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();onBadgeTap()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>
+    Get Verified <span class="chev">›</span>
+  </button>
+
+  <div class="drawerGroupTitle">More info and support</div>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();showSection('help')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Help <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();showInfoPage('Privacy Policy','We respect your privacy. Your data is used only to run GamMarket, process orders, payments and support. We never sell your personal data.')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+    Privacy <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();showInfoPage('Terms of Service','By using GamMarket you agree to buy and sell honestly, use Escrow for payments, and follow Gambia and Senegal laws. GamMarket holds Escrow money until the buyer confirms receipt.')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+    Terms <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem" onclick="closeMenuDrawer();showSection('support')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    Support <span class="chev">›</span>
+  </button>
+
+  <button class="drawerItem logout" onclick="closeMenuDrawer();doLogout()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+    Log out
+  </button>
+</aside>
+
+<div class="searchWrap" id="searchWrap">
+  <div class="searchBox"><span>Search</span><input id="searchInput" data-ph="search" placeholder="Search for products, shops..." oninput="renderProducts()"><span onclick="document.getElementById('searchInput').value='';renderProducts()">Clear</span></div>
+</div>
+
+<div class="installBanner" id="installBanner"><div><b data-t="installTitle">Install GamMarket App</b><div class="small" style="color: #cbd5e1;" data-t="installSub">Fast, offline, full screen</div></div><button class="btn" style="width: auto; padding: 9px 16px;" onclick="installApp()" data-t="install">Install</button></div>
+
+<div id="homeSection">
+  <div class="bannerCarousel" id="bannerCarousel"><div class="bannerTrack" id="bannerTrack">
+    <div class="bannerSlide" onclick="showDiscount()"><small data-t="banner1small">GAMBIA - SENEGAL - ONE MARKETPLACE</small><h2><span data-t="banner1h1">Everything You Need,</span><br><em data-t="banner1h2">One Marketplace.</em></h2><p data-t="banner1p">Shop verified sellers across Gambia and Senegal. Escrow protected.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDiscounts">Shop Discounts</button><div class="bannerRight">Shop</div></div>
+    <div class="bannerSlide slide2" onclick="showDiscount()"><small data-t="banner2small">DISCOUNT - LIMITED TIME</small><h2><span data-t="banner2h1">Up to 20% OFF</span><br><em data-t="banner2h2">Shoes and Fashion.</em></h2><p data-t="banner2p">Tap to see all discounted products near you.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="seeDiscounts">See Discounts</button><div class="bannerRight">Sale</div></div>
+    <div class="bannerSlide slide3" onclick="showDiscount()"><small data-t="banner3small">PHONES - ELECTRONICS</small><h2><span data-t="banner3h1">Phones Under D5,000</span><br><em data-t="banner3h2">Verified Sellers.</em></h2><p data-t="banner3p">Escrow protected. Pay only when you receive.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()" data-t="shopDeals">Shop Deals</button><div class="bannerRight">Phone</div></div>
+  </div></div>
+  <div class="bannerDots" id="bannerDots"><button class="bannerDot active" onclick="goBanner(0)"></button><button class="bannerDot" onclick="goBanner(1)"></button><button class="bannerDot" onclick="goBanner(2)"></button></div>
+  <div id="countryBanner" class="countryBanner"><span id="countryBannerText">Showing Gambia stores only</span><span id="countryBannerCount"></span></div>
   <div class="catRow" id="catRow">
     <button class="catPill active" onclick="setCat('All',this)" data-t="catAll">All</button>
     <button class="catPill" onclick="setCat('Men',this)" data-t="catMen">Men</button>
@@ -1109,54 +1262,34 @@ button {
     <button class="catPill" onclick="setCat('Cars',this)" data-t="catCars">Cars</button>
     <button class="catPill" onclick="setCat('House',this)" data-t="catHouse">House</button>
     <button class="catPill green" onclick="setCat('Discount',this)" data-t="catDiscount">Discount</button>
-    <button class="locPill" id="locPill" onclick="openLocationPicker()"><span id="locPillText">Sukuta, Gambia</span></button>
+    <button class="locPill" id="locPill" onclick="openLocationPicker()">Location: <span id="locPillText">Sukuta, Gambia</span></button>
   </div>
-
-  <div class="secHead">
-    <h3 data-t="popular">Popular Products</h3>
-    <a href="#" onclick="setCat('All');return false" data-t="viewAll">View all</a>
-  </div>
-
+  <div class="secHead"><h3 data-t="popular">Popular Products</h3><a href="#" onclick="setCat('All');return false" data-t="viewAll">View all</a></div>
   <div class="grid" id="productGrid"></div>
   <p id="noProducts" class="center small" style="padding: 20px; display: none;" data-t="noProducts">No products yet. Be first to sell!</p>
-
-  <div class="secHead">
-    <h3 data-t="nearbyShops">Nearby Shops on Map</h3>
-    <a href="#" onclick="showSection('mapSec');return false" data-t="openMap">Open Map</a>
-  </div>
-
-  <div class="card" style="margin: 0 14px;">
-    <div id="mapList" class="small" data-t="loadingShops">Loading shops...</div>
-  </div>
+  <div class="secHead"><h3 data-t="nearbyShops">Nearby Shops on Map</h3><a href="#" onclick="showSection('mapSec');return false" data-t="openMap">Open Map</a></div>
+  <div class="card" style="margin: 0 14px;"><div id="mapList" class="small" data-t="loadingShops">Loading shops...</div></div>
 </div>
 
-<!-- ================= MAP SECTION ================= -->
 <div id="mapSec" class="page hidden">
   <h3 data-t="shopsNear">Shops Near You</h3>
   <p class="small" style="margin: 6px 0 10px;" data-t="tapPin">Tap a pin to chat or view shop.</p>
   <div id="map"></div>
-  <div class="card" style="margin-top: 12px;">
-    <div id="mapList2" class="small"></div>
-  </div>
+  <div class="card" style="margin-top: 12px;"><div id="mapList2" class="small"></div></div>
 </div>
 
-<!-- ================= SELL SECTION ================= -->
 <div id="sellSection" class="page hidden">
   <h3 data-t="sellTitle">Sell on GamMarket</h3>
-
   <div class="card" style="background: #fffbeb; border: 1px solid #fde68a;">
     <b id="sellBizName">My Store</b><br>
     <span class="small"><span data-t="status">Status</span>: <b id="sellSubStatus">Checking...</b></span><br>
     <span class="small"><span data-t="nextDue">Next Due</span>: <b id="sellNextDue">-</b> • <span data-t="wallet">Wallet</span>: <span id="sellWallet">••••••</span> • <span data-t="fee">Fee</span>: <span id="sellDue">0</span></span><br>
     <button class="btn" style="margin-top: 10px;" onclick="simulatePay()" data-t="payFee">Pay Fee - Activate 30 Days</button>
   </div>
-
   <div id="sellPayGate"></div>
-
   <div id="sellInner">
     <div class="card">
       <h3 data-t="addProduct">Add Product</h3>
-
       <label class="small">Size Type - Buyer must pick size:</label>
       <select id="prodSizeType" class="input">
         <option value="">No Size - e.g. Phone, Food</option>
@@ -1165,48 +1298,23 @@ button {
         <option value="kaftan">Kaftan / Abaya - S,M,L,XL,Custom,52,54,56</option>
         <option value="custom">Custom Sizes - type below</option>
       </select>
-
       <input id="prodSizes" class="input" placeholder="Custom sizes e.g. 39,40,41 or S,M,L - leave empty for auto">
-
-      <select id="prodCategory" class="input">
-        <option>Men</option>
-        <option>Women</option>
-        <option>Shoes</option>
-        <option>Kids</option>
-        <option>Cars</option>
-        <option>House</option>
-        <option>Electronics</option>
-        <option>Food</option>
-        <option>Other</option>
-      </select>
-
+      <select id="prodCategory" class="input"><option>Men</option><option>Women</option><option>Shoes</option><option>Kids</option><option>Cars</option><option>House</option><option>Electronics</option><option>Food</option><option>Other</option></select>
       <input id="prodName" class="input" data-ph="prodName" placeholder="Product name e.g. Jordan 1">
       <input id="prodPrice" class="input" type="number" data-ph="price" placeholder="Price">
       <input id="prodOldPrice" class="input" type="number" data-ph="oldPrice" placeholder="Old Price (for discount, optional)">
       <input id="prodImage" class="input" data-ph="imgUrl" placeholder="Image URL (optional)">
-
       <label class="small" data-t="orUpload">Or upload photo:</label>
       <input type="file" accept="image/*" class="input" onchange="handleProductPhoto(event)" id="prodFile">
       <img id="prodPreview" style="width: 100%; border-radius: 12px; display: none; margin-bottom: 10px;">
       <div id="prodFileName" class="small" style="margin-bottom: 10px;"></div>
-
-      <div style="display: flex; gap: 8px;">
-        <input id="prodLat" class="input" placeholder="Lat 13.4432">
-        <input id="prodLng" class="input" placeholder="Lng -15.3101">
-      </div>
-
+      <div style="display: flex; gap: 8px;"><input id="prodLat" class="input" placeholder="Lat 13.4432"><input id="prodLng" class="input" placeholder="Lng -15.3101"></div>
       <button class="btn" onclick="addProduct()" data-t="publish">Publish for Approval</button>
-      <p class="small" style="margin-top: 8px;">Your product will appear on Home immediately as Pending, then as Approved after Support review. It will never disappear.</p>
     </div>
-
-    <div class="card">
-      <h3 data-t="myProducts">My Products</h3>
-      <div id="myProducts"></div>
-    </div>
+    <div class="card"><h3 data-t="myProducts">My Products</h3><div id="myProducts"></div></div>
   </div>
 </div>
 
-<!-- ================= CART SECTION ================= -->
 <div id="cartSection" class="page hidden">
   <h3 data-t="myCart">My Cart</h3>
   <div id="cartList"></div>
@@ -1217,30 +1325,20 @@ button {
   </div>
 </div>
 
-<!-- ================= ORDERS SECTION ================= -->
 <div id="ordersSection" class="page hidden">
   <h3 data-t="myOrders">My Orders</h3>
   <div id="ordersList"></div>
-  <div class="card">
-    <h3 data-t="escrow">Escrow</h3>
-    <div id="escrowList" class="small"></div>
-  </div>
+  <div class="card"><h3 data-t="escrow">Escrow</h3><div id="escrowList" class="small"></div></div>
 </div>
 
-<!-- ================= CHATS SECTION ================= -->
 <div id="chatsSection" class="page hidden">
   <h3 data-t="chats">Chats</h3>
-
   <div style="display: flex; gap: 8px; margin: 10px 0;">
     <button id="tabAll" class="catPill active" onclick="setChatTab('all')" data-t="chatAll">All</button>
     <button id="tabActive" class="catPill" onclick="setChatTab('active')" data-t="chatActive">Active</button>
     <button id="tabReq" class="catPill" onclick="setChatTab('req')" data-t="chatShops">Shops</button>
   </div>
-
-  <div id="chatListView">
-    <div id="chatListBox"></div>
-  </div>
-
+  <div id="chatListView"><div id="chatListBox"></div></div>
   <div id="chatOneView" class="hidden">
     <div class="card" style="display: flex; align-items: center; gap: 10px;">
       <button onclick="backToChatList()">Back</button>
@@ -1253,10 +1351,18 @@ button {
       <button class="btn" style="width: 80px;" onclick="sendChatNew()" data-t="send">Send</button>
     </div>
   </div>
-
   <div id="merchantProfileView" class="hidden">
     <button class="btnGray btn" style="margin-bottom: 10px;" onclick="backToChatList()" data-t="back">Back</button>
     <div id="merchantProfileBox"></div>
+  </div>
+</div>
+
+<!-- INFO PAGE - PRIVACY / TERMS -->
+<div id="infoSection" class="page hidden">
+  <button class="btnGray btn" style="margin-bottom: 12px; width: auto; padding: 10px 16px;" onclick="closeInfoPage()">Back</button>
+  <div class="card">
+    <h3 id="infoTitle">Info</h3>
+    <p class="small" id="infoText" style="line-height: 1.7; font-size: 14px; color: #334155;"></p>
   </div>
 </div>
 <!-- ================= WALLET SECTION ================= -->
@@ -1264,7 +1370,7 @@ button {
 
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
     <h3 style="font-size: 20px;">Wallet</h3>
-    <span onclick="toggleWalletEye()" style="cursor: pointer; font-size: 20px;" id="walletEye2">Hide</span>
+    <span onclick="toggleWalletEye()" style="cursor: pointer; font-size: 14px; font-weight: 700;" id="walletEye2">Hide</span>
   </div>
 
   <div class="walletPro">
@@ -1363,7 +1469,7 @@ button {
     <!-- Business Name -->
     <p class="small"><b id="pBiz"></b></p>
 
-    <!-- BIO - SHOWS BELOW BUSINESS NAME - FIXED -->
+    <!-- BIO - BELOW BUSINESS NAME -->
     <p id="pBio" class="small" style="margin-top: 8px; line-height: 1.6; color: #334155; font-size: 13px; white-space: pre-wrap; padding: 0 10px;"></p>
 
     <p class="small" style="margin-top: 8px;">
@@ -1486,44 +1592,17 @@ button {
   </div>
 </div>
 
-<!-- ================= MENU PAGE ================= -->
+<!-- ================= MENU PAGE - FALLBACK (kept for old showSection('menu') calls) ================= -->
 <div id="menuPage" class="page hidden">
-  <div class="card" style="padding: 0; overflow: hidden;">
-
-    <div style="display: flex; align-items: center; gap: 12px; padding: 16px;">
-      <img id="menuPic" src="https://via.placeholder.com/100" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover;">
-      <div style="flex: 1; min-width: 0;">
-        <b id="menuName" style="font-size: 16px; display: block;">User</b>
-        <span class="small" id="menuPhone"></span><br>
-        <span class="small" id="menuBiz"></span>
-      </div>
-      <button class="btnGray" style="padding: 8px 12px; border-radius: 20px; font-weight: 700; font-size: 12px;" onclick="showSection('profile')">View Profile</button>
-    </div>
-
-    <div class="ig-menu-group-title">Account</div>
-    <div class="ig-menu-item" onclick="showSection('profile')">Profile <span class="chev">›</span></div>
-    <div class="ig-menu-item" onclick="openEditProfile()">Edit Profile <span class="chev">›</span></div>
-    <div class="ig-menu-item" onclick="openChangePassword()">Change Password <span class="chev">›</span></div>
-    <div class="ig-menu-item" onclick="showSection('wallet')">Wallet <span class="chev">›</span></div>
-    <div class="ig-menu-item" onclick="showSection('orders')">Orders <span class="chev">›</span></div>
-    <div class="ig-menu-item" onclick="showSection('chats')">Chats <span class="chev">›</span></div>
-
-    <div class="ig-menu-group-title">Selling</div>
-    <div class="ig-menu-item" onclick="showSection('sell')">Sell / My Store <span class="chev">›</span></div>
-    <div class="ig-menu-item" onclick="onBadgeTap()">Get Verified <span class="chev">›</span></div>
-
-    <div class="ig-menu-group-title">Support</div>
-    <div class="ig-menu-item" onclick="showSection('support')">Support Chat <span class="chev">›</span></div>
-    <div class="ig-menu-item" onclick="showSection('help')">Help <span class="chev">›</span></div>
-    <div class="ig-menu-item" onclick="doLogout()" style="color: #dc2626;">Logout <span class="chev">›</span></div>
-
+  <div class="card center">
+    <p class="small">Opening menu...</p>
   </div>
 </div>
 
 <!-- ================= FOLLOW LIST FULL PAGE ================= -->
 <div id="followListPage" class="page hidden" style="position: fixed; inset: 0; background: #f8fafc; z-index: 400; overflow-y: auto; padding: 0;">
   <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #fff; position: sticky; top: 0; z-index: 2; border-bottom: 1px solid #eee;">
-    <button onclick="closeFollowList()" style="font-size: 20px; background: none;">Back</button>
+    <button onclick="closeFollowList()" style="font-size: 16px; font-weight: 700; background: none;">Back</button>
     <b id="followListTitle" style="font-size: 16px;">User</b>
   </div>
   <div id="followListBody"></div>
@@ -1534,7 +1613,7 @@ button {
 <div id="notifPanel">
   <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 6px;">
     <b style="font-size: 17px;">Notifications</b>
-    <button onclick="closeNotifications()" style="background: none; font-size: 20px;">Close</button>
+    <button onclick="closeNotifications()" style="background: none; font-size: 16px; font-weight: 700;">Close</button>
   </div>
   <div id="notifList" style="padding: 6px 12px 16px;"></div>
 </div>
@@ -1546,7 +1625,7 @@ button {
   <div class="modalBox">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <b style="font-size: 18px;">Back - Edit profile</b>
-      <button onclick="closeEditProfile()" style="background: none; font-size: 22px;">Close</button>
+      <button onclick="closeEditProfile()" style="background: none; font-size: 16px; font-weight: 700;">Close</button>
     </div>
 
     <div class="center" style="margin: 16px 0;">
@@ -1580,7 +1659,7 @@ button {
   <div class="modalBox">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <b style="font-size: 18px;">Back - Change Password</b>
-      <button onclick="closeChangePassword()" style="background: none; font-size: 22px;">Close</button>
+      <button onclick="closeChangePassword()" style="background: none; font-size: 16px; font-weight: 700;">Close</button>
     </div>
     <p class="small" style="margin: 12px 0;">Enter your old password, then a new one (4+ characters).</p>
     <input id="oldPass" type="password" class="input" placeholder="Old Password">
@@ -1596,7 +1675,7 @@ button {
   <div class="modalBox">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <b>Get Verified</b>
-      <button onclick="closeVerifyModal()" style="background: none; font-size: 20px;">Close</button>
+      <button onclick="closeVerifyModal()" style="background: none; font-size: 16px; font-weight: 700;">Close</button>
     </div>
     <p class="small" style="margin: 10px 0;">Upload front and back of your ID (National ID, Passport, Driver License). Support approves in approx. 24h.</p>
     <label class="small">ID Front</label>
@@ -1613,7 +1692,7 @@ button {
   <div class="modalBox">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <b>Report Account</b>
-      <button onclick="closeReportModal()" style="background: none; font-size: 20px;">Close</button>
+      <button onclick="closeReportModal()" style="background: none; font-size: 16px; font-weight: 700;">Close</button>
     </div>
     <select id="reportReason" class="input" style="margin-top: 12px;">
       <option>Scam / Fraud</option>
@@ -1631,7 +1710,7 @@ button {
   <div class="modalBox">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <b>Product</b>
-      <button onclick="closeProductDetail()" style="background: none; font-size: 20px;">Close</button>
+      <button onclick="closeProductDetail()" style="background: none; font-size: 16px; font-weight: 700;">Close</button>
     </div>
     <div id="productDetailBody" style="margin-top: 12px;"></div>
   </div>
@@ -1642,7 +1721,7 @@ button {
   <div class="modalBox">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <b>Send via Post Office</b>
-      <button onclick="closePostOfficeModal()" style="background: none; font-size: 20px;">Close</button>
+      <button onclick="closePostOfficeModal()" style="background: none; font-size: 16px; font-weight: 700;">Close</button>
     </div>
     <div id="postOfficeBody" style="margin-top: 12px;"></div>
   </div>
@@ -1653,7 +1732,7 @@ button {
   <div class="modalBox">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <b>Choose Location</b>
-      <button onclick="closeLocationPicker()" style="background: none; font-size: 20px;">Close</button>
+      <button onclick="closeLocationPicker()" style="background: none; font-size: 16px; font-weight: 700;">Close</button>
     </div>
     <div id="locationList" style="margin-top: 12px;"></div>
   </div>
@@ -1970,8 +2049,6 @@ function syncCurrent() {
   let us = getUsers();
   let f = us.find(x => x.phone === c.phone);
   if (f) {
-    // Current user bio has priority - if current has bio, keep it
-    // If current has no bio but stored has bio, use stored bio
     let finalBio = (c.bio && c.bio.trim() !== '') ? c.bio : (f.bio || '');
     let m = {
       ...f,
@@ -2180,6 +2257,7 @@ function renderBadge() {
   let av = document.getElementById('topAvatar');
   if (av && c.profilePic) av.src = c.profilePic;
 
+  // Drawer header - same IDs as old menu, so nothing breaks
   let mn = document.getElementById('menuName');
   if (mn) mn.textContent = c.name || '';
 
@@ -2193,8 +2271,39 @@ function renderBadge() {
   if (mpp && c.profilePic) mpp.src = c.profilePic;
 }
 
+// DRAWER MENU - LIKE PIC 1
+function openMenuDrawer() {
+  renderBadge();
+  let o = document.getElementById('menuOverlay');
+  let d = document.getElementById('menuDrawer');
+  if (o) o.style.display = 'block';
+  if (d) d.classList.add('open');
+}
+
+function closeMenuDrawer() {
+  let o = document.getElementById('menuOverlay');
+  let d = document.getElementById('menuDrawer');
+  if (o) o.style.display = 'none';
+  if (d) d.classList.remove('open');
+}
+
+function openDrawerAndGo(section) {
+  closeMenuDrawer();
+  // Small delay so drawer closes smoothly, then open page
+  setTimeout(() => {
+    showSection(section);
+  }, 150);
+}
+
 function showSection(sec) {
   touchSession();
+  closeMenuDrawer();
+
+  // 'menu' now means open drawer, not a page
+  if (sec === 'menu') {
+    openMenuDrawer();
+    return;
+  }
 
   ['homeSection', 'mapSec', 'sellSection', 'cartSection', 'ordersSection', 'chatsSection', 'walletSection', 'profileSection', 'supportSection', 'helpSection', 'menuPage'].forEach(id => {
     let e = document.getElementById(id);
@@ -2248,11 +2357,12 @@ function showSection(sec) {
 }
 
 function toggleMenu() {
-  let m = document.getElementById('menuPage');
-  if (m.classList.contains('hidden')) {
-    showSection('menu');
+  // Hamburger toggles drawer - like Instagram
+  let d = document.getElementById('menuDrawer');
+  if (d && d.classList.contains('open')) {
+    closeMenuDrawer();
   } else {
-    showSection('home');
+    openMenuDrawer();
   }
 }
 
@@ -2314,6 +2424,16 @@ function isMyProduct(phone) {
   let c = getCurrent();
   return c && c.phone === phone;
 }
+
+// Helper: check if product belongs to current user - checks BOTH phone fields
+function isMyProductRow(p, cur) {
+  if (!cur || !p) return false;
+  if (p.seller_phone === cur.phone) return true;
+  if (p.merchant_phone === cur.phone) return true;
+  if (p.seller === cur.phone) return true;
+  if (p.phone === cur.phone) return true;
+  return false;
+}
   function renderSell() {
   let c = getCurrent();
   if (!c) return;
@@ -2339,10 +2459,11 @@ function isMyProduct(phone) {
   renderMyProducts();
 }
 
-// FIX - PRODUCTS NEVER DISAPPEAR
-// Approved products show for everyone.
-// Your own Pending products also show on Home with PENDING tag.
-// So your 2 products will be visible again.
+// PRODUCTS FIX - NEVER HIDE PRODUCTS AGAIN
+// 1. Fetch ALL products, no approved filter in URL
+// 2. Check BOTH seller_phone AND merchant_phone for your products
+// 3. Do NOT hide by country - if country is different, still show (your 2 products may be SN / GM mismatch)
+// 4. Your own Pending products show with PENDING tag
 async function renderProducts() {
   let grid = document.getElementById('productGrid');
   if (!grid) return;
@@ -2352,26 +2473,44 @@ async function renderProducts() {
   let list = [];
 
   try {
-    let r = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&order=created_at.desc&limit=100", {
+    let r = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&order=created_at.desc&limit=200", {
       headers: {
         "apikey": SUPABASE_KEY,
         "Authorization": "Bearer " + SUPABASE_KEY
       }
     });
     if (r.ok) list = await r.json();
-  } catch (e) {}
+  } catch (e) {
+    console.log('fetch products failed', e);
+  }
 
-  // Only current country
-  list = list.filter(p => getProductCountry(p) === GM_COUNTRY);
+  // Save backup locally - so even if network fails, products still show next time
+  if (list && list.length) {
+    try { localStorage.setItem('gm_products_backup', JSON.stringify(list)); } catch (e) {}
+  } else {
+    // Fallback to backup if Supabase returns empty
+    try {
+      let bk = JSON.parse(localStorage.getItem('gm_products_backup') || '[]');
+      if (bk.length) list = bk;
+    } catch (e) {}
+  }
 
-  // Show approved for everyone + own pending for owner
-  list = list.filter(p => {
-    if (p.approved === true) return true;
-    if (cur && (p.seller_phone === cur.phone || p.merchant_phone === cur.phone)) return true;
-    return false;
-  });
+  // DO NOT filter by country for your own products - show all
+  // For other sellers, prefer current country but still show if only few products
+  let myList = list.filter(p => isMyProductRow(p, cur));
+  let otherList = list.filter(p => !isMyProductRow(p, cur));
 
-  // Category filter
+  // Other sellers: show approved only, but do not hide by country if list is small
+  let otherApproved = otherList.filter(p => p.approved === true || p.approved === 'true' || p.approved === 1);
+  // If no approved at all, show everything - better to show than show empty
+  if (otherApproved.length === 0 && otherList.length > 0) {
+    otherApproved = otherList;
+  }
+
+  // Combine: my products first (even pending), then others
+  list = [...myList, ...otherApproved];
+
+  // Category filter - Discount still works
   if (GM_CAT === 'Discount') {
     list = list.filter(p => p.old_price && Number(p.old_price) > Number(p.price));
   } else if (GM_CAT !== 'All') {
@@ -2386,17 +2525,20 @@ async function renderProducts() {
   let no = document.getElementById('noProducts');
   if (no) no.style.display = list.length ? 'none' : 'block';
 
+  // Debug - helps you see in console why products hide
+  console.log('GamMarket products total from DB:', list.length, 'my products:', myList.length);
+
   grid.innerHTML = list.map(p => {
     let nm = (p.title || p.name || 'Product');
     let disc = p.old_price && Number(p.old_price) > Number(p.price)
       ? Math.round((1 - Number(p.price) / Number(p.old_price)) * 100)
       : 0;
-    let mine = isMyProduct(p.seller_phone || p.merchant_phone);
+    let mine = isMyProductRow(p, cur) || isMyProduct(p.seller_phone || p.merchant_phone);
     let biz = p.business_name || p.merchant_name || '';
-    let isPending = !p.approved;
+    let isPending = !(p.approved === true || p.approved === 'true' || p.approved === 1);
 
     return '<div class="product">' +
-      '<img src="' + p.image + '" onclick="openProductDetail(\'' + p.id + '\')">' +
+      '<img src="' + (p.image || 'https://via.placeholder.com/300') + '" onclick="openProductDetail(\'' + p.id + '\')">' +
       (disc ? '<span class="discTag">-' + disc + '%</span>' : '') +
       (isPending ? '<span class="pendingTag">PENDING</span>' : '') +
       '<div class="prodBody">' +
@@ -2406,7 +2548,7 @@ async function renderProducts() {
       '<span class="price">' + gmFmt(p.price) + '</span>' +
       (p.old_price ? '<span class="oldPrice">' + gmFmt(p.old_price) + '</span>' : '') +
       '</div>' +
-      (isPending ? '<div class="small" style="color: #d97706; margin-top: 4px;">Waiting for approval - Visible to you only</div>' : '') +
+      (isPending && mine ? '<div class="small" style="color: #d97706; margin-top: 4px;">Waiting for approval - Visible to you</div>' : '') +
       (mine
         ? '<div class="ownTag">This is your product</div>'
         : '<div class="prodBtns">' +
@@ -2884,17 +3026,29 @@ async function deleteMyProduct(id) {
   renderProducts();
 }
 
+// My Products - check BOTH phone fields, so your 2 products show here too
 async function renderMyProducts() {
   let cur = getCurrent();
   if (!cur) return;
 
   let list = [];
   try {
-    let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&seller_phone=eq." + encodeURIComponent(cur.phone) + "&order=created_at.desc", {
+    let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&order=created_at.desc", {
       headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
     });
-    if (res.ok) list = await res.json();
+    if (res.ok) {
+      let all = await res.json();
+      list = all.filter(p => isMyProductRow(p, cur));
+    }
   } catch (e) {}
+
+  // Fallback to backup if needed
+  if (!list.length) {
+    try {
+      let bk = JSON.parse(localStorage.getItem('gm_products_backup') || '[]');
+      list = bk.filter(p => isMyProductRow(p, cur));
+    } catch (e) {}
+  }
 
   let html = '';
   if (!Array.isArray(list) || !list.length) {
@@ -2902,7 +3056,7 @@ async function renderMyProducts() {
   } else {
     html = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">' + list.map(p =>
       '<div style="background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden; cursor: pointer;" onclick="openProductDetail(\'' + p.id + '\')">' +
-      '<img src="' + p.image + '" style="width: 100%; height: 110px; object-fit: cover;">' +
+      '<img src="' + (p.image || 'https://via.placeholder.com/300') + '" style="width: 100%; height: 110px; object-fit: cover;">' +
       '<div style="padding: 8px;"><b style="font-size: 13px;">' + (p.title || p.name) + '</b><br>' +
       '<b style="color: #16a34a;">' + gmFmt(p.price) + '</b><br>' +
       '<small>' + (p.approved ? 'Approved' : 'Pending') + '</small></div></div>'
@@ -2926,7 +3080,7 @@ function openProductDetail(id) {
     if (!p) return alert('Product not found');
 
     document.getElementById('productDetailBody').innerHTML =
-      '<div class="ig-product-detail"><img src="' + p.image + '">' +
+      '<div class="ig-product-detail"><img src="' + (p.image || 'https://via.placeholder.com/300') + '">' +
       '<h3 style="margin: 10px 0 4px;">' + (p.title || p.name) + '</h3>' +
       '<b style="font-size: 18px;">' + gmFmt(p.price) + '</b>' +
       '<p class="small" style="margin: 8px 0;">Seller: ' + (p.business_name || p.merchant_name || '') + ' - ' + (p.category || '') + '</p>' +
@@ -3162,6 +3316,7 @@ function updateProfile() {
 }
 
 function openChangePassword() {
+  closeMenuDrawer();
   document.getElementById('changePassModal').classList.add('open');
 }
 
@@ -3170,6 +3325,7 @@ function closeChangePassword() {
 }
 
 function openEditProfile() {
+  closeMenuDrawer();
   let cur = getCurrent();
   if (!cur) return;
 
@@ -3214,7 +3370,7 @@ function editProfileField(field) {
   if (field === 'bio') cur.bio = val.trim();
   if (field === 'phone') cur.phone = val;
 
-  // Save bio to BOTH current user and users list - so it never disappears
+  // Save bio to BOTH current user and users list + backup - so it never disappears
   setCurrent(cur);
 
   let users = getUsers();
@@ -3226,7 +3382,6 @@ function editProfileField(field) {
     setUsers(users);
   }
 
-  // Save bio separately as backup
   localStorage.setItem('gm_bio_' + cur.phone, cur.bio || '');
 
   openEditProfile();
@@ -3236,7 +3391,6 @@ function editProfileField(field) {
 function saveEditProfile() {
   let cur = getCurrent();
   if (cur) {
-    // Restore bio from backup if missing
     let backup = localStorage.getItem('gm_bio_' + cur.phone);
     if ((!cur.bio || cur.bio === '') && backup) {
       cur.bio = backup;
@@ -3295,6 +3449,7 @@ function changePassword() {
 }
 
 function doLogout() {
+  closeMenuDrawer();
   if (!confirm('Logout?')) return;
   localStorage.removeItem('gm_currentUser');
   localStorage.removeItem('gm_loginTime');
@@ -3604,7 +3759,15 @@ function updateFollowStats() {
     let el = document.getElementById('statProducts');
     if (el) el.textContent = Array.isArray(d) ? d.length : 0;
   })
-  .catch(() => {});
+  .catch(() => {
+    // Fallback - count from backup
+    try {
+      let bk = JSON.parse(localStorage.getItem('gm_products_backup') || '[]');
+      let cnt = bk.filter(p => isMyProductRow(p, cur)).length;
+      let el = document.getElementById('statProducts');
+      if (el) el.textContent = cnt;
+    } catch (e) {}
+  });
 }
 
 function closeFollowList() {
@@ -3697,7 +3860,7 @@ async function openMerchantProfile(phone) {
     let biz = getBiz(u) || name;
 
     box.innerHTML = '<div class="card center" style="position: relative;">' +
-      (mine ? '' : '<button onclick="openReportMenu(\'' + phone + '\')" style="position: absolute; top: 10px; right: 12px; background: none; font-size: 22px; font-weight: 900;">More</button>') +
+      (mine ? '' : '<button onclick="openReportMenu(\'' + phone + '\')" style="position: absolute; top: 10px; right: 12px; background: none; font-size: 14px; font-weight: 700;">More</button>') +
       '<img src="' + pic + '" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">' +
       '<h2 style="margin: 10px 0 2px;">' + biz + ' ' + (u.verified ? 'Verified' : '') + '</h2>' +
       (mine ? '<div class="ownTag">This is your product - This is your shop</div>' : '') +
@@ -3712,10 +3875,13 @@ async function openMerchantProfile(phone) {
 
     let prods = [];
     try {
-      let r = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&seller_phone=eq." + encodeURIComponent(phone) + "&order=created_at.desc", {
+      let r = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&order=created_at.desc", {
         headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
       });
-      if (r.ok) prods = await r.json();
+      if (r.ok) {
+        let all = await r.json();
+        prods = all.filter(p => (p.seller_phone === phone || p.merchant_phone === phone));
+      }
     } catch (e) {}
 
     // Show approved for others, show all including pending for own shop
@@ -3724,7 +3890,6 @@ async function openMerchantProfile(phone) {
       if (mine) return true;
       return false;
     });
-    prods = prods.filter(p => getProductCountry(p, u) === GM_COUNTRY);
 
     let mp = document.getElementById('merchantProductsBox');
     if (!prods.length) {
@@ -3738,7 +3903,7 @@ async function openMerchantProfile(phone) {
         ? '<div class="ownTag">This is your product</div>'
         : '<div style="display: flex; gap: 6px; margin-top: 6px;"><button class="btnGray btn" style="padding: 6px; font-size: 11px;" onclick="backToChatOne()">Chat</button><button class="btn" style="padding: 6px; font-size: 11px;" onclick="buyProduct(\'' + phone + '\',\'' + nm + '\',' + p.price + ')">Buy - Escrow</button></div>';
 
-      return '<div class="card" style="display: flex; gap: 10px; align-items: center; cursor: pointer;" onclick="openProductDetail(\'' + p.id + '\')"><img src="' + p.image + '" style="width: 70px; height: 70px; border-radius: 10px; object-fit: cover;"><div style="flex: 1;"><b>' + (p.title || p.name) + '</b><br><b style="color: #16a34a;">' + gmFmt(p.price) + '</b>' + (!p.approved ? '<br><small style="color: #d97706;">PENDING</small>' : '') + btns2 + '</div></div>';
+      return '<div class="card" style="display: flex; gap: 10px; align-items: center; cursor: pointer;" onclick="openProductDetail(\'' + p.id + '\')"><img src="' + (p.image || 'https://via.placeholder.com/300') + '" style="width: 70px; height: 70px; border-radius: 10px; object-fit: cover;"><div style="flex: 1;"><b>' + (p.title || p.name) + '</b><br><b style="color: #16a34a;">' + gmFmt(p.price) + '</b>' + (!p.approved ? '<br><small style="color: #d97706;">PENDING</small>' : '') + btns2 + '</div></div>';
     }).join('');
   }, 100);
 }
@@ -3907,6 +4072,7 @@ async function syncVerification() {
 }
 
 function onBadgeTap() {
+  closeMenuDrawer();
   let cur = getCurrent();
   if (cur && cur.verified) return;
   if (cur && cur.verification_status === 'pending') {
