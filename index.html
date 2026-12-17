@@ -1485,5 +1485,225 @@ window.addEventListener('resize', fixWhiteGap);
 setTimeout(fixWhiteGap, 500);
 setTimeout(fixWhiteGap, 1500);
 </script>
+  <script>
+/* ===== GAMMARKET 6 FIXES PATCH - PASTE BEFORE </body> - DOES NOT TOUCH PRODUCTS / SUPABASE ===== */
+(function(){
+/* --- CSS for Top Pages + Professional icons --- */
+var css=document.createElement('style'); css.textContent=`
+.topPage{position:fixed;inset:0;background:#fff;z-index:600;display:none;flex-direction:column;overflow-y:auto;animation:gmSlideDown .28s ease}
+.topPage.open{display:flex}
+@keyframes gmSlideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.topPageHead{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:10px;padding:14px 12px;border-bottom:1px solid #efefef;z-index:2}
+.topPageHead b{flex:1;text-align:center;font-size:17px}
+.topPageHead button{background:none;font-size:22px;padding:4px}
+.notifCardPro{background:#e9fbf0;border:1px solid #bbf7d0;border-radius:14px;padding:12px 12px 12px 12px;display:flex;gap:10px;margin:0 14px 10px;align-items:flex-start}
+.notifCardPro .nCheck{width:26px;height:26px;min-width:26px;background:#16a34a;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900}
+.notifCardPro .nTxt{flex:1;font-size:13.5px;line-height:1.5;color:#0f172a}
+.notifCardPro .nDate{font-size:11.5px;color:#94a3b8;margin-top:4px}
+.notifCardPro .nX{background:none;font-size:16px;color:#94a3b8;padding:0 2px}
+.followTopRow{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.followTopRow input{width:100%;padding:11px;border:1px solid #eee;border-radius:10px;outline:none;background:#f8fafc;font-size:14px}
+.eyeBtn{cursor:pointer;display:inline-flex;align-items:center;margin-left:4px;vertical-align:middle}
+.eyeBtn svg{width:18px;height:18px}
+.bellPro svg{width:22px;height:22px}
+`;
+document.head.appendChild(css);
+
+/* --- Helper: make a top page --- */
+function makeTopPage(id,title,innerHTML){
+  var old=document.getElementById(id); if(old) old.remove();
+  var d=document.createElement('div'); d.id=id; d.className='topPage';
+  d.innerHTML='<div class="topPageHead"><button onclick="document.getElementById(\''+id+'\').classList.remove(\'open\')">←</button><b>'+title+'</b><button onclick="document.getElementById(\''+id+'\').classList.remove(\'open\')">✕</button></div><div style="padding:0 0 30px">'+innerHTML+'</div>';
+  document.body.appendChild(d); return d;
+}
+function closeTop(id){ var e=document.getElementById(id); if(e) e.classList.remove('open'); }
+window.closeTopPage=closeTop;
+
+/* ===== FIX 5 - REMOVE View Wallet pill + Professional Eye ===== */
+function fixWalletEye(){
+  // Remove View Wallet span (the small green text top right under header)
+  document.querySelectorAll('span').forEach(s=>{ if(s.textContent.trim()==='View Wallet →'||s.textContent.trim()==='View Wallet') s.remove(); });
+  // Replace eye emojis with professional SVG eye / eye-off
+  var eyeSVG='<svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var eyeOffSVG='<svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A11 11 0 0 1 12 5c7 0 11 7 11 7a18 18 0 0 1-2.4 3.4M6.6 6.6A16 16 0 0 0 1 12s4 7 11 7a10 10 0 0 0 4.4-1"/><circle cx="12" cy="12" r="3"/></svg>';
+  window.GM_EYE_SVG=eyeSVG; window.GM_EYE_OFF_SVG=eyeOffSVG;
+  // Override updateWalletDisplay to use SVG
+  window._origUpdateWalletDisplay = window.updateWalletDisplay;
+  window.updateWalletDisplay=function(){
+    var cur=getCurrent(); if(!cur) return;
+    var bal=cur.wallet||0;
+    var e1=document.getElementById('walletEye'); if(e1){ e1.className='eyeBtn'; e1.innerHTML=GM_WALLET_HIDDEN?GM_EYE_OFF_SVG:GM_EYE_SVG; }
+    var e2=document.getElementById('walletEye2'); if(e2){ e2.className='eyeBtn'; e2.innerHTML=GM_WALLET_HIDDEN?GM_EYE_OFF_SVG:GM_EYE_SVG; e2.textContent=''; e2.innerHTML=GM_WALLET_HIDDEN?GM_EYE_OFF_SVG:GM_EYE_SVG; }
+    var topW=document.getElementById('topWallet'); if(topW) topW.textContent=GM_WALLET_HIDDEN?'••••••':gmFmt(bal);
+    var wBal=document.getElementById('wBalance'); if(wBal) wBal.textContent=GM_WALLET_HIDDEN?'••••••':(gmFmtShort(bal)+(GM_COUNTRY==='SN'?' CFA':''));
+    var sw=document.getElementById('sellWallet'); if(sw) sw.textContent=GM_WALLET_HIDDEN?'••••••':bal;
+  };
+}
+
+/* ===== FIX 2 - Bell professional + Notifications full page from top, NO Learn more ===== */
+function fixBell(){
+  // Replace gold bell emoji button with outline bell SVG
+  var btns=document.querySelectorAll('.iconBtn');
+  btns.forEach(b=>{ if(b.innerHTML.includes('🔔')){ b.innerHTML='<span class="bellPro"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="cartCount" id="bellCount" style="display:none">0</span>'; }});
+  // Also fix dict text if it re-renders - keep bell as SVG after renderBadge
+  var origRenderBadge=window.renderBadge;
+  window.renderBadge=function(){ if(origRenderBadge) origRenderBadge(); fixBellIconOnly(); };
+  function fixBellIconOnly(){
+    var bc=document.getElementById('bellCount'); if(bc && bc.parentElement && bc.parentElement.innerHTML.includes('🔔')){ bc.parentElement.innerHTML='<span class="bellPro"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>'; bc.parentElement.appendChild(bc); }
+  }
+}
+window.getDismissedNotifs=function(){ try{return JSON.parse(localStorage.getItem('gm_notif_dismissed')||'[]')}catch(e){return[]} };
+window.dismissNotifPro=function(key,btn){
+  var d=getDismissedNotifs(); if(!d.includes(key)){d.push(key); localStorage.setItem('gm_notif_dismissed',JSON.stringify(d));}
+  var card=btn.closest('.notifCardPro'); if(card) card.remove();
+  updateBell();
+};
+window.openNotifications=async function(){
+  var notifs=await fetchNotifications(); var dismissed=getDismissedNotifs();
+  var listHtml='';
+  if(!dismissed.includes('welcome')){
+    listHtml+='<div class="notifCardPro"><div class="nCheck">✓</div><div style="flex:1"><div class="nTxt">Welcome to GamMarket - Gambia & Senegal trusted marketplace. Thank you for joining us. Shop safely, sell easily.</div><div class="nDate">'+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</div></div><button class="nX" onclick="dismissNotifPro(\'welcome\',this)">✕</button></div>';
+  }
+  var visible=notifs.filter(m=>!dismissed.includes(String(m.id||m.created_at||m.message)));
+  if(!visible.length && !listHtml) listHtml='<p class="small center" style="padding:20px">No notifications yet.</p>';
+  visible.forEach(m=>{
+    var txt=m.reply||m.message||''; var key=String(m.id||m.created_at||m.message).replace(/'/g,'');
+    var dateStr=m.created_at?new Date(m.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+    listHtml+='<div class="notifCardPro"><div class="nCheck">✓</div><div style="flex:1"><div class="nTxt">'+txt+'</div><div class="nDate">'+dateStr+'</div></div><button class="nX" onclick="dismissNotifPro(\''+key+'\',this)">✕</button></div>';
+  });
+  var page=makeTopPage('notifTopPage','Notifications','<div style="padding-top:12px">'+listHtml+'</div>');
+  page.classList.add('open');
+  localStorage.setItem('gm_notif_seen', notifs.length.toString()); updateBell();
+};
+window.closeNotifications=function(){ closeTop('notifTopPage'); };
+window.updateBell=async function(){
+  var notifs=await fetchNotifications(); var dismissed=getDismissedNotifs();
+  var visible=notifs.filter(n=>!dismissed.includes(String(n.id||n.created_at||n.message)));
+  // welcome counts only if not dismissed and no other? keep simple: show count of visible + welcome if not dismissed and visible empty? use visible only + welcome
+  var total=visible.length + (!dismissed.includes('welcome')?0:0);
+  var el=document.getElementById('bellCount'); if(el){ el.textContent=total>0?total:''; el.style.display=total>0?'flex':'none'; }
+  return notifs;
+};
+
+/* ===== FIX 1 - Followers / Following full Instagram page from top ===== */
+window.showFollowList=function(type){
+  var cur=getCurrent(); if(!cur) return;
+  var follows=JSON.parse(localStorage.getItem('gm_follows')||'[]');
+  var users=getUsers();
+  var followers=follows.filter(f=>f.endsWith('_'+cur.phone)).map(f=>f.split('_')[0]);
+  var following=follows.filter(f=>f.startsWith(cur.phone+'_')).map(f=>f.split('_')[1]);
+  function itemHTML(ph,isFollowerTab){
+    var u=users.find(x=>x.phone===ph)||{}; var isFollowing=follows.includes(cur.phone+'_'+ph);
+    var btn=isFollowerTab?'<button class="ig-btn-follow" onclick="toggleFollow(\''+ph+'\',this);setTimeout(()=>showFollowList(\''+(isFollowerTab?'followers':'following')+'\'),300)">'+(isFollowing?'Following':'Follow back')+'</button>':'<button class="ig-btn-msg" onclick="startChatWith(\''+ph+'\')">Message</button>';
+    return '<div class="ig-follow-item"><img src="'+(u.profilePic||'https://via.placeholder.com/100')+'" onclick="openMerchantProfile(\''+ph+'\')"><div class="fi-name"><b>'+(getBiz(u)||u.name||ph)+'</b><span>'+(u.name||ph)+'</span></div>'+btn+'</div>';
+  }
+  function listHTML(list,isFollowerTab){ if(!list.length) return '<p class="small center" style="padding:30px">'+(isFollowerTab?'No followers yet. Share your shop to get followers.':'Not following anyone yet.')+'</p>'; return list.map(ph=>itemHTML(ph,isFollowerTab)).join(''); }
+  var page=document.getElementById('followTopPage');
+  if(!page) page=makeTopPage('followTopPage',cur.name||cur.phone,'');
+  // rebuild head title + body
+  page.innerHTML='<div class="topPageHead"><button onclick="closeTopPage(\'followTopPage\')">←</button><b>'+(cur.name||cur.phone)+'</b><span style="width:28px"></span></div>'
+  +'<div class="followTopRow"><input id="followSearchTop" placeholder="Search username" oninput="filterFollowListTop(this.value)"></div>'
+  +'<div class="ig-follow-tabs"><button id="tabFollowersTop" onclick="showFollowList(\'followers\')">Followers</button><button id="tabFollowingTop" onclick="showFollowList(\'following\')">Following</button></div>'
+  +'<div id="followTopBody">'+listHTML(type==='following'?following:followers, type!=='following')+'</div>';
+  document.getElementById('tabFollowersTop').className=type!=='following'?'active':'';
+  document.getElementById('tabFollowingTop').className=type==='following'?'active':'';
+  page.classList.add('open');
+};
+window.filterFollowListTop=function(q){
+  document.querySelectorAll('#followTopBody .ig-follow-item').forEach(it=>{ it.style.display=it.textContent.toLowerCase().includes(q.toLowerCase())?'flex':'none'; });
+};
+
+/* ===== FIX 3 - Edit Profile from top + Bio shows below Business on Profile ===== */
+window.openEditProfile=function(){
+  var cur=getCurrent(); if(!cur) return;
+  var page=makeTopPage('editTopPage','Edit profile',''
+  +'<div style="text-align:center;padding:16px 0"><img id="editProfilePicTop" src="'+(cur.profilePic||'https://via.placeholder.com/100')+'" style="width:90px;height:90px;border-radius:50%;object-fit:cover"><br><label style="color:#0095f6;font-weight:600;font-size:14px;cursor:pointer">Edit picture or avatar<input type="file" accept="image/*" hidden onchange="uploadProfilePic(event)"></label></div>'
+  +'<div class="ig-row" onclick="editProfileField(\'name\')"><b>Name</b><span>'+(cur.name||'')+'</span><span class="chev">›</span></div>'
+  +'<div class="ig-row" onclick="editProfileField(\'biz\')"><b>Username / Business</b><span>'+(getBiz(cur)||'')+'</span><span class="chev">›</span></div>'
+  +'<div class="ig-row" onclick="editProfileField(\'bio\')"><b>Bio</b><span>'+(cur.bio||'Tap to add bio')+'</span><span class="chev">›</span></div>'
+  +'<div class="ig-row" onclick="editProfileField(\'phone\')"><b>Phone</b><span>'+(cur.phone||'')+'</span><span class="chev">›</span></div>'
+  +'<div style="padding:16px"><button class="btn" onclick="saveEditProfile()">Save</button></div>');
+  page.classList.add('open');
+};
+window.closeEditProfile=function(){ closeTop('editTopPage'); };
+var origEditField=window.editProfileField;
+window.editProfileField=function(field){
+  var cur=getCurrent(); var val=prompt('Edit '+field, field==='name'?cur.name:field==='biz'?getBiz(cur):field==='bio'?(cur.bio||''):cur.phone);
+  if(val===null) return;
+  if(field==='name') cur.name=val; if(field==='biz') cur.businessName=val; if(field==='bio') cur.bio=val.trim(); if(field==='phone') cur.phone=val;
+  setCurrent(cur);
+  var users=getUsers(); var idx=users.findIndex(u=>u.phone===cur.phone);
+  if(idx>=0){ users[idx].name=cur.name; users[idx].businessName=cur.businessName; users[idx].bio=cur.bio; setUsers(users); }
+  localStorage.setItem('gm_bio_'+cur.phone, cur.bio||'');
+  openEditProfile(); renderProfile();
+};
+window.saveEditProfile=function(){
+  var cur=getCurrent(); if(cur){ var bk=localStorage.getItem('gm_bio_'+cur.phone); if((!cur.bio||cur.bio==='')&&bk){ cur.bio=bk; setCurrent(cur);} }
+  closeEditProfile(); renderProfile(); renderBadge(); alert('Profile updated.');
+};
+// Show Bio on Profile below Business Name
+var origRenderProfile=window.renderProfile;
+window.renderProfile=function(){
+  if(origRenderProfile) origRenderProfile();
+  var cur=getCurrent(); if(!cur) return;
+  var bio=cur.bio||localStorage.getItem('gm_bio_'+cur.phone)||'';
+  var bizEl=document.getElementById('pBiz');
+  if(bizEl){
+    var existing=document.getElementById('pBioLine'); if(existing) existing.remove();
+    if(bio){ var d=document.createElement('p'); d.id='pBioLine'; d.className='small'; d.style.cssText='margin-top:6px;line-height:1.5;color:#334155;white-space:pre-wrap'; d.textContent=bio; bizEl.parentElement.insertAdjacentElement('afterend',d); }
+  }
+};
+
+/* ===== FIX 4 - Choose Location from top ===== */
+window.openLocationPicker=function(){
+  GM_PENDING_LOC={...GM_LOCATION}; var inp=document.getElementById('locSearch'); if(inp) inp.value='';
+  var page=makeTopPage('locTopPage','Choose a location',''
+  +'<p class="small" style="padding:12px 14px">Current: '+(GM_LOCATION.label||'Sukuta, Gambia')+'</p>'
+  +'<div style="padding:0 14px"><button class="btnBlue btn" onclick="locateMe()">➤ Locate me</button><input id="locSearchTop" class="input" style="margin-top:10px" placeholder="🔍 Search by town / city..." oninput="document.getElementById(\'locSearch\').value=this.value;renderLocListTop()"><div id="locListTop"></div><p class="small" id="locBlockedMsgTop" style="display:none;color:#dc2626;margin-top:8px">GamMarket is only available in Gambia & Senegal.</p><button class="btn" style="margin-top:10px" onclick="applyLocationTop()">✅ Apply</button><button class="btnGray btn" style="margin-top:8px" onclick="closeTopPage(\'locTopPage\')">Cancel</button></div>');
+  // sync hidden locSearch for existing renderLocList logic
+  if(!document.getElementById('locSearch')){ var h=document.createElement('input'); h.id='locSearch'; h.style.display='none'; document.body.appendChild(h); }
+  if(!document.getElementById('locList')){ var h2=document.createElement('div'); h2.id='locList'; h2.style.display='none'; document.body.appendChild(h2); }
+  if(!document.getElementById('locBlockedMsg')){ var h3=document.createElement('p'); h3.id='locBlockedMsg'; h3.style.display='none'; document.body.appendChild(h3); }
+  page.classList.add('open'); renderLocListTop();
+};
+window.renderLocListTop=function(){
+  renderLocList();
+  var src=document.getElementById('locList'); var dst=document.getElementById('locListTop'); if(src&&dst) dst.innerHTML=src.innerHTML;
+  var bSrc=document.getElementById('locBlockedMsg'); var bDst=document.getElementById('locBlockedMsgTop'); if(bSrc&&bDst) bDst.style.display=bSrc.style.display;
+};
+window.applyLocationTop=function(){ applyLocation(); closeTop('locTopPage'); };
+window.closeLocationPicker=function(){ closeTop('locTopPage'); };
+
+/* ===== FIX 6 - Change Password from top + Move it below Chats in menu ===== */
+function moveChangePassInMenu(){
+  var menu=document.getElementById('sideMenu'); if(!menu) return;
+  var items=[...menu.querySelectorAll('.ig-menu-item')];
+  var cp=items.find(el=>el.textContent.includes('Change Password')); var chats=items.find(el=>el.textContent.trim()==='Chats');
+  if(cp&&chats&&cp.nextElementSibling!==chats){ chats.insertAdjacentElement('afterend',cp); }
+}
+window.openChangePassword=function(){
+  var page=makeTopPage('changePassTopPage','Change Password',''
+  +'<div style="padding:16px"><input id="oldPassTop" type="password" class="input" placeholder="Old Password"><input id="newPassTop" type="password" class="input" placeholder="New Password"><input id="confirmPassTop" type="password" class="input" placeholder="Confirm New Password"><button class="btnDark btn" onclick="changePasswordTop()">Update Password</button><div id="passMsgTop" class="small" style="margin-top:8px"></div></div>');
+  page.classList.add('open');
+};
+window.closeChangePassword=function(){ closeTop('changePassTopPage'); };
+window.changePasswordTop=function(){
+  // copy to old inputs so original logic runs unchanged
+  document.getElementById('oldPass').value=document.getElementById('oldPassTop').value;
+  document.getElementById('newPass').value=document.getElementById('newPassTop').value;
+  document.getElementById('confirmPass').value=document.getElementById('confirmPassTop').value;
+  changePassword();
+  var m=document.getElementById('passMsg'); var mt=document.getElementById('passMsgTop'); if(m&&mt){ mt.textContent=m.textContent; mt.style.color=m.style.color; }
+  if(m&&m.style.color==='green'){ setTimeout(()=>closeTop('changePassTopPage'),800); }
+};
+// Keep old changePassword working if old modal used
+var origChangePassword=window.changePassword;
+
+/* --- Init patch --- */
+fixWalletEye(); fixBell(); moveChangePassInMenu();
+setTimeout(function(){ fixWalletEye(); fixBell(); moveChangePassInMenu(); updateWalletDisplay(); },800);
+document.addEventListener('click',function(){ setTimeout(moveChangePassInMenu,50); });
+})();
+</script>
 </body>
 </html>
