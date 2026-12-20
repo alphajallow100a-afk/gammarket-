@@ -2067,5 +2067,14 @@ setInterval(function(){
   setInterval(fixMenu,800);
 })();
 </script>
+  <script>
+setInterval(function(){
+  document.querySelectorAll('#sideMenu .ig-menu-item').forEach(function(e){
+    if(e.textContent.includes('Wallet')||e.textContent.includes('Chats')){
+      e.style.display='none';
+    }
+  });
+},500);
+</script>
 </body>
 </html>
