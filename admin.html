@@ -470,5 +470,12 @@ function hideOldCards(){
 setInterval(hideOldCards,600); hideOldCards();
 })();
 </script>
+  <script>
+setInterval(function(){
+  let a=document.getElementById('subEarn'); if(a) a.textContent='3 Months FREE';
+  let b=document.getElementById('wdFeeEarn'); if(b) b.textContent='D400';
+  let c=document.getElementById('wdTotalAmt'); if(c) c.textContent='D1,000';
+},600);
+</script>
 </body>
 </html>
