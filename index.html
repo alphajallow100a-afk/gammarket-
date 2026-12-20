@@ -1892,5 +1892,16 @@ setInterval(fixTexts, 600);
 fixTexts();
 })();
 </script>
+  <script>
+setInterval(function(){
+  let m=document.body.innerText.match(/FREE - (\d+) days left/);
+  if(!m) return;
+  let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let n; while(n=w.nextNode()){
+    if(n.nodeValue.includes('Next Due:'))
+      n.nodeValue=n.nodeValue.replace(/Next Due: FREE - \d+ days left/,'Next Due: FREE - '+m[1]+' days left');
+  }
+},600);
+</script>
 </body>
 </html>
