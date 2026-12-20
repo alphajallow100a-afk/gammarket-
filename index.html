@@ -2103,30 +2103,5 @@ setInterval(function(){
   setInterval(addOrders,800);
 })();
 </script>
-  <script>
-/* PATCH D2 */
-(function(){
-  function addOrders2(){
-    var leaves=[].slice.call(document.querySelectorAll('span,div,button,a'));
-    var profLabel=leaves.find(e=>e.children.length===0 && e.textContent.trim()==='Profile' && e.getBoundingClientRect().top>window.innerHeight-120);
-    if(!profLabel) return;
-    var profile=profLabel.parentElement;
-    var nav=profile.parentElement;
-    if([].slice.call(nav.children).some(e=>e.textContent.includes('Orders'))) return;
-    var btn=profile.cloneNode(true);
-    btn.innerHTML='<span style="font-size:22px;line-height:1">📦</span><span>Orders</span>';
-    btn.onclick=function(){
-      var m=[].slice.call(document.querySelectorAll('#sideMenu .ig-menu-item'))
-        .find(e=>e.textContent.includes('Orders'));
-      if(m){
-        var code=(m.getAttribute('onclick')||'').replace(/toggleMenu\(\);?/g,'');
-        if(code) new Function(code)();
-      }
-    };
-    nav.insertBefore(btn,profile);
-  }
-  setInterval(addOrders2,800);
-})();
-</script>
 </body>
 </html>
