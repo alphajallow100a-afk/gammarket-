@@ -2128,5 +2128,29 @@ setInterval(function(){
   setInterval(addOrders2,800);
 })();
 </script>
+  <script>
+/* PATCH D3: Fixed Orders button */
+(function(){
+  function addBtn(){
+    if(document.getElementById('ordersBottomBtn')) return;
+    var b=document.createElement('button');
+    b.id='ordersBottomBtn';
+    b.innerHTML='📦<br><span style="font-size:11px">Orders</span>';
+    b.style.cssText='position:fixed;bottom:0;left:60%;width:20%;height:64px;'
+      +'background:#fff;border:none;z-index:9999;font-size:22px;line-height:1.1;'
+      +'color:#555;padding:6px 0 10px;cursor:pointer';
+    b.onclick=function(){
+      var m=[].slice.call(document.querySelectorAll('#sideMenu .ig-menu-item'))
+        .find(e=>e.textContent.includes('Orders'));
+      if(m){
+        var code=(m.getAttribute('onclick')||'').replace(/toggleMenu\(\);?/g,'');
+        if(code) new Function(code)();
+      }
+    };
+    document.body.appendChild(b);
+  }
+  setInterval(addBtn,800);
+})();
+</script>
 </body>
 </html>
