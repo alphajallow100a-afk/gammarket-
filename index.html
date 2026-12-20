@@ -2060,7 +2060,7 @@ setInterval(function(){
       find('Profile').parentNode.insertBefore(map,find('Profile'));
       items=[].slice.call(menu.querySelectorAll('.ig-menu-item'));
     }
-    var order=['Home','Map','Profile','Wallet','Sell','Orders','Chats','Change Password'];
+        var order=['Home','Map','Profile','Sell','Orders','Change Password'];
     var parent=find('Profile').parentNode;
     order.forEach(function(t){ var e=find(t); if(e) parent.appendChild(e); });
   }
