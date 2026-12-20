@@ -1705,5 +1705,146 @@ setTimeout(function(){ fixWalletEye(); fixBell(); moveChangePassInMenu(); update
 document.addEventListener('click',function(){ setTimeout(moveChangePassInMenu,50); });
 })();
 </script>
+  <script>
+/* ===== GAMMARKET NEW MODEL PATCH - No Wallet / No Escrow / WhatsApp Only ===== */
+(function(){
+function cur(){ return getCurrent(); }
+function blocked(){ try{return JSON.parse(localStorage.getItem('gm_blocked')||'[]')}catch(e){return[]} }
+function waNumber(phone){
+  let p=String(phone||'').replace(/[^0-9]/g,'');
+  if(p.startsWith('220')||p.startsWith('221')) return p;
+  if(p.length===9 && (p.startsWith('7')||p.startsWith('3'))) return '221'+p; // Senegal
+  return '220'+p; // Gambia
+}
+window.whatsappSeller=function(phone,product,price){
+  let c=cur(); if(!c){ alert('Login first'); location.href='login.html'; return; }
+  if(isMyProduct(phone)){ alert('This is your product'); return; }
+  if(blocked().includes(phone)){ alert('You blocked this user'); return; }
+  let msg='Hello, I saw your product on GamMarket: '+product+' - '+gmFmt(price)+'. Is this available?';
+  window.open('https://wa.me/'+waNumber(phone)+'?text='+encodeURIComponent(msg),'_blank');
+};
+/* Old buy/cart/chat now go to WhatsApp */
+window.buyProduct=function(phone,name,price){ whatsappSeller(phone,name,price); };
+window.addToCart=function(id,name,price,phone){ whatsappSeller(phone,name,price); };
+window.startChatWith=function(phone){ whatsappSeller(phone,'your product',0); };
+window.checkoutCart=function(){ alert('GamMarket no longer uses cart. Tap WhatsApp Seller on a product.'); };
+window.transferToMerchant=function(){};
+window.simulateDeposit=function(){};
+window.simulateWithdraw=function(){};
+
+/* Subscription: 90d free, 91-150 D400, after D1000. Senegal auto CFA x12 */
+window.getDueFee=function(u){ if(!u) return 0; let age=getSubAge(u); if(age<=90) return 0; if(age<=150) return 400; return 1000; };
+window.isSubscriptionActive=function(u){
+  if(!u) return false;
+  if(getSubAge(u)<=90) return true;
+  if(!u.lastPaid) return false;
+  return getDaysSincePaid(u) < 37; // 30 days + 7 grace
+};
+window.getSubStatusText=function(u){
+  if(!u) return 'Not Active';
+  let age=getSubAge(u);
+  if(age<=90) return '✅ FREE - '+(90-age)+' days left';
+  let due=getDueFee(u);
+  if(!u.lastPaid) return '🔴 Pay '+gmFmt(due)+' to Activate';
+  let d=getDaysSincePaid(u);
+  if(d<30) return '✅ Active - '+(30-d)+' days left';
+  if(d<37) return '⚠️ Grace - '+(37-d)+' days left, pay '+gmFmt(due);
+  return '🔴 Expired - Pay '+gmFmt(due)+' to Reactivate';
+};
+/* Pay subscription directly, no wallet */
+window.simulatePay=async function(){
+  if(!requireVerified('pay subscription')) return;
+  let c=cur(), due=getDueFee(c);
+  if(due===0){ alert('✅ You are in FREE period! '+(90-getSubAge(c))+' days left.'); showSection('sell'); return; }
+  if(!confirm('Pay subscription '+gmFmt(due)+' via Wave to GamMarket '+WAVE_NUMBER+' ?\n\nSend money first, then tap OK and enter Transaction ID.')) return;
+  let tx=prompt('Enter Wave Transaction ID:'); if(!tx) return;
+  try{ await fetch(SUPABASE_URL+"/rest/v1/support_messages",{method:"POST",headers:{...SUPA_H,Prefer:"return:representation"},body:JSON.stringify({phone:c.phone,name:c.name||c.phone,message:'💰 SUBSCRIPTION PAYMENT '+gmFmt(due)+' | Tx: '+tx+' | Business: '+(getBiz(c)||''),reply:null})}); }catch(e){}
+  alert('✅ Payment request sent to Support. Admin will activate your store after confirming Wave payment.');
+};
+
+/* Other user profile with products, followers, following, 3 dots */
+window.openMerchantProfile=async function(phone){
+  if(!phone) return;
+  if(isMyProduct(phone)){ showSection('profile'); return; }
+  let u=getUsers().find(x=>x.phone==phone)||{};
+  let follows=JSON.parse(localStorage.getItem('gm_follows')||'[]');
+  let followers=follows.filter(f=>f.endsWith('_'+phone)).length;
+  let following=follows.filter(f=>f.startsWith(phone+'_')).length;
+  let isFollowing=cur() && follows.includes(cur().phone+'_'+phone);
+  let old=document.getElementById('userProfileTop'); if(old) old.remove();
+  let d=document.createElement('div'); d.id='userProfileTop'; d.className='topPage open';
+  d.innerHTML='<div class="topPageHead"><button onclick="document.getElementById(\'userProfileTop\').remove()">←</button><b>'+(getBiz(u)||u.name||phone)+'</b><button onclick="openUserDots(\''+phone+'\')" style="font-weight:900">⋮</button></div>'
+  +'<div class="card center" style="margin:14px"><img src="'+(u.profilePic||'https://via.placeholder.com/300')+'" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><h2 style="margin:10px 0 2px">🏪 '+(getBiz(u)||u.name||phone)+' '+(u.verified?'✅':'')+'</h2><p class="small">Owner: '+(u.name||phone)+'</p>'
+  +'<div style="display:flex;justify-content:space-around;text-align:center;margin:14px 0"><div><b id="upProducts">0</b><br><span class="small">Products</span></div><div><b>'+followers+'</b><br><span class="small">Followers</span></div><div><b>'+following+'</b><br><span class="small">Following</span></div></div>'
+  +'<div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="toggleFollow(\''+phone+'\',this)">'+(isFollowing?'✓ Following':'+ Follow')+'</button><button class="btnDark btn" style="flex:1;background:#25D366" onclick="whatsappSeller(\''+phone+'\',\'your shop\',0)">💬 WhatsApp</button></div>'
+  +'<p class="small" style="margin-top:10px">⚠️ Pay on delivery. Meet in public place. GamMarket does not hold money.</p></div>'
+  +'<h3 style="margin:0 14px 8px">Products</h3><div id="upProductList" style="padding:0 14px"><p class="small">Loading...</p></div>';
+  document.body.appendChild(d);
+  let prods=[];
+  try{ let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&seller_phone=eq."+encodeURIComponent(phone)+"&approved=eq.true&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}); if(r.ok) prods=await r.json(); }catch(e){}
+  let cEl=document.getElementById('upProducts'); if(cEl) cEl.textContent=prods.length;
+  let box=document.getElementById('upProductList'); if(!box) return;
+  if(!prods.length){ box.innerHTML='<p class="small">No products yet.</p>'; return; }
+  box.innerHTML='<div class="grid" style="padding:0">'+prods.map(p=>{
+    let nm=String(p.title||p.name||'Product').replace(/'/g,"\\'");
+    return '<div class="product"><img src="'+p.image+'"><div class="prodBody"><b>'+(p.title||p.name)+'</b><div class="priceRow"><span class="price">'+gmFmt(p.price)+'</span></div><button class="btnBuy" style="width:100%;margin-top:8px;background:#25D366" onclick="whatsappSeller(\''+phone+'\',\''+nm+'\','+p.price+')">💬 WhatsApp Seller</button></div></div>';
+  }).join('')+'</div>';
+};
+window.openUserDots=function(phone){
+  let choice=prompt('Choose:\n1 = Report User\n2 = Block User\n\nType 1 or 2');
+  if(choice==='1'){ openReportMenu(phone); }
+  else if(choice==='2'){
+    if(!confirm('Block this user? You will not see their products.')) return;
+    let b=blocked(); if(!b.includes(phone)) b.push(phone);
+    localStorage.setItem('gm_blocked',JSON.stringify(b));
+    let p=document.getElementById('userProfileTop'); if(p) p.remove();
+    alert('✅ User blocked'); renderProducts();
+  }
+};
+
+/* Clean UI: hide wallet/cart/orders/chat, rename buttons, remove escrow words */
+function cleanUI(){
+  document.querySelectorAll('.topWalletBtn,.walletBalanceRow').forEach(e=>e.style.display='none');
+  document.querySelectorAll('.iconBtn').forEach(b=>{ if(b.innerHTML.includes('🛒')) b.style.display='none'; });
+  document.querySelectorAll('.navItem').forEach(n=>{
+    let t=n.textContent.trim();
+    if(t.includes('Orders')||t.includes('Chat')) n.style.display='none';
+  });
+  document.querySelectorAll('.ig-menu-item').forEach(n=>{
+    let t=n.textContent.trim();
+    if(t==='Wallet'||t==='Orders'||t==='Chats') n.style.display='none';
+  });
+  document.querySelectorAll('button').forEach(b=>{
+    let t=b.textContent.trim();
+    if(t.includes('Add to Cart')||t.includes('Chat Seller')) b.style.display='none';
+    if(t.includes('Buy Now')||t.includes('Acheter')){ b.textContent='💬 WhatsApp Seller'; b.style.background='#25D366'; }
+  });
+  // Hide blocked sellers products
+  let bList=blocked();
+  document.querySelectorAll('.product').forEach(card=>{
+    if(bList.some(ph=>card.innerHTML.includes(ph))) card.style.display='none';
+  });
+  // Badge: buyer does not need ID, only merchant
+  let badge=document.getElementById('verifyBadge');
+  let c=cur();
+  if(badge && c && !c.verified && c.verification_status!=='pending'){
+    badge.textContent='🏪 Verify to Sell';
+  }
+  // Replace escrow text
+  document.querySelectorAll('p,div,span,small').forEach(e=>{
+    if(e.children.length===0 && e.textContent.includes('Escrow protected')){
+      e.textContent=e.textContent.replace('Escrow protected.','Chat seller on WhatsApp.').replace('Pay only when you receive.','Pay on delivery.');
+    }
+  });
+}
+setInterval(cleanUI,700); cleanUI();
+
+/* Report reasons add Spam + Inappropriate */
+let sel=document.getElementById('reportReason');
+if(sel && !sel.innerHTML.includes('Spam')){
+  sel.innerHTML='<option>Scam / Fraud</option><option>Fake Product</option><option>Harassment</option><option>Spam</option><option>Inappropriate Content</option><option>Fake Account</option><option>Other</option>';
+}
+})();
+</script>
 </body>
 </html>
