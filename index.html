@@ -1846,5 +1846,51 @@ if(sel && !sel.innerHTML.includes('Spam')){
 }
 })();
 </script>
+  <script>
+/* ===== Fix Help / Privacy / Terms to NEW RULES ===== */
+(function(){
+let helpEN = [
+"1. Buyer: Register and buy immediately. No ID needed.",
+"2. Merchant: Verify ID before selling.",
+"3. Tap 💬 WhatsApp Seller under product. Chat, negotiate price and delivery directly with merchant on WhatsApp.",
+"4. GamMarket does NOT hold money. No wallet, no escrow. Pay on delivery, meet in public place.",
+"5. Merchant subscription: 3 months FREE, then D400/month for month 4 and 5, then D1,000/month fixed. Senegal: 3 months FREE, then 4,800 CFA, then 12,000 CFA/month.",
+"6. Late payment: 7 days grace, then products hidden until you pay.",
+"7. Report or Block: Open user profile → ⋮ top right → Report User / Block User."
+];
+let helpFR = [
+"1. Acheteur : Inscrivez-vous et achetez immédiatement. Pas de pièce d'identité.",
+"2. Marchand : Vérifiez votre pièce avant de vendre.",
+"3. Appuyez sur 💬 WhatsApp Vendeur sous le produit. Négociez prix et livraison directement sur WhatsApp.",
+"4. GamMarket ne garde PAS l'argent. Pas de portefeuille, pas d'escrow. Payez à la livraison, rencontrez-vous dans un lieu public.",
+"5. Abonnement marchand : 3 mois GRATUITS, puis 400 D/mois mois 4 et 5, puis 1 000 D/mois fixe. Sénégal : 3 mois GRATUITS, puis 4 800 CFA, puis 12 000 CFA/mois.",
+"6. Retard : 7 jours de grâce, puis produits cachés jusqu'au paiement.",
+"7. Signaler ou Bloquer : Profil utilisateur → ⋮ en haut à droite → Signaler / Bloquer."
+];
+let privacyEN = "Your ID photos are only for merchant verification. We never share your password. GamMarket does not hold your money.<br><br>1. Buyers do not need ID verification.<br>2. Merchant ID photos are only seen by GamMarket Admin for approval. Never shared with other users.<br>3. Your phone number is used for WhatsApp contact when a buyer taps WhatsApp Seller.<br>4. We never sell your data.";
+let privacyFR = "Vos photos de pièce sont uniquement pour la vérification marchand. Nous ne partageons jamais votre mot de passe. GamMarket ne garde pas votre argent.<br><br>1. Les acheteurs n'ont pas besoin de vérification.<br>2. Les pièces des marchands sont vues uniquement par l'Admin GamMarket.<br>3. Votre numéro est utilisé pour WhatsApp quand un acheteur appuie sur WhatsApp Vendeur.<br>4. Nous ne vendons jamais vos données.";
+let termsEN = "<b>1. GamMarket</b><br>GamMarket is a marketplace for Gambia & Senegal. We connect buyers and sellers. We do not own products and we do not hold money.<br><br><b>2. Buying</b><br>Buyer registers and can buy immediately, no ID needed. Tap WhatsApp Seller, negotiate price and delivery directly with merchant. Pay on delivery. Meet in public place.<br><br><b>3. Selling</b><br>Merchant must verify ID before selling.<br><br><b>4. Subscription</b><br>3 months FREE from merchant activation, then D400/month for month 4 and 5, then D1,000/month fixed. Senegal: 3 months FREE, then 4,800 CFA, then 12,000 CFA/month. 7 days grace for late payment, then products are hidden until paid.<br><br><b>5. No Wallet / No Escrow</b><br>GamMarket has no wallet and no escrow. Payment and delivery is between buyer and seller.<br><br><b>6. Report / Block</b><br>Open user profile, tap ⋮ top right to Report or Block a user.<br><br><b>7. Prohibited</b><br>No fake products, no fraud, no harassment. Admin can remove products or ban users.";
+let termsFR = "<b>1. GamMarket</b><br>GamMarket est un marché pour Gambie & Sénégal. Nous connectons acheteurs et vendeurs. Nous ne gardons pas l'argent.<br><br><b>2. Acheter</b><br>L'acheteur s'inscrit et achète immédiatement, sans pièce. Appuyez sur WhatsApp Vendeur, négociez prix et livraison directement. Payez à la livraison.<br><br><b>3. Vendre</b><br>Le marchand doit vérifier sa pièce avant de vendre.<br><br><b>4. Abonnement</b><br>3 mois GRATUITS, puis 400 D/mois mois 4 et 5, puis 1 000 D/mois fixe. Sénégal : 3 mois GRATUITS, puis 4 800 CFA, puis 12 000 CFA/mois. 7 jours de grâce.<br><br><b>5. Pas de Portefeuille / Pas d'Escrow</b><br>Paiement et livraison entre acheteur et vendeur.<br><br><b>6. Signaler / Bloquer</b><br>Profil utilisateur → ⋮ en haut à droite.<br><br><b>7. Interdit</b><br>Pas de faux produits, pas de fraude, pas de harcèlement.";
+
+function fixTexts(){
+  let fr = (typeof GM_LANG !== 'undefined' && GM_LANG === 'fr');
+  // Help
+  let helpCard = document.querySelector('#helpSection .card');
+  if(helpCard) helpCard.innerHTML = (fr ? helpFR : helpEN).map(x=>'<div>'+x+'</div>').join('');
+  // Privacy
+  let privCard = document.querySelector('#privacySection .card');
+  if(privCard) privCard.innerHTML = fr ? privacyFR : privacyEN;
+  // Terms
+  let termsCard = document.querySelector('#termsSection .card');
+  if(termsCard) termsCard.innerHTML = fr ? termsFR : termsEN;
+  // Banners escrow text
+  document.querySelectorAll('.bannerSlide p').forEach(p=>{
+    if(p.textContent.includes('Escrow')) p.textContent = fr ? 'Discutez avec le vendeur sur WhatsApp. Payez à la livraison.' : 'Chat seller on WhatsApp. Pay on delivery.';
+  });
+}
+setInterval(fixTexts, 600);
+fixTexts();
+})();
+</script>
 </body>
 </html>
