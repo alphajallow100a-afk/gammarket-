@@ -283,4 +283,145 @@ function exportCSV(){let o=get('gm_orders',[]); let csv="ID,Buyer,Merchant,Amoun
 function saveSettings(){let np=document.getElementById('newPw').value.trim(); if(np){ADMIN_PASSWORD=np; localStorage.setItem('gm_admin_pw',np)} document.getElementById('setMsg').textContent=FIN_LANG==='fr'?"Enregistré ! Règles fixes : 5 mois GRATUITS, puis D300 pendant 2 mois, puis D700 fixe + 1% retrait. Dépôt min D400, Retrait min D400. Mot de passe mis à jour si changé.":"Saved! Earning rules fixed: 5 months FREE, then D300 for 2 months, then D700 fixed + 1% withdrawal. Min Deposit D400, Min Withdraw D400. Password updated if changed."; renderAll()}
 applyFinLang(); applyFinCountryUI();
 if(sessionStorage.getItem('gm_admin')==='yes') load();
+</script>
+<script>
+/* ===== SUBSCRIPTION PANEL ONLY PATCH ===== */
+(function(){
+/* New subscription rules */
+window.getDueFee=function(u){
+  let age=Math.floor((Date.now()-getStartDate(u))/86400000);
+  if(age<=90) return 0;
+  if(age<=150) return 400;
+  return 1000;
+};
+window.getSubInfo=function(u){
+  let age=Math.floor((Date.now()-getStartDate(u))/86400000);
+  let due=getDueFee(u);
+  let label=due===0 ? 'FREE - '+Math.max(0,90-age)+' days left' : 'D'+due;
+  return {age,due,label};
+};
+window.runAutoDeduct=function(){ alert('No wallet anymore. Subscription is paid by Wave and approved here in Subscription Payments.'); };
+
+function subStatus(u){
+  let age=Math.floor((Date.now()-getStartDate(u))/86400000);
+  let due=getDueFee(u);
+  if(age<=90) return {txt:'✅ FREE - '+(90-age)+' days left',cls:'ok',due:0};
+  if(!u.lastPaid && !u.last_paid) return {txt:'🔴 Unpaid - D'+due,cls:'pend',due};
+  let last=new Date(u.lastPaid||u.last_paid).getTime();
+  let d=Math.floor((Date.now()-last)/86400000);
+  if(d<30) return {txt:'✅ Active - '+(30-d)+' days left',cls:'ok',due};
+  if(d<37) return {txt:'⚠️ Grace - '+(37-d)+' days left',cls:'pend',due};
+  return {txt:'🔴 Expired - Hide products',cls:'pend',due};
+}
+
+async function loadSubPayments(){
+  let box=document.getElementById('subPaymentList'); if(!box) return;
+  box.innerHTML='Loading subscription payments...';
+  try{
+    let r=await fetch(SUPABASE_URL+"/rest/v1/support_messages?select=*&order=created_at.desc&limit=100",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
+    let rows=await r.json();
+    if(!Array.isArray(rows)) rows=[];
+    let subs=rows.filter(m=>String(m.message||'').includes('SUBSCRIPTION PAYMENT'));
+    if(!subs.length){ box.innerHTML='No subscription payments yet ✅'; return; }
+    box.innerHTML=subs.map(m=>{
+      let done=String(m.reply||'').includes('APPROVED');
+      return '<div class="item"><div><b>'+(m.name||m.phone)+'</b> - '+m.phone+'<br>'+m.message+'<br><span style="color:#64748b;font-size:12px">'+(m.created_at?new Date(m.created_at).toLocaleString():'')+'</span></div>'
+      +(done?'<span class="pill ok">✅ Approved</span>':'<div><button style="border-color:#16a34a;color:#16a34a" onclick="approveSubPayment(\''+m.id+'\',\''+m.phone+'\')">✅ Approve - Activate 30 Days</button><button style="border-color:#dc2626;color:#dc2626" onclick="rejectSubPayment(\''+m.id+'\')">❌ Reject</button></div>')
+      +'</div>';
+    }).join('');
+    let c=document.getElementById('subPayCount'); if(c) c.textContent=subs.filter(m=>!String(m.reply||'').includes('APPROVED')).length;
+  }catch(e){ box.innerHTML='Could not load: '+e.message; }
+}
+window.approveSubPayment=async function(id,phone){
+  if(!confirm('Check Wave first: Did subscription money arrive to '+WAVE_NUMBER+' from '+phone+'?\nTap OK only if YES.')) return;
+  // Activate local merchant
+  let users=get('gm_users',[]);
+  let idx=users.findIndex(u=>u.phone===phone);
+  if(idx>=0){ users[idx].lastPaid=Date.now(); users[idx].last_paid=Date.now(); users[idx].hasPaidBefore=true; set('gm_users',users); }
+  try{ let cur=JSON.parse(localStorage.getItem('gm_currentUser')||'null'); if(cur&&cur.phone===phone){cur.lastPaid=Date.now();cur.hasPaidBefore=true;localStorage.setItem('gm_currentUser',JSON.stringify(cur));} }catch(e){}
+  // Mark approved in Supabase
+  try{ await fetch(SUPABASE_URL+"/rest/v1/support_messages?id=eq."+id,{method:"PATCH",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({reply:'✅ SUBSCRIPTION APPROVED - Active 30 days'})}); }catch(e){}
+  alert('✅ Subscription activated for '+phone+' - 30 days');
+  loadSubPayments(); renderMerchants();
+};
+window.rejectSubPayment=async function(id){
+  if(!confirm('Reject this subscription payment?')) return;
+  try{ await fetch(SUPABASE_URL+"/rest/v1/support_messages?id=eq."+id,{method:"PATCH",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({reply:'❌ SUBSCRIPTION REJECTED - Payment not confirmed'})}); }catch(e){}
+  loadSubPayments();
+};
+
+function renderMerchants(){
+  let box=document.getElementById('merchantSubList'); if(!box) return;
+  let users=get('gm_users',[]).filter(u=>u.phone && passesFinCountry(u.phone));
+  if(!users.length){ box.innerHTML='No merchants on this device yet. Merchants appear after they register/verify.'; return; }
+  box.innerHTML=users.map(u=>{
+    let s=subStatus(u);
+    return '<div class="item"><div><b>🏪 '+(u.businessName||u.business_name||u.name||u.phone)+'</b> '+(u.verified?'✅':'🔴 Unverified')+'<br>'+u.phone+' • '+(u.name||'')+'<br><span class="pill '+s.cls+'">'+s.txt+'</span> <span style="color:#64748b;font-size:12px">Due: D'+s.due+' • Age: '+Math.floor((Date.now()-getStartDate(u))/86400000)+' days</span></div>'
+    +'<button onclick="manualActivate(\''+u.phone+'\')">Activate 30 Days</button></div>';
+  }).join('');
+  // Dashboard numbers
+  let free=users.filter(u=>subStatus(u).txt.includes('FREE')).length;
+  let active=users.filter(u=>subStatus(u).txt.includes('Active')).length;
+  let grace=users.filter(u=>subStatus(u).txt.includes('Grace')).length;
+  let expired=users.filter(u=>subStatus(u).txt.includes('Expired')||subStatus(u).txt.includes('Unpaid')).length;
+  let setTxt=(id,v)=>{let e=document.getElementById(id); if(e)e.textContent=v;};
+  setTxt('sales',users.length); setTxt('earn',active); setTxt('escrow',grace); setTxt('pendMoney',expired);
+  setTxt('overdueCount',expired+grace);
+}
+window.manualActivate=function(phone){
+  if(!confirm('Activate subscription 30 days for '+phone+'?')) return;
+  let users=get('gm_users',[]); let i=users.findIndex(u=>u.phone===phone);
+  if(i>=0){users[i].lastPaid=Date.now();users[i].hasPaidBefore=true;set('gm_users',users);}
+  alert('✅ Activated '+phone); renderMerchants();
+};
+
+function cleanAdmin(){
+  document.title='GamMarket - Subscription Panel';
+  document.querySelectorAll('.sub').forEach(e=>e.textContent='Subscription Panel');
+  // Hide old nav
+  document.querySelectorAll('#nav a').forEach(a=>{
+    let t=a.textContent;
+    if(t.includes('Deposits')||t.includes('Withdrawals')||t.includes('Orders')||t.includes('Payouts')||t.includes('Escrow')) a.style.display='none';
+  });
+  // Add new nav if not exist
+  let nav=document.getElementById('nav');
+  if(nav && !document.getElementById('navSubPay')){
+    let a1=document.createElement('a'); a1.id='navSubPay';
+    a1.innerHTML='💰 Subscription Payments <span style="float:right;background:#16a34a;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px" id="subPayCount">0</span>';
+    a1.onclick=function(){ showPage('deposits',a1); loadSubPayments(); };
+    let a2=document.createElement('a'); a2.id='navMerchants';
+    a2.innerHTML='🏪 Merchants Subscription';
+    a2.onclick=function(){ showPage('withdrawals',a2); renderMerchants(); };
+    nav.insertBefore(a2,nav.children[1]); nav.insertBefore(a1,nav.children[1]);
+  }
+  // Reuse deposits page = subscription payments, withdrawals page = merchants
+  let dep=document.getElementById('page-deposits');
+  if(dep && !document.getElementById('subPaymentList')){
+    dep.innerHTML='<div class="card"><b>💰 Subscription Payments - Wave '+WAVE_NUMBER+'</b><p style="color:#64748b;font-size:13px;margin-top:6px">Merchant pays D400 (month 4-5) or D1,000 (month 6+) via Wave, sends Transaction ID in app. Check Wave, match Tx, tap Approve to activate 30 days.</p><div id="subPaymentList"></div></div>';
+  }
+  let wd=document.getElementById('page-withdrawals');
+  if(wd && !document.getElementById('merchantSubList')){
+    wd.innerHTML='<div class="card"><b>🏪 Merchants Subscription</b><p style="color:#64748b;font-size:13px;margin-top:6px">3 months FREE → D400 month 4-5 → D1,000/month fixed. 7 days grace, then hide products.</p><div id="merchantSubList"></div></div>';
+  }
+  // Dashboard labels
+  let labels={'Total Sales':'Total Merchants','Total Earnings':'Active Paid','Pending Escrow':'In Grace (7 days)','Pending Money':'Expired / Unpaid','Subscription Earned':'Subscription Rule','Withdrawal Fees Earned':'Month 4-5','Withdrawals Total':'Month 6+'};
+  document.querySelectorAll('.card span, .card').forEach(e=>{
+    Object.keys(labels).forEach(k=>{ if(e.children.length===0 && e.textContent.trim()===k) e.textContent=labels[k]; });
+  });
+  let subDesc=document.querySelector('[data-i18n="sub_desc"]'); if(subDesc) subDesc.textContent='3 months FREE, then D400/mo month 4-5, then D1,000/mo fixed';
+  let wdDesc=document.querySelector('[data-i18n="wd_fee_desc"]'); if(wdDesc) wdDesc.textContent='D400 / month';
+  // Settings + Help text
+  let settings=document.querySelector('#page-settings .card p');
+  if(settings) settings.textContent='Subscription only: 3 months FREE from merchant activation, then D400/month for month 4 and 5, then D1,000/month fixed. Senegal: 4,800 CFA then 12,000 CFA. 7 days grace, then products hidden until paid. No wallet, no escrow, no deposits, no withdrawals. Buyer deals with merchant on WhatsApp.';
+  let help=document.querySelector('#page-help .card p');
+  if(help) help.textContent='1. Subscription Payments: Check Wave money arrived to '+WAVE_NUMBER+', match Tx ID, tap Approve. 2. Merchants Subscription: See FREE / Active / Grace / Expired. 3. ID verification, products, reports: Use Support Panel, NOT here. This panel is SUBSCRIPTION ONLY.';
+  // Hide auto-deduct / payout buttons
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.textContent.includes('Auto-Deduct')||b.textContent.includes('Send Payout')) b.style.display='none';
+  });
+}
+setInterval(function(){ cleanAdmin(); renderMerchants(); },1000);
+cleanAdmin(); renderMerchants(); loadSubPayments();
+setInterval(loadSubPayments,15000);
+})();
 </script></body></html>
