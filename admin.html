@@ -445,4 +445,28 @@ function fixAdminTexts(){
 }
 setInterval(fixAdminTexts,600); fixAdminTexts();
 })();
+</script>
+<script>
+/* Hide old admin dashboard cards */
+(function(){
+function hideOldCards(){
+  document.querySelectorAll('.card').forEach(card=>{
+    let t=card.textContent;
+    if(t.includes('Recent Transactions') || t.includes('No real orders yet')){
+      card.style.display='none';
+    }
+    if(t.trim().startsWith('Withdrawals') && t.includes('Subscription only')){
+      card.style.display='none';
+    }
+    if(t.includes('Pending Money') && t.includes('Pending review')){
+      card.style.display='none';
+    }
+  });
+  document.querySelectorAll('b').forEach(e=>{
+    if(e.textContent.trim()==='Withdrawals') e.textContent='Subscription Payments';
+    if(e.textContent.trim()==='Pending Money') e.textContent='Pending Subscription Payments';
+  });
+}
+setInterval(hideOldCards,600); hideOldCards();
+})();
 </script></body></html>
