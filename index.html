@@ -2076,32 +2076,5 @@ setInterval(function(){
   });
 },500);
 </script>
-  <script>
-/* PATCH D: Orders in bottom bar */
-(function(){
-  function addOrders(){
-    var nav=document.querySelector('.ig-bottom-nav, .bottom-nav, nav');
-    if(!nav) return;
-    var items=[].slice.call(nav.children);
-    if(items.some(e=>e.textContent.includes('Orders'))) return;
-    var profile=items.find(e=>e.textContent.includes('Profile'));
-    if(!profile) return;
-    var btn=profile.cloneNode(true);
-    btn.innerHTML='<span style="font-size:22px;line-height:1">📦</span><span>Orders</span>';
-    btn.style.display='flex'; btn.style.flexDirection='column';
-    btn.style.alignItems='center'; btn.style.gap='2px';
-    btn.onclick=function(){
-      var m=[].slice.call(document.querySelectorAll('#sideMenu .ig-menu-item'))
-        .find(e=>e.textContent.includes('Orders'));
-      if(m){
-        var code=(m.getAttribute('onclick')||'').replace(/toggleMenu\(\);?/g,'');
-        if(code) new Function(code)(); else m.click();
-      }
-    };
-    nav.insertBefore(btn,profile);
-  }
-  setInterval(addOrders,800);
-})();
-</script>
 </body>
 </html>
