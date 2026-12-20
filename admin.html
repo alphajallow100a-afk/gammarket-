@@ -424,4 +424,25 @@ setInterval(function(){ cleanAdmin(); renderMerchants(); },1000);
 cleanAdmin(); renderMerchants(); loadSubPayments();
 setInterval(loadSubPayments,15000);
 })();
+</script>
+<script>
+/* Fix admin dashboard small texts */
+(function(){
+function fixAdminTexts(){
+  let map={
+    'Real sales from orders':'Registered merchants',
+    'Subscription + Withdrawal fees':'Merchants who paid',
+    '0 awaiting release':'7 days grace period',
+    'Need to deposit':'Need to pay subscription'
+  };
+  document.querySelectorAll('span,div,p').forEach(e=>{
+    if(e.children.length===0 && map[e.textContent.trim()]) e.textContent=map[e.textContent.trim()];
+    if(e.children.length===0 && e.textContent.includes('deposits +') && e.textContent.includes('withdrawals')) e.textContent='Expired or unpaid merchants';
+    if(e.children.length===0 && /^\d+ withdrawals$/.test(e.textContent.trim())) e.textContent='D1,000 / month fixed';
+    if(e.children.length===0 && e.textContent.trim()==='Withdrawals') e.textContent='Subscription Payments';
+  });
+  let wd=document.getElementById('wdTotal'); if(wd) wd.textContent='Subscription only - No wallet, no escrow';
+}
+setInterval(fixAdminTexts,600); fixAdminTexts();
+})();
 </script></body></html>
