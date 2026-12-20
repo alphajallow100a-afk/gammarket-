@@ -1903,5 +1903,98 @@ setInterval(function(){
   });
 },600);
 </script>
+  <script>
+/* PATCH A: 3 months FREE, D400, D1000 + Kotu + Map from Supabase */
+(function(){
+  if(!GM_TOWNS.find(x=>x.town==='Kotu')) GM_TOWNS.unshift(
+    {town:'Kotu',country:'GM',label:'Kotu, Gambia',lat:13.4750,lng:-16.6850},
+    {town:'Fajara',country:'GM',label:'Fajara, Gambia',lat:13.4622,lng:-16.6994},
+    {town:'Bakoteh',country:'GM',label:'Bakoteh, Gambia',lat:13.4510,lng:-16.6790},
+    {town:'Latrikunda',country:'GM',label:'Latrikunda, Gambia',lat:13.4390,lng:-16.6820},
+    {town:'Tallinding',country:'GM',label:'Tallinding, Gambia',lat:13.4310,lng:-16.6780},
+    {town:'Brusubi',country:'GM',label:'Brusubi, Gambia',lat:13.4170,lng:-16.7330},
+    {town:'Lamin',country:'GM',label:'Lamin, Gambia',lat:13.3830,lng:-16.6500}
+  );
+  window.getSubAge=function(u){
+    if(!u) return 0;
+    var times=[u.createdAt,u.joinedAt,u.subscriptionStart].filter(x=>x && x>1000000000000);
+    var start=times.length?Math.min.apply(null,times):Date.now();
+    return Math.max(0,Math.floor((Date.now()-start)/86400000));
+  };
+  window.getDueFee=function(u){ var a=getSubAge(u); if(a<90) return 0; if(a<150) return 400; return 1000; };
+  window.isSubscriptionActive=function(u){
+    if(!u) return false; if(getSubAge(u)<90) return true;
+    return !!(u.hasPaidBefore && u.lastPaid && getDaysSincePaid(u)<30);
+  };
+  window.getSubStatusText=function(u){
+    if(!u) return 'Not Active'; var a=getSubAge(u);
+    if(a<90) return '✅ FREE - '+(90-a)+' days left';
+    if(isSubscriptionActive(u)) return '✅ Active - '+(30-getDaysSincePaid(u))+' days left';
+    return 'Not Active - Pay '+gmFmt(getDueFee(u))+' to Activate';
+  };
+  setInterval(function(){
+    var cur=getCurrent(); if(!cur) return; var a=getSubAge(cur);
+    var txt=a<90 ? 'FREE - '+(90-a)+' days left' : '';
+    ['sellNextDue','wNextDue'].forEach(function(id){
+      var e=document.getElementById(id); if(e && txt) e.textContent=txt;
+    });
+    var ss=document.getElementById('sellSubStatus'); if(ss) ss.textContent=getSubStatusText(cur);
+    var sd=document.getElementById('sellDue'); if(sd) sd.textContent=gmFmt(getDueFee(cur));
+  },700);
+
+  window.setShopPin=function(){
+    if(!navigator.geolocation) return alert('GPS not available');
+    alert('Getting your Kotu location... allow GPS');
+    navigator.geolocation.getCurrentPosition(async function(pos){
+      var cur=getCurrent(); var lat=pos.coords.latitude, lng=pos.coords.longitude;
+      cur.lat=lat; cur.lng=lng; setCurrent(cur);
+      try{
+        await fetch(SUPABASE_URL+"/rest/v1/products?seller_phone=eq."+encodeURIComponent(cur.phone),
+        {method:"PATCH",headers:SUPA_H,body:JSON.stringify({lat:lat,lng:lng})});
+        alert('✅ Shop pin saved! Open Map now.');
+      }catch(e){ alert('Save failed: '+e.message); }
+    },function(){ alert('Could not get GPS. Turn on location and try outside.'); },
+    {enableHighAccuracy:true,timeout:10000});
+  };
+  setInterval(function(){
+    var p=document.getElementById('profileSection');
+    if(p && !document.getElementById('shopPinBtn')){
+      var b=document.createElement('button'); b.id='shopPinBtn'; b.className='btn';
+      b.style.margin='0 0 12px'; b.textContent='📍 Set My Shop Location on Map';
+      b.onclick=setShopPin; p.insertBefore(b,p.children[1]||null);
+    }
+  },800);
+
+  window.initMap=async function(){
+    var products=await fetchApprovedProducts();
+    var shops={};
+    products.forEach(function(p){
+      if(p.lat && p.lng && getProductCountry(p,{})===GM_COUNTRY)
+        shops[p.sellerPhone||p.biz]={biz:p.biz||p.seller,lat:+p.lat,lng:+p.lng,phone:p.sellerPhone};
+    });
+    var list=Object.values(shops);
+    var html=list.map(s=>'🏪 '+s.biz+' - '+s.lat.toFixed(3)+','+s.lng.toFixed(3)+'<br>').join('');
+    ['mapList','mapList2'].forEach(function(id){
+      var e=document.getElementById(id); if(e) e.innerHTML=html||'No merchant locations yet.';
+    });
+    setTimeout(function(){
+      var el=document.getElementById('map'); if(!el) return;
+      if(!window._gmMap){
+        window._gmMap=L.map('map').setView([GM_LOCATION.lat||13.475,GM_LOCATION.lng||-16.685],12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(window._gmMap);
+        window._gmPins=L.layerGroup().addTo(window._gmMap);
+      }
+      window._gmMap.invalidateSize();
+      window._gmPins.clearLayers();
+      list.forEach(function(s){
+        L.marker([s.lat,s.lng]).addTo(window._gmPins)
+        .bindPopup('<b>🏪 '+s.biz+'</b><br><button onclick="openMerchantProfile(\''+s.phone+'\')">View Store</button>');
+      });
+      if(list.length) window._gmMap.setView([list[0].lat,list[0].lng],13);
+    },300);
+  };
+  setTimeout(function(){ initMap(); renderSell(); renderWallet(); },1000);
+})();
+</script>
 </body>
 </html>
