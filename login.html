@@ -492,5 +492,43 @@ document.querySelectorAll('input').forEach(inp=>{ inp.addEventListener('focus', 
 document.getElementById('appVersion').textContent = GM_APP_VERSION;
 setLang(GM_LANG);
 </script>
+  <script>
+/* ===== LOGIN NEW RULES PATCH ===== */
+(function(){
+LANG_FEES.en = '<b>💰 GamMarket Subscription (Merchant Only):</b><br>'
++ '- <b>Buyer:</b> Register and buy immediately. <b>No ID needed.</b><br>'
++ '- <b>Merchant:</b> Verify ID before selling.<br>'
++ '- Monthly: <b>FREE 3 months</b>, then <b>D400 / month for month 4 and 5</b>, then <b>D1,000 / month fixed</b> • Senegal: <b>FREE 3 months</b>, then <b>4,800 CFA / month</b>, then <b>12,000 CFA / month fixed</b><br>'
++ '- <b>No wallet, no escrow.</b> Tap 💬 WhatsApp Seller, negotiate and pay on delivery.';
+LANG_FEES.fr = '<b>💰 Abonnement GamMarket (Marchand uniquement) :</b><br>'
++ '- <b>Acheteur :</b> Inscrivez-vous et achetez immédiatement. <b>Pas de pièce d’identité.</b><br>'
++ '- <b>Marchand :</b> Vérifiez votre pièce avant de vendre.<br>'
++ '- Mensuel : <b>GRATUIT 3 mois</b>, puis <b>400 D / mois mois 4 et 5</b>, puis <b>1 000 D / mois fixe</b> • Sénégal : <b>GRATUIT 3 mois</b>, puis <b>4 800 CFA / mois</b>, puis <b>12 000 CFA / mois fixe</b><br>'
++ '- <b>Pas de portefeuille, pas d’escrow.</b> Appuyez sur 💬 WhatsApp Vendeur, négociez et payez à la livraison.';
+
+LANG_AGREE.en = 'I agree to the <a onclick="event.stopPropagation();openPolicy(\'privacy\')">Privacy Policy</a> and <a onclick="event.stopPropagation();openPolicy(\'terms\')">Terms of Service</a>. I understand GamMarket does not hold money. Buyer and seller deal directly on WhatsApp.';
+LANG_AGREE.fr = 'J’accepte la <a onclick="event.stopPropagation();openPolicy(\'privacy\')">Politique de Confidentialité</a> et les <a onclick="event.stopPropagation();openPolicy(\'terms\')">Conditions d’Utilisation</a>. Je comprends que GamMarket ne garde pas l’argent. Acheteur et vendeur traitent directement sur WhatsApp.';
+
+LANG_TEXT.en.lblVerifyNote = 'Buyer: No ID needed. Merchant: Verify ID before selling.';
+LANG_TEXT.fr.lblVerifyNote = 'Acheteur : Pas de pièce. Marchand : Vérifiez votre pièce avant de vendre.';
+
+window.openPolicy = function(type){
+  const box = document.getElementById('policyBox');
+  let fr = (typeof GM_LANG !== 'undefined' && GM_LANG === 'fr');
+  if(type === 'privacy'){
+    box.innerHTML = fr
+    ? `<h2>🔒 Politique de Confidentialité GamMarket</h2><p>Dernière mise à jour : Décembre 2026.</p><h3>1. Ce que nous collectons</h3><ul><li>Nom, téléphone, email, date de naissance, pays</li><li>Photo de profil, photos produits, ville</li><li>Pièce d’identité uniquement pour les marchands</li></ul><h3>2. Ce que nous ne collectons JAMAIS</h3><ul><li>Jamais votre code PIN Wave ou bancaire</li><li>Nous ne vendons jamais vos données</li></ul><h3>3. WhatsApp</h3><p>Votre numéro est utilisé quand un acheteur appuie sur WhatsApp Vendeur.</p><h3>4. Pas de portefeuille</h3><p>GamMarket ne garde pas votre argent. Paiement entre acheteur et vendeur.</p><h3>5. Vos droits</h3><p>Contactez le Support dans l’application pour voir, corriger ou supprimer votre compte.</p><button class="closeModal" onclick="closePolicy()">Fermer</button>`
+    : `<h2>🔒 GamMarket Privacy Policy</h2><p>Last updated: December 2026.</p><h3>1. What we collect</h3><ul><li>Name, phone, email, date of birth, country</li><li>Profile photo, product photos, town location</li><li>ID photo for merchants only, for verification</li></ul><h3>2. What we NEVER collect</h3><ul><li>We never ask for your Wave PIN or bank PIN</li><li>We never sell your data</li></ul><h3>3. WhatsApp</h3><p>Your phone number is used when a buyer taps WhatsApp Seller.</p><h3>4. No Wallet</h3><p>GamMarket does not hold your money. Payment is between buyer and seller.</p><h3>5. Your rights</h3><p>Contact Support in the app to see, correct or delete your account.</p><button class="closeModal" onclick="closePolicy()">Close</button>`;
+  } else {
+    box.innerHTML = fr
+    ? `<h2>📜 Conditions d’Utilisation GamMarket</h2><h3>1. Comptes</h3><p>Acheteur : inscrivez-vous et achetez immédiatement, sans pièce. Marchand : vérifiez votre pièce avant de vendre.</p><h3>2. Vendre</h3><p>Vendez uniquement des produits légaux et réels.</p><h3>3. Abonnement marchand</h3><p>3 mois GRATUITS, puis 400 D / 4 800 CFA mois 4 et 5, puis 1 000 D / 12 000 CFA par mois fixe. 7 jours de grâce, puis produits cachés.</p><h3>4. Pas de portefeuille / Pas d’escrow</h3><p>GamMarket ne garde pas l’argent. Appuyez sur WhatsApp Vendeur, négociez, payez à la livraison. Rencontrez-vous dans un lieu public.</p><h3>5. Signaler / Bloquer</h3><p>Profil utilisateur → ⋮ en haut à droite → Signaler ou Bloquer.</p><h3>6. Interdit</h3><p>Fraude, faux produits, harcèlement = bannissement.</p><button class="closeModal" onclick="closePolicy()">Fermer</button>`
+    : `<h2>📜 GamMarket Terms of Service</h2><h3>1. Accounts</h3><p>Buyer: register and buy immediately, no ID needed. Merchant: verify ID before selling.</p><h3>2. Selling</h3><p>Sell only legal, real products. No fake or stolen items.</p><h3>3. Merchant Subscription</h3><p>3 months FREE, then D400 / 4,800 CFA for month 4 and 5, then D1,000 / 12,000 CFA per month fixed. 7 days grace, then products hidden until paid.</p><h3>4. No Wallet / No Escrow</h3><p>GamMarket does not hold money. Tap WhatsApp Seller, negotiate, pay on delivery. Meet in public place.</p><h3>5. Report / Block</h3><p>Open user profile → ⋮ top right → Report or Block.</p><h3>6. Banned behaviour</h3><p>Scam, fake products, harassment can lead to ban.</p><button class="closeModal" onclick="closePolicy()">Close</button>`;
+  }
+  document.getElementById('policyOverlay').classList.add('open');
+};
+
+setLang(GM_LANG);
+})();
+</script>
 </body>
 </html>
