@@ -2048,7 +2048,7 @@ setInterval(function(){
   function fixMenu(){
     var menu=document.getElementById('sideMenu'); if(!menu) return;
     var items=[].slice.call(menu.querySelectorAll('.ig-menu-item'));
-    function find(t){ return items.find(e=>e.textContent.trim().startsWith(t)); }
+    function find(t){ return items.find(e=>e.textContent.trim().includes(t)); }
     if(!find('Home')){
       var home=find('Profile').cloneNode(true);
       home.innerHTML='🏠 Home <span class="chev">›</span>';
