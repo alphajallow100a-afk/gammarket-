@@ -2042,5 +2042,30 @@ setInterval(function(){
   };
 })();
 </script>
+  <script>
+/* PATCH C: Menu order + Home/Map */
+(function(){
+  function fixMenu(){
+    var menu=document.getElementById('sideMenu'); if(!menu) return;
+    var items=[].slice.call(menu.querySelectorAll('.ig-menu-item'));
+    function find(t){ return items.find(e=>e.textContent.trim().startsWith(t)); }
+    if(!find('Home')){
+      var home=find('Profile').cloneNode(true);
+      home.innerHTML='🏠 Home <span class="chev">›</span>';
+      home.onclick=function(){ toggleMenu(); showSection('home'); };
+      find('Profile').parentNode.insertBefore(home,find('Profile'));
+      var map=find('Profile').cloneNode(true);
+      map.innerHTML='📍 Map <span class="chev">›</span>';
+      map.onclick=function(){ toggleMenu(); showSection('mapSec'); };
+      find('Profile').parentNode.insertBefore(map,find('Profile'));
+      items=[].slice.call(menu.querySelectorAll('.ig-menu-item'));
+    }
+    var order=['Home','Map','Profile','Wallet','Sell','Orders','Chats','Change Password'];
+    var parent=find('Profile').parentNode;
+    order.forEach(function(t){ var e=find(t); if(e) parent.appendChild(e); });
+  }
+  setInterval(fixMenu,800);
+})();
+</script>
 </body>
 </html>
