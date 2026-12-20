@@ -573,5 +573,30 @@ document.addEventListener('click', function(e){
 // Apply saved language on load (even before login)
 applySupportLang();
 </script>
+  <script>
+/* ===== SUPPORT PANEL NEW RULES PATCH ===== */
+(function(){
+SUP_TXT.en.id_title = "🪪 Merchant ID Verification - Approve / Reject (Buyer: No ID)";
+SUP_TXT.fr.id_title = "🪪 Vérification CNI Marchand - Approuver / Rejeter (Acheteur : Pas de CNI)";
+SUP_TXT.en.no_pending_id = "No pending merchant IDs";
+SUP_TXT.fr.no_pending_id = "Aucune CNI marchand en attente";
+SUP_TXT.en.cust_mgmt = "🚫 User Management - Buyer + Merchant - Ban / Delete Account";
+SUP_TXT.fr.cust_mgmt = "🚫 Gestion Utilisateurs - Acheteur + Marchand - Bannir / Supprimer";
+SUP_TXT.en.support_msgs = "💬 Support Messages (Subscription payments are in Admin Panel)";
+SUP_TXT.fr.support_msgs = "💬 Messages Support (Paiements abonnement dans Admin Panel)";
+
+/* Hide subscription payments from support messages */
+let origRenderSupport = window.renderSupportMessages;
+window.renderSupportMessages = async function(){
+  await origRenderSupport();
+  document.querySelectorAll('#supportMsgsList > div').forEach(div=>{
+    if(div.textContent.includes('SUBSCRIPTION PAYMENT')) div.style.display='none';
+  });
+};
+applySupportLang();
+let ms=document.getElementById('mainScreen');
+if(ms && !ms.classList.contains('hidden')) loadAll();
+})();
+</script>
 </body>
 </html>
