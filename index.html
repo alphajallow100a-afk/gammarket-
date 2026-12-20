@@ -1996,5 +1996,51 @@ setInterval(function(){
   setTimeout(function(){ initMap(); renderSell(); renderWallet(); },1000);
 })();
 </script>
+  <script>
+/* PATCH B: Real Edit Product */
+(function(){
+  window.openProductDetail=async function(id){
+    var r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&id=eq."+id,
+      {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
+    var d=await r.json(); var p=d[0]; if(!p) return alert('Product not found');
+    var mine=isMyProduct(p.seller_phone||p.merchant_phone);
+    var body=document.getElementById('productDetailBody');
+    if(!mine){
+      body.innerHTML='<div class="ig-product-detail"><img src="'+p.image+'"><h3 style="margin:10px 0 4px">'+(p.title||p.name)+'</h3><b style="font-size:18px">'+gmFmt(p.price)+'</b><p class="small" style="margin:8px 0">🏪 '+(p.business_name||p.merchant_name||'')+'</p></div>';
+    }else{
+      body.innerHTML=
+      '<img src="'+p.image+'" style="width:100%;border-radius:12px;max-height:240px;object-fit:cover">'
+      +'<label class="small">Product Name</label><input id="epName" class="input" value="'+String(p.title||p.name||'').replace(/"/g,'&quot;')+'">'
+      +'<label class="small">Business Name</label><input id="epBiz" class="input" value="'+String(p.business_name||'').replace(/"/g,'&quot;')+'">'
+      +'<label class="small">Price</label><input id="epPrice" type="number" class="input" value="'+p.price+'">'
+      +'<label class="small">Old Price (discount, optional)</label><input id="epOld" type="number" class="input" value="'+(p.old_price||'')+'">'
+      +'<label class="small">Category</label><select id="epCat" class="input">'
+      +['Men','Women','Shoes','Kids','Cars','House','Electronics','Food','Other'].map(c=>'<option '+(p.category===c?'selected':'')+'>'+c+'</option>').join('')
+      +'</select>'
+      +'<p class="small">'+(p.approved?'✅ Approved - Live':'⏳ Pending Approval')+'</p>'
+      +'<button class="btn" style="margin-top:10px" onclick="saveEditProduct(\''+p.id+'\')">💾 Save Changes</button>'
+      +'<button class="btnRed btn" style="margin-top:8px" onclick="deleteMyProduct(\''+p.id+'\')">Delete Product</button>';
+    }
+    document.getElementById('productDetailModal').classList.add('open');
+  };
+  window.saveEditProduct=async function(id){
+    var name=document.getElementById('epName').value.trim();
+    var biz=document.getElementById('epBiz').value.trim();
+    var price=Number(document.getElementById('epPrice').value);
+    var old=document.getElementById('epOld').value;
+    var cat=document.getElementById('epCat').value;
+    if(!name||!price) return alert('Enter name and price');
+    var payload={title:name,name:name,business_name:biz,price:price,
+      old_price:old?Number(old):null,category:cat};
+    try{
+      var res=await fetch(SUPABASE_URL+"/rest/v1/products?id=eq."+id,
+        {method:"PATCH",headers:SUPA_H,body:JSON.stringify(payload)});
+      if(!res.ok) throw new Error(await res.text());
+      alert('✅ Product updated!');
+      closeProductDetail(); renderProducts(); renderMyProducts(); initMap();
+    }catch(e){ alert('Save failed: '+e.message); }
+  };
+})();
+</script>
 </body>
 </html>
