@@ -75,21 +75,20 @@ button{font-family:inherit;cursor:pointer;border:none}
 .oldPrice{font-size:11px;color:#94a3b8;text-decoration:line-through}
 .btnWhats{width:100%;background:#25D366;color:#fff;padding:10px;border-radius:10px;font-size:12px;font-weight:800;margin-top:8px}
 .ownTag{background:#f1f5f9;padding:8px;border-radius:10px;font-size:11px;font-weight:700;text-align:center;margin-top:8px}
-/* Categories exact like pic 1 and 2 */
 .catTopTabs{display:flex;background:#fff;border-bottom:1px solid #eee;position:sticky;top:118px;z-index:50}
-.catTopTabs button{flex:1;padding:12px 2px;background:#fff;font-size:14px;font-weight:600;color:#333;border-bottom:3px solid transparent}
-.catTopTabs button.active{color:#16a34a;font-weight:800;border-bottom-color:#16a34a}
+.catTopTabs button{flex:1;padding:12px 2px;background:#fff;font-size:15px;font-weight:700;color:#666;border-bottom:3px solid transparent}
+.catTopTabs button.active{color:#000;font-weight:900;border-bottom-color:#000}
 .catPage{display:flex;align-items:flex-start;background:#fff;min-height:70vh}
-.catLeft{width:104px;min-width:104px;background:#f6f6f6;position:sticky;top:162px;height:calc(100vh - 224px);overflow-y:auto;scrollbar-width:none}
+.catLeft{width:32%;min-width:118px;background:#f6f6f6;position:sticky;top:162px;height:calc(100vh - 224px);overflow-y:auto;scrollbar-width:none}
 .catLeft::-webkit-scrollbar{display:none}
-.catLeft button{display:block;width:100%;text-align:left;padding:15px 10px;font-size:13px;line-height:1.25;color:#333;background:none;border-left:3px solid transparent}
-.catLeft button.active{background:#fff;font-weight:800;border-left-color:#16a34a;color:#16a34a}
+.catLeft button{display:block;width:100%;text-align:left;padding:16px 10px;font-size:14px;line-height:1.25;color:#222;background:none;border-left:4px solid transparent}
+.catLeft button.active{background:#fff;font-weight:900;border-left-color:#000;color:#000}
 .catRight{flex:1;padding:12px 10px;min-width:0}
-.catRight h3{font-size:16px;margin:2px 0 12px}
-.catGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.catRight h3{font-size:17px;margin:2px 0 14px;color:#000}
+.catGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}
 .catItem{text-align:center;cursor:pointer;min-width:0}
-.catItem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#f1f5f9;display:block}
-.catItem b{font-size:11px;display:block;line-height:1.2;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catItem img,.catIcon{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:34px}
+.catItem b{font-size:12px;display:block;line-height:1.25;margin-top:6px;color:#222}
 .catItem span{font-size:11px;font-weight:800;color:#16a34a}
 .catItem small{font-size:10px;color:#64748b;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:6px 0 calc(8px + env(safe-area-inset-bottom));z-index:200;box-shadow:0 -2px 12px rgba(0,0,0,.06);height:62px}
@@ -351,7 +350,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div style="padding:16px"><button class="btn" onclick="closeModal('editProfileModal');renderProfile();renderBadge();alert('✅ Profile updated!')">Save</button></div>
 </div></div>
 <div class="modal modalTop" id="changePassModal"><div class="modalBox"><div style="display:flex;justify-content:space-between"><h3>Change Password</h3><button onclick="closeModal('changePassModal')" style="background:none;font-size:22px">✕</button></div><input id="oldPass" type="password" class="input" placeholder="Old Password" style="margin-top:12px"><input id="newPass" type="password" class="input" placeholder="New Password"><input id="confirmPass" type="password" class="input" placeholder="Confirm New Password"><button class="btnDark btn" onclick="changePassword()">Update Password</button><div id="passMsg" class="small" style="margin-top:8px"></div></div></div>
-<div class="modal" id="followListModal"><div class="modalBox" style="padding:0;overflow:hidden"><div id="followListBody"></div><div style="padding:12px"><button class="btnGray btn" onclick="closeModal('followListModal')">Close</button></div></div></div>
+<div class="modal modalTop" id="followListModal"><div class="modalBox" style="padding:0;overflow:hidden"><div id="followListBody"></div><div style="padding:12px"><button class="btnGray btn" onclick="closeModal('followListModal')">Close</button></div></div></div>
 <script>
 const SUPABASE_URL="https://tfnhgzblgtmlsejukebw.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
@@ -360,11 +359,37 @@ const CATEGORIES=['All','Men','Women','Shoes','Kids','Cars','House','Electronics
 const CAT_TABS=['All','Women','Curve','Kids','Men','Home'];
 const CAT_LEFT=['Just for You','New In','Sale','Women Clothing','Shoes','Kids','Men Clothing','Beauty & Health','Jewelry & Accessories','Underwear & Sleepwear','Home & Living','Curve','Baby & Maternity','Sports & Outdoors','Bags & Luggage','Cell Phones & Accessories','Electronics','Home Textiles','Toys & Games','Tools & Home Improvement','Office & School Supplies','Automotive','Pet Supplies','Appliances'];
 const SELL_CATEGORIES=CAT_LEFT.slice(3);
+const CAT_SUBS={
+'Just for You':['Men Plus Size Pants','Men Sneakers','Men Quartz Watches','Men T-Shirts','Fashion Phone Cases','Men Jeans','Men Sandals','Wireless Earbuds','Women Long Dresses','Men Pants','Lip Sets','Men Fashion Glasses','Men Slippers','Men Balaclavas','Men Plus Size Sweatpants'],
+'New In':['View All','New In','Sale','Top Rated','Women Clothing','Men Clothing','Shoes','Electronics','Home & Living','Beauty & Health'],
+'Sale':['View All','Sale','Shoes','Women Clothing','Men Clothing','Kids','Electronics','Bags & Luggage','Beauty & Health','Home & Living'],
+'Women Clothing':['View All','New In','Sale','Top Rated','Women Long Dresses','Dresses','Tops','T-Shirts','Jeans','Pants','Skirts','Abaya','Kaftan','Two Piece Sets','Blouses'],
+'Shoes':['View All','New In','Sale','Top Rated','Men Sneakers','Women Sneakers','Men Sandals','Men Slippers','Women Sandals','Heels','Boots','Kids Shoes','Sports Shoes'],
+'Kids':['View All','New In','Sale','Top Rated','Boys Clothing','Girls Clothing','Kids Shoes','Kids T-Shirts','Kids Dresses','Kids Pants','Baby Clothing','Toys'],
+'Men Clothing':['View All','New In','Sale','Top Rated','Men T-Shirts','Men Jeans','Men Pants','Men Plus Size Pants','Men Plus Size Sweatpants','Shirts','Shorts','Kaftan','Suits','Hoodies','Men Balaclavas'],
+'Beauty & Health':['View All','New In','Sale','Top Rated','Lip Sets','Lipstick','Makeup','Perfume','Hair','Wigs','Skin Care','Body Cream','Soap','Nails'],
+'Jewelry & Accessories':['View All','New In','Sale','Top Rated','Men Quartz Watches','Women Watches','Necklaces','Earrings','Bracelets','Rings','Men Fashion Glasses','Sunglasses','Hats','Belts'],
+'Underwear & Sleepwear':['View All','New In','Sale','Top Rated','Men Underwear','Women Underwear','Bras','Pajamas','Sleepwear','Socks','Boxers','Night Dress'],
+'Home & Living':['View All','New In','Sale','Top Rated','Furniture','Lighting & Lamp','Kitchen','Beds','Chairs','Tables','Decor','Curtains','Storage'],
+'Curve':['View All','New In','Sale','Top Rated','Curve Dresses','Plus Size Dresses','Men Plus Size Pants','Men Plus Size Sweatpants','Plus Size Tops','Plus Size Jeans'],
+'Baby & Maternity':['View All','New In','Sale','Top Rated','Baby Clothing','Baby Shoes','Maternity Dresses','Baby Bags','Feeding','Diapers','Strollers'],
+'Sports & Outdoors':['View All','New In','Sale','Top Rated','Sports Shoes','Gym Wear','Football Jerseys','Bicycles','Fitness','Camping','Sports Bags'],
+'Bags & Luggage':['View All','New In','Sale','Top Rated','Women Bags','Men Bags','Backpacks','Handbags','Suitcases','Wallets','School Bags'],
+'Cell Phones & Accessories':['View All','New In','Sale','Top Rated','Phones','Fashion Phone Cases','Wireless Earbuds','Chargers','Headphones','Smart Watches','Phone Covers','Power Banks'],
+'Electronics':['View All','New In','Sale','Top Rated','Phones','TV','Laptops','Wireless Earbuds','Speakers','Cameras','Home Protective Equipment','Electrical Equipments & Supplies'],
+'Home Textiles':['View All','New In','Sale','Top Rated','Bedsheets','Blankets','Curtains','Towels','Pillows','Carpets','Table Cloth'],
+'Toys & Games':['View All','New In','Sale','Top Rated','Kids Toys','Games','Dolls','Toy Cars','Bicycles','Puzzles'],
+'Tools & Home Improvement':['View All','New In','Sale','Top Rated','Furniture','Lighting & Lamp','Tools','Hardware','Kitchen & Bathroom Fixtures','Home Protective Equipment','Patio Furniture & Accessories','Painting Supplies & Wall Treatments','Measurement & Analysis Instruments','Electrical Equipments & Supplies','Building Supplies'],
+'Office & School Supplies':['View All','New In','Sale','Top Rated','School Bags','Books','Pens','Office Chairs','Desks','Printers','Paper'],
+'Automotive':['View All','New In','Sale','Top Rated','Cars','Motorcycles','Car Accessories','Tires','Car Parts','Helmets'],
+'Pet Supplies':['View All','New In','Sale','Top Rated','Pet Food','Dog Supplies','Cat Supplies','Pet Toys','Pet Beds'],
+'Appliances':['View All','New In','Sale','Top Rated','Fridges','Fans','TV','Washing Machines','Cookers','Blenders','Air Conditioners','Freezers']
+};
 const OLD_CAT_MAP={'men':'Men Clothing','women':'Women Clothing','shoes':'Shoes','kids':'Kids','cars':'Automotive','house':'Home & Living','electronics':'Electronics','food':'Home & Living','other':'Home & Living'};
 let GM_LOCATION=JSON.parse(localStorage.getItem('gm_location')||'null')||{town:'Sukuta',country:'GM',label:'Sukuta, Gambia',lat:13.4432,lng:-16.6774};
 let GM_COUNTRY=GM_LOCATION.country||localStorage.getItem('gm_country')||'GM';
 let GM_LANG=localStorage.getItem('gm_lang')||'en';
-let activeCat='All',catPageCat='Just for You',catTopTab='All',tempProductImageBase64=null,GM_PENDING_LOC=null,GM_BANNER_IDX=0,GM_REPORT_TARGET=null;
+let activeCat='All',catPageCat='Just for You',catTopTab='All',catSub='',tempProductImageBase64=null,GM_PENDING_LOC=null,GM_BANNER_IDX=0,GM_REPORT_TARGET=null;
 const GM_TOWNS=[
 {town:'Kotu',country:'GM',label:'Kotu, Gambia',lat:13.475,lng:-16.685},
 {town:'Fajara',country:'GM',label:'Fajara, Gambia',lat:13.4622,lng:-16.6994},
@@ -496,21 +521,41 @@ async function renderProducts(){
   document.getElementById('noProducts').style.display=f.length?'none':'block';
 }
 function setCatTop(t){
-  catTopTab=t;
+  catTopTab=t;catSub='';
   catPageCat=t==='All'?'Just for You':t==='Women'?'Women Clothing':t==='Men'?'Men Clothing':t==='Home'?'Home & Living':t;
   renderCategories();
 }
-function setCatPage(c){catPageCat=c;renderCategories()}
+function setCatPage(c){catPageCat=c;catSub='';renderCategories()}
+function setCatSub(s){catSub=s;renderCategories()}
+function subMatches(p,sub){
+  if(sub==='View All'||sub==='New In'||sub==='Top Rated')return true;
+  if(sub==='Sale')return Number(p.oldPrice)>Number(p.price);
+  let words=sub.toLowerCase().replace(/men|women|fashion|plus|size/g,'').split(/\s+/).filter(w=>w.length>2);
+  let text=(p.name+' '+p.category).toLowerCase();
+  return words.some(w=>text.includes(w.replace(/s$/,'')));
+}
 async function renderCategories(){
   document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button class="'+(t===catTopTab?'active':'')+'" onclick="setCatTop(\''+t+'\')">'+t+'</button>').join('');
   document.getElementById('catLeft').innerHTML=CAT_LEFT.map(c=>'<button class="'+(c===catPageCat?'active':'')+'" onclick="setCatPage(\''+esc(c).replace(/'/g,"\\'")+'\')">'+esc(c)+'</button>').join('');
+  let all=filterProducts(await fetchApprovedProducts(),catPageCat,'');
+  if(catSub){
+    let f=all.filter(p=>subMatches(p,catSub));
+    document.getElementById('catRightTitle').innerHTML='<span onclick="setCatSub(\'\')" style="cursor:pointer">← </span>'+esc(catSub);
+    document.getElementById('catGrid').innerHTML=f.map(p=>{
+      let u=getUsers().find(x=>x.phone===p.sellerPhone)||{},biz=p.biz||getBiz(u)||p.seller;
+      return '<div class="catItem" onclick="openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'"><b>'+esc(p.name)+'</b><span>'+gmFmt(p.price)+'</span><small>🏪 '+esc(biz)+'</small></div>';
+    }).join('');
+    document.getElementById('catEmpty').style.display=f.length?'none':'block';
+    return;
+  }
   document.getElementById('catRightTitle').textContent=catPageCat==='Just for You'?'Picks for You':'Shop by Category';
-  let f=filterProducts(await fetchApprovedProducts(),catPageCat,'');
-  document.getElementById('catGrid').innerHTML=f.map(p=>{
-    let u=getUsers().find(x=>x.phone===p.sellerPhone)||{},biz=p.biz||getBiz(u)||p.seller;
-    return '<div class="catItem" onclick="openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'"><b>'+esc(p.name)+'</b><span>'+gmFmt(p.price)+'</span><small>🏪 '+esc(biz)+'</small></div>';
+  let subs=CAT_SUBS[catPageCat]||['View All','New In','Sale','Top Rated'];
+  document.getElementById('catGrid').innerHTML=subs.map(s=>{
+    let p=all.find(x=>subMatches(x,s));
+    let img=p?'<img src="'+esc(p.image)+'">':'<div class="catIcon">'+(s==='View All'?'▦':s==='New In'?'✨':s==='Sale'?'🏷️':s==='Top Rated'?'⭐':'🛍️')+'</div>';
+    return '<div class="catItem" onclick="setCatSub(\''+esc(s).replace(/'/g,"\\'")+'\')">'+img+'<b>'+esc(s)+'</b></div>';
   }).join('');
-  document.getElementById('catEmpty').style.display=f.length?'none':'block';
+  document.getElementById('catEmpty').style.display='none';
 }
 function getSubAge(u){
   if(!u)return 0;
