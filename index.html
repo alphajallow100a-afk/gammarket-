@@ -22,6 +22,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .logo span{color:#16a34a}
 .topIcons{display:flex;gap:6px;align-items:center;flex-shrink:0}
 .iconBtn{width:36px;height:36px;min-width:36px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative;padding:0}
+.iconBtn svg{width:21px;height:21px}
 .cartCount{position:absolute;top:-2px;right:-2px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .langRow{display:flex;gap:6px;margin-top:10px;justify-content:flex-end}
 .langBtn{padding:8px 10px;border-radius:20px;background:#f1f5f9;font-weight:800;font-size:12px;color:#0f172a}
@@ -74,17 +75,21 @@ button{font-family:inherit;cursor:pointer;border:none}
 .oldPrice{font-size:11px;color:#94a3b8;text-decoration:line-through}
 .btnWhats{width:100%;background:#25D366;color:#fff;padding:10px;border-radius:10px;font-size:12px;font-weight:800;margin-top:8px}
 .ownTag{background:#f1f5f9;padding:8px;border-radius:10px;font-size:11px;font-weight:700;text-align:center;margin-top:8px}
-/* NEW: Categories SHEIN style */
+/* Categories exact like pic 1 and 2 */
+.catTopTabs{display:flex;background:#fff;border-bottom:1px solid #eee;position:sticky;top:118px;z-index:50}
+.catTopTabs button{flex:1;padding:12px 2px;background:#fff;font-size:14px;font-weight:600;color:#333;border-bottom:3px solid transparent}
+.catTopTabs button.active{color:#16a34a;font-weight:800;border-bottom-color:#16a34a}
 .catPage{display:flex;align-items:flex-start;background:#fff;min-height:70vh}
-.catLeft{width:92px;min-width:92px;background:#f6f6f6;position:sticky;top:118px;height:calc(100vh - 190px);overflow-y:auto}
-.catLeft button{display:block;width:100%;text-align:left;padding:14px 10px;font-size:13px;color:#333;background:none;border-left:3px solid transparent}
+.catLeft{width:104px;min-width:104px;background:#f6f6f6;position:sticky;top:162px;height:calc(100vh - 224px);overflow-y:auto;scrollbar-width:none}
+.catLeft::-webkit-scrollbar{display:none}
+.catLeft button{display:block;width:100%;text-align:left;padding:15px 10px;font-size:13px;line-height:1.25;color:#333;background:none;border-left:3px solid transparent}
 .catLeft button.active{background:#fff;font-weight:800;border-left-color:#16a34a;color:#16a34a}
-.catRight{flex:1;padding:10px;min-width:0}
-.catRight h3{font-size:15px;margin:2px 0 10px}
-.catGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.catItem{text-align:center;cursor:pointer}
-.catItem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#f1f5f9}
-.catItem b{font-size:11px;display:block;line-height:1.2;margin-top:4px}
+.catRight{flex:1;padding:12px 10px;min-width:0}
+.catRight h3{font-size:16px;margin:2px 0 12px}
+.catGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.catItem{text-align:center;cursor:pointer;min-width:0}
+.catItem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#f1f5f9;display:block}
+.catItem b{font-size:11px;display:block;line-height:1.2;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .catItem span{font-size:11px;font-weight:800;color:#16a34a}
 .catItem small{font-size:10px;color:#64748b;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:6px 0 calc(8px + env(safe-area-inset-bottom));z-index:200;box-shadow:0 -2px 12px rgba(0,0,0,.06);height:62px}
@@ -107,6 +112,13 @@ button{font-family:inherit;cursor:pointer;border:none}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:none;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
 .modalBox{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow-y:auto}
+.modalTop{align-items:flex-start}
+.modalTop .modalBox{border-radius:0 0 20px 20px;max-height:100vh;height:100%;animation:slideDown .3s ease}
+@keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.notifHead{display:flex;align-items:center;gap:10px}
+.notifHead svg{width:24px;height:24px}
+.notifItem{display:flex;gap:10px;background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px;cursor:pointer;text-align:left;width:100%}
+.notifItem img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0}
 .installBanner{margin:12px 14px 0;background:#0f172a;color:#fff;border-radius:14px;padding:12px;display:none;align-items:center;justify-content:space-between;gap:10px}
 .locItem{padding:12px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .ig-menu-item{display:flex;align-items:center;gap:14px;padding:13px 16px;font-size:15px;cursor:pointer;border-bottom:1px solid #f1f5f9}
@@ -132,7 +144,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="topRow">
 <div class="logo">Gam<span>Market</span></div>
 <div class="topIcons">
-<button class="iconBtn" onclick="openNotifications()">🔔<span class="cartCount" id="bellCount" style="display:none">0</span></button>
+<button class="iconBtn" onclick="openNotifications()" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="cartCount" id="bellCount" style="display:none">0</span></button>
 <button class="iconBtn" onclick="toggleMenu()">☰</button>
 </div>
 </div>
@@ -167,23 +179,22 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="card" style="margin:0 14px"><div id="mapList" class="small">Loading shops...</div></div>
 </div>
 <div id="categoriesSection" class="hidden">
+<div class="catTopTabs" id="catTopTabs"></div>
 <div class="catPage">
 <div class="catLeft" id="catLeft"></div>
 <div class="catRight">
-<h3 id="catRightTitle">All</h3>
+<h3 id="catRightTitle">Picks for You</h3>
 <div class="catGrid" id="catGrid"></div>
 <p id="catEmpty" class="center small" style="padding:30px;display:none">No products in this category yet.</p>
 </div>
 </div>
 </div>
-
 <div id="mapSec" class="page hidden">
 <h3>📍 Shops Near You</h3>
 <p class="small" style="margin:6px 0 10px">Tap a pin to view shop.</p>
 <div id="map"></div>
 <div class="card" style="margin-top:12px"><div id="mapList2" class="small"></div></div>
 </div>
-
 <div id="sellSection" class="page hidden">
 <h3>💼 Sell on GamMarket</h3>
 <div class="card" style="background:#fffbeb;border:1px solid #fde68a">
@@ -206,8 +217,13 @@ button{font-family:inherit;cursor:pointer;border:none}
 </select>
 <input id="prodSizes" class="input" placeholder="Custom sizes e.g. 39,40,41 or S,M,L">
 <select id="prodCategory" class="input">
-<option>Men</option><option>Women</option><option>Shoes</option><option>Kids</option>
-<option>Cars</option><option>House</option><option>Electronics</option><option>Food</option><option>Other</option>
+<option>Women Clothing</option><option>Shoes</option><option>Kids</option><option>Men Clothing</option>
+<option>Beauty &amp; Health</option><option>Jewelry &amp; Accessories</option><option>Underwear &amp; Sleepwear</option>
+<option>Home &amp; Living</option><option>Curve</option><option>Baby &amp; Maternity</option>
+<option>Sports &amp; Outdoors</option><option>Bags &amp; Luggage</option>
+<option>Cell Phones &amp; Accessories</option><option>Electronics</option><option>Home Textiles</option>
+<option>Toys &amp; Games</option><option>Tools &amp; Home Improvement</option>
+<option>Office &amp; School Supplies</option><option>Automotive</option><option>Pet Supplies</option><option>Appliances</option>
 </select>
 <input id="prodName" class="input" placeholder="Product name e.g. Jordan 1">
 <input id="prodPrice" class="input" type="number" placeholder="Price">
@@ -226,7 +242,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="card"><h3>My Products</h3><div id="myProducts"></div></div>
 </div>
 </div>
-
 <div id="profileSection" class="page hidden">
 <div class="card center">
 <div class="profile-pic-wrap"><img id="profilePicPreview" src="https://via.placeholder.com/100"></div>
@@ -247,12 +262,10 @@ button{font-family:inherit;cursor:pointer;border:none}
 </div></div>
 <div class="card"><h3>My Products - Tap to Open</h3><div id="profileProducts"></div></div>
 </div>
-
 <div id="merchantSection" class="page hidden">
 <button class="btnGray btn" style="margin-bottom:10px" onclick="showSection('home')">← Back</button>
 <div id="merchantProfileBox"></div>
 </div>
-
 <div id="supportChatSection" class="page hidden">
 <h3>🆘 Support</h3>
 <div class="card">
@@ -265,11 +278,9 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="small"><span id="supportCount">0/400</span> • <span onclick="supportQuick('I need help with my product')" style="color:#16a34a;font-weight:700">Product Help</span> • <span onclick="supportQuick('I paid subscription, here is proof')" style="color:#16a34a;font-weight:700">Subscription</span></div>
 </div>
 </div>
-
 <div id="helpSection" class="page hidden"><h3>Help</h3><div class="card small" style="line-height:1.8" id="helpCard"></div></div>
 <div id="privacySection" class="page hidden"><h3>Privacy</h3><div class="card small" style="line-height:1.8" id="privacyCard"></div></div>
 <div id="termsSection" class="page hidden"><h3>Terms of Service</h3><div class="card small" style="line-height:1.8" id="termsCard"></div></div>
-
 <div id="overlay" onclick="toggleMenu()" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:299;display:none"></div>
 <div id="sideMenu" style="position:fixed;top:0;left:-300px;width:300px;height:100%;background:#fff;z-index:300;transition:.3s;overflow-y:auto">
 <div style="padding:16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #efefef">
@@ -294,9 +305,14 @@ button{font-family:inherit;cursor:pointer;border:none}
 </div>
 <div style="margin-top:10px"><div class="ig-menu-item" onclick="doLogout()" style="color:#ff3b30">Log out</div></div>
 </div>
-
-<div class="modal" id="notifModal"><div class="modalBox"><h3>🔔 Notifications</h3><div id="notifList" style="margin:12px 0">Loading...</div><button class="btnGray btn" onclick="closeModal('notifModal')">Close</button></div></div>
-
+<div class="modal modalTop" id="notifModal"><div class="modalBox">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div class="notifHead"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><h3>Notifications</h3></div>
+<button onclick="closeModal('notifModal')" style="background:none;font-size:22px">✕</button>
+</div>
+<div id="notifList" style="margin:12px 0">Loading...</div>
+<button class="btnGray btn" onclick="closeModal('notifModal')">Close</button>
+</div></div>
 <div class="modal" id="locationModal"><div class="modalBox">
 <h3>📍 Choose a location</h3>
 <p class="small" id="locCurrentLabel" style="margin:8px 0"></p>
@@ -307,7 +323,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 <button class="btn" style="margin-top:10px" onclick="applyLocation()">✅ Apply</button>
 <button class="btnGray btn" style="margin-top:8px" onclick="closeModal('locationModal')">Cancel</button>
 </div></div>
-
 <nav class="bottomNav">
 <button class="navItem active" onclick="navTo('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span>Home</span></button>
 <button class="navItem" onclick="navTo('categories',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Categories</span></button>
@@ -315,7 +330,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 <button class="navItem" onclick="navTo('sell',this)"><span class="sell-circle">+</span><span>Sell</span></button>
 <button class="navItem" onclick="navTo('profile',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Profile</span></button>
 </nav>
-
 <div class="modal" id="verifyModal"><div class="modalBox">
 <h3>Verify Your ID</h3>
 <p class="small" style="margin:8px 0">Merchant only. Upload front + back of ID. Admin approves in 24h. Buyer does not need ID.</p>
@@ -325,11 +339,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 <button class="btn" onclick="submitVerification()">Submit for Approval</button>
 <button class="btnGray btn" style="margin-top:8px" onclick="closeModal('verifyModal')">Cancel</button>
 </div></div>
-
 <div class="modal" id="reportModal"><div class="modalBox"><h3>🚨 Report Account</h3><p class="small" style="margin:8px 0">Why are you reporting this account?</p><select id="reportReason" class="input"><option>Scam / Fraud</option><option>Fake Product</option><option>Harassment</option><option>Spam</option><option>Inappropriate Content</option><option>Fake Account</option><option>Other</option></select><textarea id="reportMsg" class="input" rows="4" placeholder="Explain why..."></textarea><button class="btn" style="background:#dc2626" onclick="submitReport()">Submit Report to Support</button><button class="btnGray btn" style="margin-top:8px" onclick="closeModal('reportModal')">Cancel</button></div></div>
-
 <div class="modal" id="productDetailModal"><div class="modalBox"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Product</h3><button onclick="closeModal('productDetailModal')" style="font-size:22px;background:none">✕</button></div><div id="productDetailBody" style="margin-top:12px"></div></div></div>
-
 <div class="modal" id="editProfileModal"><div class="modalBox" style="padding:0;overflow:hidden">
 <div style="display:flex;align-items:center;padding:14px;border-bottom:1px solid #efefef"><button onclick="closeModal('editProfileModal')" style="background:none;font-size:20px">←</button><b style="flex:1;text-align:center">Edit profile</b><span style="width:24px"></span></div>
 <div style="text-align:center;padding:16px 0"><img id="editProfilePic" src="https://via.placeholder.com/100" style="width:80px;height:80px;border-radius:50%;object-fit:cover"><br><label style="color:#0095f6;font-weight:600;font-size:14px;cursor:pointer">Edit picture or avatar<input type="file" accept="image/*" hidden onchange="uploadProfilePic(event)"></label></div>
@@ -339,19 +350,21 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="ig-row" onclick="editProfileField('phone')"><b>WhatsApp</b><span id="editPhoneVal"></span><span>›</span></div>
 <div style="padding:16px"><button class="btn" onclick="closeModal('editProfileModal');renderProfile();renderBadge();alert('✅ Profile updated!')">Save</button></div>
 </div></div>
-
-<div class="modal" id="changePassModal"><div class="modalBox"><div style="display:flex;justify-content:space-between"><h3>Change Password</h3><button onclick="closeModal('changePassModal')" style="background:none;font-size:22px">✕</button></div><input id="oldPass" type="password" class="input" placeholder="Old Password" style="margin-top:12px"><input id="newPass" type="password" class="input" placeholder="New Password"><input id="confirmPass" type="password" class="input" placeholder="Confirm New Password"><button class="btnDark btn" onclick="changePassword()">Update Password</button><div id="passMsg" class="small" style="margin-top:8px"></div></div></div>
-
+<div class="modal modalTop" id="changePassModal"><div class="modalBox"><div style="display:flex;justify-content:space-between"><h3>Change Password</h3><button onclick="closeModal('changePassModal')" style="background:none;font-size:22px">✕</button></div><input id="oldPass" type="password" class="input" placeholder="Old Password" style="margin-top:12px"><input id="newPass" type="password" class="input" placeholder="New Password"><input id="confirmPass" type="password" class="input" placeholder="Confirm New Password"><button class="btnDark btn" onclick="changePassword()">Update Password</button><div id="passMsg" class="small" style="margin-top:8px"></div></div></div>
 <div class="modal" id="followListModal"><div class="modalBox" style="padding:0;overflow:hidden"><div id="followListBody"></div><div style="padding:12px"><button class="btnGray btn" onclick="closeModal('followListModal')">Close</button></div></div></div>
-  <script>
+<script>
 const SUPABASE_URL="https://tfnhgzblgtmlsejukebw.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
 const SUPA_H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"};
 const CATEGORIES=['All','Men','Women','Shoes','Kids','Cars','House','Electronics','Food','Other','Discount'];
+const CAT_TABS=['All','Women','Curve','Kids','Men','Home'];
+const CAT_LEFT=['Just for You','New In','Sale','Women Clothing','Shoes','Kids','Men Clothing','Beauty & Health','Jewelry & Accessories','Underwear & Sleepwear','Home & Living','Curve','Baby & Maternity','Sports & Outdoors','Bags & Luggage','Cell Phones & Accessories','Electronics','Home Textiles','Toys & Games','Tools & Home Improvement','Office & School Supplies','Automotive','Pet Supplies','Appliances'];
+const SELL_CATEGORIES=CAT_LEFT.slice(3);
+const OLD_CAT_MAP={'men':'Men Clothing','women':'Women Clothing','shoes':'Shoes','kids':'Kids','cars':'Automotive','house':'Home & Living','electronics':'Electronics','food':'Home & Living','other':'Home & Living'};
 let GM_LOCATION=JSON.parse(localStorage.getItem('gm_location')||'null')||{town:'Sukuta',country:'GM',label:'Sukuta, Gambia',lat:13.4432,lng:-16.6774};
 let GM_COUNTRY=GM_LOCATION.country||localStorage.getItem('gm_country')||'GM';
 let GM_LANG=localStorage.getItem('gm_lang')||'en';
-let activeCat='All',catPageCat='All',tempProductImageBase64=null,GM_PENDING_LOC=null,GM_BANNER_IDX=0,GM_REPORT_TARGET=null;
+let activeCat='All',catPageCat='Just for You',catTopTab='All',tempProductImageBase64=null,GM_PENDING_LOC=null,GM_BANNER_IDX=0,GM_REPORT_TARGET=null;
 const GM_TOWNS=[
 {town:'Kotu',country:'GM',label:'Kotu, Gambia',lat:13.475,lng:-16.685},
 {town:'Fajara',country:'GM',label:'Fajara, Gambia',lat:13.4622,lng:-16.6994},
@@ -405,7 +418,8 @@ function showSection(s){
 function setLang(l){GM_LANG=l;localStorage.setItem('gm_lang',l);document.getElementById('btnEN').className=l==='en'?'langBtn active':'langBtn';document.getElementById('btnFR').className=l==='fr'?'langBtn active':'langBtn';renderTexts();renderProducts()}
 function goBanner(i){GM_BANNER_IDX=i;document.getElementById('bannerTrack').style.transform='translateX(-'+i*100+'%)';document.querySelectorAll('.bannerDot').forEach((d,x)=>d.className='bannerDot'+(x===i?' active':''))}
 setInterval(()=>goBanner((GM_BANNER_IDX+1)%3),4000);
-function normProduct(p){return{id:p.id,country:p.country||'',seller_country:p.seller_country||'',category:p.category||'Other',name:p.title||p.name||'Product',price:p.price||0,oldPrice:p.old_price||p.oldPrice||0,image:p.image||'https://via.placeholder.com/300',seller:p.merchant_name||p.seller||'',biz:p.business_name||p.businessName||p.merchant_name||'',sellerPhone:p.merchant_phone||p.seller_phone||p.sellerPhone||p.phone||'',lat:p.lat,lng:p.lng,approved:p.approved,size_type:p.size_type||'',sizes:p.sizes||''}}
+function normCat(c){c=String(c||'Other').trim();return OLD_CAT_MAP[c.toLowerCase()]||c}
+function normProduct(p){return{id:p.id,country:p.country||'',seller_country:p.seller_country||'',category:normCat(p.category),name:p.title||p.name||'Product',price:p.price||0,oldPrice:p.old_price||p.oldPrice||0,image:p.image||'https://via.placeholder.com/300',seller:p.merchant_name||p.seller||'',biz:p.business_name||p.businessName||p.merchant_name||'',sellerPhone:p.merchant_phone||p.seller_phone||p.sellerPhone||p.phone||'',lat:p.lat,lng:p.lng,approved:p.approved,size_type:p.size_type||'',sizes:p.sizes||'',created_at:p.created_at||''}}
 async function fetchApprovedProducts(){
   try{
     let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&approved=eq.true&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
@@ -420,9 +434,14 @@ function filterProducts(products,cat,q){
     let u=users.find(x=>x.phone===p.sellerPhone)||{};
     if(getProductCountry(p,u)!==GM_COUNTRY)return false;
     if(q&&!p.name.toLowerCase().includes(q)&&!String(p.biz).toLowerCase().includes(q))return false;
-    if(cat==='All')return true;
-    if(cat==='Discount')return Number(p.oldPrice)>0&&Number(p.oldPrice)>Number(p.price);
-    return String(p.category).toLowerCase()===cat.toLowerCase();
+    if(cat==='All'||cat==='Just for You'||cat==='New In')return true;
+    if(cat==='Discount'||cat==='Sale')return Number(p.oldPrice)>0&&Number(p.oldPrice)>Number(p.price);
+    if(cat==='Men')return p.category==='Men Clothing';
+    if(cat==='Women')return p.category==='Women Clothing';
+    if(cat==='House'||cat==='Home')return ['Home & Living','Home Textiles','Appliances'].includes(p.category);
+    if(cat==='Cars')return p.category==='Automotive';
+    if(cat==='Food'||cat==='Other')return p.category==='Home & Living';
+    return p.category.toLowerCase()===cat.toLowerCase();
   });
 }
 function waNumber(phone){
@@ -446,7 +465,7 @@ function productCard(p){
   let disc=Number(p.oldPrice)>Number(p.price)?Math.round((1-p.price/p.oldPrice)*100):0;
   let sizes=p.sizes?String(p.sizes).split(',').map(s=>s.trim()).filter(Boolean)
     :p.size_type==='shoes'||p.category==='Shoes'?['39','40','41','42','43','44','45']
-    :p.size_type==='cloth'||p.category==='Men'||p.category==='Women'?['S','M','L','XL','XXL']
+    :p.size_type==='cloth'||p.category==='Men Clothing'||p.category==='Women Clothing'?['S','M','L','XL','XXL']
     :p.size_type==='kaftan'?['S','M','L','XL','52','54','56','Custom']:[];
   let sizeHtml=sizes.length?'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px"><span style="font-size:11px">Size:</span>'+sizes.map(s=>'<span onclick="this.parentElement.querySelectorAll(\'span\').forEach(x=>x.style.background=\'\');this.style.background=\'#dcfce7\'" style="border:1px solid #ddd;padding:3px 8px;border-radius:10px;font-size:11px">'+esc(s)+'</span>').join('')+'</div>':'';
   let btn=isMyProduct(p.sellerPhone)
@@ -476,10 +495,16 @@ async function renderProducts(){
   document.getElementById('productGrid').innerHTML=f.map(productCard).join('');
   document.getElementById('noProducts').style.display=f.length?'none':'block';
 }
+function setCatTop(t){
+  catTopTab=t;
+  catPageCat=t==='All'?'Just for You':t==='Women'?'Women Clothing':t==='Men'?'Men Clothing':t==='Home'?'Home & Living':t;
+  renderCategories();
+}
 function setCatPage(c){catPageCat=c;renderCategories()}
 async function renderCategories(){
-  document.getElementById('catLeft').innerHTML=CATEGORIES.map(c=>'<button class="'+(c===catPageCat?'active':'')+'" onclick="setCatPage(\''+c+'\')">'+c+'</button>').join('');
-  document.getElementById('catRightTitle').textContent=catPageCat;
+  document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button class="'+(t===catTopTab?'active':'')+'" onclick="setCatTop(\''+t+'\')">'+t+'</button>').join('');
+  document.getElementById('catLeft').innerHTML=CAT_LEFT.map(c=>'<button class="'+(c===catPageCat?'active':'')+'" onclick="setCatPage(\''+esc(c).replace(/'/g,"\\'")+'\')">'+esc(c)+'</button>').join('');
+  document.getElementById('catRightTitle').textContent=catPageCat==='Just for You'?'Picks for You':'Shop by Category';
   let f=filterProducts(await fetchApprovedProducts(),catPageCat,'');
   document.getElementById('catGrid').innerHTML=f.map(p=>{
     let u=getUsers().find(x=>x.phone===p.sellerPhone)||{},biz=p.biz||getBiz(u)||p.seller;
@@ -538,7 +563,7 @@ function requireMerchant(action){
   if(!isVerifiedUser(cur)){alert('🔴 Merchant must verify ID first to '+action+'.\nBuyer does not need ID.');onBadgeTap();return false}
   return true;
 }
-function compressImage(file,max,quality,cb){
+  function compressImage(file,max,quality,cb){
   let r=new FileReader();
   r.onload=e=>{
     let img=new Image();
@@ -590,7 +615,7 @@ async function addProduct(){
     try{image=await uploadToSupabase(tempProductImageBase64,'product','product-images')}
     catch(e){return alert('Photo upload failed: '+e.message)}
   }
-  let payload={title:name,name:name,category:document.getElementById('prodCategory').value||'Other',price:Number(price),
+  let payload={title:name,name:name,category:document.getElementById('prodCategory').value||'Home & Living',price:Number(price),
     old_price:document.getElementById('prodOldPrice').value?Number(document.getElementById('prodOldPrice').value):null,
     image:image,merchant_name:cur.name||cur.phone,business_name:getBiz(cur),
     merchant_phone:cur.phone,seller_phone:cur.phone,
@@ -633,7 +658,7 @@ async function openProductDetail(id){
   let p=(await r.json())[0];if(!p)return alert('Product not found');
   let phone=p.seller_phone||p.merchant_phone||'',body=document.getElementById('productDetailBody');
   if(!isMyProduct(phone)){
-    body.innerHTML='<div class="ig-product-detail"><img src="'+esc(p.image)+'"><h3 style="margin:10px 0 4px">'+esc(p.title||p.name)+'</h3><b style="font-size:18px">'+gmFmt(p.price)+'</b><p class="small" style="margin:8px 0">🏪 '+esc(p.business_name||p.merchant_name||'')+' • '+esc(p.category||'')+'</p>'
+    body.innerHTML='<div class="ig-product-detail"><img src="'+esc(p.image)+'"><h3 style="margin:10px 0 4px">'+esc(p.title||p.name)+'</h3><b style="font-size:18px">'+gmFmt(p.price)+'</b><p class="small" style="margin:8px 0">🏪 '+esc(p.business_name||p.merchant_name||'')+' • '+esc(normCat(p.category))+'</p>'
     +'<button class="btnWhats" onclick="whatsappSeller(\''+phone+'\',\''+String(p.title||p.name).replace(/'/g,"\\'")+'\','+Number(p.price)+',\''+String(p.image).replace(/'/g,'')+'\')">💬 WhatsApp Seller</button>'
     +'<button class="btnGray btn" style="margin-top:8px" onclick="closeModal(\'productDetailModal\');openMerchantProfile(\''+phone+'\')">View Store</button></div>';
   }else{
@@ -643,7 +668,7 @@ async function openProductDetail(id){
     +'<label class="small">Price</label><input id="epPrice" type="number" class="input" value="'+p.price+'">'
     +'<label class="small">Old Price (discount, optional)</label><input id="epOld" type="number" class="input" value="'+(p.old_price||'')+'">'
     +'<label class="small">Category</label><select id="epCat" class="input">'
-    +['Men','Women','Shoes','Kids','Cars','House','Electronics','Food','Other'].map(c=>'<option '+(p.category===c?'selected':'')+'>'+c+'</option>').join('')+'</select>'
+    +SELL_CATEGORIES.map(c=>'<option '+(normCat(p.category)===c?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select>'
     +'<p class="small">'+(p.approved?'✅ Approved - Live':'⏳ Pending Approval')+'</p>'
     +'<button class="btn" style="margin-top:10px" onclick="saveEditProduct(\''+p.id+'\')">💾 Save Changes</button>'
     +'<button class="btnRed btn" style="margin-top:8px" onclick="deleteMyProduct(\''+p.id+'\')">Delete Product</button>';
@@ -661,6 +686,8 @@ async function saveEditProduct(id){
   alert('✅ Product updated!');closeModal('productDetailModal');
   renderProducts();renderMyProducts();initMap();
 }
+function getFollows(){try{return JSON.parse(localStorage.getItem('gm_follows')||'[]')}catch(e){return[]}}
+function isFollowing(phone){let cur=getCurrent();return !!cur&&getFollows().includes(cur.phone+'_'+phone)}
 async function openMerchantProfile(phone){
   if(!phone)return;
   let mine=isMyProduct(phone),u=getUsers().find(x=>x.phone==phone)||{},biz=getBiz(u)||u.name||phone;
@@ -674,25 +701,28 @@ async function openMerchantProfile(phone){
     +'<p class="small">Owner: '+esc(u.name||phone)+'</p><p style="color:#22c55e;font-size:13px">● Online now</p>'
     +'<p class="small">📍 '+esc(GM_LOCATION.label)+' • ⭐ 4.8 • Joined '+new Date(u.createdAt||Date.now()).getFullYear()+'</p>'
     +'<p class="small" style="background:#f8fafc;padding:10px;border-radius:10px;margin:10px 0">Trusted seller on GamMarket. Chat on WhatsApp, pay on delivery.</p>'
-    +(mine?'':'<div style="display:flex;gap:8px"><button class="btnGray btn" onclick="toggleFollow(\''+phone+'\',this)">❤️ Follow</button><button class="btnWhats" style="margin:0" onclick="whatsappSeller(\''+phone+'\',\'your shop\',0,\'\')">💬 WhatsApp</button></div>')
+    +(mine?'':'<div style="display:flex;gap:8px"><button class="btnGray btn" onclick="toggleFollow(\''+phone+'\',this)">'+(isFollowing(phone)?'✓ Following':'❤️ Follow')+'</button><button class="btnWhats" style="margin:0" onclick="whatsappSeller(\''+phone+'\',\'your shop\',0,\'\')">💬 WhatsApp</button></div>')
     +'</div><h3 style="margin:14px 0 8px">All Products by '+esc(biz)+' 👇</h3><div id="merchantProductsBox" class="grid" style="padding:0"><p class="small">Loading...</p></div>';
   let prods=filterProducts(await fetchApprovedProducts(),'All','').filter(p=>p.sellerPhone===phone);
   document.getElementById('merchantProductsBox').innerHTML=prods.length?prods.map(productCard).join(''):'<p class="small">No products yet from this store.</p>';
 }
 function toggleFollow(phone,btn){
-  let cur=getCurrent(),f=JSON.parse(localStorage.getItem('gm_follows')||'[]'),key=cur.phone+'_'+phone;
-  if(f.includes(key)){f=f.filter(x=>x!==key);if(btn)btn.textContent='❤️ Follow';alert('Unfollowed')}
-  else{f.push(key);if(btn)btn.textContent='✓ Following';alert('✅ You follow this store!')}
-  localStorage.setItem('gm_follows',JSON.stringify(f));updateFollowStats();
+  let cur=getCurrent(),f=getFollows(),key=cur.phone+'_'+phone;
+  let since={};try{since=JSON.parse(localStorage.getItem('gm_follow_since')||'{}')}catch(e){}
+  if(f.includes(key)){f=f.filter(x=>x!==key);delete since[phone];if(btn)btn.textContent='❤️ Follow';alert('Unfollowed')}
+  else{f.push(key);since[phone]=Date.now();if(btn)btn.textContent='✓ Following';alert('✅ You follow this store! You will get a notification when they post a new product.')}
+  localStorage.setItem('gm_follows',JSON.stringify(f));
+  localStorage.setItem('gm_follow_since',JSON.stringify(since));
+  updateFollowStats();updateBell();
 }
 function updateFollowStats(){
   let cur=getCurrent();if(!cur)return;
-  let f=JSON.parse(localStorage.getItem('gm_follows')||'[]');
+  let f=getFollows();
   document.getElementById('statFollowers').textContent=f.filter(x=>x.endsWith('_'+cur.phone)).length;
   document.getElementById('statFollowing').textContent=f.filter(x=>x.startsWith(cur.phone+'_')).length;
 }
 function showFollowList(type){
-  let cur=getCurrent(),f=JSON.parse(localStorage.getItem('gm_follows')||'[]');
+  let cur=getCurrent(),f=getFollows();
   let list=type==='followers'?f.filter(x=>x.endsWith('_'+cur.phone)).map(x=>x.split('_')[0]):f.filter(x=>x.startsWith(cur.phone+'_')).map(x=>x.split('_')[1]);
   let users=getUsers();
   document.getElementById('followListBody').innerHTML=
@@ -754,7 +784,7 @@ function editProfileField(field){
   openEditProfile();renderProfile();
 }
 function openChangePassword(){document.getElementById('changePassModal').classList.add('open')}
-function changePassword(){
+async function changePassword(){
   let cur=getCurrent(),msg=document.getElementById('passMsg');
   let oldP=document.getElementById('oldPass').value,newP=document.getElementById('newPass').value,conf=document.getElementById('confirmPass').value;
   let stored=cur.pass||cur.password||'';
@@ -764,6 +794,7 @@ function changePassword(){
   cur.pass=newP;cur.password=newP;setCurrent(cur);
   let users=getUsers(),i=users.findIndex(u=>u.phone===cur.phone);
   if(i>=0){users[i].pass=newP;users[i].password=newP;setUsers(users)}
+  fetch(SUPABASE_URL+"/rest/v1/users?phone=eq."+encodeURIComponent(cur.phone),{method:"PATCH",headers:SUPA_H,body:JSON.stringify({password:newP})}).catch(()=>{});
   msg.textContent='✅ Password changed successfully!';msg.style.color='green';
 }
 function doLogout(){
@@ -901,19 +932,38 @@ async function fetchNotifications(){
     let d=await r.json();return Array.isArray(d)?d.filter(m=>m.phone==='ALL_USERS'):[];
   }catch(e){return[]}
 }
+async function fetchFollowNotifications(){
+  let cur=getCurrent();if(!cur)return[];
+  let followed=getFollows().filter(x=>x.startsWith(cur.phone+'_')).map(x=>x.split('_')[1]);
+  if(!followed.length)return[];
+  let since={};try{since=JSON.parse(localStorage.getItem('gm_follow_since')||'{}')}catch(e){}
+  let changed=false;
+  followed.forEach(ph=>{if(!since[ph]){since[ph]=Date.now();changed=true}});
+  if(changed)localStorage.setItem('gm_follow_since',JSON.stringify(since));
+  let products=await fetchApprovedProducts();
+  return products.filter(p=>followed.includes(p.sellerPhone)&&p.created_at&&new Date(p.created_at).getTime()>since[p.sellerPhone]);
+}
 async function updateBell(){
-  let n=await fetchNotifications(),seen=parseInt(localStorage.getItem('gm_notif_seen')||'0'),unread=n.length-seen;
+  let n=await fetchNotifications(),seen=parseInt(localStorage.getItem('gm_notif_seen')||'0');
+  let followPosts=await fetchFollowNotifications();
+  let seenAt=parseInt(localStorage.getItem('gm_follow_notif_seen')||'0');
+  let unreadFollow=followPosts.filter(p=>new Date(p.created_at).getTime()>seenAt).length;
+  let unread=Math.max(0,n.length-seen)+unreadFollow;
   let e=document.getElementById('bellCount');
   e.textContent=unread>0?unread:'';e.style.display=unread>0?'flex':'none';
 }
 async function openNotifications(){
-  let n=await fetchNotifications();
-  document.getElementById('notifList').innerHTML=
-    '<div style="background:#dcfce7;border:1px solid #16a34a;padding:12px;border-radius:12px;margin-bottom:10px"><b>🎉 Welcome!</b><br>Welcome to GamMarket - Gambia &amp; Senegal trusted marketplace. Shop safely, sell easily. 🇬🇲🇸🇳</div>'
-    +(n.length?n.map(m=>'<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>📣 GamMarket Announcement</b><br>'+esc(m.reply||m.message||'')+'<br><small class="small">'+(m.created_at?new Date(m.created_at).toLocaleString():'')+'</small></div>').join('')
-    :'<p class="small">No other notifications yet.</p>');
-  localStorage.setItem('gm_notif_seen',String(n.length));updateBell();
   document.getElementById('notifModal').classList.add('open');
+  document.getElementById('notifList').innerHTML='Loading...';
+  let n=await fetchNotifications(),followPosts=await fetchFollowNotifications();
+  document.getElementById('notifList').innerHTML=
+    followPosts.map(p=>'<button class="notifItem" onclick="closeModal(\'notifModal\');openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'"><span><b>🏪 '+esc(p.biz||p.seller)+' posted a new product</b><br>'+esc(p.name)+' • <b style="color:#16a34a">'+gmFmt(p.price)+'</b><br><small class="small">'+new Date(p.created_at).toLocaleString()+'</small></span></button>').join('')
+    +'<div style="background:#dcfce7;border:1px solid #16a34a;padding:12px;border-radius:12px;margin-bottom:10px"><b>🎉 Welcome!</b><br>Welcome to GamMarket - Gambia &amp; Senegal trusted marketplace. Shop safely, sell easily. 🇬🇲🇸🇳</div>'
+    +(n.length?n.map(m=>'<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>📣 GamMarket Announcement</b><br>'+esc(m.reply||m.message||'')+'<br><small class="small">'+(m.created_at?new Date(m.created_at).toLocaleString():'')+'</small></div>').join('')
+    :(followPosts.length?'':'<p class="small">No other notifications yet. Follow a merchant to get new product notifications.</p>'));
+  localStorage.setItem('gm_notif_seen',String(n.length));
+  localStorage.setItem('gm_follow_notif_seen',String(Date.now()));
+  updateBell();
 }
 function renderTexts(){
   let fr=GM_LANG==='fr';
