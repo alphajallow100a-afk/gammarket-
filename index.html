@@ -646,9 +646,9 @@ function renderSell(){
   document.getElementById('sellNextDue').textContent=getSubAge(cur)<90?'FREE - '+(90-getSubAge(cur))+' days left':gmFmt(getDueFee(cur))+' / month';
   document.getElementById('sellDue').textContent=gmFmt(getDueFee(cur));
   let gate=document.getElementById('sellPayGate'),inner=document.getElementById('sellInner');
-  if(!isVerifiedUser(cur)){gate.innerHTML='<div class="card" style="background:#fef2f2;border:1px solid #fecaca">🔴 Unverified - Tap 🔴 Unverified badge to verify before you can sell.</div>';inner.style.display='none';return}
-  <button class="btn" style="margin-top:10px" onclick="paySubscription(this)">Pay with Wave / QMoney / APS</button>
-  gate.innerHTML='';inner.style.display='block';renderMyProducts();
+  if(!isVerifiedUser(cur)){gate.innerHTML='🔴 Unverified';inner.style.display='none';return}
+if(!isSubscriptionActive(cur)){gate.innerHTML='<button class="btn" onclick="paySubscription(this)">Pay Subscription</button>';inner.style.display='none';return}
+gate.innerHTML='';inner.style.display='block';renderMyProducts();
 }
 async function addProduct(){
   if(!requireMerchant('sell products'))return;
