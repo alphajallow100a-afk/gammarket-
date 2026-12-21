@@ -521,8 +521,9 @@ async function renderProducts(){
   document.getElementById('noProducts').style.display=f.length?'none':'block';
 }
 function setCatTop(t){
-  catTopTab=t;catSub='';
+  catTopTab=t;
   catPageCat=t==='All'?'Just for You':t==='Women'?'Women Clothing':t==='Men'?'Men Clothing':t==='Home'?'Home & Living':t;
+  catSub=t==='All'?'View All':'';
   renderCategories();
 }
 function setCatPage(c){catPageCat=c;catSub='';renderCategories()}
