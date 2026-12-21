@@ -647,7 +647,7 @@ function renderSell(){
   document.getElementById('sellDue').textContent=gmFmt(getDueFee(cur));
   let gate=document.getElementById('sellPayGate'),inner=document.getElementById('sellInner');
   if(!isVerifiedUser(cur)){gate.innerHTML='<div class="card" style="background:#fef2f2;border:1px solid #fecaca">🔴 Unverified - Tap 🔴 Unverified badge to verify before you can sell.</div>';inner.style.display='none';return}
-  if(!isSubscriptionActive(cur)){gate.innerHTML='<div class="card" style="background:#fffbeb;border:1px solid #fde68a">💰 Pay '+gmFmt(getDueFee(cur))+' to activate your store.<br>Wave: <b>GamMarket +220877859091</b><br>Send proof in Support.</div>';inner.style.display='none';return}
+  <button class="btn" style="margin-top:10px" onclick="paySubscription(this)">Pay with Wave / QMoney / APS</button>
   gate.innerHTML='';inner.style.display='block';renderMyProducts();
 }
 async function addProduct(){
