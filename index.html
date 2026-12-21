@@ -1076,6 +1076,8 @@ function installApp(){
   if(!window.matchMedia('(display-mode: standalone)').matches)
     setTimeout(()=>document.getElementById('installBanner').style.display='flex',3000);
 })();
+  async function paySubscription(b){b.disabled=true;b.textContent='Opening...';try{let r=await fetch(SUPABASE_URL+"/functions/v1/modempay-pay",{method:"POST",headers:SUPA_H,body:JSON.stringify({phone:getCurrent().phone})});let d=await r.json();let l=d.payment_link||(d.data&&d.data.payment_link);if(!l)throw new Error(JSON.stringify(d));location.href=l}catch(e){alert(e.message);b.disabled=false}}
+setInterval(()=>{let g=document.getElementById('sellPayGate');if(g&&g.textContent.includes('Pay')&&!document.getElementById('payBtn'))g.innerHTML+='<button id="payBtn" class="btn" style="margin-top:10px" onclick="paySubscription(this)">Pay Wave / QMoney / APS</button>'},800);
 </script>
 </body>
 </html>
