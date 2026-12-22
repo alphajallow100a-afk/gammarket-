@@ -968,7 +968,7 @@ function renderLocList(){
   let f=GM_TOWNS.filter(x=>!q||x.label.toLowerCase().includes(q)||x.town.toLowerCase().includes(q));
   document.getElementById('locBlockedMsg').style.display=q&&!f.length?'block':'none';
   document.getElementById('locList').innerHTML=f.length
- ?f.map(x=>'<div class="locItem" onclick="pickLoc(\''+x.label+'\')"><div><b>📍 '+x.label+'</b><br><span class="small">'+countryInfo(x.country)[1]+' • '+countryInfo(x.country)[3]+'</span></div><span>›</span>
+?f.map(x=>'<div class="locItem" onclick="pickLoc(\''+x.label+'\')"><div><b>📍 '+x.label+'</b><br><span class="small">'+countryInfo(x.country)[1]+' • '+countryInfo(x.country)[3]+'</span></div><span>›</span></div>').join('')
     :'<p class="small" style="padding:12px">No results. Try Dakar, Touba, Sukuta, Kotu, Banjul...</p>';
 }
 function pickLoc(label){let f=GM_TOWNS.find(x=>x.label===label);if(f){GM_PENDING_LOC={...f};document.getElementById('locSearch').value=label}}
