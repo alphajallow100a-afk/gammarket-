@@ -895,7 +895,7 @@ function openEditProfile(){
   let cur=getCurrent();if(!cur)return;
   document.getElementById('editNameVal').textContent=cur.name||'';
   document.getElementById('editBizVal').textContent=getBiz(cur)||'';
-  document.getElementById('editBioVal').textContent=cur.bio||'Trader • Gambia';
+  document.getElementById('editBioVal').textContent=cur.bio||('Trader • '+countryInfo(cur.country||GM_COUNTRY)[1]);
   document.getElementById('editPhoneVal').textContent=cur.phone||'';
   if(cur.profilePic)document.getElementById('editProfilePic').src=cur.profilePic;
   document.getElementById('editProfileModal').classList.add('open');
