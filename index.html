@@ -830,7 +830,7 @@ async function openMerchantProfile(phone){
     +'<h2 style="margin:10px 0 2px">🏪 '+esc(biz)+(u.verified?' ✅':'')+'</h2>'
     +(mine?'<div class="ownTag">👤 This is your shop</div>':'')
     +'<p class="small">Owner: '+esc(u.name||phone)+'</p><p style="color:#22c55e;font-size:13px">● Online now</p>'
-    +'<p class="small">📍 '+esc(GM_LOCATION.label)+' • ⭐ 4.8 • Joined '+new Date(u.createdAt||Date.now()).getFullYear()+'</p>'
++'<p class="small">📍 '+esc((u.city||'')+' '+countryInfo(u.country||GM_COUNTRY)[1])+' • ⭐ 4.8 • Joined '+new Date(u.createdAt||Date.now()).getFullYear()+'</p>'
     +'<p class="small" style="background:#f8fafc;padding:10px;border-radius:10px;margin:10px 0">Trusted seller on GamMarket. Chat on WhatsApp, pay on delivery.</p>'
     +(mine?'':'<div style="display:flex;gap:8px"><button class="btnGray btn" onclick="toggleFollow(\''+phone+'\',this)">'+(isFollowing(phone)?'✓ Following':'❤️ Follow')+'</button><button class="btnWhats" style="margin:0" onclick="whatsappSeller(\''+phone+'\',\'your shop\',0,\'\')">💬 WhatsApp</button></div>')
     +'</div><h3 style="margin:14px 0 8px">All Products by '+esc(biz)+' 👇</h3><div id="merchantProductsBox" class="grid" style="padding:0"><p class="small">Loading...</p></div>';
