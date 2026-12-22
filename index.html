@@ -1177,5 +1177,99 @@ let s=document.getElementById('statProducts');if(s)s.textContent=list.length;
 }
  setInterval(()=>{let b=document.getElementById('payBtn');if(b)b.textContent='💳 Pay Wave / QMoney / APS / Visa / Mastercard'},900);
 </script>
+ <script>
+/* GamMarket multi-photo patch */
+let tempProductImages=[];
+function gmImages(v){return String(v||'').split('|').map(x=>x.trim()).filter(Boolean)}
+function gmCover(v){return gmImages(v)[0]||'https://via.placeholder.com/300'}
+function gmGalleryHtml(v){
+ let a=gmImages(v);if(!a.length)a=[gmCover(v)];
+ return '<div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none" onscroll="this.nextElementSibling.textContent=(Math.round(this.scrollLeft/this.clientWidth)+1)+\'/'+a.length+(a.length>1?' • Swipe 👉':'')+'\'">'
+ +a.map(x=>'<img src="'+esc(x)+'" style="min-width:100%;height:320px;object-fit:cover;scroll-snap-align:start">').join('')
+ +'</div><div style="text-align:center;font-weight:800;font-size:12px;margin:6px">1/'+a.length+(a.length>1?' • Swipe 👉':'')+'</div>';
+}
+(function(){
+ let f=document.getElementById('prodFile');if(f){f.multiple=true;f.previousElementSibling.textContent='Or upload photos (up to 8 - front, back, sides):'}
+ let p=document.getElementById('prodPreview');
+ if(p){let d=document.createElement('div');d.id='prodPreview';d.style.cssText='display:flex;gap:8px;overflow-x:auto;margin-bottom:10px';p.replaceWith(d)}
+})();
+async function handleProductPhoto(e){
+ let files=[...e.target.files].slice(0,8-tempProductImages.length);
+ for(let file of files)tempProductImages.push(await new Promise(r=>compressImage(file,900,0.72,r)));
+ renderProdPreviews();e.target.value='';
+}
+function renderProdPreviews(){
+ document.getElementById('prodPreview').innerHTML=tempProductImages.map((c,i)=>
+ '<div style="position:relative;flex-shrink:0"><img src="'+c+'" style="width:82px;height:82px;object-fit:cover;border-radius:12px">'
+ +'<span style="position:absolute;left:4px;bottom:4px;background:#000a;color:#fff;font-size:10px;padding:2px 6px;border-radius:8px">'+(i===0?'COVER':i+1)+'</span>'
+ +'<button onclick="tempProductImages.splice('+i+',1);renderProdPreviews()" style="position:absolute;top:2px;right:2px;background:#dc2626;color:#fff;border-radius:50%;width:24px;height:24px;font-weight:900">✕</button></div>').join('');
+ document.getElementById('prodFileName').textContent=tempProductImages.length?tempProductImages.length+'/8 photos - first is cover':'';
+}
+const _normProduct=normProduct;
+normProduct=function(p){let n=_normProduct(p);n.images=gmImages(p.image);n.image=gmCover(p.image);return n};
+async function addProduct(){
+ if(!requireMerchant('sell products'))return;
+ if(!isSubscriptionActive(getCurrent()))return alert('💰 Pay '+gmFmt(getDueFee(getCurrent()))+' first to activate store.');
+ let name=document.getElementById('prodName').value.trim(),price=document.getElementById('prodPrice').value.trim();
+ if(!name||!price)return alert('Enter product name and price');
+ let cur=getCurrent(),image=document.getElementById('prodImage').value.trim()||'https://via.placeholder.com/300?text='+encodeURIComponent(name);
+ if(tempProductImages.length){
+  try{let urls=[];for(let i=0;i<tempProductImages.length;i++)urls.push(await uploadToSupabase(tempProductImages[i],'product'+i,'product-images'));image=urls.join('|')}
+  catch(e){return alert('Photo upload failed: '+e.message)}
+ }
+ let payload={title:name,name:name,category:document.getElementById('prodCategory').value||'Home & Living',price:Number(price),
+  old_price:document.getElementById('prodOldPrice').value?Number(document.getElementById('prodOldPrice').value):null,
+  image:image,merchant_name:cur.name||cur.phone,business_name:getBiz(cur),merchant_phone:cur.phone,seller_phone:cur.phone,
+  lat:parseFloat(document.getElementById('prodLat').value)||cur.lat||GM_LOCATION.lat,
+  lng:parseFloat(document.getElementById('prodLng').value)||cur.lng||GM_LOCATION.lng,
+  approved:false,country:cur.country||GM_COUNTRY,seller_country:cur.country||GM_COUNTRY,
+  size_type:document.getElementById('prodSizeType').value,sizes:document.getElementById('prodSizes').value.trim()};
+ try{
+  let r=await fetch(SUPABASE_URL+"/rest/v1/products",{method:"POST",headers:{...SUPA_H,"Prefer":"return=representation"},body:JSON.stringify(payload)});
+  if(!r.ok)throw new Error(await r.text());
+ }catch(e){return alert('Save failed: '+e.message)}
+ alert('✅ Product sent for approval!');
+ tempProductImages=[];renderProdPreviews();
+ ['prodName','prodPrice','prodOldPrice','prodImage','prodSizes'].forEach(id=>document.getElementById(id).value='');
+ renderProducts();renderMyProducts();
+}
+async function openProductDetail(id){
+ let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&id=eq."+id,{headers:SUPA_H});
+ let p=(await r.json())[0];if(!p)return alert('Product not found');
+ let phone=p.seller_phone||p.merchant_phone||'',body=document.getElementById('productDetailBody'),pc=getProductCountry(p,{});
+ if(!isMyProduct(phone)){
+  body.innerHTML=gmGalleryHtml(p.image)+'<h3 style="margin:10px 0 4px">'+esc(p.title||p.name)+'</h3>'
+   +'<b style="color:#16a34a;font-size:20px">'+gmFmt(p.price,pc)+'</b>'
+   +'<p class="small">📍 '+esc(p.city||'')+' '+esc(countryInfo(pc)[1])+'</p><p class="small">'+esc(normCat(p.category))+'</p>'
+   +'<button class="btnWhats" onclick="whatsappSeller(\''+phone+'\',\''+String(p.title||p.name).replace(/'/g,"\\'")+'\','+Number(p.price)+',\''+gmCover(p.image)+'\',\''+pc+'\')">💬 WhatsApp Seller</button>'
+   +'<button class="btnGray btn" style="margin-top:8px" onclick="closeModal(\'productDetailModal\');openMerchantProfile(\''+phone+'\')">🏪 View Store</button>';
+ }else{
+  body.innerHTML=gmGalleryHtml(p.image)
+   +'<label class="small">Product Name</label><input id="epName" class="input" value="'+esc(p.title||p.name)+'">'
+   +'<label class="small">Business Name</label><input id="epBiz" class="input" value="'+esc(p.business_name||'')+'">'
+   +'<label class="small">Price</label><input id="epPrice" type="number" class="input" value="'+p.price+'">'
+   +'<label class="small">Old Price (discount, optional)</label><input id="epOld" type="number" class="input" value="'+(p.old_price||'')+'">'
+   +'<label class="small">Category</label><select id="epCat" class="input">'+SELL_CATEGORIES.map(c=>'<option '+(normCat(p.category)===c?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select>'
+   +'<p class="small">'+(p.approved?'✅ Approved - Live':'⏳ Pending Approval')+'</p>'
+   +'<button class="btn" style="margin-top:10px" onclick="saveEditProduct(\''+p.id+'\')">💾 Save Changes</button>'
+   +'<button class="btnRed btn" style="margin-top:8px" onclick="deleteMyProduct(\''+p.id+'\')">Delete Product</button>';
+ }
+ document.getElementById('productDetailModal').classList.add('open');
+}
+async function renderMyProducts(){
+ let cur=getCurrent();if(!cur)return;
+ let tail=String(cur.phone).replace(/\D/g,'').slice(-9),list=[];
+ try{let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&seller_phone=ilike.*"+tail+"*&order=created_at.desc",{headers:SUPA_H});
+ if(r.ok)list=(await r.json()).filter(p=>samePhone(p.seller_phone||p.merchant_phone,cur.phone))}catch(e){}
+ let html=!list.length?'<p class="small">No products yet.</p>':'<b class="small">My Products ('+list.length+')</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">'
+ +list.map(p=>'<div onclick="openProductDetail(\''+p.id+'\')" style="cursor:pointer;position:relative"><img src="'+esc(gmCover(p.image))+'" style="width:100%;height:110px;object-fit:cover;border-radius:12px">'
+ +(gmImages(p.image).length>1?'<span style="position:absolute;top:6px;right:6px;background:#000a;color:#fff;font-size:11px;padding:2px 7px;border-radius:10px">📷 '+gmImages(p.image).length+'</span>':'')
+ +'<b style="font-size:13px">'+esc(p.title||p.name)+'</b><br><b style="color:#16a34a">'+gmFmt(p.price,getProductCountry(p,cur))+'</b></div>').join('')+'</div>';
+ let a=document.getElementById('myProducts');if(a)a.innerHTML=html;
+ let b=document.getElementById('profileProducts');if(b)b.innerHTML=html;
+ let s=document.getElementById('statProducts');if(s)s.textContent=list.length;
+}
+renderProducts();
+</script>
 </body>
 </html>
