@@ -748,7 +748,7 @@ async function addProduct(){
     merchant_phone:cur.phone,seller_phone:cur.phone,
     lat:parseFloat(document.getElementById('prodLat').value)||cur.lat||GM_LOCATION.lat,
     lng:parseFloat(document.getElementById('prodLng').value)||cur.lng||GM_LOCATION.lng,
-    approved:false,country:GM_COUNTRY,seller_country:GM_COUNTRY,
+    approved:false,country:cur.country||GM_COUNTRY,seller_country:cur.country||GM_COUNTRY,
     size_type:document.getElementById('prodSizeType').value,sizes:document.getElementById('prodSizes').value.trim()};
   try{
     let r=await fetch(SUPABASE_URL+"/rest/v1/products",{method:"POST",headers:{...SUPA_H,"Prefer":"return=representation"},body:JSON.stringify(payload)});
