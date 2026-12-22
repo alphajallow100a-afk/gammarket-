@@ -463,10 +463,31 @@ function normCat(c){c=String(c||'Other').trim();return OLD_CAT_MAP[c.toLowerCase
 function normProduct(p){return{id:p.id,country:p.country||'',seller_country:p.seller_country||'',category:normCat(p.category),name:p.title||p.name||'Product',price:p.price||0,oldPrice:p.old_price||p.oldPrice||0,image:p.image||'https://via.placeholder.com/300',seller:p.merchant_name||p.seller||'',biz:p.business_name||p.businessName||p.merchant_name||'',sellerPhone:p.merchant_phone||p.seller_phone||p.sellerPhone||p.phone||'',lat:p.lat,lng:p.lng,approved:p.approved,size_type:p.size_type||'',sizes:p.sizes||'',created_at:p.created_at||''}}
 async function fetchApprovedProducts(){
   try{
-    let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&approved=eq.true&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
+    let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&approved=eq.true&order=created_at.desc",
+      {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
     if(!r.ok)return[];
     let d=await r.json();
-    return Array.isArray(d)?d.map(normProduct):[];
+    let products=Array.isArray(d)?d.map(p=>{
+      let n=normProduct(p);n.city=p.city||'';n.currency=p.currency||'';return n;
+    }):[];
+    try{
+      let ur=await fetch(SUPABASE_URL+"/rest/v1/users?select=phone,created_at,last_paid_at,subscription_expires_at,country,city",
+        {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
+      let sellers=await ur.json();
+      if(Array.isArray(sellers)){
+        products=products.filter(p=>{
+          let s=sellers.find(x=>{
+            let a=String(x.phone||'').replace(/\D/g,'');
+            let b=String(p.sellerPhone||'').replace(/\D/g,'');
+            return a===b||a==='220'+b||a==='221'+b||'220'+a===b||'221'+a===b;
+          });
+          if(!s)return true;
+          p.city=p.city||s.city||'';
+          return isSubscriptionActive(s);
+        });
+      }
+    }catch(e){}
+    return products;
   }catch(e){return[]}
 }
 function filterProducts(products,cat,q){
