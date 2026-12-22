@@ -513,30 +513,35 @@ function waNumber(phone,country){
   return dial+n.replace(/^0+/,'');
 }
 function whatsappSeller(phone,name,price,image){
+  function whatsappSeller(phone,name,price,image,country){
   if(isMyProduct(phone))return alert('This is your product!');
-  let num=waNumber(phone);
+  let num=waNumber(phone,country);
   if(!num)return alert('Seller WhatsApp number not available');
   let msg='Hi, is this product available?';
-  if(name)msg+='\n'+name+(price?' - '+gmFmt(price):'');
+  if(name)msg+='\n'+name+(price?' - '+gmFmt(price,country):'');
+  msg+='\nDelivery to: '+(GM_LOCATION.label||'');
   if(image&&String(image).startsWith('http'))msg+='\n'+image;
   window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
 }
 function productCard(p){
-  let u=getUsers().find(x=>x.phone===p.sellerPhone)||{},biz=p.biz||getBiz(u)||p.seller;
+  let u=getUsers().find(x=>x.phone===p.sellerPhone)||{};
+  let biz=p.biz||getBiz(u)||p.seller;
+  let pc=getProductCountry(p,u);
   let disc=Number(p.oldPrice)>Number(p.price)?Math.round((1-p.price/p.oldPrice)*100):0;
   let sizes=p.sizes?String(p.sizes).split(',').map(s=>s.trim()).filter(Boolean)
     :p.size_type==='shoes'||p.category==='Shoes'?['39','40','41','42','43','44','45']
     :p.size_type==='cloth'||p.category==='Men Clothing'||p.category==='Women Clothing'?['S','M','L','XL','XXL']
     :p.size_type==='kaftan'?['S','M','L','XL','52','54','56','Custom']:[];
-  let sizeHtml=sizes.length?'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px"><span style="font-size:11px">Size:</span>'+sizes.map(s=>'<span onclick="this.parentElement.querySelectorAll(\'span\').forEach(x=>x.style.background=\'\');this.style.background=\'#dcfce7\'" style="border:1px solid #ddd;padding:3px 8px;border-radius:10px;font-size:11px">'+esc(s)+'</span>').join('')+'</div>':'';
+  let sizeHtml=sizes.length?'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px"><span style="font-size:11px">Size:</span>'+sizes.map(s=>'<span style="border:1px solid #ddd;padding:3px 8px;border-radius:10px;font-size:11px">'+esc(s)+'</span>').join('')+'</div>':'';
   let btn=isMyProduct(p.sellerPhone)
     ?'<div class="ownTag">👤 This is your product</div>'
-    :'<button class="btnWhats" onclick="whatsappSeller(\''+p.sellerPhone+'\',\''+String(p.name).replace(/'/g,"\\'")+'\','+Number(p.price)+',\''+String(p.image).replace(/'/g,'')+'\')">💬 WhatsApp Seller</button>';
+    :'<button class="btnWhats" onclick="whatsappSeller(\''+p.sellerPhone+'\',\''+String(p.name).replace(/'/g,"\\'")+'\','+Number(p.price)+',\''+String(p.image).replace(/'/g,'')+'\',\''+pc+'\')">💬 WhatsApp Seller</button>';
   return '<div class="product">'+(disc?'<span class="discTag">-'+disc+'%</span>':'')
     +'<img src="'+esc(p.image)+'" onclick="openProductDetail(\''+p.id+'\')" style="cursor:pointer">'
     +'<div class="prodBody"><b onclick="openProductDetail(\''+p.id+'\')" style="cursor:pointer">'+esc(p.name)+'</b>'
     +'<div class="biz" onclick="openMerchantProfile(\''+p.sellerPhone+'\')" style="cursor:pointer">🏪 '+esc(biz)+' • View Store →</div>'
-    +'<div class="priceRow"><span class="price">'+gmFmt(p.price)+'</span>'+(disc?'<span class="oldPrice">'+gmFmt(p.oldPrice)+'</span>':'')+'</div>'
+    +'<div class="small">📍 '+esc(p.city||'')+' '+esc(countryInfo(pc)[1])+'</div>'
+    +'<div class="priceRow"><span class="price">'+gmFmt(p.price,pc)+'</span>'+(disc?'<span class="oldPrice">'+gmFmt(p.oldPrice,pc)+'</span>':'')+'</div>'
     +sizeHtml+btn+'</div></div>';
 }
 function renderCatRow(){
