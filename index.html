@@ -390,29 +390,35 @@ let GM_LOCATION=JSON.parse(localStorage.getItem('gm_location')||'null')||{town:'
 let GM_COUNTRY=GM_LOCATION.country||localStorage.getItem('gm_country')||'GM';
 let GM_LANG=localStorage.getItem('gm_lang')||'en';
 let activeCat='All',catPageCat='Just for You',catTopTab='All',catSub='',tempProductImageBase64=null,GM_PENDING_LOC=null,GM_BANNER_IDX=0,GM_REPORT_TARGET=null;
-const GM_TOWNS=[
-{town:'Kotu',country:'GM',label:'Kotu, Gambia',lat:13.475,lng:-16.685},
-{town:'Fajara',country:'GM',label:'Fajara, Gambia',lat:13.4622,lng:-16.6994},
-{town:'Bakoteh',country:'GM',label:'Bakoteh, Gambia',lat:13.451,lng:-16.679},
-{town:'Latrikunda',country:'GM',label:'Latrikunda, Gambia',lat:13.439,lng:-16.682},
-{town:'Tallinding',country:'GM',label:'Tallinding, Gambia',lat:13.431,lng:-16.678},
-{town:'Brusubi',country:'GM',label:'Brusubi, Gambia',lat:13.417,lng:-16.733},
-{town:'Lamin',country:'GM',label:'Lamin, Gambia',lat:13.383,lng:-16.65},
-{town:'Banjul',country:'GM',label:'Banjul, Gambia',lat:13.4549,lng:-16.579},
-{town:'Sukuta',country:'GM',label:'Sukuta, Gambia',lat:13.4432,lng:-16.6774},
-{town:'Bakau',country:'GM',label:'Bakau, Gambia',lat:13.4667,lng:-16.6833},
-{town:'Serrekunda',country:'GM',label:'Serrekunda, Gambia',lat:13.4432,lng:-16.6779},
-{town:'Brikama',country:'GM',label:'Brikama, Gambia',lat:13.2714,lng:-16.6508},
-{town:'Farafenni',country:'GM',label:'Farafenni, Gambia',lat:13.5667,lng:-15.6},
-{town:'Basse',country:'GM',label:'Basse, Gambia',lat:13.3167,lng:-14.2167},
-{town:'Dakar',country:'SN',label:'Dakar, Senegal',lat:14.7167,lng:-17.4677},
-{town:'Touba',country:'SN',label:'Touba, Senegal',lat:14.8667,lng:-15.8833},
-{town:'Saint-Louis',country:'SN',label:'Saint-Louis, Senegal',lat:16.0333,lng:-16.5},
-{town:'Kaolack',country:'SN',label:'Kaolack, Senegal',lat:14.15,lng:-16.1},
-{town:'Thies',country:'SN',label:'Thiès, Senegal',lat:14.7833,lng:-16.9167},
-{town:'Ziguinchor',country:'SN',label:'Ziguinchor, Senegal',lat:12.5833,lng:-16.2667},
-{town:'Matam',country:'SN',label:'Matam, Senegal',lat:15.6583,lng:-13.255}];
-function gmFmt(a){let v=Math.round(Number(a||0)*(GM_COUNTRY==='SN'?12:1));return GM_COUNTRY==='SN'?v.toLocaleString()+' CFA':'D'+v.toLocaleString()}
+const COUNTRIES=[
+["GM","🇬🇲 Gambia","220","GMD","D"],["SN","🇸🇳 Senegal","221","XOF","CFA"],
+["NG","🇳🇬 Nigeria","234","NGN","₦"],["GH","🇬🇭 Ghana","233","GHS","GH₵"],
+["ML","🇲🇱 Mali","223","XOF","CFA"],["GN","🇬🇳 Guinea","224","GNF","FG"],
+["CI","🇨🇮 Côte d'Ivoire","225","XOF","CFA"],["MR","🇲🇷 Mauritania","222","MRU","UM"],
+["GW","🇬🇼 Guinea-Bissau","245","XOF","CFA"],["SL","🇸🇱 Sierra Leone","232","SLE","Le"],
+["LR","🇱🇷 Liberia","231","LRD","L$"],["BF","🇧🇫 Burkina Faso","226","XOF","CFA"],
+["NE","🇳🇪 Niger","227","XOF","CFA"],["CM","🇨🇲 Cameroon","237","XAF","CFA"],
+["MA","🇲🇦 Morocco","212","MAD","DH"],["DZ","🇩🇿 Algeria","213","DZD","DA"],
+["EG","🇪🇬 Egypt","20","EGP","E£"],["KE","🇰🇪 Kenya","254","KES","KSh"],
+["ZA","🇿🇦 South Africa","27","ZAR","R"],["ET","🇪🇹 Ethiopia","251","ETB","Br"],
+["GB","🇬🇧 United Kingdom","44","GBP","£"],["US","🇺🇸 USA","1","USD","$"],
+["CA","🇨🇦 Canada","1","CAD","C$"],["FR","🇫🇷 France","33","EUR","€"],
+["DE","🇩🇪 Germany","49","EUR","€"],["ES","🇪🇸 Spain","34","EUR","€"],
+["IT","🇮🇹 Italy","39","EUR","€"],["NL","🇳🇱 Netherlands","31","EUR","€"],
+["BE","🇧🇪 Belgium","32","EUR","€"],["SE","🇸🇪 Sweden","46","SEK","kr"],
+["NO","🇳🇴 Norway","47","NOK","kr"],["DK","🇩🇰 Denmark","45","DKK","kr"],
+["CH","🇨🇭 Switzerland","41","CHF","CHF"],["AE","🇦🇪 UAE","971","AED","AED"],
+["SA","🇸🇦 Saudi Arabia","966","SAR","SAR"],["QA","🇶🇦 Qatar","974","QAR","QAR"],
+["TR","🇹🇷 Türkiye","90","TRY","₺"],["IN","🇮🇳 India","91","INR","₹"],
+["PK","🇵🇰 Pakistan","92","PKR","Rs"],["CN","🇨🇳 China","86","CNY","¥"],
+["AU","🇦🇺 Australia","61","AUD","A$"]];
+function countryInfo(c){return COUNTRIES.find(x=>x[0]===c)||COUNTRIES[0]}
+let GM_TOWNS=COUNTRIES.map(c=>({town:'All cities',city:'',country:c[0],
+ label:c[1].slice(5),lat:null,lng:null,currency:c[3]}));
+  function gmFmt(a,country){
+  let i=countryInfo(country||GM_COUNTRY);
+  return i[4]+Number(a||0).toLocaleString();
+}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function getUsers(){try{return JSON.parse(localStorage.getItem('gm_users')||'[]')}catch(e){return[]}}
 function setUsers(u){localStorage.setItem('gm_users',JSON.stringify(u))}
@@ -421,8 +427,18 @@ function setCurrent(u){localStorage.setItem('gm_currentUser',JSON.stringify(u))}
 function getBiz(u){return u?String(u.businessName||u.business_name||'').trim():''}
 function isVerifiedUser(u){return u&&!!u.verified}
 function isMyProduct(phone){let c=getCurrent();return !!(c&&phone&&String(c.phone).trim()===String(phone).trim())}
-function countryFromPhone(p){p=String(p||'').replace(/[^0-9+]/g,'');if(p.startsWith('+221')||p.startsWith('221'))return'SN';if(p.startsWith('+220')||p.startsWith('220'))return'GM';if(p.length===9&&p.startsWith('7'))return'SN';return null}
-function getProductCountry(p,u){if(p.country)return String(p.country).toUpperCase()==='SENEGAL'?'SN':String(p.country).toUpperCase().slice(0,2);if(p.seller_country)return String(p.seller_country).toUpperCase().slice(0,2);return countryFromPhone(p.sellerPhone||p.merchant_phone||p.seller_phone||(u&&u.phone))||'GM'}
+function countryFromPhone(p){
+  p=String(p||'').replace(/\D/g,'');
+  let sorted=[...COUNTRIES].sort((a,b)=>b[2].length-a[2].length);
+  let f=sorted.find(c=>p.startsWith(c[2]));
+  return f?f[0]:null;
+}
+function getProductCountry(p,u){
+  if(p.country)return String(p.country).toUpperCase().slice(0,2);
+  if(p.seller_country)return String(p.seller_country).toUpperCase().slice(0,2);
+  if(u&&u.country)return String(u.country).toUpperCase().slice(0,2);
+  return countryFromPhone(p.sellerPhone||p.merchant_phone||p.seller_phone||(u&&u.phone))||'GM';
+}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
 function toggleMenu(){let m=document.getElementById('sideMenu'),o=document.getElementById('overlay'),open=m.style.left==='0px';m.style.left=open?'-300px':'0px';o.style.display=open?'none':'block'}
 function navTo(s,el){showSection(s)}
