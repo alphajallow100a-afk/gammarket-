@@ -589,11 +589,15 @@ async function renderCategories(){
   if(catSub){
     let f=all.filter(p=>subMatches(p,catSub));
     document.getElementById('catRightTitle').innerHTML='<span onclick="setCatSub(\'\')" style="cursor:pointer">← </span>'+esc(catSub);
-    document.getElementById('catGrid').innerHTML=f.map(p=>{
-      let u=getUsers().find(x=>x.phone===p.sellerPhone)||{},biz=p.biz||getBiz(u)||p.seller;
-      return '<div class="catItem" onclick="openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'"><b>'+esc(p.name)+'</b><span>'+gmFmt(p.price)+'</span><small>🏪 '+esc(biz)+'</small></div>';
-    }).join('');
-    document.getElementById('catEmpty').style.display=f.length?'none':'block';
+      document.getElementById('catGrid').innerHTML=f.map(p=>{
+      let u=getUsers().find(x=>x.phone===p.sellerPhone)||{};
+      let biz=p.biz||getBiz(u)||p.seller;
+      let pc=getProductCountry(p,u);
+      return '<div class="catItem" onclick="openProductDetail(\''+p.id+'\')">'
+        +'<img src="'+esc(p.image)+'"><b>'+esc(p.name)+'</b>'
+        +'<div class="price">'+gmFmt(p.price,pc)+'</div>'
+        +'<small>📍 '+esc(p.city||'')+' '+esc(countryInfo(pc)[1])+'<br>'+esc(biz)+'</small></div>';
+    }).join('');    document.getElementById('catEmpty').style.display=f.length?'none':'block';
     return;
   }
   document.getElementById('catRightTitle').textContent=catPageCat==='Just for You'?'Picks for You':'Shop by Category';
