@@ -506,12 +506,11 @@ function filterProducts(products,cat,q){
     return p.category.toLowerCase()===cat.toLowerCase();
   });
 }
-function waNumber(phone){
-  let n=String(phone||'').replace(/[^0-9]/g,'');
-  if(n.startsWith('220')||n.startsWith('221'))return n;
-  if(n.length===9&&n.startsWith('7'))return'221'+n;
-  if(n.length===7)return'220'+n;
-  return n;
+function waNumber(phone,country){
+  let n=String(phone||'').replace(/\D/g,'');
+  if(countryFromPhone(n)&&n.length>9)return n;
+  let dial=countryInfo(country||GM_COUNTRY)[2];
+  return dial+n.replace(/^0+/,'');
 }
 function whatsappSeller(phone,name,price,image){
   if(isMyProduct(phone))return alert('This is your product!');
