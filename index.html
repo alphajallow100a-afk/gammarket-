@@ -770,7 +770,7 @@ async function renderMyProducts(){
   }catch(e){}
   let html=!Array.isArray(list)||!list.length?'<p class="small">No products yet.</p>'
     :'<b class="small">My Products ('+list.length+') - Tap to open</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">'
-    +list.map(p=>'<div style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer" onclick="openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'" style="width:100%;height:110px;object-fit:cover"><div style="padding:8px"><b style="font-size:13px">'+esc(p.title||p.name)+'</b><br><b style="color:#16a34a">'+gmFmt(p.price)+'</b><br><small>'+(getProductCountry(p,cur)==='SN'?'🇸🇳 Senegal':'🇬🇲 Gambia')+' • '+(p.approved?'✅ Approved':'⏳ Pending')+'</small></div></div>').join('')+'</div>';
++list.map(p=>'<div style="background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer" onclick="openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'" style="width:100%;height:110px;object-fit:cover"><div style="padding:8px"><b style="font-size:13px">'+esc(p.title||p.name)+'</b><br><b style="color:#16a34a">'+gmFmt(p.price,getProductCountry(p,cur))+'</b><br><small>'+esc(countryInfo(getProductCountry(p,cur))[1])+' • '+(p.approved?'✅ Approved':'⏳ Pending')+'</small></div></div>').join('')+'</div>';
   let a=document.getElementById('myProducts');if(a)a.innerHTML=html;
   let b=document.getElementById('profileProducts');if(b)b.innerHTML=html;
   let s=document.getElementById('statProducts');if(s)s.textContent=Array.isArray(list)?list.length:0;
