@@ -554,8 +554,15 @@ async function renderProducts(){
   renderCatRow();
   let q=(document.getElementById('searchInput').value||'').toLowerCase();
   let f=filterProducts(await fetchApprovedProducts(),activeCat,q);
-  document.getElementById('countryBanner').className='countryBanner'+(GM_COUNTRY==='SN'?' sn':'');
-  document.getElementById('countryBannerText').textContent=(GM_COUNTRY==='SN'?'🇸🇳 Showing Senegal stores only • 📍 ':'🇬🇲 Showing Gambia stores only • 📍 ')+GM_LOCATION.label;
+  let myCity=String(GM_LOCATION.city||GM_LOCATION.town||'').toLowerCase();
+  f.sort((a,b)=>{
+    let ac=String(a.city||'').toLowerCase()===myCity?0:1;
+    let bc=String(b.city||'').toLowerCase()===myCity?0:1;
+    return ac-bc;
+  });
+  document.getElementById('countryBanner').className='countryBanner';
+  document.getElementById('countryBannerText').textContent=
+    countryInfo(GM_COUNTRY)[1]+' • 📍 '+(GM_LOCATION.label||'All cities')+' • Near you first';
   document.getElementById('countryBannerCount').textContent=f.length+' products';
   document.getElementById('productGrid').innerHTML=f.map(productCard).join('');
   document.getElementById('noProducts').style.display=f.length?'none':'block';
