@@ -1163,6 +1163,19 @@ function installApp(){
 })();
   async function paySubscription(b){b.disabled=true;b.textContent='Opening...';try{let r=await fetch(SUPABASE_URL+"/functions/v1/modempay-pay",{method:"POST",headers:SUPA_H,body:JSON.stringify({phone:getCurrent().phone})});let d=await r.json();let l=d.payment_link||(d.data&&d.data.payment_link);if(!l)throw new Error(JSON.stringify(d));location.href=l}catch(e){alert(e.message);b.disabled=false}}
 setInterval(()=>{let g=document.getElementById('sellPayGate');if(g&&g.textContent.includes('Pay')&&!document.getElementById('payBtn'))g.innerHTML+='<button id="payBtn" class="btn" style="margin-top:10px" onclick="paySubscription(this)">Pay Wave / QMoney / APS</button>'},800);
+ function samePhone(a,b){a=String(a||'').replace(/\D/g,'');b=String(b||'').replace(/\D/g,'');return !!a&&!!b&&(a===b||a.slice(-9)===b.slice(-9))}
+function isMyProduct(phone){let c=getCurrent();return !!(c&&samePhone(c.phone,phone))}
+ async function renderMyProducts(){
+let cur=getCurrent();if(!cur)return;
+let tail=String(cur.phone).replace(/\D/g,'').slice(-9),list=[];
+try{let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&seller_phone=ilike.*"+tail+"*&order=created_at.desc",{headers:SUPA_H});
+if(r.ok)list=(await r.json()).filter(p=>samePhone(p.seller_phone||p.merchant_phone,cur.phone))}catch(e){}
+let html=!list.length?'<p class="small">No products yet.</p>':'<b class="small">My Products ('+list.length+')</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">'+list.map(p=>'<div onclick="openProductDetail(\''+p.id+'\')" style="cursor:pointer"><img src="'+esc(p.image)+'" style="width:100%;height:110px;object-fit:cover;border-radius:12px"><b style="font-size:13px">'+esc(p.title||p.name)+'</b><br><b style="color:#16a34a">'+gmFmt(p.price,getProductCountry(p,cur))+'</b></div>').join('')+'</div>';
+let a=document.getElementById('myProducts');if(a)a.innerHTML=html;
+let b=document.getElementById('profileProducts');if(b)b.innerHTML=html;
+let s=document.getElementById('statProducts');if(s)s.textContent=list.length;
+}
+ setInterval(()=>{let b=document.getElementById('payBtn');if(b)b.textContent='💳 Pay Wave / QMoney / APS / Visa / Mastercard'},900);
 </script>
 </body>
 </html>
