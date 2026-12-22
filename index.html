@@ -512,7 +512,6 @@ function waNumber(phone,country){
   let dial=countryInfo(country||GM_COUNTRY)[2];
   return dial+n.replace(/^0+/,'');
 }
-function whatsappSeller(phone,name,price,image){
   function whatsappSeller(phone,name,price,image,country){
   if(isMyProduct(phone))return alert('This is your product!');
   let num=waNumber(phone,country);
