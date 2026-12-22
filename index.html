@@ -574,21 +574,50 @@ async function renderCategories(){
   }).join('');
   document.getElementById('catEmpty').style.display='none';
 }
+function toTime(v){
+  if(!v)return 0;
+  if(typeof v==='number')return v;
+  let t=new Date(v).getTime();return isNaN(t)?0:t;
+}
 function getSubAge(u){
   if(!u)return 0;
-  let t=[u.createdAt,u.joinedAt,u.subscriptionStart].filter(x=>x&&x>1000000000000);
-  return Math.max(0,Math.floor((Date.now()-(t.length?Math.min.apply(null,t):Date.now()))/86400000));
+  let start=toTime(u.createdAt||u.created_at||u.joinedAt);
+  if(!start)return 0;
+  return Math.max(0,Math.floor((Date.now()-start)/86400000));
 }
-function getDueFee(u){let a=getSubAge(u);return a<90?0:a<150?400:1000}
-function getDaysSincePaid(u){return !u||!u.lastPaid?9999:Math.floor((Date.now()-u.lastPaid)/86400000)}
-function isSubscriptionActive(u){return !!u&&(getSubAge(u)<90||getDaysSincePaid(u)<37)}
+function getExpiry(u){
+  if(!u)return 0;
+  let e=toTime(u.subscriptionExpiresAt||u.subscription_expires_at);
+  if(e)return e;
+  let paid=toTime(u.lastPaid||u.last_paid_at);
+  return paid?paid+30*86400000:0;
+}
+function getDueFee(u){
+  let a=getSubAge(u),c=(u&&u.country)||GM_COUNTRY;
+  if(a<90)return 0;
+  if(c==='GM')return a<150?400:1000;
+  if(c==='SN')return a<150?4800:12000;
+  return a<150?6:15;
+}
+function feeText(u){
+  let c=(u&&u.country)||GM_COUNTRY;
+  if(c==='GM'||c==='SN')return gmFmt(getDueFee(u),c);
+  return '$'+getDueFee(u);
+}
+function isSubscriptionActive(u){
+  if(!u)return false;
+  if(getSubAge(u)<90)return true;
+  let e=getExpiry(u);
+  return !!e&&Date.now()<e+7*86400000;
+}
 function getSubStatusText(u){
   if(!u)return'Not Active';
   let a=getSubAge(u);
   if(a<90)return'✅ FREE - '+(90-a)+' days left';
-  if(getDaysSincePaid(u)<30)return'✅ Active - '+(30-getDaysSincePaid(u))+' days left';
-  if(getDaysSincePaid(u)<37)return'⚠️ Grace - '+(37-getDaysSincePaid(u))+' days left to pay';
-  return'Not Active - Pay '+gmFmt(getDueFee(u))+' to Activate';
+  let e=getExpiry(u),days=e?Math.ceil((e-Date.now())/86400000):0;
+  if(days>0)return'✅ Active - '+days+' days left, expires '+new Date(e).toLocaleDateString();
+  if(e&&Date.now()<e+7*86400000)return'⚠️ Grace - pay '+feeText(u)+' now';
+  return'🔒 Locked - Pay '+feeText(u)+' to unlock store';
 }
 function syncCurrent(){
   let cur=getCurrent();if(!cur)return null;
