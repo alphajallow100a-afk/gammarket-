@@ -663,6 +663,7 @@ function syncCurrent(){
     cur.profilePic=f.profilePic||cur.profilePic;cur.createdAt=f.createdAt||f.joinedAt||cur.createdAt;
     cur.subscriptionStart=f.subscriptionStart||cur.subscriptionStart;cur.lastPaid=f.lastPaid||cur.lastPaid;
     cur.lat=f.lat??cur.lat;cur.lng=f.lng??cur.lng;setCurrent(cur);
+       cur.country=f.country||cur.country;cur.city=f.city||cur.city;
   }
   return cur;
 }
