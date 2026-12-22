@@ -3,76 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <title>GamMarket - Login</title>
-<link rel="manifest" href="/manifest.json?v=8">
+<link rel="manifest" href="/manifest.json?v=9">
 <meta name="theme-color" content="#0f7a3f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GamMarket">
-<link rel="apple-touch-icon" href="/logo.png?v=8">
+<link rel="apple-touch-icon" href="/logo.png?v=9">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-html{-webkit-text-size-adjust:100%}
-body{background:#f5f5f5;min-height:100vh;min-height:100dvh;display:block;padding:16px;padding-top:max(16px, env(safe-area-inset-top));overflow-y:auto;-webkit-overflow-scrolling:touch}
-.card{background:#fff;width:100%;max-width:400px;border-radius:20px;padding:28px 24px;box-shadow:0 10px 30px rgba(0,0,0,.1);margin:0 auto;position:relative;z-index:1}
-.logo{text-align:center;font-size:32px;font-weight:900;margin-bottom:4px}
-.logo span{color:#2563eb}
+body{background:#f5f5f5;min-height:100dvh;padding:16px}
+.card{background:#fff;max-width:400px;border-radius:20px;padding:28px 24px;box-shadow:0 10px 30px rgba(0,0,0,.1);margin:0 auto}
+.logo{text-align:center;font-size:32px;font-weight:900}.logo span{color:#2563eb}
 .sub{text-align:center;color:#666;font-size:14px;margin-bottom:12px}
 .langRow{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
-.langBtn{border:1.5px solid #e2e8f0;background:#f8fafc;padding:7px 16px;border-radius:20px;font-weight:800;font-size:13px;cursor:pointer}
-.langBtn.active{background:#0f7a3f;color:#fff;border-color:#0f7a3f}
+.langBtn{border:1.5px solid #e2e8f0;background:#f8fafc;padding:7px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+.langBtn.active{background:#0f7a3f;color:#fff}
 .tabs{display:flex;background:#f1f5f9;border-radius:12px;padding:4px;margin-bottom:20px}
 .tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;cursor:pointer}
-.tabs button.active{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);color:#2563eb}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;color:#333}
-input{width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none;background:#fff;touch-action:manipulation}
-input:focus{border-color:#2563eb}
-button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tabs button.active{background:#fff;color:#2563eb}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:16px;outline:none;background:#fff}
 .btn{width:100%;background:#2563eb;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:16px;margin-top:18px;cursor:pointer}
-.btn:disabled{opacity:.6}
-.msg{text-align:center;font-size:13px;margin-top:12px;min-height:18px;color:#dc2626}
-.msg.ok{color:#16a34a}
-.codebox{display:none;background:#eff6ff;border:1px dashed #2563eb;border-radius:12px;padding:14px;text-align:center;margin-top:14px}
+.msg{text-align:center;font-size:13px;margin-top:12px;min-height:18px;color:#dc2626}.msg.ok{color:#16a34a}
+.codebox{display:none;background:#eff6ff;border:1px dashed #2563eb;border-radius:12px;padding:14px;margin-top:14px}
 .small{text-align:center;font-size:12px;color:#888;margin-top:14px}
-.linkbtn{background:none;border:0;color:#2563eb;font-weight:700;font-size:13px;cursor:pointer;margin-top:10px}
-.countryRow{display:flex;gap:8px}
-.countryBtn{flex:1;padding:12px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;font-weight:800;font-size:14px;cursor:pointer}
-.countryBtn.active{border-color:#16a34a;background:#dcfce7;color:#166534}
-.countryBtn.active.sn{border-color:#2563eb;background:#dbeafe;color:#1e40af}
-.passWrap{position:relative}
-.passWrap input{padding-right:44px}
-.eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;background:none;border:none;padding:4px;z-index:20}
-.agreeRow{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:13px;line-height:1.5;color:#334155;cursor:pointer}
-.agreeRow input{display:none}
-.checkBox{width:30px;height:30px;min-width:30px;background:#fff;border:2.5px solid #94a3b8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;flex-shrink:0;margin-top:1px}
-.agreeRow.checked .checkBox{background:#16a34a;border-color:#16a34a}
+.linkbtn{background:none;border:0;color:#2563eb;font-weight:700;cursor:pointer;margin-top:10px}
+.passWrap{position:relative}.eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:18px;cursor:pointer}
+.agreeRow{display:flex;gap:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:16px;font-size:13px;cursor:pointer}
 .agreeRow.checked{border-color:#16a34a;background:#dcfce7}
-.agreeRow a{color:#2563eb;font-weight:700;text-decoration:underline;cursor:pointer}
-.modalOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:5000;align-items:center;justify-content:center;padding:16px}
-.modalOverlay.open{display:flex}
-.modalBox{background:#fff;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;border-radius:18px;padding:22px}
-.modalBox h2{font-size:19px;margin-bottom:8px}
-.modalBox h3{font-size:14px;margin:14px 0 4px}
-.modalBox p,.modalBox li{font-size:13px;line-height:1.6;color:#334155}
-.modalBox ul{padding-left:18px}
-.closeModal{width:100%;background:#0f7a3f;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;margin-top:16px;cursor:pointer}
+.checkBox{width:30px;height:30px;min-width:30px;background:#fff;border:2.5px solid #94a3b8;border-radius:8px;display:flex;align-items:center;justify-content:center}
 .passRules{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:12.5px;line-height:1.7}
-.passRules .rule{color:#dc2626;font-weight:600}
-.passRules .rule.ok{color:#16a34a}
-.passRules .ruleTitle{color:#334155;font-weight:800;margin-bottom:2px}
+.rule{color:#dc2626;font-weight:600}.rule.ok{color:#16a34a}
 </style>
 </head>
 <body>
 <div class="card">
 <div class="logo">Gam<span>Market</span></div>
-<div class="sub" id="lblSub">Gambia &amp; Senegal Trusted Marketplace 🇬🇲🇸🇳</div>
+<div class="sub">Worldwide Marketplace 🌍 Buy near you, sell anywhere</div>
 <div class="langRow">
-<button type="button" id="langEN" class="langBtn active" onclick="setLang('en')">🇬🇧 English</button>
-<button type="button" id="langFR" class="langBtn" onclick="setLang('fr')">🇫🇷 Français</button>
+<button class="langBtn active" id="langEN" onclick="setLang('en')">🇬🇧 English</button>
+<button class="langBtn" id="langFR" onclick="setLang('fr')">🇫🇷 Français</button>
 </div>
 <div class="tabs">
 <button id="tabLogin" class="active" onclick="showTab('login')">Login</button>
@@ -80,500 +50,279 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </div>
 
 <div id="viewLogin">
-<label id="lblLoginPhone">WhatsApp Number</label>
-<input id="loginPhone" type="tel" inputmode="tel" autocomplete="username" placeholder="e.g. 371234567">
-<label id="lblLoginPass">Password</label>
-<div class="passWrap">
-<input id="loginPass" type="password" autocomplete="current-password" placeholder="Your password">
-<button type="button" class="eyeBtn" id="eyeLogin" onclick="togglePass('loginPass','eyeLogin')">🙈</button>
-</div>
+<label>WhatsApp Number (with country code)</label>
+<input id="loginPhone" type="tel" placeholder="e.g. +2203712345">
+<label>Password</label>
+<div class="passWrap"><input id="loginPass" type="password" placeholder="Your password">
+<button class="eyeBtn" onclick="togglePass('loginPass')">🙈</button></div>
 <button class="btn" id="loginBtn" onclick="doLogin()">Login</button>
-<div style="text-align:center"><button class="linkbtn" id="btnForgotLink" onclick="showTab('forgot')">Forgot Password?</button></div>
+<div style="text-align:center"><button class="linkbtn" onclick="showTab('forgot')">Forgot Password?</button></div>
 <div class="msg" id="loginMsg"></div>
 </div>
 
 <div id="viewForgot" style="display:none">
-<h3 style="text-align:center;font-size:20px" id="lblForgotTitle">Forgot Password?</h3>
-<p style="text-align:center;color:#666;font-size:13px;margin:8px 0 12px" id="lblForgotSub">Enter your email and we'll send you a reset code</p>
-<label id="lblForgotEmail">Email Address</label>
-<input id="forgotEmail" type="email" autocomplete="email" placeholder="✉️ Enter your email">
-<button class="btn" id="forgotBtn" onclick="doForgot()">Send Reset Code</button>
+<h3 style="text-align:center">Forgot Password?</h3>
+<label>Email Address</label>
+<input id="forgotEmail" type="email" placeholder="you@email.com">
+<button class="btn" onclick="doForgot()">Send Reset Code</button>
 <div class="msg" id="forgotMsg"></div>
 <div class="codebox" id="forgotCodeBox">
-<div style="font-size:13px;color:#555" id="lblForgotCodeHint">We sent a 6-digit code to your email. Check inbox / spam.</div>
-<label id="lblForgotCode">Enter Code</label>
-<input id="forgotCodeInput" placeholder="Enter 6-digit code" style="text-align:center" inputmode="numeric" autocomplete="one-time-code">
-<label id="lblForgotNew">New Password</label>
-<div class="passWrap">
-<input id="forgotNewPass" type="password" autocomplete="new-password" placeholder="New password (min 8)" oninput="checkForgotMatch();checkForgotStrength()">
-<button type="button" class="eyeBtn" id="eyeForgot1" onclick="togglePass('forgotNewPass','eyeForgot1')">🙈</button>
+<label>Enter Code</label><input id="forgotCodeInput" inputmode="numeric" style="text-align:center">
+<label>New Password</label><input id="forgotNewPass" type="password">
+<label>Confirm New Password</label><input id="forgotConfirmPass" type="password">
+<button class="btn" onclick="doResetWithCode()">Reset Password</button>
 </div>
-<div class="passRules">
-<div class="ruleTitle" id="lblForgotRules">Password must have:</div>
-<div class="rule" id="forgot-rule-length">❌ At least 8 characters</div>
-<div class="rule" id="forgot-rule-upper">❌ One UPPERCASE (A-Z)</div>
-<div class="rule" id="forgot-rule-lower">❌ One lowercase (a-z)</div>
-<div class="rule" id="forgot-rule-number">❌ One number (0-9)</div>
-<div class="rule" id="forgot-rule-symbol">❌ One symbol (! @ # $ % etc.)</div>
-</div>
-<label id="lblForgotConfirm">Confirm New Password</label>
-<div class="passWrap">
-<input id="forgotConfirmPass" type="password" autocomplete="new-password" placeholder="Confirm new password" oninput="checkForgotMatch()">
-<button type="button" class="eyeBtn" id="eyeForgot2" onclick="togglePass('forgotConfirmPass','eyeForgot2')">🙈</button>
-</div>
-<div id="forgotMatchMsg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
-<button class="btn" id="btnResetPass" onclick="doResetWithCode()">Reset Password</button>
-<button class="linkbtn" onclick="doForgot(true)">Resend Code</button>
-</div>
-<div style="text-align:center"><button class="linkbtn" id="btnBackLogin" onclick="showTab('login')">← Back to Login</button></div>
+<div style="text-align:center"><button class="linkbtn" onclick="showTab('login')">← Back to Login</button></div>
 </div>
 
 <div id="viewSignup" style="display:none">
-<label id="lblWhere">🌍 Where are you? / Où êtes-vous ?</label>
-<div class="countryRow">
-<button type="button" id="suCountryGM" class="countryBtn active" onclick="selectSignupCountry('GM')">🇬🇲 Gambia</button>
-<button type="button" id="suCountrySN" class="countryBtn" onclick="selectSignupCountry('SN')">🇸🇳 Senegal</button>
-</div>
-<p class="small" style="margin-top:6px" id="countryHint">You will see Gambia products • Dalasi (D)</p>
-<label id="lblFirst">First Name</label>
-<input id="suFirst" placeholder="First Name" autocomplete="given-name">
-<label id="lblLast">Last Name</label>
-<input id="suLast" placeholder="Last Name" autocomplete="family-name">
-<label id="lblDob">Date of Birth</label>
-<input id="suDob" type="date">
-<label id="lblSuEmail">Email Address * Required for verification code</label>
-<input id="suEmail" type="email" autocomplete="email" placeholder="you@email.com">
-<label id="lblSuPhone">WhatsApp Number</label>
-<input id="suPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 371234567">
-<label id="lblSuPass">Create Password</label>
-<div class="passWrap">
-<input id="suPass" type="password" autocomplete="new-password" placeholder="Create password (min 8)" oninput="checkPassMatch();checkSignupStrength()">
-<button type="button" class="eyeBtn" id="eyePass" onclick="togglePass('suPass','eyePass')">🙈</button>
-</div>
-<div class="passRules">
-<div class="ruleTitle" id="lblSuRules">For your safety, password must have:</div>
+<label>🌍 Your Country</label>
+<select id="suCountry" onchange="selectSignupCountry(this.value)"></select>
+<label>City / Town</label>
+<input id="suCity" placeholder="e.g. Sukuta, Dakar, London, New York">
+<p class="small" id="countryHint">Products near you show first. You can filter any country.</p>
+<label>First Name</label><input id="suFirst">
+<label>Last Name</label><input id="suLast">
+<label>Date of Birth</label><input id="suDob" type="date">
+<label>Email Address *</label><input id="suEmail" type="email" placeholder="you@email.com">
+<label>WhatsApp Number</label><input id="suPhone" type="tel" placeholder="e.g. 3712345">
+<label>Create Password</label>
+<div class="passWrap"><input id="suPass" type="password" oninput="checkSignupStrength()">
+<button class="eyeBtn" onclick="togglePass('suPass')">🙈</button></div>
+<div class="passRules"><b>Password must have:</b>
 <div class="rule" id="su-rule-length">❌ At least 8 characters</div>
-<div class="rule" id="su-rule-upper">❌ One UPPERCASE (A-Z)</div>
-<div class="rule" id="su-rule-lower">❌ One lowercase (a-z)</div>
-<div class="rule" id="su-rule-number">❌ One number (0-9)</div>
-<div class="rule" id="su-rule-symbol">❌ One symbol (! @ # $ % etc.)</div>
-</div>
-<label id="lblSuConfirm">Confirm Password</label>
-<div class="passWrap">
-<input id="suPassConfirm" type="password" autocomplete="new-password" placeholder="Confirm password" oninput="checkPassMatch()">
-<button type="button" class="eyeBtn" id="eyeConfirm" onclick="togglePass('suPassConfirm','eyeConfirm')">🙈</button>
-</div>
-<div id="passMatchMsg" style="font-size:12px;margin-top:6px;min-height:16px"></div>
-<div class="agreeRow" id="agreeRow" onclick="toggleAgree(event)">
-<input type="checkbox" id="agreeTerms">
+<div class="rule" id="su-rule-upper">❌ One UPPERCASE</div>
+<div class="rule" id="su-rule-lower">❌ One lowercase</div>
+<div class="rule" id="su-rule-number">❌ One number</div>
+<div class="rule" id="su-rule-symbol">❌ One symbol</div></div>
+<label>Confirm Password</label><input id="suPassConfirm" type="password">
+<div class="agreeRow" id="agreeRow" onclick="toggleAgree()">
 <span class="checkBox" id="checkMark"></span>
-<span id="agreeText"></span>
+<span>I agree to Privacy & Terms. GamMarket does not hold money. Buyer and seller deal directly on WhatsApp, delivery to buyer or family member.</span>
 </div>
 <button class="btn" id="suBtn" onclick="doSignup()">Create Account</button>
 <div class="msg" id="suMsg"></div>
 <div class="codebox" id="codeBox">
-<div style="font-size:13px;color:#555" id="lblCodeHint">We sent a 6-digit code to your email. Check inbox / spam.</div>
-<label id="lblCodeEnter">Enter Code</label>
-<input id="codeInput" placeholder="Enter 6-digit code" style="text-align:center" inputmode="numeric" autocomplete="one-time-code">
-<button class="btn" id="btnVerify" onclick="verifyCode()">Verify &amp; Enter</button>
-<button class="linkbtn" id="btnResendSignup" onclick="resendSignupCode()">Resend Code</button>
+<label>Enter Email Code</label><input id="codeInput" inputmode="numeric" style="text-align:center">
+<button class="btn" onclick="verifyCode()">Verify & Enter</button>
+<button class="linkbtn" onclick="resendSignupCode()">Resend Code</button>
 </div>
 </div>
 
-<div style="background:#fffbeb;border:1px solid #facc15;border-radius:10px;padding:12px;margin-top:14px;font-size:12px;line-height:1.6;color:#334155" id="feesBox"></div>
-<div class="small"><span id="lblVerifyNote"></span> • <a onclick="openPolicy('privacy')" style="color:#2563eb;font-weight:700;cursor:pointer">Privacy</a> • <a onclick="openPolicy('terms')" style="color:#2563eb;font-weight:700;cursor:pointer">Terms</a> • <span id="appVersion" style="color:#999">v8</span></div>
+<div style="background:#fffbeb;border:1px solid #facc15;border-radius:10px;padding:12px;margin-top:14px;font-size:12px;line-height:1.6">
+<b>💰 Merchant Subscription:</b> FREE 3 months, then D400 / $6 month 4-5, then D1,000 / $15 per month. 7 days grace, then products hidden + store locked until payment. Buyer free, no ID. Merchant verify ID before selling.
 </div>
-
-<div id="policyOverlay" class="modalOverlay" onclick="if(event.target===this) closePolicy()">
-<div class="modalBox" id="policyBox"></div>
-</div>
-
-<div id="installBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0f7a3f;color:#fff;padding:12px;padding-bottom:max(12px, env(safe-area-inset-bottom));text-align:center;z-index:3000;font-size:13px">
-🛒 <span id="lblInstall">Add GamMarket to Home Screen for fast access!</span>
-<button onclick="installApp()" style="background:#facc15;border:none;padding:8px 14px;border-radius:10px;font-weight:800;margin-left:8px" id="btnInstall">Install</button>
-<button onclick="hideInstallBanner()" style="background:none;border:none;color:#fff;font-size:18px;margin-left:8px">✕</button>
-<div id="installHint" style="font-size:11px;margin-top:4px;opacity:.9"></div>
+<div class="small">GamMarket Worldwide • v9</div>
 </div>
 <script>
-const GM_APP_VERSION='v8';
-(function(){
-  try{
-    const saved=localStorage.getItem('gm_app_version');
-    if(saved&&saved!==GM_APP_VERSION){
-      localStorage.setItem('gm_app_version',GM_APP_VERSION);
-      if('caches' in window)caches.keys().then(k=>k.forEach(x=>caches.delete(x)));
-      if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));
-      const url=new URL(location.href);url.searchParams.set('v',GM_APP_VERSION);
-      location.replace(url.toString());return;
-    }
-    if(!saved)localStorage.setItem('gm_app_version',GM_APP_VERSION);
-  }catch(e){}
-})();
-let GM_LANG='en';
-try{
-  if(localStorage.getItem('gm_lang'))GM_LANG=localStorage.getItem('gm_lang');
-  else if((navigator.language||'en').startsWith('fr'))GM_LANG='fr';
-}catch(e){}
-const LANG_TEXT={
-en:{lblSub:'Gambia & Senegal Trusted Marketplace 🇬🇲🇸🇳',tabLogin:'Login',tabSignup:'Create Account',
-lblLoginPhone:'WhatsApp Number',lblLoginPass:'Password',loginBtn:'Login',btnForgotLink:'Forgot Password?',
-lblForgotTitle:'Forgot Password?',lblForgotSub:"Enter your email and we'll send you a reset code",lblForgotEmail:'Email Address',forgotBtn:'Send Reset Code',lblForgotCodeHint:'We sent a 6-digit code to your email. Check inbox / spam.',lblForgotCode:'Enter Code',lblForgotNew:'New Password',lblForgotRules:'Password must have:',lblForgotConfirm:'Confirm New Password',btnResetPass:'Reset Password',btnBackLogin:'← Back to Login',
-lblWhere:'🌍 Where are you? / Où êtes-vous ?',lblFirst:'First Name',lblLast:'Last Name',lblDob:'Date of Birth',lblSuEmail:'Email Address * Required for verification code',lblSuPhone:'WhatsApp Number',lblSuPass:'Create Password',lblSuRules:'For your safety, password must have:',lblSuConfirm:'Confirm Password',suBtn:'Create Account',lblCodeHint:'We sent a 6-digit code to your email. Check inbox / spam.',lblCodeEnter:'Enter Code',btnVerify:'Verify & Enter',
-lblVerifyNote:'Buyer: No ID needed. Merchant: Verify ID before selling.',lblInstall:'Add GamMarket to Home Screen for fast access!',btnInstall:'Install'},
-fr:{lblSub:'Marketplace de Confiance Gambie & Sénégal 🇬🇲🇸🇳',tabLogin:'Connexion',tabSignup:'Créer un compte',
-lblLoginPhone:'Numéro WhatsApp',lblLoginPass:'Mot de passe',loginBtn:'Se connecter',btnForgotLink:'Mot de passe oublié ?',
-lblForgotTitle:'Mot de passe oublié ?',lblForgotSub:'Entrez votre email, nous vous enverrons un code',lblForgotEmail:'Adresse email',forgotBtn:'Envoyer le code',lblForgotCodeHint:'Nous avons envoyé un code à 6 chiffres à votre email. Vérifiez inbox / spam.',lblForgotCode:'Entrez le code',lblForgotNew:'Nouveau mot de passe',lblForgotRules:'Le mot de passe doit contenir :',lblForgotConfirm:'Confirmer le nouveau mot de passe',btnResetPass:'Réinitialiser',btnBackLogin:'← Retour à la connexion',
-lblWhere:'🌍 Où êtes-vous ?',lblFirst:'Prénom',lblLast:'Nom de famille',lblDob:'Date de naissance',lblSuEmail:'Email * Requis pour le code de vérification',lblSuPhone:'Numéro WhatsApp',lblSuPass:'Créer un mot de passe',lblSuRules:'Pour votre sécurité, le mot de passe doit contenir :',lblSuConfirm:'Confirmer le mot de passe',suBtn:'Créer un compte',lblCodeHint:'Nous avons envoyé un code à 6 chiffres à votre email. Vérifiez inbox / spam.',lblCodeEnter:'Entrez le code',btnVerify:'Vérifier & Entrer',
-lblVerifyNote:'Acheteur : Pas de pièce. Marchand : Vérifiez votre pièce avant de vendre.',lblInstall:'Ajoutez GamMarket à l’écran d’accueil !',btnInstall:'Installer'}
-};
-const LANG_AGREE={
-en:'I agree to the <a onclick="event.stopPropagation();openPolicy(\'privacy\')">Privacy Policy</a> and <a onclick="event.stopPropagation();openPolicy(\'terms\')">Terms of Service</a>. I understand GamMarket does not hold money. Buyer and seller deal directly on WhatsApp.',
-fr:'J’accepte la <a onclick="event.stopPropagation();openPolicy(\'privacy\')">Politique de Confidentialité</a> et les <a onclick="event.stopPropagation();openPolicy(\'terms\')">Conditions d’Utilisation</a>. Je comprends que GamMarket ne garde pas l’argent. Acheteur et vendeur traitent directement sur WhatsApp.'
-};
-const LANG_FEES={
-en:'<b>💰 GamMarket Subscription (Merchant Only):</b><br>- <b>Buyer:</b> Register and buy immediately. <b>No ID needed.</b><br>- <b>Merchant:</b> Verify ID before selling.<br>- Monthly: <b>FREE 3 months</b>, then <b>D400 / month for month 4 and 5</b>, then <b>D1,000 / month fixed</b> • Senegal: <b>FREE 3 months</b>, then <b>4,800 CFA / month</b>, then <b>12,000 CFA / month fixed</b><br>- <b>No wallet, no escrow.</b> Tap 💬 WhatsApp Seller, negotiate and pay on delivery.',
-fr:'<b>💰 Abonnement GamMarket (Marchand uniquement) :</b><br>- <b>Acheteur :</b> Inscrivez-vous et achetez immédiatement. <b>Pas de pièce d’identité.</b><br>- <b>Marchand :</b> Vérifiez votre pièce avant de vendre.<br>- Mensuel : <b>GRATUIT 3 mois</b>, puis <b>400 D / mois mois 4 et 5</b>, puis <b>1 000 D / mois fixe</b> • Sénégal : <b>GRATUIT 3 mois</b>, puis <b>4 800 CFA / mois</b>, puis <b>12 000 CFA / mois fixe</b><br>- <b>Pas de portefeuille, pas d’escrow.</b> Appuyez sur 💬 WhatsApp Vendeur, négociez et payez à la livraison.'
-};
-function setLang(l){
-  GM_LANG=l;
-  try{localStorage.setItem('gm_lang',l);localStorage.setItem('gm_language',l)}catch(e){}
-  document.getElementById('langEN').className=l==='en'?'langBtn active':'langBtn';
-  document.getElementById('langFR').className=l==='fr'?'langBtn active':'langBtn';
-  const t=LANG_TEXT[l]||LANG_TEXT.en;
-  Object.keys(t).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=t[k]});
-  document.getElementById('agreeText').innerHTML=LANG_AGREE[l];
-  document.getElementById('feesBox').innerHTML=LANG_FEES[l];
-  document.documentElement.lang=l;
-}
 const SUPABASE_URL="https://tfnhgzblgtmlsejukebw.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmbmhnemJsZ3RtbHNlanVrZWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMjAxMjQsImV4cCI6MjEwNzc5NjEyNH0.YOAIghREhWRlFykKu55Ug4MlXQWAKsDpqYWj722sFGQ";
 const HEADERS={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
+const COUNTRIES=[
+["GM","🇬🇲 Gambia","220","GMD","D"],["SN","🇸🇳 Senegal","221","XOF","CFA"],
+["NG","🇳🇬 Nigeria","234","NGN","₦"],["GH","🇬🇭 Ghana","233","GHS","GH₵"],
+["ML","🇲🇱 Mali","223","XOF","CFA"],["GN","🇬🇳 Guinea","224","GNF","FG"],
+["CI","🇨🇮 Côte d'Ivoire","225","XOF","CFA"],["MR","🇲🇷 Mauritania","222","MRU","UM"],
+["GW","🇬🇼 Guinea-Bissau","245","XOF","CFA"],["SL","🇸🇱 Sierra Leone","232","SLE","Le"],
+["LR","🇱🇷 Liberia","231","LRD","L$"],["BF","🇧🇫 Burkina Faso","226","XOF","CFA"],
+["NE","🇳🇪 Niger","227","XOF","CFA"],["CM","🇨🇲 Cameroon","237","XAF","CFA"],
+["MA","🇲🇦 Morocco","212","MAD","DH"],["DZ","🇩🇿 Algeria","213","DZD","DA"],
+["EG","🇪🇬 Egypt","20","EGP","E£"],["KE","🇰🇪 Kenya","254","KES","KSh"],
+["ZA","🇿🇦 South Africa","27","ZAR","R"],["ET","🇪🇹 Ethiopia","251","ETB","Br"],
+["GB","🇬🇧 United Kingdom","44","GBP","£"],["US","🇺🇸 USA","1","USD","$"],
+["CA","🇨🇦 Canada","1","CAD","C$"],["FR","🇫🇷 France","33","EUR","€"],
+["DE","🇩🇪 Germany","49","EUR","€"],["ES","🇪🇸 Spain","34","EUR","€"],
+["IT","🇮🇹 Italy","39","EUR","€"],["NL","🇳🇱 Netherlands","31","EUR","€"],
+["BE","🇧🇪 Belgium","32","EUR","€"],["SE","🇸🇪 Sweden","46","SEK","kr"],
+["NO","🇳🇴 Norway","47","NOK","kr"],["DK","🇩🇰 Denmark","45","DKK","kr"],
+["CH","🇨🇭 Switzerland","41","CHF","CHF"],["AE","🇦🇪 UAE","971","AED","AED"],
+["SA","🇸🇦 Saudi Arabia","966","SAR","SAR"],["QA","🇶🇦 Qatar","974","QAR","QAR"],
+["TR","🇹🇷 Türkiye","90","TRY","₺"],["IN","🇮🇳 India","91","INR","₹"],
+["PK","🇵🇰 Pakistan","92","PKR","Rs"],["CN","🇨🇳 China","86","CNY","¥"],
+["AU","🇦🇺 Australia","61","AUD","A$"]
+];
+let GM_SIGNUP_COUNTRY='GM',GM_LANG=localStorage.getItem('gm_lang')||'en';
 let pendingUser=null,pendingCode="",pendingEmail="",pendingName="",pendingExpiry=0;
-let forgotUser=null,forgotCode="",forgotExpiry=0;
-let GM_SIGNUP_COUNTRY='GM',lastResendAt=0;
-try{
-  const s=JSON.parse(localStorage.getItem('gm_pending_signup')||'null');
-  if(s&&s.code&&Date.now()<s.expiry){pendingCode=s.code;pendingEmail=s.email;pendingName=s.name;pendingExpiry=s.expiry;pendingUser=s.user}
-}catch(e){}
-function savePending(){try{localStorage.setItem('gm_pending_signup',JSON.stringify({code:pendingCode,email:pendingEmail,name:pendingName,expiry:pendingExpiry,user:pendingUser}))}catch(e){}}
-function clearPending(){try{localStorage.removeItem('gm_pending_signup')}catch(e){}pendingCode="";pendingExpiry=0}
-async function sendCodeEmail(email,name,code,type){
-  try{
-    const res=await fetch(SUPABASE_URL+"/functions/v1/send-code",{method:"POST",
-      headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},
-      body:JSON.stringify({email,name,code,type})});
-    console.log("send-code",res.status,await res.text());
-    return res.ok;
-  }catch(e){console.log("send-code error",e);return false}
-}
-async function resendSignupCode(){
-  const msg=document.getElementById('suMsg');
-  if(!pendingEmail||!pendingCode){msg.textContent="Please tap Create Account first to get a code.";return}
-  if(Date.now()-lastResendAt<30000){msg.textContent="Please wait 30 seconds before resending.";return}
-  lastResendAt=Date.now();
-  msg.textContent="Resending code to "+pendingEmail+"...";
-  const ok=await sendCodeEmail(pendingEmail,pendingName,pendingCode,"signup");
-  msg.textContent=ok?"✅ Code resent to "+pendingEmail:"Code resent (check email / spam).";
-  msg.className="msg ok";
-}
-function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
-function hideInstallBanner(){const b=document.getElementById('installBanner');if(b)b.style.display='none';try{sessionStorage.setItem('gm_hide_banner','1')}catch(e){}}
-function checkPasswordRules(v){return{length:v.length>=8,upper:/[A-Z]/.test(v),lower:/[a-z]/.test(v),number:/[0-9]/.test(v),symbol:/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(v)}}
-function updateRuleEl(id,ok,label){const el=document.getElementById(id);if(!el)return;el.textContent=(ok?'✅ ':'❌ ')+label;el.className=ok?'rule ok':'rule'}
-function checkStrength(inputId,prefix){
-  const v=document.getElementById(inputId).value||'',r=checkPasswordRules(v);
-  updateRuleEl(prefix+'-rule-length',r.length,'At least 8 characters');
-  updateRuleEl(prefix+'-rule-upper',r.upper,'One UPPERCASE (A-Z)');
-  updateRuleEl(prefix+'-rule-lower',r.lower,'One lowercase (a-z)');
-  updateRuleEl(prefix+'-rule-number',r.number,'One number (0-9)');
-  updateRuleEl(prefix+'-rule-symbol',r.symbol,'One symbol (! @ # $ % etc.)');
-  const all=r.length&&r.upper&&r.lower&&r.number&&r.symbol;
-  document.getElementById(inputId).style.borderColor=v?(all?'#16a34a':'#dc2626'):'#e2e8f0';
-  return all;
-}
-function checkSignupStrength(){return checkStrength('suPass','su')}
-function checkForgotStrength(){return checkStrength('forgotNewPass','forgot')}
-function getPasswordError(v){
-  const r=checkPasswordRules(v);
-  if(!r.length)return"❌ Password must be at least 8 characters";
-  if(!r.upper)return"❌ Password must have one UPPERCASE letter (A-Z)";
-  if(!r.lower)return"❌ Password must have one lowercase letter (a-z)";
-  if(!r.number)return"❌ Password must have one number (0-9)";
-  if(!r.symbol)return"❌ Password must have one symbol (! @ # $ % etc.)";
-  return"";
-}
-function openPolicy(type){
-  const box=document.getElementById('policyBox'),fr=GM_LANG==='fr';
-  if(type==='privacy'){
-    box.innerHTML=fr
-    ?`<h2>🔒 Politique de Confidentialité GamMarket</h2><p>Dernière mise à jour : Décembre 2026.</p><h3>1. Ce que nous collectons</h3><ul><li>Nom, WhatsApp, email, date de naissance, pays</li><li>Photo de profil, photos produits, ville</li><li>Pièce d’identité uniquement pour les marchands</li></ul><h3>2. Jamais</h3><ul><li>Jamais votre code PIN Wave ou bancaire</li><li>Nous ne vendons jamais vos données</li></ul><h3>3. WhatsApp</h3><p>Votre numéro est utilisé quand un acheteur appuie sur WhatsApp Vendeur.</p><h3>4. Pas de portefeuille</h3><p>GamMarket ne garde pas votre argent.</p><button class="closeModal" onclick="closePolicy()">Fermer</button>`
-    :`<h2>🔒 GamMarket Privacy Policy</h2><p>Last updated: December 2026.</p><h3>1. What we collect</h3><ul><li>Name, WhatsApp, email, date of birth, country</li><li>Profile photo, product photos, town</li><li>ID photo for merchants only</li></ul><h3>2. Never</h3><ul><li>We never ask for Wave PIN or bank PIN</li><li>We never sell your data</li></ul><h3>3. WhatsApp</h3><p>Your number is used when a buyer taps WhatsApp Seller.</p><h3>4. No Wallet</h3><p>GamMarket does not hold your money.</p><button class="closeModal" onclick="closePolicy()">Close</button>`;
-  }else{
-    box.innerHTML=fr
-    ?`<h2>📜 Conditions GamMarket</h2><h3>1. Comptes</h3><p>Acheteur sans pièce. Marchand vérifié avant de vendre.</p><h3>2. Vendre</h3><p>Produits légaux et réels uniquement.</p><h3>3. Abonnement marchand</h3><p>3 mois GRATUITS, puis 400 D / 4 800 CFA mois 4-5, puis 1 000 D / 12 000 CFA par mois. 7 jours de grâce.</p><h3>4. Pas de wallet / escrow</h3><p>WhatsApp Vendeur, négociez, payez à la livraison, lieu public.</p><h3>5. Interdit</h3><p>Fraude, faux produits, harcèlement = bannissement.</p><button class="closeModal" onclick="closePolicy()">Fermer</button>`
-    :`<h2>📜 GamMarket Terms of Service</h2><h3>1. Accounts</h3><p>Buyer no ID needed. Merchant verify ID before selling.</p><h3>2. Selling</h3><p>Legal, real products only.</p><h3>3. Merchant Subscription</h3><p>3 months FREE, then D400 / 4,800 CFA month 4-5, then D1,000 / 12,000 CFA per month. 7 days grace, then products hidden.</p><h3>4. No Wallet / No Escrow</h3><p>Tap WhatsApp Seller, negotiate, pay on delivery, meet in public.</p><h3>5. Report / Block</h3><p>Merchant profile → ⋮ top right.</p><h3>6. Banned</h3><p>Scam, fake products, harassment can lead to ban.</p><button class="closeModal" onclick="closePolicy()">Close</button>`;
-  }
-  document.getElementById('policyOverlay').classList.add('open');
-}
-function closePolicy(){document.getElementById('policyOverlay').classList.remove('open')}
+let forgotUser=null,forgotCode="",forgotExpiry=0,agreed=false;
+function countryInfo(c){return COUNTRIES.find(x=>x[0]===c)||COUNTRIES[0]}
+document.getElementById('suCountry').innerHTML=COUNTRIES.map(c=>'<option value="'+c[0]+'">'+c[1]+' (+'+c[2]+')</option>').join('');
 function selectSignupCountry(c){
-  GM_SIGNUP_COUNTRY=c;
-  document.getElementById('suCountryGM').className=c==='GM'?'countryBtn active':'countryBtn';
-  document.getElementById('suCountrySN').className=c==='SN'?'countryBtn active sn':'countryBtn';
-  document.getElementById('countryHint').textContent=c==='SN'?'You will see Senegal products • CFA':'You will see Gambia products • Dalasi (D)';
-  document.getElementById('suPhone').placeholder=c==='SN'?'e.g. 771234567':'e.g. 371234567';
+  GM_SIGNUP_COUNTRY=c;let i=countryInfo(c);
+  document.getElementById('countryHint').textContent='Currency: '+i[4]+' ('+i[3]+') • WhatsApp code +'+i[2];
+  document.getElementById('suPhone').placeholder='WhatsApp without +'+i[2];
 }
-function togglePass(inputId,eyeId){
-  const inp=document.getElementById(inputId),eye=document.getElementById(eyeId);
-  if(!inp)return;
-  inp.type=inp.type==='password'?'text':'password';
-  if(eye)eye.textContent=inp.type==='text'?'👁️':'🙈';
-}
-function checkMatch(p1Id,p2Id,msgId){
-  const p1=document.getElementById(p1Id).value,p2=document.getElementById(p2Id).value;
-  const msg=document.getElementById(msgId),inp=document.getElementById(p2Id);
-  if(!p2){msg.textContent='';inp.style.borderColor='#e2e8f0';return}
-  const ok=p1===p2;
-  msg.textContent=ok?'✅ Passwords match':'❌ Passwords do not match';
-  msg.style.color=ok?'#16a34a':'#dc2626';
-  inp.style.borderColor=ok?'#16a34a':'#dc2626';
-}
-function checkPassMatch(){checkMatch('suPass','suPassConfirm','passMatchMsg')}
-function checkForgotMatch(){checkMatch('forgotNewPass','forgotConfirmPass','forgotMatchMsg')}
+function setLang(l){GM_LANG=l;localStorage.setItem('gm_lang',l);
+  document.getElementById('langEN').className=l==='en'?'langBtn active':'langBtn';
+  document.getElementById('langFR').className=l==='fr'?'langBtn active':'langBtn';}
 function showTab(t){
-  document.getElementById('viewLogin').style.display=t==='login'?'block':'none';
-  document.getElementById('viewSignup').style.display=t==='signup'?'block':'none';
-  document.getElementById('viewForgot').style.display=t==='forgot'?'block':'none';
-  document.getElementById('tabLogin').className=t==='login'?'active':'';
-  document.getElementById('tabSignup').className=t==='signup'?'active':'';
+  viewLogin.style.display=t==='login'?'block':'none';
+  viewSignup.style.display=t==='signup'?'block':'none';
+  viewForgot.style.display=t==='forgot'?'block':'none';
+  tabLogin.className=t==='login'?'active':'';tabSignup.className=t==='signup'?'active':'';
 }
-function normPhone(p){
-  let s=(p||"").replace(/\D/g,"");
-  if(s.startsWith("221")&&s.length>9)s=s.slice(3);
-  if(s.startsWith("220")&&s.length>9)s=s.slice(3);
-  if(s.startsWith("0")&&s.length>9)s=s.slice(1);
-  return s;
+function togglePass(id){let e=document.getElementById(id);e.type=e.type==='password'?'text':'password'}
+function toggleAgree(){agreed=!agreed;agreeRow.classList.toggle('checked',agreed);checkMark.textContent=agreed?'✅':''}
+function normPhone(p,country){
+  let s=String(p||'').replace(/\D/g,'');
+  if(String(p).trim().startsWith('+'))return s;
+  let dial=countryInfo(country||GM_SIGNUP_COUNTRY)[2];
+  if(s.startsWith(dial)&&s.length>dial.length+6)return s;
+  return dial+s.replace(/^0+/,'');
+}
+function oldPhoneVariants(full){
+  let v=[full];
+  if(full.startsWith('220'))v.push(full.slice(3));
+  if(full.startsWith('221'))v.push(full.slice(3));
+  return v;
 }
 function getLocalUsers(){try{return JSON.parse(localStorage.getItem('gm_users')||'[]')}catch(e){return[]}}
 function saveLocalUser(u,pass){
-  try{
-    let users=getLocalUsers(),idx=users.findIndex(x=>normPhone(x.phone)===normPhone(u.phone));
-    let toSave={...u,phone:normPhone(u.phone)};
-    if(pass)toSave.password=pass;
-    else if(idx>=0&&users[idx].password)toSave.password=users[idx].password;
-    if(idx>=0)users[idx]=toSave;else users.push(toSave);
-    localStorage.setItem('gm_users',JSON.stringify(users));
-  }catch(e){}
+  let users=getLocalUsers(),i=users.findIndex(x=>x.phone===u.phone);
+  let s={...u};if(pass)s.password=pass;
+  if(i>=0)users[i]={...users[i],...s};else users.push(s);
+  localStorage.setItem('gm_users',JSON.stringify(users));
 }
-function toggleAgree(){
-  const cb=document.getElementById('agreeTerms');
-  cb.checked=!cb.checked;
-  document.getElementById('agreeRow').classList.toggle('checked',cb.checked);
-  document.getElementById('checkMark').textContent=cb.checked?'✅':'';
+function passError(v){
+  if(v.length<8)return'Password at least 8 characters';
+  if(!/[A-Z]/.test(v))return'Password needs UPPERCASE';
+  if(!/[a-z]/.test(v))return'Password needs lowercase';
+  if(!/[0-9]/.test(v))return'Password needs number';
+  if(!/[^A-Za-z0-9]/.test(v))return'Password needs symbol';
+  return'';
 }
-async function existsInSupabase(query){
-  try{
-    const r=await fetch(SUPABASE_URL+"/rest/v1/users?"+query+"&select=id",{headers:HEADERS});
-    const d=await r.json();
-    return Array.isArray(d)&&d.length>0;
-  }catch(e){return false}
+function checkSignupStrength(){
+  let v=suPass.value;
+  [['length',v.length>=8],['upper',/[A-Z]/.test(v)],['lower',/[a-z]/.test(v)],
+   ['number',/[0-9]/.test(v)],['symbol',/[^A-Za-z0-9]/.test(v)]].forEach(x=>{
+    let e=document.getElementById('su-rule-'+x[0]);
+    e.className=x[1]?'rule ok':'rule';e.textContent=(x[1]?'✅ ':'❌ ')+e.textContent.slice(2);
+  });
+}
+async function sendCodeEmail(email,name,code,type){
+  try{let r=await fetch(SUPABASE_URL+"/functions/v1/send-code",{method:"POST",
+    headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({email,name,code,type})});return r.ok}catch(e){return false}
+}
+async function findUserByPhone(full){
+  for(let p of oldPhoneVariants(full)){
+    let r=await fetch(SUPABASE_URL+"/rest/v1/users?phone=eq."+p+"&select=*",{headers:HEADERS});
+    let d=await r.json();if(Array.isArray(d)&&d.length)return d[0];
+  }return null;
 }
 async function doSignup(){
-  const first=document.getElementById('suFirst').value.trim();
-  const last=document.getElementById('suLast').value.trim();
-  const dob=document.getElementById('suDob').value;
-  const email=document.getElementById('suEmail').value.trim().toLowerCase();
-  const phone=normPhone(document.getElementById('suPhone').value);
-  const pass=document.getElementById('suPass').value;
-  const confirm=document.getElementById('suPassConfirm').value;
-  const msg=document.getElementById('suMsg'),btn=document.getElementById('suBtn');
-  msg.className="msg";
-  if(!document.getElementById('agreeTerms').checked){
-    msg.textContent=GM_LANG==='fr'?"⚠️ Veuillez cocher 'J'accepte'.":"⚠️ Please tick 'I agree' — tap the grey box.";
-    const r=document.getElementById('agreeRow');r.style.borderColor='#dc2626';r.scrollIntoView({block:'center'});
-    return;
-  }
-  if(!first||!last||!phone||!pass){msg.textContent=GM_LANG==='fr'?"Remplissez Prénom, Nom, WhatsApp et Mot de passe":"Fill First, Last, WhatsApp and Password";return}
-  if(!email||!email.includes('@')){msg.textContent="❌ Email is required — we need to send your verification code.";document.getElementById('suEmail').style.borderColor='#dc2626';return}
-  const err=getPasswordError(pass);
-  if(err){checkSignupStrength();msg.textContent=err;return}
-  if(!confirm){msg.textContent="❌ Please confirm your password";return}
-  if(pass!==confirm){msg.textContent="❌ Passwords do not match";return}
-  btn.disabled=true;msg.textContent="Checking if WhatsApp number exists...";
-  if(await existsInSupabase("phone=eq."+phone)||await existsInSupabase("phone=eq.220"+phone)||await existsInSupabase("phone=eq.221"+phone)){
-    msg.textContent="⛔ This WhatsApp number already has an account. Please Login.";btn.disabled=false;return;
-  }
-  if(await existsInSupabase("email=eq."+encodeURIComponent(email))){
-    msg.textContent="⛔ This email already has an account. Please Login.";btn.disabled=false;return;
-  }
-  const local=getLocalUsers();
-  if(local.find(u=>normPhone(u.phone)===phone)){msg.textContent="⛔ This WhatsApp number already has an account. Please Login.";btn.disabled=false;return}
-  if(local.find(u=>(u.email||'').toLowerCase()===email)){msg.textContent="⛔ This email already has an account. Please Login.";btn.disabled=false;return}
-  msg.textContent="Creating account...";
-  const newUser={name:first+" "+last,first_name:first,last_name:last,dob:dob||null,phone:phone,email:email,
-    password:pass,role:"user",verification_status:"unverified",is_verified:false,verified:false,is_banned:false,
-    country:GM_SIGNUP_COUNTRY,seller_country:GM_SIGNUP_COUNTRY,agreed_terms:true,agreed_terms_at:new Date().toISOString()};
-  const res=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:HEADERS,body:JSON.stringify(newUser)});
-  if(!res.ok){msg.textContent="Error: "+(await res.text()).slice(0,300);btn.disabled=false;return}
-  const saved=await res.json();
-  pendingUser=saved[0]||newUser;
-  pendingUser.password=pass;
-  saveLocalUser(pendingUser,pass);
+  let msg=suMsg;msg.className='msg';
+  if(!agreed)return msg.textContent='⚠️ Tick I agree first';
+  let city=suCity.value.trim(),email=suEmail.value.trim().toLowerCase();
+  let phone=normPhone(suPhone.value,GM_SIGNUP_COUNTRY);
+  if(!suFirst.value.trim()||!suLast.value.trim()||!city||!suPhone.value.trim())
+    return msg.textContent='Fill name, city and WhatsApp';
+  if(!email.includes('@'))return msg.textContent='Email required for code';
+  let err=passError(suPass.value);if(err)return msg.textContent=err;
+  if(suPass.value!==suPassConfirm.value)return msg.textContent='Passwords do not match';
+  suBtn.disabled=true;msg.textContent='Checking account...';
+  if(await findUserByPhone(phone)){suBtn.disabled=false;return msg.textContent='⛔ WhatsApp already has account. Login.'}
+  let er=await fetch(SUPABASE_URL+"/rest/v1/users?email=eq."+encodeURIComponent(email)+"&select=id",{headers:HEADERS});
+  if((await er.json()).length){suBtn.disabled=false;return msg.textContent='⛔ Email already has account. Login.'}
+  let info=countryInfo(GM_SIGNUP_COUNTRY);
+  let newUser={name:suFirst.value.trim()+' '+suLast.value.trim(),
+    first_name:suFirst.value.trim(),last_name:suLast.value.trim(),
+    dob:suDob.value||null,phone:phone,email:email,password:suPass.value,
+    role:'user',verification_status:'unverified',is_verified:false,verified:false,is_banned:false,
+    country:GM_SIGNUP_COUNTRY,seller_country:GM_SIGNUP_COUNTRY,city:city,currency:info[3],
+    agreed_terms:true,agreed_terms_at:new Date().toISOString()};
+  let res=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:HEADERS,body:JSON.stringify(newUser)});
+  if(!res.ok){suBtn.disabled=false;return msg.textContent='Error: '+(await res.text()).slice(0,250)}
+  pendingUser=(await res.json())[0]||newUser;
+  saveLocalUser(pendingUser,suPass.value);
   pendingCode=String(Math.floor(100000+Math.random()*900000));
-  pendingEmail=email;pendingName=first+" "+last;pendingExpiry=Date.now()+10*60*1000;
-  savePending();
-  msg.textContent="Sending verification code to "+email+"...";
-  const sent=await sendCodeEmail(email,pendingName,pendingCode,"signup");
-  document.getElementById('codeBox').style.display="block";
-  document.getElementById('lblCodeHint').textContent="We sent a 6-digit code to "+email+". Check inbox / spam. Expires in 10 minutes.";
-  msg.textContent=sent?"✅ Account created! Check your email for the code.":"Account created! Code sent — check spam.";
-  msg.className="msg ok";btn.disabled=false;
+  pendingEmail=email;pendingName=newUser.name;pendingExpiry=Date.now()+600000;
+  await sendCodeEmail(email,pendingName,pendingCode,'signup');
+  codeBox.style.display='block';suBtn.disabled=false;
+  msg.className='msg ok';msg.textContent='✅ Code sent to '+email;
+}
+async function resendSignupCode(){
+  if(!pendingEmail)return suMsg.textContent='Create account first';
+  await sendCodeEmail(pendingEmail,pendingName,pendingCode,'signup');
+  suMsg.textContent='✅ Code resent';
 }
 function verifyCode(){
-  const entered=document.getElementById('codeInput').value.trim(),msg=document.getElementById('suMsg');
-  if(!pendingCode){msg.textContent="Please tap Create Account first to get a code.";return}
-  if(Date.now()>pendingExpiry){msg.textContent="Code expired (10 minutes). Tap Resend Code.";return}
-  if(entered!==pendingCode){msg.textContent="❌ Wrong code. Try again or tap Resend Code.";msg.className="msg";return}
-  clearPending();
+  if(Date.now()>pendingExpiry)return suMsg.textContent='Code expired, resend';
+  if(codeInput.value.trim()!==pendingCode)return suMsg.textContent='❌ Wrong code';
   finishLogin(pendingUser,pendingUser.password);
 }
-async function doLogin(){
-  const phone=normPhone(document.getElementById('loginPhone').value);
-  const pass=document.getElementById('loginPass').value;
-  const msg=document.getElementById('loginMsg'),btn=document.getElementById('loginBtn');
-  if(!phone||!pass){msg.textContent=GM_LANG==='fr'?"Entrez WhatsApp et mot de passe":"Enter WhatsApp and password";return}
-  btn.disabled=true;msg.textContent=GM_LANG==='fr'?"Connexion...":"Logging in...";msg.className="msg";
+  async function doLogin(){
+  let msg=loginMsg;msg.className='msg';
+  let raw=loginPhone.value.trim(),pass=loginPass.value;
+  if(!raw||!pass)return msg.textContent='Enter WhatsApp and password';
+  let phone=raw.startsWith('+')?raw.replace(/\D/g,''):null;
+  loginBtn.disabled=true;msg.textContent='Logging in...';
   let user=null;
-  const local=getLocalUsers().find(u=>normPhone(u.phone)===phone);
-  if(local&&local.password===pass)user=local;
-  if(!user){
-    for(let p of [phone,"220"+phone,"221"+phone]){
-      try{
-        const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000);
-        const res=await fetch(SUPABASE_URL+"/rest/v1/users?phone=eq."+p+"&select=*",{headers:HEADERS,signal:ctrl.signal});
-        clearTimeout(timer);
-        if(!res.ok)continue;
-        const data=await res.json();
-        if(Array.isArray(data)&&data.length){
-          const found=data.find(d=>(d.password||"")===pass);
-          user=found||{__wrongPass:true};
-          break;
-        }
-      }catch(e){continue}
+  if(phone)user=await findUserByPhone(phone);
+  else{
+    for(let c of COUNTRIES){
+      user=await findUserByPhone(normPhone(raw,c[0]));
+      if(user)break;
     }
   }
-  btn.disabled=false;
-  if(!user){msg.textContent=GM_LANG==='fr'?"Aucun compte avec ce numéro WhatsApp. Créez un compte.":"No account with this WhatsApp number. Please Create Account.";return}
-  if(user.__wrongPass){msg.textContent=GM_LANG==='fr'?"Mot de passe incorrect.":"Wrong password. Tap 'Forgot Password?' to reset it.";return}
-  if(user.is_banned){msg.textContent="This account is banned.";return}
-  saveLocalUser(user,pass);
-  finishLogin(user,pass);
+  loginBtn.disabled=false;
+  if(!user)return msg.textContent='No account. Use full number e.g. +220... or Create Account';
+  if((user.password||'')!==pass)return msg.textContent='Wrong password';
+  if(user.is_banned)return msg.textContent='Account banned';
+  saveLocalUser(user,pass);finishLogin(user,pass);
 }
-async function doForgot(isResend){
-  const email=document.getElementById('forgotEmail').value.trim().toLowerCase();
-  const msg=document.getElementById('forgotMsg'),btn=document.getElementById('forgotBtn');
-  if(!email||!email.includes('@')){msg.textContent="Enter a valid email address";return}
-  if(!isResend)btn.disabled=true;
-  msg.textContent=isResend?"Resending code...":"Checking email...";msg.className="msg";
-  let user=isResend&&forgotUser?forgotUser:null;
-  if(!user){
-    try{
-      const r=await fetch(SUPABASE_URL+"/rest/v1/users?email=eq."+encodeURIComponent(email)+"&select=*",{headers:HEADERS});
-      const d=await r.json();
-      if(Array.isArray(d)&&d.length)user=d[0];
-    }catch(e){}
-    if(!user)user=getLocalUsers().find(u=>(u.email||'').toLowerCase()===email)||null;
-  }
-  btn.disabled=false;
-  if(!user){msg.textContent="No account found with this email.";return}
-  forgotUser=user;
-  forgotCode=String(Math.floor(100000+Math.random()*900000));
-  forgotExpiry=Date.now()+10*60*1000;
-  const sent=await sendCodeEmail(email,user.name||user.first_name||"GamMarket User",forgotCode,"reset");
-  document.getElementById('forgotCodeBox').style.display="block";
-  document.getElementById('lblForgotCodeHint').textContent="We sent a 6-digit code to "+email+". Check inbox / spam. Expires in 10 minutes.";
-  msg.textContent=sent?"✅ Reset code sent to "+email:"Reset code sent — check spam.";
-  msg.className="msg ok";
+async function doForgot(){
+  let email=forgotEmail.value.trim().toLowerCase(),msg=forgotMsg;
+  let r=await fetch(SUPABASE_URL+"/rest/v1/users?email=eq."+encodeURIComponent(email)+"&select=*",{headers:HEADERS});
+  let d=await r.json();
+  if(!Array.isArray(d)||!d.length)return msg.textContent='No account with this email';
+  forgotUser=d[0];forgotCode=String(Math.floor(100000+Math.random()*900000));
+  forgotExpiry=Date.now()+600000;
+  await sendCodeEmail(email,forgotUser.name||'GamMarket User',forgotCode,'reset');
+  forgotCodeBox.style.display='block';
+  msg.className='msg ok';msg.textContent='✅ Reset code sent';
 }
 async function doResetWithCode(){
-  const msg=document.getElementById('forgotMsg');
-  const entered=document.getElementById('forgotCodeInput').value.trim();
-  const np=document.getElementById('forgotNewPass').value;
-  const cp=document.getElementById('forgotConfirmPass').value;
-  if(!forgotUser){msg.textContent="Request a reset code first.";return}
-  if(Date.now()>forgotExpiry){msg.textContent="Code expired. Request a new code.";return}
-  if(entered!==forgotCode){msg.textContent="Wrong code. Try again.";return}
-  const err=getPasswordError(np);
-  if(err){checkForgotStrength();msg.textContent=err;msg.className="msg";return}
-  if(np!==cp){msg.textContent="❌ Passwords do not match";return}
-  msg.textContent="Resetting password...";
-  try{
-    if(forgotUser.id){
-      const r=await fetch(SUPABASE_URL+"/rest/v1/users?id=eq."+forgotUser.id,{method:"PATCH",headers:HEADERS,body:JSON.stringify({password:np})});
-      if(!r.ok)throw new Error(await r.text());
-    }
-    saveLocalUser(forgotUser,np);
-  }catch(e){msg.textContent="Reset failed: "+e.message.slice(0,80);return}
-  msg.textContent="✅ Password reset! Login with your new password.";
-  msg.className="msg ok";
-  setTimeout(()=>showTab('login'),1200);
+  let msg=forgotMsg;
+  if(!forgotUser||Date.now()>forgotExpiry)return msg.textContent='Code expired';
+  if(forgotCodeInput.value.trim()!==forgotCode)return msg.textContent='Wrong code';
+  let err=passError(forgotNewPass.value);if(err)return msg.textContent=err;
+  if(forgotNewPass.value!==forgotConfirmPass.value)return msg.textContent='Passwords do not match';
+  let r=await fetch(SUPABASE_URL+"/rest/v1/users?id=eq."+forgotUser.id,
+    {method:"PATCH",headers:HEADERS,body:JSON.stringify({password:forgotNewPass.value})});
+  if(!r.ok)return msg.textContent='Reset failed';
+  msg.className='msg ok';msg.textContent='✅ Password reset. Login now.';
+  setTimeout(()=>showTab('login'),1000);
 }
 function finishLogin(u,pass){
-  const isVer=!!(u.verified||u.is_verified||u.verification_status==='verified');
-  let country=String(u.country||u.seller_country||'').toUpperCase().slice(0,2);
-  if(country!=='SN'&&country!=='GM')country=GM_SIGNUP_COUNTRY||'GM';
-  let loc=country==='SN'
-    ?{town:'Dakar',country:'SN',label:'Dakar, Senegal',lat:14.7167,lng:-17.4677}
-    :{town:'Sukuta',country:'GM',label:'Sukuta, Gambia',lat:13.4432,lng:-16.6774};
-  try{
-    const saved=JSON.parse(localStorage.getItem('gm_location')||'null');
-    if(saved&&saved.country===country)loc=saved;
-  }catch(e){}
-  const session={id:u.id,name:u.name||((u.first_name||'')+" "+(u.last_name||'')).trim(),
-    first_name:u.first_name,last_name:u.last_name,phone:normPhone(u.phone),email:u.email,dob:u.dob,
-    role:u.role||"user",verified:isVer,is_verified:isVer,
-    verification_status:u.verification_status||(isVer?'verified':'unverified'),
-    country:country,seller_country:country,
-    businessName:u.businessName||u.business_name||'',
-    profilePic:u.profilePic||'',bio:u.bio||'',lat:u.lat,lng:u.lng,
-    createdAt:u.createdAt||u.created_at||Date.now(),joinedAt:u.createdAt||u.created_at||Date.now(),
-    subscriptionStart:u.subscriptionStart||null,hasPaidBefore:u.hasPaidBefore||false,lastPaid:u.lastPaid||null};
-  localStorage.setItem("gm_currentUser",JSON.stringify(session));
-  localStorage.setItem("gm_loginTime",String(Date.now()));
-  localStorage.setItem("gm_lastActivity",String(Date.now()));
-  localStorage.setItem("gm_country",country);
-  localStorage.setItem("gm_location",JSON.stringify(loc));
+  let country=String(u.country||u.seller_country||'GM').toUpperCase().slice(0,2);
+  let info=countryInfo(country);
+  let city=u.city||'';
+  let phone=String(u.phone||'').replace(/\D/g,'');
+  if(!phone.startsWith(info[2])&&(country==='GM'||country==='SN'))phone=info[2]+phone;
+  let joined=u.created_at?new Date(u.created_at).getTime():(u.createdAt||Date.now());
+  let session={id:u.id,name:u.name||'',first_name:u.first_name,last_name:u.last_name,
+    phone:phone,email:u.email,dob:u.dob,role:u.role||'user',
+    verified:!!(u.verified||u.is_verified||u.verification_status==='verified'),
+    is_verified:!!(u.verified||u.is_verified),
+    verification_status:u.verification_status||'unverified',
+    country:country,seller_country:country,city:city,currency:u.currency||info[3],
+    businessName:u.businessName||u.business_name||'',profilePic:u.profilePic||'',
+    bio:u.bio||'',lat:u.lat||null,lng:u.lng||null,
+    createdAt:joined,joinedAt:joined,
+    lastPaid:u.last_paid_at?new Date(u.last_paid_at).getTime():(u.lastPaid||null),
+    subscriptionExpiresAt:u.subscription_expires_at?new Date(u.subscription_expires_at).getTime():null};
+  localStorage.setItem('gm_currentUser',JSON.stringify(session));
+  localStorage.setItem('gm_loginTime',String(Date.now()));
+  localStorage.setItem('gm_lastActivity',String(Date.now()));
+  localStorage.setItem('gm_country',country);
+  localStorage.setItem('gm_location',JSON.stringify({
+    town:city,country:country,city:city,
+    label:(city?city+', ':'')+info[1].slice(5),
+    lat:u.lat||null,lng:u.lng||null,currency:session.currency}));
   if(pass)saveLocalUser({...u,...session},pass);
-  window.location.href="index.html?v="+GM_APP_VERSION;
+  location.href='index.html?v=9';
 }
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();deferredPrompt=e;
-  if(isStandalone())return;
-  try{if(sessionStorage.getItem('gm_hide_banner')==='1')return}catch(err){}
-  document.getElementById('installBanner').style.display='block';
-});
-function installApp(){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(()=>{deferredPrompt=null;hideInstallBanner()});
-  }else{
-    document.getElementById('installHint').innerText=/iPhone|iPad|iPod/.test(navigator.userAgent)
-      ?'iPhone: Tap Share ⬆️ → Add to Home Screen'
-      :'Android: Tap ⋮ Menu → Add to Home Screen / Install app';
-  }
-}
-if(!isStandalone()){
-  setTimeout(()=>{
-    try{if(sessionStorage.getItem('gm_hide_banner')==='1')return}catch(e){}
-    if(!deferredPrompt)document.getElementById('installBanner').style.display='block';
-  },3000);
-}
-document.querySelectorAll('input').forEach(inp=>{
-  inp.addEventListener('focus',()=>setTimeout(()=>inp.scrollIntoView({block:'center',behavior:'smooth'}),300));
-});
-document.getElementById('appVersion').textContent=GM_APP_VERSION;
-setLang(GM_LANG);
+selectSignupCountry('GM');setLang(GM_LANG);
 </script>
 </body>
 </html>
