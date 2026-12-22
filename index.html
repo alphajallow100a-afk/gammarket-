@@ -630,14 +630,14 @@ function getExpiry(u){
 function getDueFee(u){
   let a=getSubAge(u),c=(u&&u.country)||GM_COUNTRY;
   if(a<90)return 0;
-  if(c==='GM')return a<150?400:1000;
-  if(c==='SN')return a<150?4800:12000;
+  let cur=countryInfo(c)[3];
+  if(cur==='GMD')return a<150?400:1000;
+  if(cur==='XOF'||cur==='XAF')return a<150?4800:12000;
   return a<150?6:15;
 }
 function feeText(u){
   let c=(u&&u.country)||GM_COUNTRY;
-  if(c==='GM'||c==='SN')return gmFmt(getDueFee(u),c);
-  return '$'+getDueFee(u);
+  return gmFmt(getDueFee(u),c);
 }
 function isSubscriptionActive(u){
   if(!u)return false;
