@@ -1696,24 +1696,44 @@ toggleFollowStore=async function(){
  openMerchantProfile(target);
 };
 </script>
- <script>
-/* Profile clean cover fix */
+<script>
+/* Profile like sample v2 */
+(async()=>{
+ let c=getCurrent()||{};
+ let last9=String(c.phone||'').replace(/\D/g,'').slice(-9);
+ try{
+  let r=await fetch(SUPABASE_URL+'/rest/v1/users?select=*&phone=ilike.*'+last9,{headers:SUPA_H});
+  let d=await r.json();let u=d&&d[0]||{};
+  localStorage.setItem('gm_pics',JSON.stringify({
+   cover:u.cover_pic||u.coverPic||u.cover||c.coverPic||c.cover_pic||'',
+   avatar:u.profile_pic||u.profilePic||u.avatar||u.photo||c.profilePic||c.profile_pic||''
+  }));
+ }catch(e){}
+})();
 setInterval(()=>{
  let sec=document.getElementById('profileSection');
  let cover=document.getElementById('profileCover');
  if(!sec||!cover||!sec.offsetParent)return;
- if(cover.tagName==='IMG'&&cover.src&&!cover.src.includes('100')){
-  cover.style.cssText='width:100%;height:200px;object-fit:cover;display:block;border-radius:16px 16px 0 0;margin:0';
-  let p=cover.parentElement;
-  if(p&&p!==sec){p.style.background='none';p.style.height='auto';p.style.padding='0';p.style.margin='0'}
- }
+ let pics=JSON.parse(localStorage.getItem('gm_pics')||'{}');
+ cover.style.cssText='width:100%;height:210px;border-radius:16px 16px 0 0;display:block;margin:0;background-size:cover;background-position:center;'+(pics.cover?'background-image:url('+pics.cover+')':'');
+ if(cover.tagName==='IMG'&&pics.cover)cover.src=pics.cover;
  let avatar=[...sec.querySelectorAll('img')].find(i=>i!==cover);
- if(avatar&&avatar.src.includes('100')){
-  let c=getCurrent()||{};
-  let src=c.profilePic||c.profile_pic||c.avatar||c.photo||'';
-  if(src)avatar.src=src;
+ if(avatar){
+  if(pics.avatar&&avatar.src!==pics.avatar)avatar.src=pics.avatar;
+  let p=avatar.parentElement;
+  if(p&&p.querySelectorAll('img').length===1&&p.textContent.trim().length<5){
+   p.style.cssText='width:92px;height:92px;margin:-46px 0 6px 16px;display:block;position:relative;z-index:2;border-radius:50%;overflow:hidden;border:4px solid #fff;background:#fff;align-self:flex-start';
+   avatar.style.cssText='width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0';
+  }
+  if(p&&p.parentElement){p.parentElement.style.alignItems='flex-start';p.parentElement.style.textAlign='left'}
  }
-},800);
+ sec.querySelectorAll('h1,h2,h3,p').forEach(el=>{
+  if(/Alpha Jallow|WhatsApp:|Jallow Enterprise|Status:/.test(el.textContent)&&el.children.length<3){
+   el.style.textAlign='left';el.style.marginLeft='16px';
+   if(el.parentElement)el.parentElement.style.textAlign='left';
+  }
+ });
+},700);
 </script>
 </body>
 </html>
