@@ -1597,5 +1597,39 @@ setInterval(()=>{
  edit.parentNode.insertBefore(btn,edit.parentNode.nextSibling);
 },600);
 </script>
+ <script>
+/* City field in Edit profile */
+setInterval(()=>{
+ let save=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Save'&&b.offsetParent);
+ if(!save||document.getElementById('cityRow'))return;
+ let c=getCurrent()||{};
+ let row=document.createElement('div');
+ row.id='cityRow';
+ row.style.cssText='background:#fff;padding:14px 16px;margin:10px 0;border-radius:12px';
+ row.innerHTML='<label class="small"><b>📍 City</b></label>'
+ +'<input id="cityInput" placeholder="e.g. Sukuta" value="'+esc(c.city||'')+'" style="width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:10px">';
+ save.parentNode.insertBefore(row,save);
+ save.addEventListener('click',async()=>{
+  let v=document.getElementById('cityInput').value.trim();
+  if(!v)return;
+  let u=getCurrent();u.city=v;
+  try{saveCurrent(u)}catch(e){}
+  try{saveUsers(getUsers().map(x=>x.phone===u.phone?{...x,city:v}:x))}catch(e){}
+  for(let k of Object.keys(localStorage)){
+   try{
+    let d=JSON.parse(localStorage.getItem(k));
+    if(d&&d.phone===u.phone){d.city=v;localStorage.setItem(k,JSON.stringify(d))}
+    if(Array.isArray(d))localStorage.setItem(k,JSON.stringify(d.map(x=>x&&x.phone===u.phone?{...x,city:v}:x)));
+   }catch(e){}
+  }
+  try{
+   await fetch(SUPABASE_URL+'/rest/v1/users?phone=eq.'+encodeURIComponent(u.phone),{
+    method:'PATCH',headers:{...SUPA_H,'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:JSON.stringify({city:v})
+   });
+  }catch(e){}
+ },true);
+},600);
+</script>
 </body>
 </html>
