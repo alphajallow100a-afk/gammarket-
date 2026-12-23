@@ -1860,6 +1860,12 @@ setInterval(()=>{
      }catch(e){}
     }
    }
+      let meC=getCurrent()||{},meK=String(meC.phone||'').replace(/\D/g,'').slice(-9);
+   if(stores.has(meK)){
+    let u=stores.get(meK);
+    if(!u.profile_pic)u.profile_pic=meC.profilePic||meC.profile_pic||meC.photo||JSON.parse(localStorage.getItem('gm_pics')||'{}').avatar||'';
+    stores.set(meK,u);
+   }
    if(stores.size){
     html+='<b class="small">🏪 STORES</b>'+[...stores.values()].map(u=>{
      let biz=u.business_name||u.businessName||u.name;
