@@ -1939,7 +1939,7 @@ window.prompt=function(m){return _gmQueue.length?_gmQueue.shift():_gmPrompt(m)};
 document.addEventListener('click',e=>{
  let t=e.target.closest('button,a,div');if(!t||Date.now()<_gmAllow)return;
  let txt=t.textContent.trim();
- if(/Logout$/.test(txt)&&txt.length<15){
+  if(/Log ?out$/i.test(txt)&&txt.length<15){
   e.preventDefault();e.stopPropagation();
   gmPretty('🚪 Logout?','You can login again anytime.',false,'Logout','#dc2626',()=>{
    _gmAllow=Date.now()+1000;t.click();
