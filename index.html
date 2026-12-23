@@ -1848,6 +1848,18 @@ setInterval(()=>{
    });let html='';
       prods=prods.filter(p=>((p.title||'')+' '+(p.name||'')).toLowerCase().includes(q.toLowerCase()));
       stores.forEach((u,k)=>{if(!((u.business_name||'')+' '+(u.name||'')).toLowerCase().includes(q.toLowerCase()))stores.delete(k)});
+      for(let [k,u] of stores){
+    if(u.profile_pic&&u.city)continue;
+    for(let t of['users','profiles']){
+     try{
+      let r=await fetch(SUPABASE_URL+'/rest/v1/'+t+'?select=*&phone=ilike.*'+k+'&limit=1',{headers:SUPA_H});
+      let d=await r.json(),f=d&&d[0];
+      if(f){stores.set(k,{...f,...u,
+       profile_pic:f.profile_pic||f.profilePic||f.photo||'',
+       city:f.city||u.city||''});break}
+     }catch(e){}
+    }
+   }
    if(stores.size){
     html+='<b class="small">🏪 STORES</b>'+[...stores.values()].map(u=>{
      let biz=u.business_name||u.businessName||u.name;
