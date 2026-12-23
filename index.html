@@ -1847,6 +1847,7 @@ setInterval(()=>{
      stores.set(String(ph).replace(/\D/g,'').slice(-9),{phone:ph,business_name:p.business_name,city:p.city||''});
    });let html='';
       prods=prods.filter(p=>((p.title||'')+' '+(p.name||'')).toLowerCase().includes(q.toLowerCase()));
+      stores.forEach((u,k)=>{if(!((u.business_name||'')+' '+(u.name||'')).toLowerCase().includes(q.toLowerCase()))stores.delete(k)});
    if(stores.size){
     html+='<b class="small">🏪 STORES</b>'+[...stores.values()].map(u=>{
      let biz=u.business_name||u.businessName||u.name;
