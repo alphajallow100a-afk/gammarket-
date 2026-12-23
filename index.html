@@ -1372,5 +1372,67 @@ if(ep){
  box.style.borderRadius='0';
 }
 </script>
+ <script>
+/* Proper edit profile field page */
+let GM_EDIT_FIELD='';
+let ef=document.createElement('div');
+ef.id='editFieldModal';ef.className='modal modalTop';
+ef.innerHTML='<div class="modalBox" style="height:100%;max-height:100vh;border-radius:0;padding:0">'
++'<div style="display:flex;align-items:center;padding:14px;border-bottom:1px solid #efefef">'
++'<button onclick="closeModal(\'editFieldModal\')" style="background:none;font-size:20px">←</button>'
++'<b id="efTitle" style="flex:1;text-align:center">Edit</b>'
++'<button onclick="saveEditField()" style="background:none;color:#0095f6;font-weight:800;font-size:15px">Done</button></div>'
++'<div style="padding:16px"><label class="small" id="efLabel"></label>'
++'<input id="efInput" class="input" style="margin-top:6px">'
++'<textarea id="efText" class="input" rows="4" style="margin-top:6px;display:none"></textarea>'
++'<p class="small" id="efHint"></p></div></div>';
+document.body.appendChild(ef);
+
+editProfileField=function(field){
+ GM_EDIT_FIELD=field;
+ let c=getCurrent()||{};
+ let conf={
+  name:['Name',c.name||'','Your full name'],
+  biz:['Username / Business',c.businessName||c.business_name||'','Shop name buyers see'],
+  bio:['Bio',c.bio||'','Tell buyers about your shop'],
+  phone:['WhatsApp',c.phone||'','WhatsApp number with country code']
+ }[field];
+ document.getElementById('efTitle').textContent=conf[0];
+ document.getElementById('efLabel').textContent=conf[0];
+ document.getElementById('efHint').textContent=conf[2];
+ let inp=document.getElementById('efInput'),txt=document.getElementById('efText');
+ inp.style.display=field==='bio'?'none':'block';
+ txt.style.display=field==='bio'?'block':'none';
+ inp.value=conf[1];txt.value=conf[1];
+ ef.classList.add('open');
+ setTimeout(()=>(field==='bio'?txt:inp).focus(),200);
+};
+
+async function saveEditField(){
+ let c=getCurrent();if(!c)return;
+ let v=(GM_EDIT_FIELD==='bio'?document.getElementById('efText').value
+       :document.getElementById('efInput').value).trim();
+ if(!v&&GM_EDIT_FIELD!=='bio')return alert('Cannot be empty');
+ let oldPhone=c.phone,data={};
+ if(GM_EDIT_FIELD==='name'){c.name=v;data={name:v}}
+ if(GM_EDIT_FIELD==='biz'){c.businessName=v;c.business_name=v;data={business_name:v}}
+ if(GM_EDIT_FIELD==='bio'){c.bio=v;data={bio:v}}
+ if(GM_EDIT_FIELD==='phone'){c.phone=v.replace(/\D/g,'');data={phone:c.phone}}
+ setCurrent(c);
+ let users=getUsers(),i=users.findIndex(x=>String(x.phone)===String(oldPhone));
+ if(i>=0){users[i]={...users[i],...c};setUsers(users)}
+ for(let t of['users','profiles']){
+  await fetch(SUPABASE_URL+'/rest/v1/'+t+'?phone=eq.'+encodeURIComponent(oldPhone),
+   {method:'PATCH',headers:SUPA_H,body:JSON.stringify(data)}).catch(()=>{});
+ }
+ document.getElementById('editNameVal').textContent=c.name||'';
+ document.getElementById('editBizVal').textContent=c.businessName||'';
+ document.getElementById('editBioVal').textContent=c.bio||'';
+ document.getElementById('editPhoneVal').textContent=c.phone||'';
+ closeModal('editFieldModal');
+ if(typeof renderProfile==='function')renderProfile();
+ if(typeof renderBadge==='function')renderBadge();
+}
+</script>
 </body>
 </html>
