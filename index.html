@@ -1807,5 +1807,62 @@ setInterval(()=>{
  mine.after(b);
 },600);
 </script>
+ <script>
+/* Search sellers */
+let ssBtn=document.createElement('button');
+ssBtn.textContent='🏪 Search Sellers';
+ssBtn.style.cssText='position:fixed;left:16px;bottom:88px;z-index:999;background:#16a34a;color:#fff;font-weight:800;padding:11px 16px;border-radius:24px;box-shadow:0 4px 14px #0003';
+ssBtn.onclick=()=>{
+ document.getElementById('sellerSearchModal').classList.add('open');
+ setTimeout(()=>document.getElementById('sellerSearchInput').focus(),200);
+ searchSellers('');
+};
+document.body.appendChild(ssBtn);
+
+let ss=document.createElement('div');
+ss.id='sellerSearchModal';ss.className='modal modalTop';
+ss.innerHTML='<div class="modalBox" style="height:100%;max-height:100vh;border-radius:0;padding:0">'
++'<div style="display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid #efefef">'
++'<button onclick="closeModal(\'sellerSearchModal\')" style="background:none;font-size:20px">←</button>'
++'<input id="sellerSearchInput" class="input" placeholder="Search shop name..." style="flex:1" oninput="searchSellers(this.value)"></div>'
++'<div id="sellerSearchResults" style="padding:14px"></div></div>';
+document.body.appendChild(ss);
+
+let ssTimer;
+async function searchSellers(q){
+ clearTimeout(ssTimer);
+ ssTimer=setTimeout(async()=>{
+  let box=document.getElementById('sellerSearchResults');
+  box.innerHTML='<p class="center small" style="padding:20px">Searching...</p>';
+  q=q.trim();
+  let found=new Map();
+  for(let t of['users','profiles']){
+   try{
+    let url=SUPABASE_URL+'/rest/v1/'+t+'?select=*&limit=30'
+     +(q?'&or=(business_name.ilike.*'+encodeURIComponent(q)+'*,name.ilike.*'+encodeURIComponent(q)+'*)':'');
+    let r=await fetch(url,{headers:SUPA_H});
+    let d=await r.json();
+    if(Array.isArray(d))d.forEach(u=>{
+     if(!u.phone)return;
+     let k=String(u.phone).replace(/\D/g,'').slice(-9);
+     if(!found.has(k))found.set(k,u);
+    });
+   }catch(e){}
+  }
+  let list=[...found.values()].filter(u=>u.business_name||u.businessName||u.name);
+  box.innerHTML=list.length?list.map(u=>{
+   let biz=u.business_name||u.businessName||u.name;
+   let pic=u.profile_pic||u.profilePic||u.photo||'https://via.placeholder.com/100';
+   let verified=u.verified||u.is_verified;
+   return '<div onclick="closeModal(\'sellerSearchModal\');openMerchantProfile(\''+u.phone+'\')" '
+   +'style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f1f5f9;cursor:pointer">'
+   +'<img src="'+pic+'" style="width:52px;height:52px;border-radius:50%;object-fit:cover">'
+   +'<div style="flex:1"><b>'+esc(biz)+(verified?' <span style="color:#16a34a">✔</span>':'')+'</b><br>'
+   +'<span class="small">'+esc(u.name||'')+' • 📍 '+esc(u.city||'')+' '+esc(countryInfo(u.country||'GM')[1])+'</span></div>'
+   +'<span>›</span></div>';
+  }).join(''):'<p class="center small" style="padding:24px">No sellers found</p>';
+ },350);
+}
+</script>
 </body>
 </html>
