@@ -1696,5 +1696,24 @@ toggleFollowStore=async function(){
  openMerchantProfile(target);
 };
 </script>
+ <script>
+/* Profile clean cover fix */
+setInterval(()=>{
+ let sec=document.getElementById('profileSection');
+ let cover=document.getElementById('profileCover');
+ if(!sec||!cover||!sec.offsetParent)return;
+ if(cover.tagName==='IMG'&&cover.src&&!cover.src.includes('100')){
+  cover.style.cssText='width:100%;height:200px;object-fit:cover;display:block;border-radius:16px 16px 0 0;margin:0';
+  let p=cover.parentElement;
+  if(p&&p!==sec){p.style.background='none';p.style.height='auto';p.style.padding='0';p.style.margin='0'}
+ }
+ let avatar=[...sec.querySelectorAll('img')].find(i=>i!==cover);
+ if(avatar&&avatar.src.includes('100')){
+  let c=getCurrent()||{};
+  let src=c.profilePic||c.profile_pic||c.avatar||c.photo||'';
+  if(src)avatar.src=src;
+ }
+},800);
+</script>
 </body>
 </html>
