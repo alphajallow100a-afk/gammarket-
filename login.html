@@ -324,5 +324,31 @@ function finishLogin(u,pass){
 }
 selectSignupCountry('GM');setLang(GM_LANG);
 </script>
+  <script>
+/* All 54 African countries - login */
+[
+["UG","🇺🇬 Uganda","256","UGX","USh "],["TZ","🇹🇿 Tanzania","255","TZS","TSh "],
+["RW","🇷🇼 Rwanda","250","RWF","FRw "],["ZM","🇿🇲 Zambia","260","ZMW","ZK "],
+["ZW","🇿🇼 Zimbabwe","263","USD","$"],["AO","🇦🇴 Angola","244","AOA","Kz "],
+["MZ","🇲🇿 Mozambique","258","MZN","MT "],["CD","🇨🇩 DR Congo","243","CDF","FC "],
+["CG","🇨🇬 Congo","242","XAF","CFA "],["GA","🇬🇦 Gabon","241","XAF","CFA "],
+["BJ","🇧🇯 Benin","229","XOF","CFA "],["TG","🇹🇬 Togo","228","XOF","CFA "],
+["BW","🇧🇼 Botswana","267","BWP","P "],["BI","🇧🇮 Burundi","257","BIF","FBu "],
+["CV","🇨🇻 Cabo Verde","238","CVE","$ "],["CF","🇨🇫 Central African Republic","236","XAF","CFA "],
+["TD","🇹🇩 Chad","235","XAF","CFA "],["KM","🇰🇲 Comoros","269","KMF","CF "],
+["DJ","🇩🇯 Djibouti","253","DJF","Fdj "],["GQ","🇬🇶 Equatorial Guinea","240","XAF","CFA "],
+["ER","🇪🇷 Eritrea","291","ERN","Nfk "],["SZ","🇸🇿 Eswatini","268","SZL","E "],
+["LS","🇱🇸 Lesotho","266","LSL","L "],["LY","🇱🇾 Libya","218","LYD","LD "],
+["MG","🇲🇬 Madagascar","261","MGA","Ar "],["MW","🇲🇼 Malawi","265","MWK","MK "],
+["MU","🇲🇺 Mauritius","230","MUR","Rs "],["NA","🇳🇦 Namibia","264","NAD","N$ "],
+["ST","🇸🇹 São Tomé and Príncipe","239","STN","Db "],["SC","🇸🇨 Seychelles","248","SCR","SR "],
+["SO","🇸🇴 Somalia","252","SOS","S "],["SS","🇸🇸 South Sudan","211","SSP","£ "],
+["SD","🇸🇩 Sudan","249","SDG","SDG "],["TN","🇹🇳 Tunisia","216","TND","DT "]
+].forEach(c=>{if(!COUNTRIES.some(x=>x[0]===c[0]))COUNTRIES.push(c)});
+document.getElementById('suCountry').innerHTML=
+ COUNTRIES.map(c=>'<option value="'+c[0]+'">'+c[1]+' (+'+c[2]+')</option>').join('');
+document.getElementById('suCountry').value='GM';
+selectSignupCountry('GM');
+</script>
 </body>
 </html>
