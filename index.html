@@ -1271,5 +1271,53 @@ async function renderMyProducts(){
 }
 renderProducts();
 </script>
+ <script>
+/* Block enforcement */
+let GM_BLOCKED=false;
+async function checkBlocked(){
+ let c=getCurrent(); if(!c||!c.phone)return;
+ let last9=String(c.phone).replace(/\D/g,'').slice(-9),banned=false;
+ for(let t of['profiles','users']){
+  try{
+   let r=await fetch(SUPABASE_URL+'/rest/v1/'+t+'?select=phone,is_banned&phone=ilike.*'+last9,{headers:SUPA_H});
+   let d=await r.json();
+   if(Array.isArray(d)&&d.some(x=>x.is_banned))banned=true;
+  }catch(e){}
+ }
+ GM_BLOCKED=banned;
+ if(!banned)return;
+ let reason='Breaking GamMarket rules';
+ try{
+  let r=await fetch(SUPABASE_URL+'/rest/v1/support_messages?select=reply&phone=ilike.*'+last9+'&order=created_at.desc&limit=5',{headers:SUPA_H});
+  let d=await r.json(),m=(d||[]).find(x=>x.reply&&x.reply.includes('blocked'));
+  if(m)reason=m.reply;
+ }catch(e){}
+ let o=document.createElement('div');o.id='blockedScreen';
+ o.style.cssText='position:fixed;inset:0;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center';
+ o.innerHTML='<div style="font-size:70px">🚫</div><h2>Account Blocked</h2><p style="color:#64748b;margin:12px 0">'+esc(reason)+'</p>'
+ +'<button class="btn" onclick="document.getElementById(\'blockedScreen\').remove();showSection(\'supportChat\')">🆘 Contact Support</button>'
+ +'<button class="btnGray btn" style="margin-top:10px" onclick="doLogout()">Log out</button>';
+ document.body.appendChild(o);
+}
+const _showSection=showSection;
+showSection=function(s){
+ if(GM_BLOCKED&&!['supportChat','help','privacy','terms'].includes(s)){checkBlocked();return}
+ _showSection(s);
+};
+const _fetchApproved=fetchApprovedProducts;
+fetchApprovedProducts=async function(){
+ let prods=await _fetchApproved(),banned=new Set();
+ for(let t of['profiles','users']){
+  try{
+   let r=await fetch(SUPABASE_URL+'/rest/v1/'+t+'?select=phone&is_banned=eq.true',{headers:SUPA_H});
+   let d=await r.json();
+   if(Array.isArray(d))d.forEach(x=>banned.add(String(x.phone).replace(/\D/g,'').slice(-9)));
+  }catch(e){}
+ }
+ return prods.filter(p=>!banned.has(String(p.sellerPhone||'').replace(/\D/g,'').slice(-9)));
+};
+checkBlocked();
+setInterval(checkBlocked,30000);
+</script>
 </body>
 </html>
