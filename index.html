@@ -1794,5 +1794,18 @@ setTimeout(()=>{
  if(s)openMerchantProfile(s);
 },1200);
 </script>
+ <script>
+/* Share my store button */
+setInterval(()=>{
+ let btns=[...document.querySelectorAll('#merchantProfileBox button')];
+ let mine=btns.find(b=>b.textContent.includes('This is your store'));
+ if(!mine||document.getElementById('shareMyStore'))return;
+ let b=document.createElement('button');
+ b.id='shareMyStore';b.className='btn';b.style.marginTop='8px';
+ b.textContent='↗ Share My Store Link';
+ b.onclick=()=>shareStore();
+ mine.after(b);
+},600);
+</script>
 </body>
 </html>
