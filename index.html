@@ -1886,5 +1886,72 @@ setInterval(()=>{
  document.addEventListener('click',e=>{if(!wrap.contains(e.target))drop.style.display='none'});
 },600);
 </script>
+ <script>
+/* Save/restore pics + pretty logout/password */
+let _gmFetched='',_gmSynced='';
+setInterval(async()=>{
+ let c=getCurrent()||{},last9=String(c.phone||'').replace(/\D/g,'').slice(-9);
+ if(last9.length<7)return;
+ let pics=JSON.parse(localStorage.getItem('gm_pics')||'{}');
+ if((pics.avatar||pics.cover)&&_gmSynced!==last9+pics.avatar.length+pics.cover.length){
+  _gmSynced=last9+pics.avatar.length+pics.cover.length;
+  let data={};if(pics.avatar)data.profile_pic=pics.avatar;if(pics.cover)data.cover_pic=pics.cover;
+  await fetch(SUPABASE_URL+'/rest/v1/users?phone=ilike.*'+last9,{method:'PATCH',
+   headers:{...SUPA_H,'Content-Type':'application/json',Prefer:'return=minimal'},
+   body:JSON.stringify(data)}).catch(()=>{});
+ }
+ if((!pics.avatar||!pics.cover)&&_gmFetched!==last9){
+  _gmFetched=last9;
+  try{
+   let r=await fetch(SUPABASE_URL+'/rest/v1/users?select=*&phone=ilike.*'+last9,{headers:SUPA_H});
+   let u=(await r.json())[0]||{};
+   pics.avatar=pics.avatar||u.profile_pic||u.profilePic||u.photo||'';
+   pics.cover=pics.cover||u.cover_pic||u.coverPic||'';
+   localStorage.setItem('gm_pics',JSON.stringify(pics));
+   c.profilePic=pics.avatar;c.profile_pic=pics.avatar;c.coverPic=pics.cover;c.cover_pic=pics.cover;
+   setCurrent(c);if(typeof showCover==='function')showCover();
+   if(typeof renderProfile==='function')renderProfile();
+  }catch(e){}
+ }
+},1500);
+
+function gmPretty(title,msg,pass,btn,color,cb){
+ let old=document.getElementById('gmPretty');if(old)old.remove();
+ let d=document.createElement('div');d.id='gmPretty';
+ d.style.cssText='position:fixed;inset:0;background:#0008;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+ d.innerHTML='<div style="background:#fff;border-radius:20px;padding:24px;width:100%;max-width:340px;text-align:center">'
+ +'<h3 style="margin:0 0 8px">'+title+'</h3><p class="small">'+msg+'</p>'
+ +(pass?'<input id="gmPass1" type="password" placeholder="New password" class="input" style="margin-top:10px">'
+       +'<input id="gmPass2" type="password" placeholder="Confirm password" class="input" style="margin-top:8px">':'')
+ +'<button id="gmYes" class="btn" style="margin-top:16px;background:'+color+'">'+btn+'</button>'
+ +'<button id="gmNo" class="btnGray btn" style="margin-top:8px">Cancel</button></div>';
+ document.body.appendChild(d);
+ d.querySelector('#gmNo').onclick=()=>d.remove();
+ d.querySelector('#gmYes').onclick=()=>{
+  let v1=pass?d.querySelector('#gmPass1').value.trim():'';
+  let v2=pass?d.querySelector('#gmPass2').value.trim():'';
+  if(pass&&(!v1||v1!==v2)){alert('Passwords do not match');return}
+  d.remove();cb(v1);
+ };
+}
+let _gmAllow=0,_gmQueue=[],_gmPrompt=window.prompt;
+window.prompt=function(m){return _gmQueue.length?_gmQueue.shift():_gmPrompt(m)};
+document.addEventListener('click',e=>{
+ let t=e.target.closest('button,a,div');if(!t||Date.now()<_gmAllow)return;
+ let txt=t.textContent.trim();
+ if(/Logout$/.test(txt)&&txt.length<15){
+  e.preventDefault();e.stopPropagation();
+  gmPretty('🚪 Logout?','You can login again anytime.',false,'Logout','#dc2626',()=>{
+   _gmAllow=Date.now()+1000;t.click();
+  });
+ }
+ if(/^(🔑\s*)?(Edit|Change) Password$/.test(txt)){
+  e.preventDefault();e.stopPropagation();
+  gmPretty('🔑 Edit Password','Enter your new password.',true,'Save Password','#16a34a',v=>{
+   _gmQueue=[v,v];_gmAllow=Date.now()+1000;t.click();
+  });
+ }
+},true);
+</script>
 </body>
 </html>
