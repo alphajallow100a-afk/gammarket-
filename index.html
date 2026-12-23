@@ -1846,6 +1846,7 @@ setInterval(()=>{
     if(ph&&p.business_name&&!stores.has(String(ph).replace(/\D/g,'').slice(-9)))
      stores.set(String(ph).replace(/\D/g,'').slice(-9),{phone:ph,business_name:p.business_name,city:p.city||''});
    });let html='';
+      prods=prods.filter(p=>((p.title||'')+' '+(p.name||'')).toLowerCase().includes(q.toLowerCase()));
    if(stores.size){
     html+='<b class="small">🏪 STORES</b>'+[...stores.values()].map(u=>{
      let biz=u.business_name||u.businessName||u.name;
