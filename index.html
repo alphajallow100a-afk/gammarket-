@@ -1807,5 +1807,60 @@ setInterval(()=>{
  mine.after(b);
 },600);
 </script>
+ <script>
+/* One top search: products + stores */
+try{ssBtn.remove()}catch(e){}
+setInterval(()=>{
+ let inp=[...document.querySelectorAll('input')].find(i=>i.placeholder&&i.placeholder.includes('Search for products'));
+ if(!inp||inp.dataset.gmSearch)return;
+ inp.dataset.gmSearch='1';
+ inp.placeholder='Search products or store name...';
+ let wrap=inp.parentElement;
+ wrap.style.position='relative';
+ let drop=document.createElement('div');
+ drop.id='topSearchDrop';
+ drop.style.cssText='position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:14px;box-shadow:0 10px 30px #0003;z-index:999;max-height:65vh;overflow:auto;display:none;padding:8px 14px';
+ wrap.appendChild(drop);
+ let timer;
+ inp.addEventListener('input',()=>{
+  clearTimeout(timer);
+  let q=inp.value.trim();
+  if(q.length<2){drop.style.display='none';return}
+  timer=setTimeout(async()=>{
+   drop.style.display='block';
+   drop.innerHTML='<p class="small" style="padding:12px">Searching...</p>';
+   let stores=new Map(),prods=[];
+   for(let t of['users','profiles']){
+    try{
+     let r=await fetch(SUPABASE_URL+'/rest/v1/'+t+'?select=*&limit=8&or=(business_name.ilike.*'+encodeURIComponent(q)+'*,name.ilike.*'+encodeURIComponent(q)+'*)',{headers:SUPA_H});
+     let d=await r.json();
+     if(Array.isArray(d))d.forEach(u=>{if(u.phone)stores.set(String(u.phone).replace(/\D/g,'').slice(-9),u)});
+    }catch(e){}
+   }
+   try{
+    let r=await fetch(SUPABASE_URL+'/rest/v1/products?select=*&approved=eq.true&limit=10&or=(title.ilike.*'+encodeURIComponent(q)+'*,name.ilike.*'+encodeURIComponent(q)+'*,business_name.ilike.*'+encodeURIComponent(q)+'*)',{headers:SUPA_H});
+    prods=await r.json();if(!Array.isArray(prods))prods=[];
+   }catch(e){}
+   let html='';
+   if(stores.size){
+    html+='<b class="small">🏪 STORES</b>'+[...stores.values()].map(u=>{
+     let biz=u.business_name||u.businessName||u.name;
+     let pic=u.profile_pic||u.profilePic||u.photo||'https://via.placeholder.com/100';
+     return '<div onclick="document.getElementById(\'topSearchDrop\').style.display=\'none\';openMerchantProfile(\''+u.phone+'\')" style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f1f5f9;cursor:pointer">'
+     +'<img src="'+pic+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><div><b>'+esc(biz)+'</b><br><span class="small">📍 '+esc(u.city||'')+'</span></div></div>';
+    }).join('');
+   }
+   if(prods.length){
+    html+='<b class="small" style="display:block;margin-top:10px">🛍️ PRODUCTS</b>'+prods.map(p=>
+     '<div onclick="document.getElementById(\'topSearchDrop\').style.display=\'none\';openProductDetail(\''+p.id+'\')" style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f1f5f9;cursor:pointer">'
+     +'<img src="'+esc(gmCover(p.image))+'" style="width:42px;height:42px;border-radius:10px;object-fit:cover"><div><b>'+esc(p.title||p.name)+'</b><br><span class="small" style="color:#16a34a">'+gmFmt(p.price,getProductCountry(p,{}))+'</span> <span class="small">'+esc(p.business_name||'')+'</span></div></div>'
+    ).join('');
+   }
+   drop.innerHTML=html||'<p class="small" style="padding:12px">No products or stores found</p>';
+  },400);
+ });
+ document.addEventListener('click',e=>{if(!wrap.contains(e.target))drop.style.display='none'});
+},600);
+</script>
 </body>
 </html>
