@@ -1655,5 +1655,46 @@ document.addEventListener('click',async e=>{
  });
 },true);
 </script>
+ <script>
+/* Real followers */
+const _openStore=openMerchantProfile;
+openMerchantProfile=async function(phone){
+ await _openStore(phone);
+ let last9=String(phone).replace(/\D/g,'').slice(-9);
+ try{
+  let r=await fetch(SUPABASE_URL+'/rest/v1/follows?select=id&following_phone=ilike.*'+last9,{headers:SUPA_H});
+  let d=await r.json();
+  let stats=document.querySelectorAll('#merchantProfileBox .card b');
+  if(stats[1]&&Array.isArray(d))stats[1].textContent=d.length;
+  let c=getCurrent();
+  if(c){
+   let me=String(c.phone).replace(/\D/g,'').slice(-9);
+   let r2=await fetch(SUPABASE_URL+'/rest/v1/follows?select=id&follower_phone=ilike.*'+me,{headers:SUPA_H});
+   let d2=await r2.json();
+   if(stats[2]&&Array.isArray(d2)&&String(phone).replace(/\D/g,'').endsWith(me))stats[2].textContent=d2.length;
+  }
+ }catch(e){}
+};
+toggleFollowStore=async function(){
+ let c=getCurrent();
+ if(!c){alert('Login first');return}
+ let target=GM_MERCHANT.phone;
+ let f=JSON.parse(localStorage.getItem('gm_following')||'[]');
+ let last9=String(target).replace(/\D/g,'').slice(-9);
+ if(f.includes(last9)){
+  await fetch(SUPABASE_URL+'/rest/v1/follows?follower_phone=eq.'+encodeURIComponent(c.phone)+'&following_phone=eq.'+encodeURIComponent(target),
+   {method:'DELETE',headers:SUPA_H});
+ }else{
+  await fetch(SUPABASE_URL+'/rest/v1/follows',{
+   method:'POST',headers:{...SUPA_H,'Content-Type':'application/json',Prefer:'return=minimal'},
+   body:JSON.stringify({follower_phone:c.phone,following_phone:target})
+  });
+  try{await notifyUser(target,'👥 New follower',(c.businessName||c.name||'Someone')+' followed your store')}catch(e){}
+ }
+ let nf=f.includes(last9)?f.filter(x=>x!==last9):[...f,last9];
+ localStorage.setItem('gm_following',JSON.stringify(nf));
+ openMerchantProfile(target);
+};
+</script>
 </body>
 </html>
