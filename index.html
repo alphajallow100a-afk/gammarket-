@@ -1434,5 +1434,47 @@ async function saveEditField(){
  if(typeof renderBadge==='function')renderBadge();
 }
 </script>
+ <script>
+/* Profile cover background */
+let coverDiv=document.createElement('div');
+coverDiv.innerHTML='<img id="profileCover" style="width:100%;height:170px;object-fit:cover;border-radius:16px;margin-bottom:-45px;background:linear-gradient(135deg,#16a34a,#0ea5e9)">';
+let profSec=document.getElementById('profileSection');
+profSec.insertBefore(coverDiv,profSec.firstChild);
+
+let epBox=document.querySelector('#editProfileModal .modalBox');
+let coverEdit=document.createElement('div');
+coverEdit.innerHTML='<img id="editCoverPic" style="width:100%;height:140px;object-fit:cover;background:#e2e8f0">'
++'<div style="text-align:center;padding:8px"><label style="color:#0095f6;font-weight:700;cursor:pointer">Edit background picture'
++'<input type="file" accept="image/*" hidden onchange="uploadCoverPic(event)"></label></div>';
+epBox.insertBefore(coverEdit,epBox.children[1]);
+
+function showCover(){
+ let c=getCurrent()||{},src=c.coverPic||c.cover_pic||'';
+ let a=document.getElementById('profileCover'),b=document.getElementById('editCoverPic');
+ if(src){a.src=src;b.src=src}
+}
+async function uploadCoverPic(e){
+ let f=e.target.files[0];if(!f)return;
+ let img=new Image();img.src=URL.createObjectURL(f);
+ await img.decode();
+ let scale=Math.min(1,1200/img.width),cv=document.createElement('canvas');
+ cv.width=img.width*scale;cv.height=img.height*scale;
+ cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+ let data=cv.toDataURL('image/jpeg',0.72);
+ let c=getCurrent();c.coverPic=data;c.cover_pic=data;setCurrent(c);
+ let users=getUsers(),i=users.findIndex(x=>String(x.phone)===String(c.phone));
+ if(i>=0){users[i]={...users[i],coverPic:data,cover_pic:data};setUsers(users)}
+ showCover();alert('✅ Background updated');
+ for(let t of['users','profiles']){
+  await fetch(SUPABASE_URL+'/rest/v1/'+t+'?phone=eq.'+encodeURIComponent(c.phone),
+   {method:'PATCH',headers:SUPA_H,body:JSON.stringify({cover_pic:data})}).catch(()=>{});
+ }
+}
+const _renderProfile=renderProfile;
+renderProfile=function(){_renderProfile();showCover()};
+const _openEdit=openEditProfile;
+openEditProfile=function(){_openEdit();showCover()};
+showCover();
+</script>
 </body>
 </html>
