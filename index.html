@@ -1361,5 +1361,16 @@ GM_TOWNS=COUNTRIES.map(c=>({town:'All cities',city:'',country:c[0].slice(0,2),la
 let bm=document.getElementById('locBlockedMsg');
 if(bm)bm.textContent='Choose a country available on GamMarket.';
 </script>
+ <script>
+/* Edit profile full screen */
+let ep=document.getElementById('editProfileModal');
+if(ep){
+ ep.classList.add('modalTop');
+ let box=ep.querySelector('.modalBox');
+ box.style.height='100%';
+ box.style.maxHeight='100vh';
+ box.style.borderRadius='0';
+}
+</script>
 </body>
 </html>
