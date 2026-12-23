@@ -1942,7 +1942,9 @@ document.addEventListener('click',e=>{
   if(/Log ?out$/i.test(txt)&&txt.length<15){
   e.preventDefault();e.stopPropagation();
   gmPretty('🚪 Logout?','You can login again anytime.',false,'Logout','#dc2626',()=>{
-   _gmAllow=Date.now()+1000;t.click();
+      _gmAllow=Date.now()+1000;
+   let el=t;while(el&&!el.getAttribute('onclick'))el=el.parentElement;
+   (el||t).click();
   });
  }
  if(/^(🔑\s*)?(Edit|Change) Password$/.test(txt)){
