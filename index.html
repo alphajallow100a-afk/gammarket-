@@ -1631,5 +1631,29 @@ setInterval(()=>{
  },true);
 },600);
 </script>
+ <script>
+/* Fix city showing on store + save to Supabase by last 9 digits */
+setInterval(()=>{
+ let box=document.getElementById('merchantProfileBox');
+ let c=getCurrent()||{};
+ if(box&&box.offsetParent&&c.city&&box.textContent.includes('This is your store')){
+  box.querySelectorAll('p').forEach(p=>{
+   if(p.textContent.includes('Gambia')&&!p.textContent.includes(c.city))
+    p.innerHTML='📍 '+esc(c.city)+' '+p.innerHTML.replace('📍','').trim();
+  });
+ }
+},600);
+
+document.addEventListener('click',async e=>{
+ if(e.target.textContent.trim()!=='Save')return;
+ let inp=document.getElementById('cityInput');
+ if(!inp||!inp.value.trim())return;
+ let c=getCurrent(),last9=String(c.phone).replace(/\D/g,'').slice(-9);
+ await fetch(SUPABASE_URL+'/rest/v1/users?phone=ilike.*'+last9,{
+  method:'PATCH',headers:{...SUPA_H,'Content-Type':'application/json',Prefer:'return=minimal'},
+  body:JSON.stringify({city:inp.value.trim()})
+ });
+},true);
+</script>
 </body>
 </html>
