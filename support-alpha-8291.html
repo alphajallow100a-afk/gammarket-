@@ -682,7 +682,6 @@ loadAll=async function(){
  [['#productApprovalList',prods.filter(p=>!p.approved)],['#approvedProductsList',prods.filter(p=>p.approved)]].forEach(([sel,list])=>{
   document.querySelectorAll(sel+' .user-row').forEach((row,i)=>{let p=list.find(x=>(x.title||x.name)&&row.textContent.includes(x.title||x.name));if(p){row.style.cursor='pointer';row.onclick=e=>{if(e.target.tagName!=='BUTTON')viewProduct(p.id)}}});
  });
- document.body.innerHTML=document.body.innerHTML; /* no-op keep */
  document.querySelectorAll('button,h3,small').forEach(el=>{
   if(el.children.length)return;
   el.textContent=el.textContent.replace(/\bBan Reported\b/g,'Block Reported').replace(/\bUnban\b/g,'Unblock').replace(/\bBan\b/g,'Block').replace(/Banned/g,'Blocked').replace(/Ban \/ Delete/g,'Block / Delete');
