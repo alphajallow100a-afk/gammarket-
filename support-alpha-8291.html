@@ -695,5 +695,21 @@ loadAll=async function(){
  }
 };
 </script>
+  <script>
+/* Block/Unblock fix */
+const _getAllUsers=getAllUsers;
+getAllUsers=async function(){
+ let users=await _getAllUsers();
+ let banned=new Set();
+ for(let t of['profiles','users']){
+  let rows=await supa(t,'select=phone,is_banned&is_banned=eq.true').catch(()=>[]);
+  if(Array.isArray(rows))rows.forEach(r=>banned.add(String(r.phone).replace(/\D/g,'').slice(-9)));
+ }
+ users.forEach(u=>{if(banned.has(String(u.phone).replace(/\D/g,'').slice(-9)))u.is_banned=true});
+ return users;
+};
+const _toggleBan=toggleBan;
+toggleBan=async function(id,ban,phone){await blockUser(phone,ban)};
+</script>
 </body>
 </html>
