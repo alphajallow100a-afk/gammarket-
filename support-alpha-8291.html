@@ -598,5 +598,103 @@ let ms=document.getElementById('mainScreen');
 if(ms && !ms.classList.contains('hidden')) loadAll();
 })();
 </script>
+  <script>
+/* Support Panel Pro Patch */
+const escS=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imgsS=v=>String(v||'').split('|').map(x=>x.trim()).filter(Boolean);
+const waitS=d=>{if(!d)return'';let h=Math.floor((Date.now()-new Date(d))/36e5);return h<1?'⏰ just now':h<24?'⏰ waiting '+h+'h':'⏰ waiting '+Math.floor(h/24)+'d'};
+document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('Clear All')||b.textContent.includes('Effacer'))b.remove()});
+let searchCard=document.createElement('div');searchCard.className='card';
+searchCard.innerHTML='<h3>🔎 Find User by Phone</h3><div style="display:flex;gap:8px"><input id="findPhone" placeholder="e.g. 3456789 or +220..." style="flex:1"><button class="btn btn-green" onclick="findUser()">Search</button></div><div id="findResult"></div>';
+document.querySelector('.stats').after(searchCard);
+let modal=document.createElement('div');modal.id='viewModal';modal.className='modal';
+modal.innerHTML='<div class="modal-box" style="max-height:92vh;overflow:auto"><div id="viewBody"></div><button class="btn btn-gray" style="width:100%;margin-top:10px" onclick="document.getElementById(\'viewModal\').style.display=\'none\'">Close</button></div>';
+document.body.appendChild(modal);
+function openView(html){document.getElementById('viewBody').innerHTML=html;modal.style.display='flex'}
+async function findUser(){
+ let q=document.getElementById('findPhone').value.replace(/\D/g,'').slice(-9);
+ if(q.length<7)return alert('Type at least 7 digits');
+ let users=await getAllUsers(),u=users.find(x=>String(x.phone).replace(/\D/g,'').endsWith(q));
+ document.getElementById('findResult').innerHTML=u?userCard(u):'<p style="color:#ef4444">❌ No user with that phone</p>';
+ if(u)loadUserExtra(u.phone);
+}
+function userCard(u){
+ return '<div style="background:#f8fafc;padding:12px;border-radius:12px">'
+ +(u.photo||u.profile_photo?'<img src="'+escS(u.photo||u.profile_photo)+'" style="width:70px;height:70px;border-radius:50%;object-fit:cover">':'')
+ +'<br><b style="font-size:18px">'+escS(u.name)+'</b> '+(gmCountryOf(u)==='SN'?'🇸🇳':'🇬🇲')
+ +'<br><small>📞 '+escS(u.phone)+' • ✉️ '+escS(u.email||'-')+(u.businessName?'<br>🏪 '+escS(u.businessName):'')
+ +'<br>'+(u.is_verified?'✅ Verified':'❌ Not Verified')+' • '+escS(u.verification_status)+(u.is_banned?' • 🚫 <b style="color:red">BLOCKED</b>':'')
+ +'<br>Joined: '+(u.created_at?new Date(u.created_at).toLocaleDateString():'-')+'</small><div id="userExtra">Loading products...</div>'
+ +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'
+ +(u.is_banned?'<button class="btn btn-green" onclick="blockUser(\''+u.phone+'\',false)">✅ Unblock User</button>'
+ :'<button class="btn btn-yellow" onclick="blockUser(\''+u.phone+'\',true)">🚫 Block User</button>')
+ +'<button class="btn btn-blue" onclick="messageCustomer(\''+u.phone+'\')">💬 Message User</button>'
+ +'<button class="btn btn-gray" onclick="viewIdUser(\''+u.phone+'\')">🪪 View ID</button>'
+ +'<button class="btn btn-red" onclick="deleteUserByPhone(\''+u.phone+'\',\''+escS(u.name).replace(/'/g,'')+'\')">🗑 Delete User Account</button></div></div>';
+}
+async function loadUserExtra(phone){
+ let prods=(await getAllProducts()).filter(p=>String(p.seller_phone||p.merchant_phone||'').replace(/\D/g,'').endsWith(String(phone).replace(/\D/g,'').slice(-9)));
+ let el=document.getElementById('userExtra');if(!el)return;
+ el.innerHTML='<br><b>🛍️ Products: '+prods.length+'</b> ('+prods.filter(p=>p.approved).length+' live, '+prods.filter(p=>!p.approved).length+' pending)'
+ +prods.slice(0,10).map(p=>'<div onclick="viewProduct(\''+p.id+'\')" style="display:flex;gap:8px;align-items:center;margin-top:8px;cursor:pointer"><img src="'+escS(imgsS(p.image)[0])+'" style="width:45px;height:45px;object-fit:cover;border-radius:8px"><small><b>'+escS(p.title||p.name)+'</b> '+gmFmtSupport(p.price)+' '+(p.approved?'✅':'⏳')+' 📷'+imgsS(p.image).length+'</small></div>').join('');
+}
+async function viewIdUser(phone){
+ let u=(await getAllUsers()).find(x=>String(x.phone)===String(phone));if(!u)return;
+ openView('<h3>🪪 '+escS(u.name)+'</h3><small>'+escS(u.phone)+' • '+escS(u.verification_status)+'</small>'
+ +(u.id_photo?'<p><b>Front</b></p><img src="'+escS(u.id_photo)+'" style="width:100%;border-radius:12px" onclick="window.open(this.src)">':'<p>⚠️ No front ID</p>')
+ +(u.id_back_photo?'<p><b>Back</b></p><img src="'+escS(u.id_back_photo)+'" style="width:100%;border-radius:12px" onclick="window.open(this.src)">':'<p>⚠️ No back ID</p>')
+ +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-green" style="flex:1" onclick="if(confirm(\'Approve ID?\')){approveUser(\''+u.id+'\',\''+u.phone+'\');document.getElementById(\'viewModal\').style.display=\'none\'}">✓ Approve ID</button>'
+ +'<button class="btn btn-red" style="flex:1" onclick="if(confirm(\'Reject ID?\')){rejectUser(\''+u.id+'\',\''+u.phone+'\');document.getElementById(\'viewModal\').style.display=\'none\'}">✕ Reject ID</button></div>');
+}
+async function viewProduct(id){
+ let p=(await getAllProducts()).find(x=>String(x.id)===String(id));if(!p)return;
+ let a=imgsS(p.image);
+ openView('<div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px">'+a.map(x=>'<img src="'+escS(x)+'" style="min-width:100%;height:300px;object-fit:cover;scroll-snap-align:start">').join('')+'</div>'
+ +'<small>📷 '+a.length+' photos • swipe</small><h3>'+escS(p.title||p.name)+'</h3><b style="color:#16a34a">'+gmFmtSupport(p.price)+'</b>'
+ +'<br><small>Merchant: '+escS(p.business_name||p.merchant_name||'')+'<br>Phone: '+escS(p.seller_phone||p.merchant_phone||'')+'<br>Category: '+escS(p.category||'')+'<br>'+(p.approved?'✅ Live':'⏳ Pending')+' '+waitS(p.created_at)+'</small>'
+ +'<div style="display:flex;gap:8px;margin-top:10px">'+(!p.approved?'<button class="btn btn-green" style="flex:1" onclick="if(confirm(\'Accept product?\')){approveProduct(\''+p.id+'\');document.getElementById(\'viewModal\').style.display=\'none\'}">✓ Accept</button>':'')
+ +'<button class="btn btn-red" style="flex:1" onclick="deleteProduct(\''+p.id+'\');document.getElementById(\'viewModal\').style.display=\'none\'">Delete</button></div>');
+}
+async function blockUser(phone,block){
+ let reason='';
+ if(block){reason=prompt('Reason for blocking '+phone+'? (user will see it)','Breaking GamMarket rules');if(reason===null)return}
+ if(!confirm((block?'🚫 BLOCK ':'✅ UNBLOCK ')+phone+'?'))return;
+ await supaUpdateByPhone('profiles',phone,{is_banned:block});
+ await supaUpdateByPhone('users',phone,{is_banned:block});
+ await supaInsert('support_messages',{phone:phone,name:'Admin',message:'Support message',reply:block?'🚫 Your account has been blocked by Support. Reason: '+reason:'✅ Your account has been unblocked. Welcome back to GamMarket!'});
+ alert(block?'🚫 Blocked':'✅ Unblocked');loadAll();findUser();
+}
+async function deleteUserByPhone(phone,name){
+ if(prompt('⚠️ DELETE '+name+' ('+phone+') forever?\nType DELETE to confirm')!=='DELETE')return;
+ let delProds=confirm('Also delete all their products?');
+ if(delProds){let prods=await getAllProducts();for(let p of prods)if(String(p.seller_phone||p.merchant_phone||'').replace(/\D/g,'').endsWith(String(phone).replace(/\D/g,'').slice(-9)))await supaDelete('products',p.id)}
+ for(let t of['profiles','users'])await fetch(SUPABASE_URL+'/rest/v1/'+t+'?phone=eq.'+encodeURIComponent(phone),{method:'DELETE',headers:H}).catch(()=>{});
+ alert('🗑 Account deleted');document.getElementById('findResult').innerHTML='';loadAll();
+}
+/* Tap-to-view rows + Block wording */
+const _loadAll=loadAll;
+loadAll=async function(){
+ await _loadAll();
+ document.querySelectorAll('#pendingIdsList > div').forEach(d=>{d.style.cursor='pointer'});
+ let users=await getAllUsers(),pending=users.filter(u=>u.verification_status==='pending');
+ document.querySelectorAll('#pendingIdsList > div').forEach((d,i)=>{if(pending[i])d.onclick=e=>{if(e.target.tagName!=='BUTTON')viewIdUser(pending[i].phone)}});
+ let prods=await getAllProducts();
+ [['#productApprovalList',prods.filter(p=>!p.approved)],['#approvedProductsList',prods.filter(p=>p.approved)]].forEach(([sel,list])=>{
+  document.querySelectorAll(sel+' .user-row').forEach((row,i)=>{let p=list.find(x=>(x.title||x.name)&&row.textContent.includes(x.title||x.name));if(p){row.style.cursor='pointer';row.onclick=e=>{if(e.target.tagName!=='BUTTON')viewProduct(p.id)}}});
+ });
+ document.body.innerHTML=document.body.innerHTML; /* no-op keep */
+ document.querySelectorAll('button,h3,small').forEach(el=>{
+  if(el.children.length)return;
+  el.textContent=el.textContent.replace(/\bBan Reported\b/g,'Block Reported').replace(/\bUnban\b/g,'Unblock').replace(/\bBan\b/g,'Block').replace(/Banned/g,'Blocked').replace(/Ban \/ Delete/g,'Block / Delete');
+ });
+ let blocked=users.filter(u=>u.is_banned);
+ let cl=document.getElementById('customerList');
+ if(cl&&blocked.length&&!document.getElementById('blockedBox')){
+  let b=document.createElement('div');b.id='blockedBox';b.innerHTML='<h4 style="color:red;margin:10px 0">🚫 Blocked Users ('+blocked.length+')</h4>'
+  +blocked.map(u=>'<div class="user-row"><div style="flex:1"><b>'+escS(u.name)+'</b><br><small>'+escS(u.phone)+'</small></div><button class="btn btn-green" onclick="blockUser(\''+u.phone+'\',false)">✅ Unblock</button></div>').join('');
+  cl.prepend(b);
+ }
+};
+</script>
 </body>
 </html>
