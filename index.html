@@ -1504,5 +1504,85 @@ openMerchantProfile=async function(phone){
  box.insertBefore(img,box.firstChild);
 };
 </script>
+ <script>
+/* Merchant store redesign */
+let GM_MERCHANT=null;
+openMerchantProfile=async function(phone){
+ showSection('merchant');
+ let box=document.getElementById('merchantProfileBox');
+ box.innerHTML='<p class="center small" style="padding:30px">Loading store...</p>';
+ let last9=String(phone||'').replace(/\D/g,'').slice(-9),u=null;
+ for(let t of['users','profiles']){
+  try{
+   let r=await fetch(SUPABASE_URL+'/rest/v1/'+t+'?select=*&phone=ilike.*'+last9,{headers:SUPA_H});
+   let d=await r.json();if(Array.isArray(d)&&d[0]){u=d[0];break}
+  }catch(e){}
+ }
+ let local=getUsers().find(x=>String(x.phone).replace(/\D/g,'').endsWith(last9))||{};
+ let c=getCurrent()||{};
+ if(String(c.phone||'').replace(/\D/g,'').endsWith(last9))local={...local,...c};
+ u={...local,...(u||{})};
+ let prods=(await fetchApprovedProducts()).filter(p=>String(p.sellerPhone).replace(/\D/g,'').endsWith(last9));
+ GM_MERCHANT={u,prods,phone:u.phone||phone};
+ let biz=u.businessName||u.business_name||u.name||'Store';
+ let cover=u.coverPic||u.cover_pic||'';
+ let pic=u.profilePic||u.profile_pic||u.photo||'https://via.placeholder.com/100';
+ let verified=u.verified||u.is_verified||u.verification_status==='verified';
+ let following=JSON.parse(localStorage.getItem('gm_following')||'[]');
+ let isFollowing=following.includes(last9),isMe=String(c.phone||'').replace(/\D/g,'').endsWith(last9);
+ box.innerHTML=
+ (cover?'<img src="'+cover+'" style="width:100%;height:170px;object-fit:cover;border-radius:16px">'
+       :'<div style="height:120px;border-radius:16px;background:linear-gradient(135deg,#16a34a,#0ea5e9)"></div>')
+ +'<div style="text-align:center;margin-top:-45px"><img src="'+pic+'" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#fff">'
+ +'<h2>'+esc(biz)+(verified?' <span style="color:#16a34a">✔</span>':'')+'</h2>'
+ +'<p class="small">📍 '+esc(u.city||'')+' '+esc(countryInfo(u.country||'GM')[1])+'</p>'
+ +(u.bio?'<p style="margin:6px 0">'+esc(u.bio)+'</p>':'')
+ +'<p class="small">'+(verified?'✅ Verified Seller':'❌ Not Verified')+' • Joined '+(u.created_at?new Date(u.created_at).toLocaleDateString():'-')+'</p></div>'
+ +'<div class="card" style="display:flex;justify-content:space-around;text-align:center;margin-top:12px">'
+ +'<div><b>'+prods.length+'</b><br><span class="small">Products</span></div>'
+ +'<div><b>'+(u.followers||0)+'</b><br><span class="small">Followers</span></div>'
+ +'<div><b>'+(u.following||0)+'</b><br><span class="small">Following</span></div></div>'
+ +(isMe?'<button class="btnGray btn" onclick="showSection(\'profile\')">👤 This is your store</button>'
+  :'<div style="display:flex;gap:8px"><button class="btn" style="flex:1;background:'+(isFollowing?'#64748b':'#16a34a')+'" onclick="toggleFollowStore()">'+(isFollowing?'✓ Following':'+ Follow')+'</button>'
+   +'<button class="btn" style="flex:1;background:#25D366" onclick="whatsappSeller(\''+(u.phone||phone)+'\',\'\',0,\'\',\''+(u.country||'GM')+'\')">💬 WhatsApp</button>'
+   +'<button class="btnGray btn" style="width:52px" onclick="shareStore()">↗</button></div>')
+ +'<div style="display:flex;background:#fff;border-radius:12px;margin:14px 0;overflow:hidden">'
+ +'<button id="mtProducts" class="btn" style="border-radius:0" onclick="merchantTab(\'products\')">Products</button>'
+ +'<button id="mtAbout" class="btnGray btn" style="border-radius:0" onclick="merchantTab(\'about\')">About</button></div>'
+ +'<div id="merchantTabBody"></div>'
+ +(!isMe?'<button class="btnGray btn" style="color:#dc2626;margin-top:14px" onclick="reportStore()">🚨 Report this store</button>':'');
+ merchantTab('products');
+};
+function merchantTab(t){
+ let {u,prods}=GM_MERCHANT,el=document.getElementById('merchantTabBody');
+ document.getElementById('mtProducts').className=t==='products'?'btn':'btnGray btn';
+ document.getElementById('mtAbout').className=t==='about'?'btn':'btnGray btn';
+ if(t==='products'){
+  el.innerHTML=prods.length?'<div class="grid" style="padding:0">'+prods.map(productCard).join('')+'</div>'
+   :'<p class="center small" style="padding:24px">No products yet</p>';
+ }else{
+  el.innerHTML='<div class="card small" style="line-height:2">'
+  +'🏪 <b>'+esc(u.businessName||u.business_name||u.name||'')+'</b><br>'
+  +'👤 '+esc(u.name||'')+'<br>📍 '+esc(u.city||'')+', '+esc(countryInfo(u.country||'GM')[1])
+  +'<br>📞 '+esc(u.phone||'')+'<br>'+esc(u.bio||'No bio yet')+'</div>';
+ }
+}
+function toggleFollowStore(){
+ let last9=String(GM_MERCHANT.phone).replace(/\D/g,'').slice(-9);
+ let f=JSON.parse(localStorage.getItem('gm_following')||'[]');
+ f=f.includes(last9)?f.filter(x=>x!==last9):[...f,last9];
+ localStorage.setItem('gm_following',JSON.stringify(f));
+ openMerchantProfile(GM_MERCHANT.phone);
+}
+function shareStore(){
+ let biz=GM_MERCHANT.u.businessName||GM_MERCHANT.u.business_name||'GamMarket store';
+ if(navigator.share)navigator.share({title:biz,text:'Check '+biz+' on GamMarket',url:location.href});
+ else{navigator.clipboard.writeText(location.href);alert('✅ Link copied')}
+}
+function reportStore(){
+ GM_REPORT_TARGET=GM_MERCHANT.phone;
+ document.getElementById('reportModal').classList.add('open');
+}
+</script>
 </body>
 </html>
