@@ -929,7 +929,6 @@ async function changePassword(){
   msg.textContent='✅ Password changed successfully!';msg.style.color='green';
 }
 function doLogout(){
-  if(!confirm('Logout?'))return;
   localStorage.removeItem('gm_currentUser');localStorage.removeItem('gm_loginTime');localStorage.removeItem('gm_lastActivity');
   location.href='login.html';
 }
