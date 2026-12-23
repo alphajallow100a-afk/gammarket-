@@ -1584,5 +1584,18 @@ function reportStore(){
  document.getElementById('reportModal').classList.add('open');
 }
 </script>
+ <script>
+/* View My Store button on profile */
+setInterval(()=>{
+ let edit=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Edit profile'&&b.offsetParent);
+ if(!edit||document.getElementById('viewMyStoreBtn'))return;
+ let btn=document.createElement('button');
+ btn.id='viewMyStoreBtn';btn.className='btn';
+ btn.textContent='🏪 View My Store';
+ btn.style.marginTop='10px';
+ btn.onclick=()=>openMerchantProfile(getCurrent().phone);
+ edit.parentNode.insertBefore(btn,edit.parentNode.nextSibling);
+},600);
+</script>
 </body>
 </html>
