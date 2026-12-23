@@ -1728,32 +1728,7 @@ setInterval(()=>{
  });
 },600);
 </script>
- <script>
-/* Store layout like sample */
-setInterval(()=>{
- let box=document.getElementById('merchantProfileBox');
- if(!box||!box.offsetParent)return;
- let imgs=[...box.querySelectorAll(':scope img')];
- /* first 2 imgs = cover + avatar */
- let cover=imgs[0],avatar=imgs[1];
- if(cover&&cover.naturalWidth>0){
-  cover.style.cssText='width:100%;height:210px;object-fit:cover;border-radius:0;display:block';
- }
- if(avatar){
-  let p=avatar.parentElement;
-  if(p&&p.querySelectorAll('img').length===1&&p.textContent.trim().length<5){
-   p.style.cssText='width:92px;height:92px;margin:-46px 0 6px 16px;display:block;position:relative;z-index:2;border-radius:50%;overflow:hidden;border:4px solid #fff;background:#fff';
-   avatar.style.cssText='width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0';
-  }else{
-   avatar.style.cssText='width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:center;border:4px solid #fff;display:block;margin:-46px 0 6px 16px;position:relative;z-index:2;background:#fff';
-  }
- }
- box.style.textAlign='left';
- box.querySelectorAll('h1,h2,h3').forEach(h=>{
-  h.style.textAlign='left';h.style.marginLeft='16px';
- });
-},500);
-</script>
+
  <script>
 /* Fix profile cover + avatar safely */
 setInterval(()=>{
