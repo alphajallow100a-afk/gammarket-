@@ -1696,44 +1696,5 @@ toggleFollowStore=async function(){
  openMerchantProfile(target);
 };
 </script>
-
-
- <script>
-/* Fix profile cover + avatar safely */
-setInterval(()=>{
- let edit=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Edit profile'&&b.offsetParent);
- if(!edit)return;
- let card=edit;
- while(card&&!card.textContent.includes('WhatsApp:'))card=card.parentElement;
- if(!card||card===document.body)return;
- let c=getCurrent()||{},saved={};
- Object.values(localStorage).forEach(v=>{
-  try{let d=JSON.parse(v);(Array.isArray(d)?d:[d]).forEach(u=>{
-   if(u&&String(u.phone||'').replace(/\D/g,'').slice(-9)===String(c.phone||'').replace(/\D/g,'').slice(-9))saved={...saved,...u};
-  })}catch(e){}
- });
- let coverSrc=c.coverPic||c.cover_pic||c.cover||c.banner||saved.coverPic||saved.cover_pic||saved.cover||saved.banner||'';
- let avatarSrc=c.profilePic||c.profile_pic||c.avatar||c.photo||saved.profilePic||saved.profile_pic||saved.avatar||saved.photo||'';
- let imgs=[...card.querySelectorAll('img')];
- let cover=imgs.find(i=>coverSrc&&i.src===coverSrc)||card.querySelector('.gm-cover-fix');
- if(coverSrc&&!cover){
-  cover=document.createElement('img');cover.className='gm-cover-fix';cover.src=coverSrc;
-  card.prepend(cover);
- }
- if(cover)cover.style.cssText='width:calc(100% + 32px);height:200px;object-fit:cover;border-radius:16px 16px 0 0;display:block;margin:-16px -16px 0 -16px;max-width:none';
- let avatar=imgs.find(i=>i!==cover);
- if(avatar){
-  if(avatarSrc&&avatar.src!==avatarSrc)avatar.src=avatarSrc;
-  let p=avatar.parentElement;
-  if(p&&p!==card&&p.querySelectorAll('img').length===1){
-   p.style.cssText='width:92px;height:92px;margin:'+(cover?'-46px':'10px')+' 0 6px 0;display:block;position:relative;z-index:2;border-radius:50%;overflow:hidden;border:4px solid #fff;background:#fff;align-self:flex-start';
-   avatar.style.cssText='width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0';
-  }else{
-   avatar.style.cssText='width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:center;border:4px solid #fff;display:block;margin:'+(cover?'-46px':'10px')+' 0 6px 0;position:relative;z-index:2;background:#fff;align-self:flex-start';
-  }
- }
- card.style.textAlign='left';
-},500);
-</script>
 </body>
 </html>
