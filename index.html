@@ -2008,7 +2008,7 @@ setInterval(()=>{
 /* Remove Verified bar v2 */
 setInterval(()=>{
  document.querySelectorAll('span,div,b').forEach(el=>{
-  if(el.textContent.trim()!=='Verified')return;
+    if(!el.textContent.includes('Verified')||el.textContent.trim().length>15)return;
   let row=el;
   for(let i=0;i<4&&row.parentElement;i++){
    row=row.parentElement;
