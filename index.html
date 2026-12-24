@@ -2004,18 +2004,21 @@ setInterval(()=>{
  });
 },700);
 </script>
- <script>
-/* Remove sticky Verified bar under logo */
+<script>
+/* Remove Verified bar v2 */
 setInterval(()=>{
- document.querySelectorAll('div,p,span').forEach(el=>{
-  let txt=el.textContent.trim();
-  let r=el.getBoundingClientRect();
-  if(r.top<170&&txt.startsWith('✓ Verified')&&txt.includes('Jallow Enterprise')&&txt.length<90)
-   el.style.display='none';
-  if(r.top<170&&txt.startsWith('Verified')&&txt.includes('Alpha Jallow')&&txt.length<90)
-   el.style.display='none';
+ document.querySelectorAll('span,div,b').forEach(el=>{
+  if(el.textContent.trim()!=='Verified')return;
+  let row=el;
+  for(let i=0;i<4&&row.parentElement;i++){
+   row=row.parentElement;
+   if(row.textContent.includes('Alpha Jallow')&&row.textContent.includes('Jallow Enterprise')
+      &&row.getBoundingClientRect().top<220&&row.textContent.trim().length<100){
+    row.style.display='none';break;
+   }
+  }
  });
-},700);
+},500);
 </script>
 </body>
 </html>
