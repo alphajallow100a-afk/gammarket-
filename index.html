@@ -2004,5 +2004,18 @@ setInterval(()=>{
  });
 },700);
 </script>
+ <script>
+/* Remove sticky Verified bar under logo */
+setInterval(()=>{
+ document.querySelectorAll('div,p,span').forEach(el=>{
+  let txt=el.textContent.trim();
+  let r=el.getBoundingClientRect();
+  if(r.top<170&&txt.startsWith('✓ Verified')&&txt.includes('Jallow Enterprise')&&txt.length<90)
+   el.style.display='none';
+  if(r.top<170&&txt.startsWith('Verified')&&txt.includes('Alpha Jallow')&&txt.length<90)
+   el.style.display='none';
+ });
+},700);
+</script>
 </body>
 </html>
