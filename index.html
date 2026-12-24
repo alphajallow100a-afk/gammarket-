@@ -1974,6 +1974,8 @@ setInterval(()=>{
  if(ec&&cover&&ec.src!==cover)ec.src=cover;
  let pc=document.getElementById('profileCover');
  if(pc&&cover&&pc.src!==cover)pc.src=cover;
+  let mp=document.getElementById('menuPic');
+ if(mp&&avatar&&mp.src!==avatar){mp.src=avatar;mp.style.objectFit='cover'}
  let modal=document.getElementById('editProfileModal');
  if(modal&&avatar){
   modal.querySelectorAll('img').forEach(img=>{
