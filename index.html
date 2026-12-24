@@ -1987,12 +1987,6 @@ setInterval(()=>{
  <script>
 /* Remove small avatar + bigger GamMarket logo */
 setInterval(()=>{
- document.querySelectorAll('img').forEach(img=>{
-  let r=img.getBoundingClientRect();
-  let box=img.parentElement&&img.parentElement.parentElement;
-  if(r.top<130&&box&&box.textContent.includes('Verified'))
-   img.style.display='none';
- });
  document.querySelectorAll('div,span,h1,h2,a,b').forEach(el=>{
   let txt=el.textContent.trim();
   if(/^Gam.*Market$/.test(txt)&&txt.length<20&&el.children.length<4){
