@@ -1936,6 +1936,7 @@ function gmPretty(title,msg,pass,btn,color,cb){
 let _gmAllow=0,_gmQueue=[],_gmPrompt=window.prompt;
 window.prompt=function(m){return _gmQueue.length?_gmQueue.shift():_gmPrompt(m)};
 document.addEventListener('click',e=>{
+  if(e.target.closest('#gmPretty'))return;
  let t=e.target.closest('button,a,div');if(!t||Date.now()<_gmAllow)return;
  let txt=t.textContent.trim();
   if(/Log ?out$/i.test(txt)&&txt.length<15){
