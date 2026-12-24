@@ -175,6 +175,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 </div>
 <div class="installBanner" id="installBanner" style="display:none!important"><div><b>Install GamMarket App</b><div class="small" style="color:#cbd5e1">Fast, offline, full screen</div></div><button class="btn" style="width:auto;padding:9px 16px" onclick="installApp()">Install</button></div>
 <div id="homeSection">
+ <div class="catRow" id="catRow"></div>
 <div class="bannerCarousel" id="bannerCarousel">
 <div class="bannerTrack" id="bannerTrack">
 <div class="bannerSlide" onclick="showDiscount()"><small>GAMBIA • SENEGAL • ONE MARKETPLACE</small><h2>Everything You Need,<br><em>One Marketplace.</em></h2><p>Shop verified sellers across Gambia &amp; Senegal. Chat on WhatsApp, pay on delivery.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()">Shop Discounts →</button><div class="bannerRight">🛍️</div></div>
@@ -184,7 +185,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 </div>
 <div class="bannerDots" id="bannerDots"><button class="bannerDot active" onclick="goBanner(0)"></button><button class="bannerDot" onclick="goBanner(1)"></button><button class="bannerDot" onclick="goBanner(2)"></button></div>
 <div id="countryBanner" class="countryBanner"><span id="countryBannerText">🇬🇲 Showing Gambia stores only</span><span id="countryBannerCount"></span></div>
-<div class="catRow" id="catRow"></div>
 <div class="secHead"><h3>Popular Products</h3><a href="#" onclick="setCat('All');return false">View all →</a></div>
 <div class="grid" id="productGrid"></div>
 <p id="noProducts" class="center small" style="padding:20px;display:none">No products yet. Be first to sell!</p>
