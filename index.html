@@ -1998,30 +1998,5 @@ setInterval(()=>{
  });
 },700);
 </script>
-<script>
-/* Remove Verified bar v2 */
-setInterval(()=>{
- document.querySelectorAll('span,div,b').forEach(el=>{
-    if(!el.textContent.includes('Verified')||el.textContent.trim().length>15)return;
-  let row=el;
-  for(let i=0;i<4&&row.parentElement;i++){
-   row=row.parentElement;
-   if(row.textContent.includes('Alpha Jallow')&&row.textContent.includes('Jallow Enterprise')
-      &&row.getBoundingClientRect().top<220&&row.textContent.trim().length<100){
-    row.style.display='none';break;
-   }
-  }
- });
-},500);
-</script>
- <style>
-html,body{overflow-y:auto!important;height:auto!important;position:static!important}
-</style>
-<script>
-setInterval(()=>{
- document.body.style.overflowY='auto';
- document.documentElement.style.overflowY='auto';
-},800);
-</script>
 </body>
 </html>
