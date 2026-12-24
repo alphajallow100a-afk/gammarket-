@@ -44,9 +44,9 @@ button{font-family:inherit;cursor:pointer;border:none}
 .bannerSlide.slide2{background:linear-gradient(135deg,#7c2d12,#ea580c,#f97316)}
 .bannerSlide.slide3{background:linear-gradient(135deg,#1e3a8a,#2563eb,#0ea5e9)}
 .bannerSlide small{font-size:11px;letter-spacing:1px;opacity:.9;font-weight:700}
-.bannerSlide h2{font-size:22px;line-height:1.1;margin:4px 0 2px;font-weight:900}
+.bannerSlide h2{font-size:30px;line-height:1.1;margin:4px 0 2px;font-weight:900}
 .bannerSlide h2 em{font-style:normal;color:#fde047}
-.bannerSlide p{font-size:12px;opacity:.95}
+.bannerSlide p{font-size:14px;opacity:.95}
 .bannerBtn{background:#fff;color:#166534;font-weight:800;padding:8px 14px;border-radius:20px;font-size:12px;margin-top:10px}
 .bannerRight{position:absolute;right:10px;bottom:0;font-size:70px;opacity:.25}
 .bannerDots{display:flex;justify-content:center;gap:6px;margin-top:8px}
@@ -159,7 +159,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="searchWrap" id="searchWrap">
 <div class="searchBox"><span>🔍</span><input id="searchInput" placeholder="Search for products, shops..." oninput="renderProducts()"><span onclick="document.getElementById('searchInput').value='';renderProducts()">✕</span></div>
 </div>
-<div class="installBanner" id="installBanner"><div><b>Install GamMarket App</b><div class="small" style="color:#cbd5e1">Fast, offline, full screen</div></div><button class="btn" style="width:auto;padding:9px 16px" onclick="installApp()">Install</button></div>
+<div class="installBanner" id="installBanner" style="display:none!important"<div><b>Install GamMarket App</b><div class="small" style="color:#cbd5e1">Fast, offline, full screen</div></div><button class="btn" style="width:auto;padding:9px 16px" onclick="installApp()">Install</button></div>
 <div id="homeSection">
 <div class="bannerCarousel" id="bannerCarousel">
 <div class="bannerTrack" id="bannerTrack">
