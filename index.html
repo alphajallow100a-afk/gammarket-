@@ -1725,7 +1725,7 @@ openMerchantProfile=async function(phone){
    let me=String(c.phone).replace(/\D/g,'').slice(-9);
          let r2=await fetch(SUPABASE_URL+'/rest/v1/follows?select=id&follower_phone=ilike.*'+last9,{headers:SUPA_H});
    let d2=await r2.json();
-   if(stats[2]&&Array.isArray(d2)&&String(phone).replace(/\D/g,'').endsWith(me))stats[2].textContent=d2.length;
+      if(stats[2]&&Array.isArray(d2))stats[2].textContent=d2.length;
   }
  }catch(e){}
 };
