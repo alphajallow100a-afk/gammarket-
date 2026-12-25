@@ -897,7 +897,25 @@ return '<div class="ig-follow-item"><img src="'+esc(pic)+'" onclick="closeModal(
 :'<p class="small center" style="padding:30px">No '+type+' yet</p>');
 document.getElementById('followListModal').classList.add('open');
 }
-function openReportMenu(phone){GM_REPORT_TARGET=phone;document.getElementById('reportModal').classList.add('open')}
+function openReportMenu(phone){
+GM_REPORT_TARGET=phone;
+let d=document.createElement('div');
+d.id='reportMenu';d.className='modal open';
+d.innerHTML='<div class="modalBox" style="text-align:center;padding:10px">'
++'<button class="btn" style="background:#fff;color:#dc2626;border-bottom:1px solid #eee" onclick="document.getElementById(\'reportMenu\').remove();document.getElementById(\'reportModal\').classList.add(\'open\')">🚨 Report account</button>'
++'<button class="btn" style="background:#fff;color:#dc2626;border-bottom:1px solid #eee" onclick="blockAccount()">🚫 Block account</button>'
++'<button class="btn" style="background:#fff;color:#000" onclick="document.getElementById(\'reportMenu\').remove()">Cancel</button></div>';
+d.onclick=e=>{if(e.target===d)d.remove()};
+document.body.appendChild(d);
+}
+function blockAccount(){
+let b=JSON.parse(localStorage.getItem('gm_blocked')||'[]');
+if(!b.includes(GM_REPORT_TARGET))b.push(GM_REPORT_TARGET);
+localStorage.setItem('gm_blocked',JSON.stringify(b));
+let d=document.getElementById('reportMenu');if(d)d.remove();
+alert('🚫 Account blocked. You will not see this store again.');
+showSection('home');
+}
 async function submitReport(){
   let cur=getCurrent(),msg=document.getElementById('reportMsg').value.trim();
   if(!msg)return alert('Please explain why you are reporting');
