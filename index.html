@@ -2148,5 +2148,44 @@ setInterval(()=>{
  }else if(b)b.style.display='none';
 },500);
 </script>
+ <script>
+/* Categories scroll like Home */
+setInterval(()=>{
+ let picks=[...document.querySelectorAll('div,h1,h2,h3,b')].find(x=>x.textContent.trim()==='Picks for You');
+ if(!picks||!picks.offsetParent)return;
+ let el=picks;
+ while(el&&el!==document.body){
+  el.style.setProperty('overflow','visible','important');
+  el.style.setProperty('overflow-y','visible','important');
+  el.style.setProperty('height','auto','important');
+  el.style.setProperty('max-height','none','important');
+  if(getComputedStyle(el).position==='sticky')el.style.setProperty('position','static','important');
+  el=el.parentElement;
+ }
+ /* left menu + right grid parents */
+ document.querySelectorAll('div').forEach(d=>{
+  let t=d.textContent||'';
+  if(d.offsetParent&&t.includes('Just for You')&&t.includes('Picks for You')){
+   d.querySelectorAll('div').forEach(x=>{
+    let s=getComputedStyle(x);
+    if(s.overflowY==='auto'||s.overflowY==='scroll'){
+     x.style.setProperty('overflow-y','visible','important');
+     x.style.setProperty('height','auto','important');
+     x.style.setProperty('max-height','none','important');
+    }
+   });
+  }
+ });
+ /* top All Women Curve Kids Men bar scroll away like Home */
+ let tab=[...document.querySelectorAll('button,div,span')].find(x=>x.offsetParent&&x.textContent.trim()==='Curve'&&x.getBoundingClientRect().top<220);
+ if(tab){
+  let p=tab.parentElement;
+  while(p&&p!==document.body){
+   if(['sticky','fixed'].includes(getComputedStyle(p).position))p.style.setProperty('position','static','important');
+   p=p.parentElement;
+  }
+ }
+},500);
+</script>
 </body>
 </html>
