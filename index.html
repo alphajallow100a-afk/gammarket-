@@ -1587,7 +1587,7 @@ openMerchantProfile=async function(phone){
 :'<div style="height:120px;border-radius:16px;background:linear-gradient(135deg,#16a34a,#0ea5e9)"></div>')
 +(!isMe?'<button onclick="openReportMenu(\''+(u.phone||phone)+'\')" style="position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:#0008;color:#fff;font-size:22px;font-weight:900">⋮</button>':'')
 +'</div>'
- +'<div style="text-align: left;padding:0 16px;margin-top:-45px"><img src="'+pic+'" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#fff">'
++'<div style="position:relative;z-index:5;text-align:left;padding:0 16px;margin-top:-45px"><img src="'+pic+'" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#fff">'
  +'<h2>'+esc(biz)+(verified?' <span style="color:#16a34a">✔</span>':'')+'</h2>'
  +'<p class="small">📍 '+esc(u.city||'')+' '+esc(countryInfo(u.country||'GM')[1])+'</p>'
  +(u.bio?'<p style="margin:6px 0">'+esc(u.bio)+'</p>':'')
