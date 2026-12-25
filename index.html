@@ -865,10 +865,10 @@ function toggleFollow(phone,btn){
   localStorage.setItem('gm_follow_since',JSON.stringify(since));
   updateFollowStats();updateBell();
 }
-function updateFollowStats(){let cur=getCurrent(),f=getFollows();if(!cur)return;let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,'');let me=n(cur.phone);document.getElementById('statFollowers').textContent=f.filter(x=>n(String(x).split('->')[1])===me).length;document.getElementById('statFollowing').textContent=f.filter(x=>n(String(x).split('->')[0])===me).length}
+function updateFollowStats(){let cur=getCurrent(),f=getFollows();if(!cur)return;let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,'');let me=n(cur.phone);document.getElementById('statFollowers').textContent=f.filter(x=>n(String(x).split('_')[1])===me).length;document.getElementById('statFollowing').textContent=f.filter(x=>n(String(x).split('_')[0])===me).length}
 function showFollowList(type){
   let cur=getCurrent(),f=getFollows();
-  let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,''),me=n(cur.phone);let list=type==='followers'?f.filter(x=>n(String(x).split('->')[1])===me).map(x=>String(x).split('->')[0]):f.filter(x=>n(String(x).split('->')[0])===me).map(x=>String(x).split('->')[1]);
+  let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,''),me=n(cur.phone);let list=type==='followers'?f.filter(x=>n(String(x).split('_')[1])===me).map(x=>String(x).split('_')[0]):f.filter(x=>n(String(x).split('_')[0])===me).map(x=>String(x).split('_')[1]);
   let users=getUsers();
   document.getElementById('followListBody').innerHTML=
     '<div style="display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #efefef"><button onclick="closeModal(\'followListModal\')" style="background:none;font-size:20px">←</button><b style="flex:1;text-align:center">'+esc(cur.name||cur.phone)+'</b><span style="width:24px"></span></div>'
