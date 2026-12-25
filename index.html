@@ -2123,7 +2123,7 @@ setInterval(()=>{
  let b=document.getElementById('gmBackBtn');
   if((box&&box.offsetParent)||[...document.querySelectorAll('button,div')].some(x=>x.offsetParent&&x.textContent.trim()==='Followers'&&x.getBoundingClientRect().top<220)){
   if(!b){
-   b=document.createElement('button');b.id='gmBackBtn';b.textContent='←';
+   b=document.createElement('button');b.id='gmBackBtn';b.textContent=';
       b.style.cssText='position:fixed;left:18px;top:46px;width:44px;height:44px;background:#fff;font-size:24px;color:#0284c7;z-index:100001;border:none';
    b.onclick=()=>{document.getElementById('followListModal').style.display='none';showSection('home')};
    document.body.appendChild(b);
