@@ -2087,7 +2087,7 @@ async function openFollowList(type){
   }catch(e){}
   rows.push(u);
  }
- body.innerHTML=rows.map(u=>'<div onclick="closeModal(\'followListModal\');openMerchantProfile(\''+u.phone+'\')" style="display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #f1f5f9;cursor:pointer">'
+  body.innerHTML=rows.map(u=>'<div data-phone="'+u.phone+'" style="display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #f1f5f9;cursor:pointer">'
  +'<img src="'+(u.profile_pic||'https://via.placeholder.com/100')+'" style="width:50px;height:50px;border-radius:50%;object-fit:cover">'
  +'<div><b>'+esc(u.business_name||u.name||'User')+'</b><br><span class="small">'+esc(u.city||'')+'</span></div></div>').join('');
 }
