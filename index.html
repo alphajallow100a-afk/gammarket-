@@ -2094,12 +2094,7 @@ async function openFollowList(type){
 
 setInterval(()=>{
  let stats=document.querySelectorAll('#merchantProfileBox .card > div');
- if(stats.length>=3&&!stats[1].dataset.tap){
-  stats[1].dataset.tap=stats[2].dataset.tap=1;
-  stats[1].style.cursor=stats[2].style.cursor='pointer';
-    stats[1].addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();openFollowList('followers')},true);
-  stats[2].addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();openFollowList('following')},true);
- }
+   if(stats.length>=3){window._s1=stats[1];window._s2=stats[2];stats[1].style.cursor=stats[2].style.cursor='pointer';if(!window._ftap){window._ftap=1;document.addEventListener('click',e=>{if(window._s1&&window._s1.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();openFollowList('followers')}else if(window._s2&&window._s2.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();openFollowList('following')}},true)}}
  let ep=document.getElementById('editProfileModal');
 if(ep&&ep.classList.contains('open')&&!document.getElementById('hideFollowersRow')){
   let c=getCurrent()||{},row=document.createElement('div');
