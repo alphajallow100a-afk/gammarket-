@@ -872,16 +872,22 @@ updateFollowStats();updateBell();setTimeout(loadFollows,800);
 }
 loadFollows();
  function updateFollowStats(){let cur=getCurrent(),f=getFollows();if(!cur)return;let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,'');let me=n(cur.phone);document.getElementById('statFollowers').textContent=f.filter(x=>n(String(x).split('_')[1])===me).length;document.getElementById('statFollowing').textContent=f.filter(x=>n(String(x).split('_')[0])===me).length}
-function showFollowList(type){
-  let cur=getCurrent(),f=getFollows();
-  let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,''),me=n(cur.phone);let list=type==='followers'?f.filter(x=>n(String(x).split('_')[1])===me).map(x=>String(x).split('_')[0]):f.filter(x=>n(String(x).split('_')[0])===me).map(x=>String(x).split('_')[1]);
-  let users=getUsers();
-  document.getElementById('followListBody').innerHTML=
-    '<div style="display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #efefef"><button onclick="closeModal(\'followListModal\')" style="background:none;font-size:20px">←</button><b style="flex:1;text-align:center">'+esc(cur.name||cur.phone)+'</b><span style="width:24px"></span></div>'
-    +'<div class="ig-follow-tabs"><button class="'+(type==='followers'?'active':'')+'" onclick="showFollowList(\'followers\')">Followers</button><button class="'+(type==='following'?'active':'')+'" onclick="showFollowList(\'following\')">Following</button></div>'
-    +(list.length?list.map(ph=>{let u=getUsers().find(x=>String(x.phone).replace(/\D/g,'').replace(/^(220|221)/,'')===String(ph).replace(/\D/g,'').replace(/^(220|221)/,''))||{};return '<div class="ig-follow-item"><img src="'+(u.profilePic||'https://via.placeholder.com/100')+'"><div class="fi-name"><b>'+esc(u.name||ph)+'</b><br><small>'+esc(getBiz(u)||ph)+'</small></div><button class="ig-btn-msg" onclick="closeModal(\'followListModal\');openMerchantProfile(\''+ph+'\')">View</button></div>'}).join('')
-    :'<p class="small center" style="padding:30px">'+(type==='followers'?'No followers yet.':'Not following anyone yet.')+'</p>');
-  document.getElementById('followListModal').classList.add('open');
+async function showFollowList(type){
+let cur=getCurrent(),f=getFollows();if(!cur)return;
+let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,'');
+let me=n(cur.phone);
+let list=f.filter(x=>n(String(x).split('_')[type==='followers'?1:0])===me).map(x=>String(x).split('_')[type==='followers'?0:1]);
+let users=getUsers();
+try{let r=await fetch(SUPABASE_URL+"/rest/v1/users?select=*",{headers:SUPA_H});if(r.ok){let d=await r.json();if(Array.isArray(d))users=d}}catch(e){}
+let findU=ph=>users.find(u=>n(u.phone)===n(ph))||{};
+document.getElementById('followListBody').innerHTML=
+'<div style="display:flex;align-items:center;padding:14px"><button onclick="closeModal(\'followListModal\')" style="background:none;font-size:20px">←</button><b style="flex:1;text-align:center">'+esc(getBiz(cur)||cur.name||'Profile')+'</b><span style="width:24px"></span></div>'
++'<div class="ig-follow-tabs"><button class="'+(type==='followers'?'active':'')+'" onclick="showFollowList(\'followers\')">Followers</button><button class="'+(type==='following'?'active':'')+'" onclick="showFollowList(\'following\')">Following</button></div>'
++(list.length?list.map(ph=>{let u=findU(ph);let name=u.name||u.full_name||u.business_name||u.businessName||ph;let biz=u.business_name||u.businessName||'';let pic=u.profile_pic||u.profilePic||u.avatar||u.photo||u.image||'https://via.placeholder.com/100';
+return '<div class="ig-follow-item"><img src="'+esc(pic)+'" onclick="closeModal(\'followListModal\');openMerchantProfile(\''+ph+'\')"><div class="fi-name" onclick="closeModal(\'followListModal\');openMerchantProfile(\''+ph+'\')"><b>'+esc(name)+'</b><br><span class="small">'+esc(biz||ph)+'</span></div>'
++(n(ph)===me?'':'<button class="'+(isFollowing(ph)?'ig-btn-msg':'ig-btn-follow')+'" onclick="toggleFollow(\''+ph+'\',this)">'+(isFollowing(ph)?'Following':'Follow')+'</button>')+'</div>'}).join('')
+:'<p class="small center" style="padding:30px">No '+type+' yet</p>');
+document.getElementById('followListModal').classList.add('open');
 }
 function openReportMenu(phone){GM_REPORT_TARGET=phone;document.getElementById('reportModal').classList.add('open')}
 async function submitReport(){
