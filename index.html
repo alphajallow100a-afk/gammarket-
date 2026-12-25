@@ -856,15 +856,21 @@ async function openMerchantProfile(phone){
   let prods=filterProducts(await fetchApprovedProducts(),'All','').filter(p=>p.sellerPhone===phone);
   document.getElementById('merchantProductsBox').innerHTML=prods.length?prods.map(productCard).join(''):'<p class="small">No products yet from this store.</p>';
 }
-function toggleFollow(phone,btn){
-  let cur=getCurrent(),f=getFollows(),key=cur.phone+'_'+phone;
-  let since={};try{since=JSON.parse(localStorage.getItem('gm_follow_since')||'{}')}catch(e){}
-  if(f.includes(key)){f=f.filter(x=>x!==key);delete since[phone];if(btn)btn.textContent='❤️ Follow';alert('Unfollowed')}
-  else{f.push(key);since[phone]=Date.now();if(btn)btn.textContent='✓ Following';alert('✅ You follow this store! You will get a notification when they post a new product.')}
-  localStorage.setItem('gm_follows',JSON.stringify(f));
-  localStorage.setItem('gm_follow_since',JSON.stringify(since));
-  updateFollowStats();updateBell();
+async function loadFollows(){try{let r=await fetch(SUPABASE_URL+"/rest/v1/follows?select=*",{headers:SUPA_H});if(r.ok){let d=await r.json();localStorage.setItem('gm_follows',JSON.stringify(d.map(x=>x.follower_phone+'_'+x.following_phone)));updateFollowStats()}}catch(e){}}
+async function toggleFollow(phone,btn){
+let cur=getCurrent();if(!cur)return;
+let f=getFollows(),key=cur.phone+'_'+phone;
+let since={};try{since=JSON.parse(localStorage.getItem('gm_follow_since')||'{}')}catch(e){}
+if(f.includes(key)){f=f.filter(x=>x!==key);delete since[phone];if(btn)btn.textContent='Follow';
+fetch(SUPABASE_URL+"/rest/v1/follows?follower_phone=eq."+encodeURIComponent(cur.phone)+"&following_phone=eq."+encodeURIComponent(phone),{method:'DELETE',headers:SUPA_H});
+}else{f.push(key);since[phone]=Date.now();if(btn)btn.textContent='Following';
+fetch(SUPABASE_URL+"/rest/v1/follows",{method:'POST',headers:{...SUPA_H,'Prefer':'resolution=ignore-duplicates'},body:JSON.stringify({follower_phone:String(cur.phone),following_phone:String(phone)})});
 }
+localStorage.setItem('gm_follows',JSON.stringify(f));
+localStorage.setItem('gm_follow_since',JSON.stringify(since));
+updateFollowStats();updateBell();setTimeout(loadFollows,800);
+}
+loadFollows();
  function updateFollowStats(){let cur=getCurrent(),f=getFollows();if(!cur)return;let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,'');let me=n(cur.phone);document.getElementById('statFollowers').textContent=f.filter(x=>n(String(x).split('_')[1])===me).length;document.getElementById('statFollowing').textContent=f.filter(x=>n(String(x).split('_')[0])===me).length}
 function showFollowList(type){
   let cur=getCurrent(),f=getFollows();
