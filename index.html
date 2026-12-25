@@ -2116,7 +2116,7 @@ setInterval(()=>{
   };
  }
   let fb=document.querySelector('#followListModal button');
- if(fb)fb.onclick=()=>fl.classList.remove('open');
+  if(fb){fb.style.cssText='background:none;font-size:24px;padding:10px 16px;position:relative;z-index:9999';fb.onclick=()=>{fl.style.display='none';fl.classList.remove('open')};}
  document.querySelectorAll('#flBody div[data-phone]').forEach(r=>{
   r.onclick=()=>{fl.classList.remove('open');openMerchantProfile(r.dataset.phone)};
  });
