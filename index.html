@@ -2115,6 +2115,11 @@ setInterval(()=>{
    alert(e.target.checked?'🔒 Followers & following hidden':'👁 Followers & following visible');
   };
  }
+  let fb=document.querySelector('#followListModal button');
+ if(fb)fb.onclick=()=>fl.classList.remove('open');
+ document.querySelectorAll('#flBody div[data-phone]').forEach(r=>{
+  r.onclick=()=>{fl.classList.remove('open');openMerchantProfile(r.dataset.phone)};
+ });
 },600);
 </script>
 </body>
