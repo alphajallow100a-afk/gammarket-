@@ -2082,8 +2082,8 @@ async function openFollowList(type){
  for(let p of phones){
   let l9=String(p).replace(/\D/g,'').slice(-9),u={phone:p};
   try{
-   let rr=await fetch(SUPABASE_URL+'/rest/v1/users?select=name,business_name,profile_pic,phone,city&phone=ilike.*'+l9,{headers:SUPA_H});
-   let dd=await rr.json();if(Array.isArray(dd)&&dd[0])u=dd[0];
+      let rr=await fetch(SUPABASE_URL+'/rest/v1/users?select=*&phone=ilike.*'+l9,{headers:SUPA_H});
+      let dd=await rr.json();if(Array.isArray(dd)&&dd[0]){u=dd[0];u.business_name=u.business_name||u.store_name||u.shop_name||u.name||u.full_name;u.profile_pic=u.profile_pic||u.avatar_url||u.avatar||u.photo||u.image_url||u.profile_picture;}
   }catch(e){}
   rows.push(u);
  }
