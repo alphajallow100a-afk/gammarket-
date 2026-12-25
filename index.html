@@ -1603,8 +1603,7 @@ openMerchantProfile=async function(phone){
  +'<div style="display:flex;background:#fff;border-radius:12px;margin:14px 0;overflow:hidden">'
  +'<button id="mtProducts" class="btn" style="border-radius:0" onclick="merchantTab(\'products\')">Products</button>'
  +'<button id="mtAbout" class="btnGray btn" style="border-radius:0" onclick="merchantTab(\'about\')">About</button></div>'
- +'<div id="merchantTabBody"></div>'
- +(!isMe?'<button class="btnGray btn" style="color:#dc2626;margin-top:14px" onclick="reportStore()">🚨 Report this store</button>':'');
++'';
  merchantTab('products');
 };
 function merchantTab(t){
