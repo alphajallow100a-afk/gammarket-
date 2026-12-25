@@ -2041,5 +2041,81 @@ setInterval(()=>{
  }
 },700);
 </script>
+ <script>
+/* Tap Followers/Following + Hide followers & following */
+let fl=document.createElement('div');
+fl.id='followListModal';fl.className='modal modalTop';
+fl.innerHTML='<div class="modalBox" style="height:100%;max-height:100vh;border-radius:0;padding:0">'
++'<div style="display:flex;align-items:center;padding:14px;border-bottom:1px solid #efefef">'
++'<button onclick="closeModal(\'followListModal\')" style="background:none;font-size:20px">←</button>'
++'<b id="flTitle" style="flex:1;text-align:center"></b><span style="width:24px"></span></div>'
++'<div id="flBody" style="padding:12px"></div></div>';
+document.body.appendChild(fl);
+
+async function openFollowList(type){
+ let phone=GM_MERCHANT.phone,last9=String(phone).replace(/\D/g,'').slice(-9);
+ let c=getCurrent()||{},isMe=String(c.phone||'').replace(/\D/g,'').endsWith(last9);
+ document.getElementById('flTitle').textContent=type==='followers'?'Followers':'Following';
+ let body=document.getElementById('flBody');
+ body.innerHTML='<p class="center small">Loading...</p>';
+ fl.classList.add('open');
+
+ if(!isMe){
+  try{
+   let r=await fetch(SUPABASE_URL+'/rest/v1/users?select=hide_followers&phone=ilike.*'+last9,{headers:SUPA_H});
+   let d=await r.json();
+   if(Array.isArray(d)&&d[0]&&d[0].hide_followers){
+    body.innerHTML='<div class="center" style="padding:50px 20px"><div style="font-size:48px">🔒</div>'
+    +'<b>Can\'t view</b><p class="small">This user hid their followers & following</p></div>';
+    return;
+   }
+  }catch(e){}
+ }
+
+ let col=type==='followers'?'follower_phone':'following_phone';
+ let filter=type==='followers'?'following_phone':'follower_phone';
+ let r=await fetch(SUPABASE_URL+'/rest/v1/follows?select='+col+'&'+filter+'=ilike.*'+last9,{headers:SUPA_H});
+ let d=await r.json();
+ if(!Array.isArray(d)||!d.length){body.innerHTML='<p class="center small" style="padding:24px">No one yet</p>';return}
+
+ let phones=[...new Set(d.map(x=>x[col]))],rows=[];
+ for(let p of phones){
+  let l9=String(p).replace(/\D/g,'').slice(-9),u={phone:p};
+  try{
+   let rr=await fetch(SUPABASE_URL+'/rest/v1/users?select=name,business_name,profile_pic,phone,city&phone=ilike.*'+l9,{headers:SUPA_H});
+   let dd=await rr.json();if(Array.isArray(dd)&&dd[0])u=dd[0];
+  }catch(e){}
+  rows.push(u);
+ }
+ body.innerHTML=rows.map(u=>'<div onclick="closeModal(\'followListModal\');openMerchantProfile(\''+u.phone+'\')" style="display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #f1f5f9;cursor:pointer">'
+ +'<img src="'+(u.profile_pic||'https://via.placeholder.com/100')+'" style="width:50px;height:50px;border-radius:50%;object-fit:cover">'
+ +'<div><b>'+esc(u.business_name||u.name||'User')+'</b><br><span class="small">'+esc(u.city||'')+'</span></div></div>').join('');
+}
+
+setInterval(()=>{
+ let stats=document.querySelectorAll('#merchantProfileBox .card > div');
+ if(stats.length>=3&&!stats[1].dataset.tap){
+  stats[1].dataset.tap=stats[2].dataset.tap=1;
+  stats[1].style.cursor=stats[2].style.cursor='pointer';
+  stats[1].onclick=()=>openFollowList('followers');
+  stats[2].onclick=()=>openFollowList('following');
+ }
+ let ep=document.getElementById('editProfileModal');
+ if(ep&&ep.classList.contains('open')&&!document.getElementById('hideFollowersRow')){
+  let c=getCurrent()||{},row=document.createElement('div');
+  row.id='hideFollowersRow';
+  row.style.cssText='display:flex;justify-content:space-between;align-items:center;background:#fff;padding:14px 16px;margin:10px 0;border-radius:12px';
+  row.innerHTML='<b>🔒 Hide my followers & following</b><input type="checkbox" id="hideFollowersToggle" style="width:22px;height:22px" '+(c.hide_followers?'checked':'')+'>';
+  ep.querySelector('.modalBox').appendChild(row);
+  document.getElementById('hideFollowersToggle').onchange=async e=>{
+   let u=getCurrent();u.hide_followers=e.target.checked;setCurrent(u);
+   await fetch(SUPABASE_URL+'/rest/v1/users?phone=ilike.*'+String(u.phone).replace(/\D/g,'').slice(-9),
+    {method:'PATCH',headers:{...SUPA_H,'Content-Type':'application/json',Prefer:'return=minimal'},
+     body:JSON.stringify({hide_followers:e.target.checked})}).catch(()=>{});
+   alert(e.target.checked?'🔒 Followers & following hidden':'👁 Followers & following visible');
+  };
+ }
+},600);
+</script>
 </body>
 </html>
