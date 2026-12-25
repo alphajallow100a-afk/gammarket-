@@ -2058,7 +2058,7 @@ async function openFollowList(type){
  document.getElementById('flTitle').textContent=type==='followers'?'Followers':'Following';
  let body=document.getElementById('flBody');
  body.innerHTML='<p class="center small">Loading...</p>';
- fl.classList.add('open');
+ fl.style.display='block';fl.classList.add('open');
 
  if(!isMe){
   try{
