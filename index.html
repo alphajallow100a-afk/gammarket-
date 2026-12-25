@@ -865,12 +865,7 @@ function toggleFollow(phone,btn){
   localStorage.setItem('gm_follow_since',JSON.stringify(since));
   updateFollowStats();updateBell();
 }
-function updateFollowStats(){
-  let cur=getCurrent();if(!cur)return;
-  let f=getFollows();
-  document.getElementById('statFollowers').textContent=f.filter(x=>x.endsWith('_'+cur.phone)).length;
-  document.getElementById('statFollowing').textContent=f.filter(x=>x.startsWith(cur.phone+'_')).length;
-}
+function updateFollowStats(){let cur=getCurrent(),f=getFollows();if(!cur)return;let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,'');let me=n(cur.phone);document.getElementById('statFollowers').textContent=f.filter(x=>n(String(x).split('->')[1])===me).length;document.getElementById('statFollowing').textContent=f.filter(x=>n(String(x).split('->')[0])===me).length}
 function showFollowList(type){
   let cur=getCurrent(),f=getFollows();
   let list=type==='followers'?f.filter(x=>x.endsWith('_'+cur.phone)).map(x=>x.split('_')[0]):f.filter(x=>x.startsWith(cur.phone+'_')).map(x=>x.split('_')[1]);
@@ -878,7 +873,7 @@ function showFollowList(type){
   document.getElementById('followListBody').innerHTML=
     '<div style="display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #efefef"><button onclick="closeModal(\'followListModal\')" style="background:none;font-size:20px">←</button><b style="flex:1;text-align:center">'+esc(cur.name||cur.phone)+'</b><span style="width:24px"></span></div>'
     +'<div class="ig-follow-tabs"><button class="'+(type==='followers'?'active':'')+'" onclick="showFollowList(\'followers\')">Followers</button><button class="'+(type==='following'?'active':'')+'" onclick="showFollowList(\'following\')">Following</button></div>'
-    +(list.length?list.map(ph=>{let u=users.find(x=>x.phone===ph)||{};return '<div class="ig-follow-item"><img src="'+esc(u.profilePic||'https://via.placeholder.com/100')+'"><div class="fi-name"><b>'+esc(getBiz(u)||u.name||ph)+'</b><br><span>'+esc(u.name||ph)+'</span></div><button class="ig-btn-msg" onclick="closeModal(\'followListModal\');openMerchantProfile(\''+ph+'\')">View</button></div>'}).join('')
+    let n=p=>String(p||'').replace(/\D/g,'').replace(/^(220|221)/,''),me=n(cur.phone);let list=type==='followers'?f.filter(x=>n(String(x).split('->')[1])===me).map(x=>String(x).split('->')[0]):f.filter(x=>n(String(x).split('->')[0])===me).map(x=>String(x).split('->')[1]);
     :'<p class="small center" style="padding:30px">'+(type==='followers'?'No followers yet.':'Not following anyone yet.')+'</p>');
   document.getElementById('followListModal').classList.add('open');
 }
