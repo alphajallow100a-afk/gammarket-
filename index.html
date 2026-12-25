@@ -2124,7 +2124,7 @@ setInterval(()=>{
   if((box&&box.offsetParent)||[...document.querySelectorAll('button,div')].some(x=>x.offsetParent&&x.textContent.trim()==='Followers'&&x.getBoundingClientRect().top<220)){
   if(!b){
    b=document.createElement('button');b.id='gmBackBtn';b.textContent='←';
-   b.style.cssText='position:fixed;left:10px;top:64px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0003;font-size:22px;z-index:100001';
+      b.style.cssText='position:fixed;left:18px;top:46px;width:44px;height:44px;background:#fff;font-size:24px;color:#0284c7;z-index:100001;border:none';
    b.onclick=()=>{document.getElementById('followListModal').style.display='none';showSection('home')};
    document.body.appendChild(b);
   }
