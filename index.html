@@ -495,8 +495,7 @@ function applyLang(){
       if(n.nodeType!==3)return;
       if(!GM_ORIG.has(n))GM_ORIG.set(n,n.nodeValue);
       let orig=GM_ORIG.get(n),key=orig.trim();
-      if(GM_LANG==='fr'&&GM_FR[key])n.nodeValue=orig.replace(key,GM_FR[key]);
-      else n.nodeValue=orig;
+      let out=orig;if(GM_LANG==='fr')Object.entries(GM_FR).sort((a,b)=>b[0].length-a[0].length).forEach(p=>{out=out.split(p[0]).join(p[1])});n.nodeValue=out;
     });
     if(el.placeholder){
       if(!el.dataset.enPh)el.dataset.enPh=el.placeholder;
