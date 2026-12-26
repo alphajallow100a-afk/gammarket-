@@ -531,23 +531,15 @@ function waNumber(phone,country){
   let dial=countryInfo(country||GM_COUNTRY)[2];
   return dial+n.replace(/^0+/,'');
 }
-  async function whatsappSeller(phone,name,price,image,country){
-if(isMyProduct(phone))return alert('This is your product!');
-let num=waNumber(phone,country);
-if(!num)return alert('Seller WhatsApp number not available');
-let msg='Hi, is this product available?';
-if(name)msg+='\n'+name+(price?' - '+gmFmt(price,country):'');
-msg+='\nDelivery to: '+(GM_LOCATION.label||'');
-msg+='\nSeller WhatsApp: +'+num;
-try{
-let r=await fetch(image);let b=await r.blob();
-let ext=(b.type.split('/')[1]||'jpg').replace('jpeg','jpg');
-let file=new File([b],'product.'+ext,{type:b.type});
-if(navigator.canShare&&navigator.canShare({files:[file]})){
-await navigator.share({files:[file],text:msg,title:name||'GamMarket Product'});return;
-}
-}catch(e){if(e.name==='AbortError')return}
-window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg+'\n'+image),'_blank');
+  function whatsappSeller(phone,name,price,image,country){
+ if(isMyProduct(phone))return alert('This is your product!');
+ let num=waNumber(phone,country);
+ if(!num)return alert('Seller WhatsApp number not available');
+ let msg='Hi, is this product available?';
+ if(name)msg+='\n'+name+(price?' - '+gmFmt(price,country):'');
+ msg+='\nDelivery to: '+(GM_LOCATION.label||'');
+ if(image)msg+='\n'+image;
+ location.href='whatsapp://send?phone='+num+'&text='+encodeURIComponent(msg);
 }
 function productCard(p){
   let u=getUsers().find(x=>x.phone===p.sellerPhone)||{};
