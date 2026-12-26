@@ -1061,15 +1061,14 @@ function onBadgeTap(){
   document.getElementById('verifyModal').classList.add('open');
 }
 async function submitVerification(){
-  let front=document.getElementById('idFront').files[0],back=document.getElementById('idBack').files[0],msg=document.getElementById('verifyMsg');
-  if(!front||!back){msg.textContent='Select BOTH front and back ID photos';msg.style.color='red';return}
+  let type=document.getElementById('idDocType').value,front=document.getElementById('idFront').files[0],back=document.getElementById('idBack').files[0],msg=document.getElementById('verifyMsg');
+  if(!front||(type!=='Passport'&&!back)){msg.textContent=type==='Passport'?'Select passport photo':'Select BOTH front and back photos';msg.style.color='red';return}
   let cur=getCurrent();msg.textContent='Compressing...';msg.style.color='#16a34a';
   try{
     let f1=await new Promise(r=>compressImage(front,800,0.6,r));
-    let f2=await new Promise(r=>compressImage(back,800,0.6,r));
+    let f2=back?await new Promise(r=>compressImage(back,800,0.6,r)):null;
     msg.textContent='Uploading...';
-    let url1=await uploadToSupabase(f1,'id_front_'+cur.phone,'ids');
-    let url2=await uploadToSupabase(f2,'id_back_'+cur.phone,'ids');
+    let url1=await uploadToSupabase(f1,'id_front_'+cur.phone,'ids');let url2=f2?await uploadToSupabase(f2,'id_back_'+cur.phone,'ids'):url1;
     let data={verification_status:'pending',verified:false,is_verified:false,id_front_url:url1,id_back_url:url2,id_photo:url1};
     for(let table of ['users','profiles']){
       let pr=await fetch(SUPABASE_URL+"/rest/v1/"+table+"?phone=eq."+encodeURIComponent(cur.phone),
