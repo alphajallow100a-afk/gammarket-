@@ -1069,7 +1069,7 @@ async function submitVerification(){
     let f2=back?await new Promise(r=>compressImage(back,800,0.6,r)):null;
     msg.textContent='Uploading...';
     let url1=await uploadToSupabase(f1,'id_front_'+cur.phone,'ids');let url2=f2?await uploadToSupabase(f2,'id_back_'+cur.phone,'ids'):url1;
-    let data={verification_status:'pending',verified:false,is_verified:false,id_front_url:url1,id_back_url:url2,id_photo:url1};
+    let data={verification_status:'pending',verified:false,is_verified:false,id_document_type:type,id_front_url:url1,id_back_url:url2,id_photo:url1};
     for(let table of ['users','profiles']){
       let pr=await fetch(SUPABASE_URL+"/rest/v1/"+table+"?phone=eq."+encodeURIComponent(cur.phone),
         {method:"PATCH",headers:{...SUPA_H,"Prefer":"return=representation"},body:JSON.stringify(data)});
