@@ -711,5 +711,33 @@ getAllUsers=async function(){
 const _toggleBan=toggleBan;
 toggleBan=async function(id,ban,phone){await blockUser(phone,ban)};
 </script>
+  <script>
+/* Document type patch */
+const _loadAllDoc=loadAll;
+loadAll=async function(){
+ await _loadAllDoc();
+ let users=await getAllUsers();
+ let pending=users.filter(u=>u.verification_status==='pending'&&passesCountry(u));
+ document.querySelectorAll('#pendingIdsList > div').forEach((d,i)=>{
+  let u=pending[i];if(!u||d.querySelector('.docTypePill'))return;
+  let type=u.id_document_type||'National ID';
+  d.insertAdjacentHTML('beforeend','<div class="docTypePill" style="margin-top:6px"><span style="background:#dcfce7;color:#166534;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700">🪪 '+type+'</span></div>');
+  if(type==='Passport'){
+    let photos=d.querySelectorAll('.id-photos > div');
+    if(photos[1])photos[1].style.display='none';
+  }
+ });
+};
+viewIdUser=async function(phone){
+ let u=(await getAllUsers()).find(x=>String(x.phone)===String(phone));if(!u)return;
+ let type=u.id_document_type||'National ID';
+ openView('<h3>🪪 '+escS(u.name)+'</h3><small>'+escS(u.phone)+' • '+escS(u.verification_status)+'</small>'
+ +'<p style="margin:8px 0"><span style="background:#dcfce7;color:#166534;padding:4px 12px;border-radius:20px;font-weight:700">🪪 '+type+'</span></p>'
+ +(u.id_photo?'<p><b>Front</b></p><img src="'+escS(u.id_photo)+'" style="width:100%;border-radius:12px" onclick="window.open(this.src)">':'<p>⚠️ No front photo</p>')
+ +(type!=='Passport'?(u.id_back_photo?'<p><b>Back</b></p><img src="'+escS(u.id_back_photo)+'" style="width:100%;border-radius:12px" onclick="window.open(this.src)">':'<p>⚠️ No back photo</p>'):'')
+ +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-green" style="flex:1" onclick="if(confirm(\'Approve ID?\')){approveUser(\''+u.id+'\',\''+u.phone+'\');document.getElementById(\'viewModal\').style.display=\'none\'}">✓ Approve ID</button>'
+ +'<button class="btn btn-red" style="flex:1" onclick="if(confirm(\'Reject ID?\')){rejectUser(\''+u.id+'\',\''+u.phone+'\');document.getElementById(\'viewModal\').style.display=\'none\'}">✕ Reject ID</button></div>');
+};
+</script>
 </body>
 </html>
