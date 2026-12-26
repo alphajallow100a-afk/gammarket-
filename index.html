@@ -1418,6 +1418,7 @@ const _showSection=showSection;
 showSection=function(s){
  if(GM_BLOCKED&&!['supportChat','help','privacy','terms'].includes(s)){checkBlocked();return}
  _showSection(s);
+ setTimeout(()=>applyLang(),50);
 };
 const _fetchApproved=fetchApprovedProducts;
 fetchApprovedProducts=async function(){
