@@ -1139,30 +1139,67 @@ async function openNotifications(){
   updateBell();
 }
 function renderTexts(){
-  let fr=GM_LANG==='fr';
-  document.getElementById('helpCard').innerHTML=(fr?[
-    "1. Acheteur : Inscrivez-vous et achetez immédiatement. Pas de pièce d'identité.",
-    "2. Marchand : Vérifiez votre pièce avant de vendre.",
-    "3. Appuyez sur 💬 WhatsApp Seller sous le produit. Négociez prix et livraison sur WhatsApp.",
-    "4. GamMarket ne garde PAS l'argent. Pas de portefeuille, pas d'escrow. Payez à la livraison, lieu public.",
- "5. Abonnement : 3 mois GRATUITS, puis prix mensuel affiché dans votre devise ("+countryInfo(GM_COUNTRY)[3]+").",
-    "6. Retard : 7 jours de grâce, puis produits cachés jusqu'au paiement.",
-    "7. Signaler : profil marchand → ⋮ en haut à droite."
-  ]:[
-    "1. Buyer: Register and buy immediately. No ID needed.",
-    "2. Merchant: Verify ID before selling.",
-    "3. Tap 💬 WhatsApp Seller under product. Chat, negotiate price and delivery directly on WhatsApp.",
-    "4. GamMarket does NOT hold money. No wallet, no escrow. Pay on delivery, meet in public place.",
- "5. Merchant subscription: 3 months FREE, then monthly price shown in your currency ("+countryInfo(GM_COUNTRY)[3]+").",
-    "6. Late payment: 7 days grace, then products hidden until you pay.",
-    "7. Report or Block: Open merchant profile → ⋮ top right."
-  ]).map(x=>'<div>'+x+'</div>').join('');
-  document.getElementById('privacyCard').innerHTML=fr
-    ?"Vos photos de pièce sont uniquement pour la vérification marchand. Nous ne partageons jamais votre mot de passe.<br><br>1. Les acheteurs n'ont pas besoin de vérification.<br>2. Les pièces marchands sont vues uniquement par l'Admin.<br>3. Votre numéro WhatsApp est utilisé quand un acheteur appuie WhatsApp Seller.<br>4. Nous ne vendons jamais vos données."
-    :"Your ID photos are only for merchant verification. We never share your password. GamMarket does not hold your money.<br><br>1. Buyers do not need ID verification.<br>2. Merchant ID photos are only seen by GamMarket Admin.<br>3. Your WhatsApp number is used when a buyer taps WhatsApp Seller.<br>4. We never sell your data.";
-  document.getElementById('termsCard').innerHTML=fr
-    ?"<b>1. GamMarket</b><br>Marché Gambie &amp; Sénégal. Nous connectons acheteurs et vendeurs, nous ne gardons pas l'argent.<br><br><b>2. Acheter</b><br>Sans pièce, WhatsApp Seller, payez à la livraison.<br><br><b>3. Vendre</b><br>Marchand vérifié.<br><br><b>4. Abonnement</b><br>3 mois GRATUITS, puis 400 D, puis 1 000 D/mois. 7 jours de grâce.<br><br><b>5. Pas de Wallet / Escrow</b><br>Paiement entre acheteur et vendeur."
-    :"<b>1. GamMarket</b><br>Marketplace for Gambia &amp; Senegal. We connect buyers and sellers. We do not own products and we do not hold money.<br><br><b>2. Buying</b><br>Buyer no ID needed. Tap WhatsApp Seller, negotiate, pay on delivery, meet in public.<br><br><b>3. Selling</b><br>Merchant must verify ID.<br><br><b>4. Subscription</b><br>3 months FREE, then D400 month 4-5, then D1,000/month. Senegal 4,800 then 12,000 CFA. 7 days grace.<br><br><b>5. No Wallet / No Escrow</b><br>Payment and delivery between buyer and seller.<br><br><b>6. Prohibited</b><br>No fake products, fraud, harassment.";
+  document.getElementById('helpCard').innerHTML=`
+  <b>General</b><br><br>
+  <b>What is GamMarket?</b><br>An online marketplace by GamMarket Ltd connecting buyers with independent sellers in The Gambia, Senegal and other supported countries.<br><br>
+  <b>Is GamMarket free for buyers?</b><br>Yes. Browsing and contacting sellers on WhatsApp is free. You pay the seller directly for product and delivery you agree.<br><br>
+  <b>Which currency?</b><br>Seller country currency, GMD in The Gambia, CFA/XOF in Senegal, others shown in app.<br><br>
+  <b>How do I change country, town or language?</b><br>Tap location/language in the app and select again.<br><br>
+  <b>Buying</b><br><br>
+  <b>Do I need an account to browse?</b><br>You can browse products. Create account to follow sellers, report/block and use Support properly.<br><br>
+  <b>How do I buy?</b><br>Open product, tap WhatsApp seller, agree price, size, delivery and payment. GamMarket has no product checkout.<br><br>
+  <b>How do I pay seller?</b><br>Directly as agreed with seller. Pay on delivery is recommended. Check product before paying.<br><br>
+  <b>Does GamMarket deliver or refund?</b><br>No. Seller arranges delivery and is responsible for product and refund agreement. Report scam accounts in app.<br><br>
+  <b>What does Verified mean?</b><br>Seller ID was approved by GamMarket. It is not a guarantee, still check product and seller carefully.<br><br>
+  <b>Sellers</b><br><br>
+  <b>How do I become a seller?</b><br>Register as merchant, verify ID, wait approval, then post products for review.<br><br>
+  <b>Which ID is accepted?</b><br>National ID, Passport, or Driver's Licence only. Passport front only, others front and back, clear photos.<br><br>
+  <b>Why is my product not showing?</b><br>It may be waiting approval, rejected, seller unverified, subscription expired, or buyer selected another country/town.<br><br>
+  <b>How do I receive product payment?</b><br>Buyer pays you directly as agreed on WhatsApp. GamMarket does not collect product payment.<br><br>
+  <b>How do I set shop location?</b><br>In your shop/profile, set shop pin on map so buyers can find you.<br><br>
+  <b>Subscription</b><br><br>
+  <b>Is there a free period?</b><br>Yes, new merchants get 90 days free.<br><br>
+  <b>How much after free?</b><br>Gambia D400/month, later D1,000/month. Senegal 4,800 CFA/month, later 12,000 CFA/month. Your exact price is shown in app.<br><br>
+  <b>How do I pay subscription?</b><br>Through Modem Pay in the app. Activation is automatic after confirmation. Do not send proof to Support.<br><br>
+  <b>Payment succeeded but not active?</b><br>Contact Support with phone number and Modem Pay reference. Never send PIN.<br><br>
+  <b>What happens when subscription expires?</b><br>Selling may lock and products may stop showing until renewal, with any grace period shown in app.<br><br>
+  <b>Account and Safety</b><br><br>
+  <b>I forgot password / cannot login?</b><br>Contact Support on WhatsApp +220 877 859 091.<br><br>
+  <b>How do I report or block?</b><br>Open seller/product, tap report or block, choose reason. For scam, also contact Support with screenshots.<br><br>
+  <b>How do I delete account or ID document?</b><br>Contact Support. Deleting ID makes account unverified and stops selling.<br><br>
+  <b>Who do I contact?</b><br>GamMarket Ltd, Kotu Layout, The Gambia. Alpha Jallow, +220 877 859 091, alphajallow9091@gmail.com.`;
+
+  document.getElementById('privacyCard').innerHTML=`
+  <b>1. Introduction</b><br>GamMarket is operated by GamMarket Ltd, Kotu Layout, The Gambia. This policy explains what information we collect, why we use it, who receives it, and how to ask about, correct or delete your information. Contact person: Alpha Jallow, +220 877 859 091, alphajallow9091@gmail.com.<br><br>
+  <b>2. Information we collect</b><br>Account and profile: name, phone/WhatsApp number, password, business name, profile photo, bio, country and town. Merchant verification: document type and photos of National ID, Passport, or Driver's Licence only. Passport is front only, others front and back. Buyers do not submit ID. Listings: product photos, name, price, category, sizes, shop location if you set shop pin. Activity: products, follows, reports, blocks, support messages, notification reading. Location: selected town/country, and GPS only when you tap locate or set shop pin and allow permission. Subscription: Modem Pay status, amount, reference and expiry. We do not receive or store your PIN. Technical: device/browser information and local storage for login, language, country and preferences.<br><br>
+  <b>3. Why we use it</b><br>To create and secure your account, show your shop and products, let buyers contact you on WhatsApp, review merchant ID and products, activate subscription automatically through Modem Pay, send support replies and announcements, handle reports and fraud, and improve GamMarket.<br><br>
+  <b>4. What other users see</b><br>Business name, profile photo, products, prices, town/country, shop map pin if set, Verified badge, followers count, and WhatsApp number when they tap to contact you. ID photos, password and subscription payment details are not shown to other users.<br><br>
+  <b>5. Verification documents</b><br>Submit ID only through app verification page. Do not send ID by WhatsApp or email. Only authorised Support/admin can view it. Verified badge does not guarantee seller conduct or product quality. You may ask Support to delete your ID document; account returns to unverified and selling stops until you verify again.<br><br>
+  <b>6. Location and map</b><br>Selected town/country decides products shown first. Shop pin helps buyers find your shop. GamMarket does not track live movement. You can refuse GPS and still browse and buy.<br><br>
+  <b>7. Payments</b><br>Product payment is agreed directly between buyer and seller. GamMarket does not collect product payment. Merchant subscription is paid through Modem Pay under its own terms and privacy practices. We receive confirmation, amount and reference to activate automatically. No proof needs to be sent to Support.<br><br>
+  <b>8. Sharing</b><br>We do not sell personal information. Shared only as needed with users you contact, authorised Support/admin, and providers running GamMarket, including Supabase, Modem Pay, WhatsApp, and OpenStreetMap/Leaflet. Information may be stored outside The Gambia. We may disclose where required by law or to investigate fraud and safety reports.<br><br>
+  <b>9. Retention and deletion</b><br>Account, listing and verification information is kept while account exists. Support, report, subscription and security records may be kept longer for disputes, fraud prevention or legal obligations. Ask Support to delete account, ID document, or specific information. Deletion may not immediately remove backups, messages already received by others, or records required by law.<br><br>
+  <b>10. Your rights</b><br>Ask to see, correct or delete your information, object to promotional messages, or ask why a decision was made. Contact Support, WhatsApp +220 877 859 091, or alphajallow9091@gmail.com. Never send password or PIN.<br><br>
+  <b>11. Security and local storage</b><br>We use passwords and access controls, but no internet service is 100% secure. Keep password private. Local storage saves login, language, location and preferences; clearing browser data may log you out.<br><br>
+  <b>12. Children</b><br>Merchants must be at least 18 and verify ID before selling. Buyers under 18 should use GamMarket with parent or guardian guidance.<br><br>
+  <b>13. Changes</b><br>We may update this policy. Material changes will be announced in app or by Support notice where reasonably possible.<br><br>
+  <b>Contact:</b> GamMarket Ltd, Kotu Layout, The Gambia. Alpha Jallow, +220 877 859 091, alphajallow9091@gmail.com.`;
+
+  document.getElementById('termsCard').innerHTML=`
+  <b>1. About GamMarket</b><br>GamMarket is operated by GamMarket Ltd, Kotu Layout, The Gambia. Contact person: Alpha Jallow, +220 877 859 091, alphajallow9091@gmail.com. By creating an account or using GamMarket, you agree to these Terms. If you do not agree, do not use the service.<br><br>
+  <b>2. What GamMarket does</b><br>GamMarket connects buyers with independent sellers in The Gambia, Senegal and other supported countries. GamMarket does not own, sell or deliver products listed. Seller is responsible for product, price, quality, delivery and after-sale support. GamMarket Ltd provides platform, product approval, merchant verification, subscriptions and support.<br><br>
+  <b>3. Accounts</b><br>Provide accurate name, phone/WhatsApp, business name, country and town, and keep them updated. Keep password private. Do not impersonate another person or business. Tell Support if you suspect unauthorised access. Merchants must be at least 18.<br><br>
+  <b>4. Merchant verification</b><br>Merchant must verify identity before selling. Accepted only: National ID, Passport, or Driver's Licence. Clear front and back photos, passport front only. Support may approve or reject. Verified badge means document was approved; it is not a guarantee of seller, product, delivery or refund. Buyers do not need ID.<br><br>
+  <b>5. Listings</b><br>Sellers must have right to sell and describe name, price, condition, size and availability honestly. Products are reviewed before approval and may be rejected or removed. No unlawful, stolen, counterfeit, unsafe or prohibited items. You keep ownership of photos/text, but allow GamMarket Ltd to display them to operate your listing.<br><br>
+  <b>6. Buying and payment</b><br>No in-app checkout for products. Buyer contacts seller on WhatsApp and agrees price, delivery and payment directly. GamMarket Ltd does not collect product payment, hold escrow, or guarantee refund. Check product before paying. Pay on delivery recommended. Never send Wave, bank or account PIN.<br><br>
+  <b>7. Subscription and Modem Pay</b><br>New merchants get 90 days free. After that: Gambia D400/month, later D1,000/month; Senegal 4,800 CFA/month, later 12,000 CFA/month, as shown in app. Pay through Modem Pay in app. Activation is automatic after Modem Pay confirms. Do not send proof to Support. If payment succeeds but subscription does not activate, contact Support with phone number and reference. Never send PIN. If subscription expires, selling may lock and products may stop showing until renewal, with any grace period shown in app. Fees generally non-refundable, subject to applicable law.<br><br>
+  <b>8. Prices and currency</b><br>Prices in seller country currency, GMD in The Gambia and CFA/XOF in Senegal. Confirm final price and delivery fee before paying. Discounts must be genuine.<br><br>
+  <b>9. Reports, blocking and restrictions</b><br>Report or block for scam, fake products, harassment, spam or abuse. GamMarket Ltd may warn, remove products, reject verification, block or delete accounts for safety, fraud, unlawful activity or breach. Contact Support if decision is mistaken.<br><br>
+  <b>10. Prohibited conduct</b><br>No fraud, scam, fake products/prices, harassment, manipulating followers/reviews, malware, attacking service, evading subscription, or misusing users' phone numbers/personal information.<br><br>
+  <b>11. Availability and responsibility</b><br>Service may be unavailable during maintenance, network or third-party problems. Uninterrupted access not guaranteed. Sellers remain responsible for products and promises. Nothing removes rights applicable law does not allow us to exclude.<br><br>
+  <b>12. Changes and law</b><br>We may update Terms and future subscription prices. Material changes announced in app or Support notice where reasonably possible. Gambian law governs, subject to mandatory rights in user's country.<br><br>
+  <b>Contact:</b> GamMarket Ltd, Kotu Layout, The Gambia. Alpha Jallow, +220 877 859 091, alphajallow9091@gmail.com.`;
+}
 }
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{
