@@ -469,8 +469,35 @@ function showSection(s){
   if(s==='profile')renderProfile();
   if(s==='supportChat')loadSupportChat();
   window.scrollTo({top:0});
+}function setLang(l){GM_LANG=l;localStorage.setItem('gm_lang',l);document.getElementById('btnEN').className=l==='en'?'langBtn active':'langBtn';document.getElementById('btnFR').className=l==='fr'?'langBtn active':'langBtn';renderTexts();renderProducts();applyLang()}
+const GM_FR={
+"Home":"Accueil","Categories":"Catégories","Map":"Carte","Sell":"Vendre","Profile":"Profil",
+"Search products, shops...":"Rechercher produits, boutiques...",
+"All":"Tout","Verified Sellers":"Vendeurs vérifiés","Shops Near You":"Boutiques près de vous",
+"Help":"Aide","Privacy Policy":"Politique de confidentialité","Terms":"Conditions",
+"Support":"Support","Settings":"Paramètres","Logout":"Déconnexion","Login":"Connexion","Register":"Inscription",
+"WhatsApp Seller":"WhatsApp du vendeur","Follow":"Suivre","Following":"Suivi","Report":"Signaler","Block":"Bloquer",
+"Post Product":"Publier un produit","My Products":"Mes produits","Subscription":"Abonnement",
+"Choose your country":"Choisissez votre pays","Choose your town":"Choisissez votre ville",
+"Save":"Enregistrer","Cancel":"Annuler","Delete":"Supprimer","Edit":"Modifier","Back":"Retour",
+"Loading...":"Chargement...","No products yet":"Aucun produit pour le moment"
+};
+let GM_ORIG=new WeakMap();
+function applyLang(){
+  document.querySelectorAll('body *').forEach(el=>{
+    el.childNodes.forEach(n=>{
+      if(n.nodeType!==3)return;
+      if(!GM_ORIG.has(n))GM_ORIG.set(n,n.nodeValue);
+      let orig=GM_ORIG.get(n),key=orig.trim();
+      if(GM_LANG==='fr'&&GM_FR[key])n.nodeValue=orig.replace(key,GM_FR[key]);
+      else n.nodeValue=orig;
+    });
+    if(el.placeholder){
+      if(!el.dataset.enPh)el.dataset.enPh=el.placeholder;
+      el.placeholder=(GM_LANG==='fr'&&GM_FR[el.dataset.enPh])?GM_FR[el.dataset.enPh]:el.dataset.enPh;
+    }
+  });
 }
-function setLang(l){GM_LANG=l;localStorage.setItem('gm_lang',l);document.getElementById('btnEN').className=l==='en'?'langBtn active':'langBtn';document.getElementById('btnFR').className=l==='fr'?'langBtn active':'langBtn';renderTexts();renderProducts()}
 function goBanner(i){GM_BANNER_IDX=i;document.getElementById('bannerTrack').style.transform='translateX(-'+i*100+'%)';document.querySelectorAll('.bannerDot').forEach((d,x)=>d.className='bannerDot'+(x===i?' active':''))}
 let GM_BANNER_TIMER=setInterval(()=>goBanner((GM_BANNER_IDX+1)%3),4000),GM_TOUCH_X=null,GM_SWIPED=false;
 function restartBanner(){clearInterval(GM_BANNER_TIMER);GM_BANNER_TIMER=setInterval(()=>goBanner((GM_BANNER_IDX+1)%3),4000)}
