@@ -746,7 +746,7 @@ function renderSell(){
   document.getElementById('sellNextDue').textContent=getSubAge(cur)<90?'FREE - '+(90-getSubAge(cur))+' days left':gmFmt(getDueFee(cur))+' / month';
   document.getElementById('sellDue').textContent=gmFmt(getDueFee(cur));
   let gate=document.getElementById('sellPayGate'),inner=document.getElementById('sellInner');
-  if(!isVerifiedUser(cur)){gate.innerHTML='🔴 Unverified';inner.style.display='none';return}
+  if(!isVerifiedUser(cur)){gate.innerHTML='<button class="btn" onclick="onBadgeTap()">🔴 Verify ID to Sell</button>';inner.style.display='none';return}
 if(!isSubscriptionActive(cur)){gate.innerHTML='<button class="btn" onclick="paySubscription(this)">Pay Subscription</button>';inner.style.display='none';return}
 gate.innerHTML='';inner.style.display='block';renderMyProducts();
 }
