@@ -345,9 +345,9 @@ button{font-family:inherit;cursor:pointer;border:none}
 </nav>
 <div class="modal" id="verifyModal"><div class="modalBox">
 <h3>Verify Your ID</h3>
-<p class="small" style="margin:8px 0">Merchant only. Upload front + back of ID. Admin approves in 24h. Buyer does not need ID.</p>
-<label class="small">ID Front</label><input type="file" id="idFront" accept="image/*" class="input">
-<label class="small">ID Back</label><input type="file" id="idBack" accept="image/*" class="input">
+<p class="small" style="margin:8px 0">Merchant only. National ID, Passport or Driver's Licence only. Admin approves in 24h.</p>
+<label class="small">Document Type</label><select id="idDocType" class="input" onchange="document.getElementById('idBackWrap').style.display=this.value==='Passport'?'none':'block'"><option>National ID</option><option>Passport</option><option>Driver's Licence</option></select><label class="small">Document Front</label><input type="file" id="idFront" accept="image/*" class="input">
+<div id="idBackWrap"><label class="small">Document Back</label><input type="file" id="idBack" accept="image/*" class="input"></div>
 <div id="verifyMsg" class="small"></div>
 <button class="btn" onclick="submitVerification()">Submit for Approval</button>
 <button class="btnGray btn" style="margin-top:8px" onclick="closeModal('verifyModal')">Cancel</button>
