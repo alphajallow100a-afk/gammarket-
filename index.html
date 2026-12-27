@@ -507,8 +507,11 @@ const GM_FR={
  "Price":"Prix","Swipe":"Glisser"
 };
 let GM_ORIG=new WeakMap();let GM_ENT=Object.entries(GM_FR).sort((a,b)=>b[0].length-a[0].length);let GM_CACHE=new Map();
+ const GM_I18N={en:{home:"Home",categories:"Categories",map:"Map",sell:"Sell",profile:"Profile",help:"Help",privacy:"Privacy",terms:"Terms",support:"Support",settings:"Settings and activity",logout:"Log out"},fr:{home:"Accueil",categories:"Catégories",map:"Carte",sell:"Vendre",profile:"Profil",help:"Aide",privacy:"Confidentialité",terms:"Conditions",support:"Assistance",settings:"Paramètres et activité",logout:"Se déconnecter"}};
+function t(k){return (GM_I18N[GM_LANG]&&GM_I18N[GM_LANG][k])||GM_I18N.en[k]||k}
 function applyLang(){
-  document.querySelectorAll('body *').forEach(el=>{
+ document.querySelectorAll('[data-i18n]').forEach(e=>{let v=t(e.dataset.i18n);if(e.textContent!==v)e.textContent=v});document.querySelectorAll('[data-i18n-ph]').forEach(e=>{let v=t(e.dataset.i18nPh);if(e.placeholder!==v)e.placeholder=v});
+  document.querySelectorAll('body *').forEach(el=>{if(el.dataset&&el.dataset.i18n)return;
     el.childNodes.forEach(n=>{
       if(n.nodeType!==3)return;
       if(!GM_ORIG.has(n))GM_ORIG.set(n,n.nodeValue);
