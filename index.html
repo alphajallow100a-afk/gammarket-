@@ -1431,7 +1431,7 @@ async function checkBlocked(){
 const _showSection=showSection;
 showSection=function(s){
  if(GM_BLOCKED&&!['supportChat','help','privacy','terms'].includes(s)){checkBlocked();return}
- _showSection(s);document.querySelector('header').style.display=s=='merchant'?'none':'';
+ _showSection(s);document.querySelector('header').style.display=(s=='merchant'||s=='profile')?'none':'';
  [50,500,1500,3000,6000].forEach(t=>setTimeout(()=>applyLang(),t));
 };
 const _fetchApproved=fetchApprovedProducts;
