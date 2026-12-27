@@ -939,7 +939,7 @@ document.getElementById('followListBody').innerHTML=
 return '<div class="ig-follow-item"><img src="'+esc(pic)+'" onclick="closeModal(\'followListModal\');openMerchantProfile(\''+ph+'\')"><div class="fi-name" onclick="closeModal(\'followListModal\');openMerchantProfile(\''+ph+'\')"><b>'+esc(name)+'</b><br><span class="small">'+esc(biz)+'</span></div>'
 +(n(ph)===me?'':'<button class="'+(isFollowing(ph)?'ig-btn-msg':'ig-btn-follow')+'" onclick="toggleFollow(\''+ph+'\',this)">'+(isFollowing(ph)?'Following':'Follow')+'</button>')+'</div>'}).join('')
 :'<p class="small center" style="padding:30px">No '+type+' yet</p>');
-document.getElementById('followListModal').classList.add('open');
+document.getElementById('followListModal').classList.add('open');applyLang();
 }
 function openReportMenu(phone){
 GM_REPORT_TARGET=phone;
