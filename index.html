@@ -513,7 +513,7 @@ function applyLang(){
       if(n.nodeType!==3)return;
       if(!GM_ORIG.has(n))GM_ORIG.set(n,n.nodeValue);
       let orig=GM_ORIG.get(n),key=orig.trim();
-      let out=orig;if(GM_LANG==='fr')Object.entries(GM_FR).sort((a,b)=>b[0].length-a[0].length).forEach(p=>{out=out.split(p[0]).join(p[1])});n.nodeValue=out;
+      let let out=orig;if(GM_LANG==='fr'){if(GM_CACHE.has(orig))out=GM_CACHE.get(orig);else{GM_ENT.forEach(p=>{if(out.includes(p[0]))out=out.split(p[0]).join(p[1])});GM_CACHE.set(orig,out)}}if(n.nodeValue!==out)n.nodeValue=out;
     });
     if(el.placeholder){
       if(!el.dataset.enPh)el.dataset.enPh=el.placeholder;
