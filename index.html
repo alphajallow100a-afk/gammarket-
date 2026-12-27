@@ -506,7 +506,7 @@ const GM_FR={
  "Product Name":"Nom du produit","Business Name":"Nom de l'entreprise","Old Price (discount, optional)":"Ancien prix (remise, optionnel)","Category":"Catégorie","Shoes":"Chaussures","Approved - Live":"Approuvé - En ligne","Save Changes":"Enregistrer","Delete Product":"Supprimer le produit",
  "Price":"Prix","Swipe":"Glisser"
 };
-let GM_ORIG=new WeakMap();
+let GM_ORIG=new WeakMap();let GM_ENT=Object.entries(GM_FR).sort((a,b)=>b[0].length-a[0].length);let GM_CACHE=new Map();
 function applyLang(){
   document.querySelectorAll('body *').forEach(el=>{
     el.childNodes.forEach(n=>{
