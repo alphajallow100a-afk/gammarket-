@@ -1848,7 +1848,7 @@ setInterval(()=>{
  let cover=document.getElementById('profileCover');
  if(!sec||!cover||!sec.offsetParent)return;
  let pics=JSON.parse(localStorage.getItem('gm_pics')||'{}');
- cover.style.cssText='width:100%;height:210px;border-radius:16px 16px 0 0;display:block;margin:0;background-size:cover;background-position:center;'+(pics.cover?'background-image:url('+pics.cover+')':'');
+ cover.style.cssText='width:100vw;max-width:100vw;height:210px;border-radius:0;display:block;margin:-16px 0 0;position:relative;left:50%;transform:translateX(-50%);background-size:cover;background-position:center;object-fit:cover;'+(pics.cover?'background-image:url('+pics.cover+')':'');
  if(cover.tagName==='IMG'&&pics.cover)cover.src=pics.cover;
  let avatar=[...sec.querySelectorAll('img')].find(i=>i!==cover);
  if(avatar){
