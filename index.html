@@ -2239,7 +2239,9 @@ b.style.display='none';
  <script>
 /* Categories fixed like SHEIN */
 setInterval(()=>{
- let jy=[...document.querySelectorAll('#catLeft button')].find(x=>x.textContent.trim()==='Just for You'&&x.offsetParent);
+let jy=document.querySelector('#catLeft button');
+let tabs=document.getElementById('catTopTabs');
+if(tabs){tabs.style.cssText+='display:flex;overflow-x:auto;white-space:nowrap';[...tabs.children].forEach(x=>x.style.cssText+='flex:0 0 auto;white-space:nowrap')}
  let shop=document.getElementById('catRightTitle');
  if(!jy||!shop||!shop.offsetParent){document.body.style.overflow='';return}
  let box=jy;
