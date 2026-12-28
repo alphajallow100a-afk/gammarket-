@@ -679,8 +679,9 @@ async function renderCategories(){
     }).join('');    document.getElementById('catEmpty').style.display=f.length?'none':'block';
     return;
   }
-  document.getElementById('catRightTitle').textContent=catPageCat==='Just for You'?'Picks for You':'Shop by Category';
-  let subs=CAT_SUBS[catPageCat]||['View All','New In','Sale','Top Rated'];
+document.getElementById('catRightTitle').textContent='Picks for You';
+document.getElementById('catRightTitle').style.cssText='font-size:15px;font-weight:800;padding:10px 4px';
+let subs=CAT_SUBS[catPageCat]||(catPageCat==='All'?['Women','Curve','Kids','Men','Home','Beauty','Shoes','Bags','Electronics','Sale']:['View All','New In','Sale','Top Rated']);
   document.getElementById('catGrid').innerHTML=subs.map(s=>{
     let p=all.find(x=>subMatches(x,s));
     let img=p?'<img src="'+esc(p.image)+'">':'<div class="catIcon">'+(s==='View All'?'▦':s==='New In'?'✨':s==='Sale'?'🏷️':s==='Top Rated'?'⭐':'🛍️')+'</div>';
