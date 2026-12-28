@@ -2266,7 +2266,7 @@ setInterval(()=>{
  }
 },500);
 </script>
- <script>
+<script>
 /* Facebook-style profile */
 setInterval(()=>{
  let sec=document.getElementById('profileSection');
@@ -2275,39 +2275,29 @@ setInterval(()=>{
  let cover=pics.cover||c.coverPic||c.cover_pic||'';
  let avatar=pics.avatar||c.profilePic||c.profile_pic||'';
  let fb=document.getElementById('fbProfile');
- if(!fb){
-  fb=document.createElement('div');fb.id='fbProfile';
-  sec.prepend(fb);
- }
+ if(!fb){fb=document.createElement('div');fb.id='fbProfile';sec.prepend(fb)}
  [...sec.children].forEach(e=>{if(e!==fb)e.style.display='none'});
  sec.style.padding='0';sec.style.margin='0';
  fb.innerHTML=
  '<div style="position:relative;width:100vw;left:50%;transform:translateX(-50%);margin-top:-16px">'
- +(cover?'<img src="'+cover+'" style="width:100%;height:270px;object-fit:cover;display:block">'
- :'<div style="height:270px;background:linear-gradient(135deg,#16a34a,#0ea5e9)"></div>')
- +'<div style="position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;color:#fff;font-size:24px;text-shadow:0 1px 6px #0009">'
- +'<span onclick="showSection(\'home\')" style="cursor:pointer">☰</span>'
- +'<span><span onclick="openEditProfile()" style="cursor:pointer;margin-right:22px">✎</span><span onclick="showSection(\'home\')" style="cursor:pointer;margin-right:22px">⌕</span><span>•••</span></span></div>'
- +'<div onclick="openEditProfile()" style="position:absolute;right:14px;bottom:48px;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">📷</div>'
- +'</div>'
+ +(cover?'<img src="'+cover+'" style="width:100%;height:270px;object-fit:cover;display:block">':'<div style="height:270px;background:linear-gradient(135deg,#16a34a,#0ea5e9)"></div>')
+ +'<div style="position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;color:#fff;font-size:24px;text-shadow:0 1px 6px #0009"><span onclick="showSection(\'home\')" style="cursor:pointer">☰</span><span><span onclick="openEditProfile()" style="cursor:pointer;margin-right:22px">✎</span><span onclick="showSection(\'home\')" style="cursor:pointer;margin-right:22px">⌕</span><span>•••</span></span></div>'
+ +'<div onclick="openEditProfile()" style="position:absolute;right:14px;bottom:48px;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">📷</div></div>'
  +'<div style="background:#fff;border-radius:26px 26px 0 0;margin:-34px -16px 0;padding:0 18px 110px;position:relative;text-align:center;min-height:60vh">'
  +'<div style="position:relative;width:154px;margin:0 auto">'
- +'<div style="position:absolute;top:-58px;left:50%;transform:translateX(-50%);background:#fff;border-radius:22px;padding:9px 16px;box-shadow:0 2px 12px #0002;font-size:15px;white-space:nowrap;z-index:3">Thinking about...</div>'
+ +'<div style="position:absolute;top:-122px;left:50%;transform:translateX(-50%);background:#fff;border-radius:22px;padding:9px 16px;box-shadow:0 2px 12px #0002;font-size:15px;white-space:nowrap;z-index:3">Thinking about...</div>'
  +'<img src="'+avatar+'" style="width:154px;height:154px;border-radius:50%;object-fit:cover;border:5px solid #fff;margin-top:-78px;background:#ddd;position:relative;z-index:2">'
  +'<div onclick="openEditProfile()" style="position:absolute;right:2px;bottom:8px;width:42px;height:42px;border-radius:50%;background:#e4e6eb;display:flex;align-items:center;justify-content:center;z-index:3;cursor:pointer">📷</div></div>'
- +'<h1 style="margin:8px 0 2px;font-size:30px">'+esc(c.name||'Alpha Jallow')+'</h1>'
- +'<b>'+esc(c.businessName||c.business_name||'')+'</b>'
- +(c.bio?'<p style="font-size:17px;line-height:1.35;margin:12px 4px">'+esc(c.bio)+'</p>':'')
- +'<p style="font-weight:700">📍 '+esc(c.city||'Sukuta')+'</p>'
- +'<div style="display:flex;gap:9px;margin:18px 0">'
- +'<button onclick="openMerchantProfile(getCurrent().phone)" style="flex:1;background:#0866ff;color:#fff;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:700">🏪 View Store</button>'
- +'<button onclick="openEditProfile()" style="flex:1;background:#e4e6eb;color:#111;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:700">✎ Edit profile</button></div>'
+ +'<div style="margin:8px 0 2px;font-size:30px;font-weight:800;text-align:center">'+esc(c.name||'Alpha Jallow')+'</div>'
+ +'<div style="font-weight:700;text-align:center">'+esc(c.businessName||c.business_name||'')+'</div>'
+ +(c.bio?'<div style="font-size:17px;line-height:1.35;margin:12px 4px;text-align:center">'+esc(c.bio)+'</div>':'')
+ +'<div style="font-weight:700;text-align:center;margin-top:10px">📍 '+esc(c.city||'Sukuta')+'</div>'
+ +'<div style="display:flex;gap:9px;margin:18px 0"><button onclick="openMerchantProfile(getCurrent().phone)" style="flex:1;background:#0866ff;color:#fff;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:700">🏪 View Store</button><button onclick="openEditProfile()" style="flex:1;background:#e4e6eb;color:#111;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:700">✎ Edit profile</button></div>'
  +'<div style="display:flex;gap:26px;font-weight:700;font-size:17px;border-bottom:1px solid #ddd;padding-bottom:12px"><span style="background:#e7f0fe;color:#0866ff;border-radius:20px;padding:6px 16px">All</span><span>Products</span><span>About</span></div>'
- +'<div style="text-align:left"><h2>Personal details</h2>'
- +'<p style="font-size:17px">📍&nbsp;&nbsp;'+esc(c.city||'Sukuta')+', Gambia</p>'
- +'<p style="font-size:17px">💬&nbsp;&nbsp;WhatsApp: '+esc(c.phone||'')+'</p>'
- +'<p style="font-size:17px">🏪&nbsp;&nbsp;'+esc(c.businessName||c.business_name||'')+'</p></div>'
- +'</div>';
+ +'<div style="text-align:left"><div style="font-size:24px;font-weight:800;margin:18px 0 12px">Personal details</div>'
+ +'<div style="font-size:17px;margin:14px 0">📍&nbsp;&nbsp;'+esc(c.city||'Sukuta')+', Gambia</div>'
+ +'<div style="font-size:17px;margin:14px 0">💬&nbsp;&nbsp;WhatsApp: '+esc(c.phone||'')+'</div>'
+ +'<div style="font-size:17px;margin:14px 0">🏪&nbsp;&nbsp;'+esc(c.businessName||c.business_name||'')+'</div></div></div>';
 },800);
 </script>
 </body>
