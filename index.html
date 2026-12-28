@@ -372,6 +372,14 @@ const CATEGORIES=['All','Men','Women','Shoes','Kids','Cars','House','Electronics
 const CAT_TABS=['All','Women','Curve','Kids','Men','Home'];
 const CAT_LEFT=['Just for You','New In','Sale','Women Clothing','Shoes','Kids','Men Clothing','Beauty & Health','Jewelry & Accessories','Underwear & Sleepwear','Home & Living','Curve','Baby & Maternity','Sports & Outdoors','Bags & Luggage','Cell Phones & Accessories','Electronics','Home Textiles','Toys & Games','Tools & Home Improvement','Office & School Supplies','Automotive','Pet Supplies','Appliances'];
 const SELL_CATEGORIES=CAT_LEFT.slice(3);
+ const CAT_LEFT_BY_TAB={
+All:CAT_LEFT,
+Women:['Just for You','New In','Sale','Clothing','Tops','Dresses','Bottoms','Shoes','Bags','Jewelry & Accessories','Beauty','Sportswear'],
+Curve:['Just for You','New In','Sale','Curve Clothing','Tops','Dresses','Bottoms','Shoes','Bags','Beauty'],
+Kids:['Just for You','New In','Sale','Baby','Girls','Boys','Kids Shoes','Toys','School'],
+Men:['Just for You','New In','Sale','Clothing','T-shirts','Shirts','Pants','Shoes','Watches','Sportswear'],
+Home:['Just for You','New In','Sale','Kitchen','Bedroom','Bathroom','Furniture','Home Decor','Electronics']
+};
 const CAT_SUBS={
 'Just for You':['Men Plus Size Pants','Men Sneakers','Men Quartz Watches','Men T-Shirts','Fashion Phone Cases','Men Jeans','Men Sandals','Wireless Earbuds','Women Long Dresses','Men Pants','Lip Sets','Men Fashion Glasses','Men Slippers','Men Balaclavas','Men Plus Size Sweatpants'],
 'New In':['View All','New In','Sale','Top Rated','Women Clothing','Men Clothing','Shoes','Electronics','Home & Living','Beauty & Health'],
@@ -655,7 +663,7 @@ function subMatches(p,sub){
 }
 async function renderCategories(){
   document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button class="'+(t===catTopTab?'active':'')+'" onclick="setCatTop(\''+t+'\')">'+t+'</button>').join('');
-  document.getElementById('catLeft').innerHTML=CAT_LEFT.map(c=>'<button class="'+(c===catPageCat?'active':'')+'" onclick="setCatPage(\''+esc(c).replace(/'/g,"\\'")+'\')">'+esc(c)+'</button>').join('');
+  document.getElementById('catLeft').innerHTML=(CAT_LEFT_BY_TAB[catTopTab]||CAT_LEFT).map(c=>'<button class="catLeftItem '+(c===catPageCat?'active':'')+'" onclick="setCatPage(\''+c+'\')">'+c+'</button>').join('');
   let all=filterProducts(await fetchApprovedProducts(),catPageCat,'');
   if(catSub){
     let f=all.filter(p=>subMatches(p,catSub));
