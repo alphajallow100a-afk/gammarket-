@@ -682,8 +682,8 @@ async function renderCategories(){
 document.getElementById('catRightTitle').textContent='Picks for You';
 document.getElementById('catRightTitle').style.cssText='font-size:15px;font-weight:800;padding:10px 4px';
 let subs=CAT_SUBS[catPageCat]||(catPageCat==='All'?['Women','Curve','Kids','Men','Home','Beauty','Shoes','Bags','Electronics','Sale']:['View All','New In','Sale','Top Rated']);
-  document.getElementById('catGrid').innerHTML=subs.map(s=>{
-    let p=all.find(x=>subMatches(x,s));
+document.getElementById('catGrid').innerHTML=subs.map((s,i)=>{
+let p=all.find(x=>subMatches(x,s)||((x.category||'')+' '+(x.subcategory||'')+' '+(x.name||'')).toLowerCase().includes(s.toLowerCase().replace(/s$/,'')))||all.filter(x=>x.image)[i%Math.max(1,all.filter(x=>x.image).length)];
     let img=p?'<img src="'+esc(p.image)+'">':'<div class="catIcon">'+(s==='View All'?'▦':s==='New In'?'✨':s==='Sale'?'🏷️':s==='Top Rated'?'⭐':'🛍️')+'</div>';
     return '<div class="catItem" onclick="setCatSub(\''+esc(s).replace(/'/g,"\\'")+'\')">'+img+'<b>'+esc(s)+'</b></div>';
   }).join('');
