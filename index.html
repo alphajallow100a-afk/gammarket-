@@ -2253,7 +2253,7 @@ if(tabs){tabs.style.cssText+='display:flex;overflow-x:auto;white-space:nowrap';[
  box.style.cssText+='display:flex;align-items:flex-start;height:calc(100dvh - 215px);overflow:hidden;margin-top:6px';
  left.style.cssText+='width:28%;flex:0 0 28%;height:100%;overflow-y:auto;overflow-x:hidden';
  right.style.cssText+='flex:1;height:100%;overflow-y:auto;overflow-x:hidden';
-if(tabs){tabs.style.cssText+='display:flex;overflow-x:auto;white-space:nowrap;padding-bottom:10px;border-bottom:1px solid #eee';[...tabs.children].forEach(x=>x.style.cssText+='flex:0 0 auto;white-space:nowrap')}
+if(tabs){tabs.style.cssText+='display:flex;overflow-x:auto;white-space:nowrap;gap:20px;padding:4px 12px 10px;border-bottom:1px solid #eee;scrollbar-width:none';[...tabs.children].forEach(x=>x.style.cssText+='flex:0 0 auto;white-space:nowrap;padding:6px 2px;font-size:15px')}
  jy.style.cssText+='position:sticky;top:0;z-index:5;background:#fff;padding-top:16px;margin-top:10px;border-left:0';shop.style.cssText+='position:sticky;top:0;z-index:5;background:#fff';
  document.body.style.overflow='hidden';
 },500);
