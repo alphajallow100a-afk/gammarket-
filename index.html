@@ -477,7 +477,7 @@ function showSection(s){
   if(s==='supportChat')loadSupportChat();
   window.scrollTo({top:0});
 }function setLang(l){GM_LANG=l;localStorage.setItem('gm_lang',l);document.getElementById('btnEN').className=l==='en'?'langBtn active':'langBtn';document.getElementById('btnFR').className=l==='fr'?'langBtn active':'langBtn';renderTexts();renderProducts();applyLang()}
-const GM_FR={
+const GM_FR={"Women":"Femmes","Men":"Hommes","Kids":"Enfants","Clothing":"Vêtements","Tops":"Hauts","Dresses":"Robes","Bottoms":"Bas","Bags":"Sacs","Beauty":"Beauté","Sportswear":"Sport","View All":"Tout voir","Top Rated":"Mieux notés","Girls":"Filles","Boys":"Garçons","Baby":"Bébé","Toys":"Jouets","School":"École","Kids Shoes":"Chaussures enfants","Shirts":"Chemises","Watches":"Montres","Kitchen":"Cuisine","Bedroom":"Chambre","Bathroom":"Salle de bain","Furniture":"Meubles","Home Decor":"Décoration maison","Curve Clothing":"Vêtements grandes tailles",
 "Home":"Accueil","Categories":"Catégories","Map":"Carte","Sell":"Vendre","Profile":"Profil",
 "Search products, shops...":"Rechercher produits, boutiques...",
 "All":"Tout","Verified Sellers":"Vendeurs vérifiés","Shops Near You":"Boutiques près de vous",
