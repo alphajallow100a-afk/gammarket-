@@ -2,9 +2,9 @@
   "name": "GamMarket - Gambia's Marketplace",
   "short_name": "GamMarket",
   "start_url": "./index.html",
-  "display": "standalone",
+"display": "fullscreen",
   "background_color": "#ffffff",
-  "theme_color": "#0f7a3f",
+"theme_color": "#000000",
   "icons": [
     {"src": "apple-touch-icon.png.jpg", "sizes": "512x512", "type": "image/png"}
   ]
