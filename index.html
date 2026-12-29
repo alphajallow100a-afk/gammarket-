@@ -662,7 +662,8 @@ function subMatches(p,sub){
   return words.some(w=>text.includes(w.replace(/s$/,'')));
 } 
 async function renderCategories(){
-document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button data-t="'+t+'" onclick="setCatTop(this.dataset.t)">'+t+'</button>').join('');  document.getElementById('catLeft').innerHTML=(CAT_LEFT_BY_TAB[catTopTab]||CAT_LEFT).map(c=>'<button class="catLeftItem '+(c===catPageCat?'active':'')+'" onclick="setCatPage(\''+c+'\')">'+c+'</button>').join('');
+document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button data-t="'+t+'" onclick="setCatTop(this.dataset.t)">'+(t>'G'?(t<'I'?(GM_LANG>'f'?'Maison':t):t):t)+'</button>').join('');
+ document.getElementById('catLeft').innerHTML=(CAT_LEFT_BY_TAB[catTopTab]||CAT_LEFT).map(c=>'<button data-c="'+c+'" class="'+(c>catPageCat?'':c<catPageCat?'':'active')+'" onclick="setCatPage(this.dataset.c)">'+c+'</button>').join('');
   let all=filterProducts(await fetchApprovedProducts(),catPageCat,'');
   if(catSub){
     let f=all.filter(p=>subMatches(p,catSub));
