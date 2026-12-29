@@ -84,8 +84,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .catLeft button{display:block;width:100%;text-align:left;padding:16px 10px;font-size:14px;line-height:1.25;color:#222;background:none;border-left:4px solid transparent}
 .catLeft button.active{background:#fff;font-weight:900;border-left-color:#000;color:#000}
 .catRight{flex:1;padding:6px 10px;min-width:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.catRight h3{font-size:15px;margin:2px 0 8px;color:#000}
-.catGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}
+.catRight h3{font-size:15px;margin:2px 0 8px;color:#000;position:static!important;top:auto!important;background:#fff}
+.catGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;margin-top:0!important;transform:none!important}
 .catItem{text-align:center;cursor:pointer;min-width:0}
 .catItem img,.catIcon{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:34px}
 .catItem b{font-size:12px;display:block;line-height:1.25;margin-top:6px;color:#222}
