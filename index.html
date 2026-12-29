@@ -661,7 +661,8 @@ function subMatches(p,sub){
   let text=(p.name+' '+p.category).toLowerCase();
   return words.some(w=>text.includes(w.replace(/s$/,'')));
 }
-async function renderCategories(){document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button class="'+(t===catTop?'on':'')+'" onclick="setCatTop(\''+t+'\')">'+(t==='Home'&&GM_LANG==='fr'?'Maison':t)+'</button>').join('');
+document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button class="'+(!(t<catTop||t>catTop)?'on':'')
++'" onclick="setCatTop(\''+t+'\')">'+(t>'G'&&t<'I'&&GM_LANG>'f'?'Maison':t)+'</button>').join('');
   document.getElementById('catLeft').innerHTML=(CAT_LEFT_BY_TAB[catTopTab]||CAT_LEFT).map(c=>'<button class="catLeftItem '+(c===catPageCat?'active':'')+'" onclick="setCatPage(\''+c+'\')">'+c+'</button>').join('');
   let all=filterProducts(await fetchApprovedProducts(),catPageCat,'');
   if(catSub){
