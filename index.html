@@ -677,7 +677,7 @@ async function renderCategories(){
         +'<div class="price">'+gmFmt(p.price,pc)+'</div>'
         +'<small>📍 '+esc(p.city||'')+' '+esc(countryInfo(pc)[1])+'<br>'+esc(biz)+'</small></div>';
     }).join('');    document.getElementById('catEmpty').style.display=f.length?'none':'block';
-    return;
+    grid.innerHTML=items.join('');applyLang();return;
   }
 document.getElementById('catRightTitle').textContent='Picks for You';
 document.getElementById('catRightTitle').style.cssText='font-size:15px;font-weight:800;padding:10px 4px';
@@ -687,7 +687,7 @@ let p=all.find(x=>subMatches(x,s)||((x.category||'')+' '+(x.subcategory||'')+' '
     let img=p?'<img src="'+esc(p.image)+'">':'<div class="catIcon">'+(s==='View All'?'▦':s==='New In'?'✨':s==='Sale'?'🏷️':s==='Top Rated'?'⭐':'🛍️')+'</div>';
     return '<div class="catItem" onclick="setCatSub(\''+esc(s).replace(/'/g,"\\'")+'\')">'+img+'<b>'+esc(s)+'</b></div>';
   }).join('');
-  document.getElementById('catEmpty').style.display='none';
+ document.getElementById('catEmpty').style.display='none';applyLang();
 }
 function toTime(v){
   if(!v)return 0;
