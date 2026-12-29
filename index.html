@@ -80,8 +80,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .catTopTabs button.active{color:#000;font-weight:900;border-bottom-color:#000}
 .catPage{display:flex;align-items:flex-start;background:#fff;height:calc(100vh - 168px);overflow:hidden}
 .catLeft{width:32%;min-width:118px;background:#f6f6f6;height:100%;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.catLeft::-webkit-scrollbar{display:none}
-.catLeft button{display:block;width:100%;text-align:left;padding:16px 10px;font-size:14px;line-height:1.25;color:#222;background:none;border-left:4px solid transparent}
+.catLeft::-webkit-scrollbar{display:none}.catLeft button:first-child{position:static!important;top:auto!important}
+.catLeft button{display:block;width:100%;text-align:left;padding:16px 10px;font-size:14px;line-height:1.25;color:#222;background:none;border-left:4px solid transparent;position:static!important;top:auto!important}
 .catLeft button.active{background:#fff;font-weight:900;border-left-color:#000;color:#000}
 .catRight{flex:1;padding:6px 10px;min-width:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .catRight h3{font-size:15px;margin:2px 0 8px;color:#000;position:static!important;top:auto!important;background:#fff}
