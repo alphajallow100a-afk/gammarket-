@@ -582,6 +582,7 @@ function filterProducts(products,cat,q){
     if(cat==='House'||cat==='Home')return ['Home & Living','Home Textiles','Appliances'].includes(p.category);
     if(cat==='Cars')return p.category==='Automotive';
     if(cat==='Food'||cat==='Other')return p.category==='Home & Living';
+       if(['Kitchen','Bedroom','Furniture','Decor','Bathroom','Lighting'].includes(cat))return ['Home & Living','Home Textiles','Appliances'].includes(p.category);
     return p.category.toLowerCase()===cat.toLowerCase();
   });
 }
