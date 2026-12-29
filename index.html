@@ -678,7 +678,7 @@ document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button data-t=
     }).join('');    document.getElementById('catEmpty').style.display=f.length?'none':'block';
     grid.innerHTML=items.join('');applyLang();return;
   }
-document.getElementById('catRightTitle').textContent='Picks for You';
+document.getElementById('catRightTitle').textContent=catPageCat==='All'?'Picks for You':catPageCat;
 document.getElementById('catRightTitle').style.cssText='font-size:15px;font-weight:800;padding:10px 4px';
 let subs=CAT_SUBS[catPageCat]||(catPageCat==='All'?['Women','Curve','Kids','Men','Home','Beauty','Shoes','Bags','Electronics','Sale']:['View All','New In','Sale','Top Rated']);
 document.getElementById('catGrid').innerHTML=subs.map((s,i)=>{
