@@ -2293,5 +2293,11 @@ document.addEventListener('click',function(ev){
   if(GM_HIST.length>1&&(txt.indexOf('←')>-1&&txt.length<12||/showSection\(['"]home['"]\)|closeModal/.test(oc)&&txt.length<12)){ev.preventDefault();ev.stopPropagation();gmBack()}
 },true);
 </script>
+ <style>
+@media (display-mode: standalone){
+ .modalTop .modalBox{padding-top:54px!important}
+ header{padding-top:54px!important}
+}
+</style>
 </body>
 </html>
