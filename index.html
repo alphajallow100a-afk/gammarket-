@@ -2300,5 +2300,18 @@ setInterval(()=>{
  let h=document.querySelector('header');if(h)h.style.setProperty('padding-top','54px','important');
 },500);
 </script>
+ <script>
+/* Hide Nearby Shops below products */
+setInterval(()=>{
+ let h=[...document.querySelectorAll('h1,h2,h3,b,div')].find(e=>e.children.length===0&&e.textContent.trim()==='Nearby Shops on Map');
+ if(h){
+  h.style.display='none';
+  let p=h.parentElement;
+  if(p&&p.textContent.trim().length<80)p.style.display='none';
+ }
+ let m=document.getElementById('mapList');
+ if(m)m.style.display='none';
+},500);
+</script>
 </body>
 </html>
