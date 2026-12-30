@@ -631,8 +631,8 @@ function showDiscount(){activeCat='Discount';showSection('home')}
 function renderRealRows(all){
 let f=filterProducts(all,'All','');if(!f.length)return;
 let cats=[...new Set(f.map(p=>p.category))];
-document.querySelector('.rectRow').innerHTML=cats.map(c=>{let p=f.find(x=>x.category===c);return '<div class="rectCard" onclick="setCat(\''+c+'\')"><img src="'+esc(p.image)+'"><b>'+esc(c)+'</b><span>'+gmFmt(p.price,getProductCountry(p,{}))+'</span></div>'}).join('');
-document.querySelector('.circRow').innerHTML=f.slice(0,30).map(p=>'<div class="circ" onclick="openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'">'+esc(p.name.split(' ').slice(0,2).join(' '))+'</div>').join('');
+document.querySelector('.rectRow').innerHTML=cats.slice(0,8).map(c=>{let p=f.find(x=>x.category===c);return '<div class="rectCard" onclick="setCat(\''+c+'\')"><img src="'+esc(p.image)+'"><b>'+esc(c)+'</b><span>'+gmFmt(p.price,getProductCountry(p,{}))+'</span></div>'}).join('');
+document.querySelector('.circRow').innerHTML=f.slice(0,24).map(p=>'<div class="circ" onclick="openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'">'+esc(p.name.split(' ').slice(0,2).join(' '))+'</div>').join('');
 }async function renderProducts(){
   renderCatRow();
   let q=(document.getElementById('searchInput').value||'').toLowerCase();
