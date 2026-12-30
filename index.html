@@ -2263,28 +2263,30 @@ if(tabs){tabs.style.cssText+='display:flex;overflow-x:auto;white-space:nowrap;ga
  jy.style.cssText+='position:sticky;top:0;z-index:5;background:#fff;padding-top:16px;margin-top:10px;border-left:0';shop.style.cssText+='position:sticky;top:0;z-index:5;background:#fff';
  document.body.style.overflow='hidden';
 },500);
-  let GM_HIST=[],GM_REPLAY=false,GM_RESET=false,GM_CUR='home';
+let GM_HIST=[],GM_REPLAY=false,GM_RESET=false,GM_CUR='home';
 function gmKey(e){return e.t+JSON.stringify(e.a)}
 function gmPush(t,a){if(GM_REPLAY)return;if(GM_RESET){GM_HIST=[];GM_RESET=false}let e={t:t,a:a};if(!GM_HIST.length||gmKey(GM_HIST[GM_HIST.length-1])!==gmKey(e))GM_HIST.push(e)}
-let _showSection=showSection,_openMerchant=openMerchantProfile,_showFollow=showFollowList,_openProduct=openProductDetail;
-showSection=function(id){GM_CUR=id;if(id!=='merchant')gmPush('s',[id]);return _showSection(id)};
-openMerchantProfile=function(){if(!GM_HIST.length)gmPush('s',[GM_CUR]);gmPush('m',[].slice.call(arguments));GM_REPLAY=true;let r=_openMerchant.apply(null,arguments);setTimeout(()=>GM_REPLAY=false,600);return r};
-showFollowList=function(){if(!GM_HIST.length)gmPush('s',['profile']);gmPush('f',[].slice.call(arguments));GM_REPLAY=true;let r=_showFollow.apply(null,arguments);setTimeout(()=>GM_REPLAY=false,600);return r};
-openProductDetail=function(id){if(!GM_HIST.length)gmPush('s',[GM_CUR]);gmPush('p',[id]);GM_REPLAY=true;let r=_openProduct(id);setTimeout(()=>GM_REPLAY=false,600);return r};
+let _gmShow=showSection,_gmMerchant=openMerchantProfile,_gmFollow=showFollowList,_gmProduct=openProductDetail;
+showSection=function(id){GM_CUR=id;if(id!=='merchant')gmPush('s',[id]);return _gmShow(id)};
+openMerchantProfile=function(){if(!GM_HIST.length)gmPush('s',[GM_CUR]);gmPush('m',[].slice.call(arguments));GM_REPLAY=true;let r=_gmMerchant.apply(null,arguments);setTimeout(()=>GM_REPLAY=false,600);return r};
+showFollowList=function(){if(!GM_HIST.length)gmPush('s',['profile']);gmPush('f',[].slice.call(arguments));GM_REPLAY=true;let r=_gmFollow.apply(null,arguments);setTimeout(()=>GM_REPLAY=false,600);return r};
+openProductDetail=function(id){if(!GM_HIST.length)gmPush('s',[GM_CUR]);gmPush('p',[id]);GM_REPLAY=true;let r=_gmProduct(id);setTimeout(()=>GM_REPLAY=false,600);return r};
 Object.getOwnPropertyNames(window).filter(k=>/^(open|show|view).*follow/i.test(k)&&k!=='showFollowList'&&typeof window[k]==='function').forEach(k=>{let orig=window[k];window[k]=function(){gmPush('fn',[k].concat([].slice.call(arguments)));GM_REPLAY=true;let r=orig.apply(null,arguments);setTimeout(()=>GM_REPLAY=false,600);return r}});
-  function gmBack(){
-  if(GM_HIST.length<=1){GM_HIST=[];document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));GM_REPLAY=true;_showSection('home');GM_REPLAY=false;return}
+function gmBack(){
+  document.querySelectorAll('.modal.open').forEach(m=>{m.classList.remove('open');m.style.display=''});
+  try{fl.style.display='none'}catch(e){}
+  if(GM_HIST.length<=1){GM_HIST=[];GM_REPLAY=true;_gmShow('home');GM_REPLAY=false;return}
   GM_HIST.pop();let e=GM_HIST[GM_HIST.length-1];
-  document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
   GM_REPLAY=true;
-  if(e.t==='s')_showSection(e.a[0]);
-  else if(e.t==='m')_openMerchant.apply(null,e.a);
-  else if(e.t==='f')_showFollow.apply(null,e.a);
+  if(e.t==='s')_gmShow(e.a[0]);
+  else if(e.t==='m')_gmMerchant.apply(null,e.a);
+  else if(e.t==='f')_gmFollow.apply(null,e.a);
   else if(e.t==='fn')window[e.a[0]].apply(null,e.a.slice(1));
-  else if(e.t==='p'){GM_PD_STACK=[e.a[0]];_openProduct(e.a[0],true)}
+  else if(e.t==='p')_gmProduct(e.a[0]);
   setTimeout(()=>GM_REPLAY=false,600);
 }
-document.addEventListener('click',function(ev){ if(ev.clientX<80&&ev.clientY<140&&GM_HIST.length>1){ev.preventDefault();ev.stopPropagation();gmBack();return}
+document.addEventListener('click',function(ev){
+  if(ev.clientX<80&&ev.clientY<140&&GM_HIST.length>1){ev.preventDefault();ev.stopPropagation();gmBack();return}
   let btn=ev.target.closest('button,a');let el=btn||ev.target.closest('div');if(!el)return;
   let txt=(el.textContent||'').trim(),oc=el.getAttribute&&el.getAttribute('onclick')||'';
   if(ev.clientY>innerHeight-110&&/^(🏠|📂|🗺️|➕|👤)?\s*(Home|Categories|Map|Sell|Profile)$/.test(txt))GM_RESET=true;
