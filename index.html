@@ -637,7 +637,7 @@ document.querySelector('.circRow').innerHTML=subs.map((s,i)=>{let m=f.filter(x=>
 }async function renderProducts(){
   renderCatRow();
   let q=(document.getElementById('searchInput').value||'').toLowerCase();
-  let all=await fetchApprovedProducts();renderRealRows(all);let f=filterProducts(all,activeCat,q);
+  let all=await fetchApprovedProducts();renderRealRows(all);renderHome();let f=filterProducts(all,activeCat,q);
   let myCity=String(GM_LOCATION.city||GM_LOCATION.town||'').toLowerCase();
   f.sort((a,b)=>{
     let ac=String(a.city||'').toLowerCase()===myCity?0:1;
