@@ -606,7 +606,7 @@ function productCard(p){
   let disc=Number(p.oldPrice)>Number(p.price)?Math.round((1-p.price/p.oldPrice)*100):0;
   return '<div class="product" onclick="openProductDetail(\''+p.id+'\')" style="cursor:pointer;position:relative">'
     +(disc?'<span class="discTag">-'+disc+'%</span>':'')
-    +'<img src="'+esc(p.image)+'" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block">'
+     +'<img src="'+esc(p.image)+'" style="width:100%;aspect-ratio:3/4.2;height:auto;object-fit:cover;display:block">'
     +'<div style="padding:8px"><div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.name)+'</div>'
     +'<div class="priceRow"><span class="price">'+gmFmt(p.price,pc)+'</span>'+(disc?'<span class="oldPrice">'+gmFmt(p.oldPrice,pc)+'</span>':'')+'</div></div></div>';
 }
