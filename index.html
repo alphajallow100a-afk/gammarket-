@@ -2271,8 +2271,8 @@ showSection=function(id){GM_CUR=id;if(id!=='merchant')gmPush('s',[id]);return _s
 openMerchantProfile=function(){if(!GM_HIST.length)gmPush('s',[GM_CUR]);gmPush('m',[].slice.call(arguments));GM_REPLAY=true;let r=_openMerchant.apply(null,arguments);setTimeout(()=>GM_REPLAY=false,600);return r};
 showFollowList=function(){if(!GM_HIST.length)gmPush('s',['profile']);gmPush('f',[].slice.call(arguments));GM_REPLAY=true;let r=_showFollow.apply(null,arguments);setTimeout(()=>GM_REPLAY=false,600);return r};
 openProductDetail=function(id){if(!GM_HIST.length)gmPush('s',[GM_CUR]);gmPush('p',[id]);GM_REPLAY=true;let r=_openProduct(id);setTimeout(()=>GM_REPLAY=false,600);return r};
-Object.keys(window).filter(k=>/^(open|show|view).*follow/i.test(k)&&k!=='showFollowList'&&typeof window[k]==='function').forEach(k=>{let orig=window[k];window[k]=function(){gmPush('fn',[k].concat([].slice.call(arguments)));GM_REPLAY=true;let r=orig.apply(null,arguments);setTimeout(()=>GM_REPLAY=false,600);return r}});
 Object.getOwnPropertyNames(window).filter(k=>/^(open|show|view).*follow/i.test(k)&&k!=='showFollowList'&&typeof window[k]==='function').forEach(k=>{let orig=window[k];window[k]=function(){gmPush('fn',[k].concat([].slice.call(arguments)));GM_REPLAY=true;let r=orig.apply(null,arguments);setTimeout(()=>GM_REPLAY=false,600);return r}});
+  function gmBack(){
   if(GM_HIST.length<=1){GM_HIST=[];document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));GM_REPLAY=true;_showSection('home');GM_REPLAY=false;return}
   GM_HIST.pop();let e=GM_HIST[GM_HIST.length-1];
   document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
