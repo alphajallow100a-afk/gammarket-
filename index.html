@@ -462,7 +462,7 @@ function closeModal(id){document.getElementById(id).classList.remove('open')}
 function toggleMenu(){let m=document.getElementById('sideMenu'),o=document.getElementById('overlay'),open=m.style.left==='0px';m.style.left=open?'-300px':'0px';o.style.display=open?'none':'block'}
 function navTo(s,el){showSection(s)}
 function showSection(s){
-  let map={home:'homeSection',categories:'categoriesSection',mapSec:'mapSec',sell:'sellSection',profile:'profileSection',merchant:'merchantSection',supportChat:'supportChatSection',help:'helpSection',privacy:'privacySection',terms:'termsSection'};
+  let map={home:'homeSection',categories:'categoriesSection',mapSec:'mapSec',sell:'sellSection',profile:'profileSection',collection:'collectionSection',merchant:'merchantSection',supportChat:'supportChatSection',help:'helpSection',privacy:'privacySection',terms:'termsSection'};
   for(let k in map){let e=document.getElementById(map[k]);if(e)e.classList.toggle('hidden',k!==s)}
   document.getElementById('searchWrap').style.display=s==='home'?'block':'none';
   let order=['home','categories','mapSec','sell','profile'];
