@@ -628,10 +628,15 @@ function renderCatRow(){
 }
 function setCat(c){activeCat=c;renderCatRow();renderProducts()}
 function showDiscount(){activeCat='Discount';showSection('home')}
-async function renderProducts(){
+function renderRealRows(all){
+let f=filterProducts(all,'All','');if(!f.length)return;
+let cats=[...new Set(f.map(p=>p.category))];
+document.querySelector('.rectRow').innerHTML=cats.map(c=>{let p=f.find(x=>x.category===c);return '<div class="rectCard" onclick="setCat(\''+c+'\')"><img src="'+esc(p.image)+'"><b>'+esc(c)+'</b><span>'+gmFmt(p.price,getProductCountry(p,{}))+'</span></div>'}).join('');
+document.querySelector('.circRow').innerHTML=f.slice(0,30).map(p=>'<div class="circ" onclick="openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'">'+esc(p.name.split(' ').slice(0,2).join(' '))+'</div>').join('');
+}async function renderProducts(){
   renderCatRow();
   let q=(document.getElementById('searchInput').value||'').toLowerCase();
-  let f=filterProducts(await fetchApprovedProducts(),activeCat,q);
+  let all=await fetchApprovedProducts();renderRealRows(all);let f=filterProducts(all,activeCat,q);
   let myCity=String(GM_LOCATION.city||GM_LOCATION.town||'').toLowerCase();
   f.sort((a,b)=>{
     let ac=String(a.city||'').toLowerCase()===myCity?0:1;
