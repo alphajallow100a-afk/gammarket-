@@ -2263,6 +2263,31 @@ if(tabs){tabs.style.cssText+='display:flex;overflow-x:auto;white-space:nowrap;ga
  jy.style.cssText+='position:sticky;top:0;z-index:5;background:#fff;padding-top:16px;margin-top:10px;border-left:0';shop.style.cssText+='position:sticky;top:0;z-index:5;background:#fff';
  document.body.style.overflow='hidden';
 },500);
+  let GM_HIST=[],GM_REPLAY=false,GM_RESET=false;
+function gmKey(e){return e.t+JSON.stringify(e.a)}
+function gmPush(t,a){if(GM_REPLAY)return;if(GM_RESET){GM_HIST=[];GM_RESET=false}let e={t:t,a:a};if(!GM_HIST.length||gmKey(GM_HIST[GM_HIST.length-1])!==gmKey(e))GM_HIST.push(e)}
+let _showSection=showSection,_openMerchant=openMerchantProfile,_showFollow=showFollowList,_openProduct=openProductDetail;
+showSection=function(id){gmPush('s',[id]);return _showSection(id)};
+openMerchantProfile=function(){gmPush('m',[].slice.call(arguments));GM_REPLAY=true;let r=_openMerchant.apply(null,arguments);GM_REPLAY=false;return r};
+showFollowList=function(){gmPush('f',[].slice.call(arguments));GM_REPLAY=true;let r=_showFollow.apply(null,arguments);GM_REPLAY=false;return r};
+openProductDetail=function(id){gmPush('p',[id]);GM_REPLAY=true;let r=_openProduct(id);GM_REPLAY=false;return r};
+function gmBack(){
+  if(GM_HIST.length<=1){GM_HIST=[];document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));GM_REPLAY=true;_showSection('home');GM_REPLAY=false;return}
+  GM_HIST.pop();let e=GM_HIST[GM_HIST.length-1];
+  document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+  GM_REPLAY=true;
+  if(e.t==='s')_showSection(e.a[0]);
+  else if(e.t==='m')_openMerchant.apply(null,e.a);
+  else if(e.t==='f')_showFollow.apply(null,e.a);
+  else if(e.t==='p'){GM_PD_STACK=[e.a[0]];_openProduct(e.a[0],true)}
+  GM_REPLAY=false;
+}
+document.addEventListener('click',function(ev){
+  let el=ev.target.closest('button,a,div');if(!el)return;
+  let txt=(el.textContent||'').trim();
+  if(ev.clientY>innerHeight-110&&/^(🏠|📂|🗺️|➕|👤)?\s*(Home|Categories|Map|Sell|Profile)$/.test(txt))GM_RESET=true;
+  if(/^←/.test(txt)&&GM_HIST.length>1){ev.preventDefault();ev.stopPropagation();gmBack()}
+},true);
 </script>
 </body>
 </html>
