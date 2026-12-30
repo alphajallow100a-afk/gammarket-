@@ -630,9 +630,10 @@ function setCat(c){activeCat=c;renderCatRow();renderProducts()}
 function showDiscount(){activeCat='Discount';showSection('home')}
 function renderRealRows(all){
 let f=filterProducts(all,'All','');if(!f.length)return;
-let cats=[...new Set(f.map(p=>p.category))];
-document.querySelector('.rectRow').innerHTML=cats.slice(0,8).map(c=>{let p=f.find(x=>x.category===c);return '<div class="rectCard" onclick="setCat(\''+c+'\')"><img src="'+esc(p.image)+'"><b>'+esc(c)+'</b><span>'+gmFmt(p.price,getProductCountry(p,{}))+'</span></div>'}).join('');
-document.querySelector('.circRow').innerHTML=f.slice(0,24).map(p=>'<div class="circ" onclick="openProductDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'">'+esc(p.name.split(' ').slice(0,2).join(' '))+'</div>').join('');
+let cats=['Men Clothing','Women Clothing','Shoes','Jewelry & Accessories','Cell Phones & Accessories','Kids','Beauty & Health','Bags & Luggage'];
+document.querySelector('.rectRow').innerHTML=cats.map((c,i)=>{let p=f.find(x=>x.category===c)||f[i%f.length];return '<div class="rectCard" onclick="setCat(\''+c+'\')"><img src="'+esc(p.image)+'"><b>'+esc(c)+'</b><span>Shop now</span></div>'}).join('');
+let subs=[['Tops','Men Clothing'],['T-shirts','Men Clothing'],['Denim','Men Clothing'],['Bottoms','Men Clothing'],['Shirts','Men Clothing'],['Shorts','Men Clothing'],['Hoodies','Men Clothing'],['Shoes','Shoes'],['Sneakers','Shoes'],['Sandals','Shoes'],['Dresses','Women Clothing'],['Abaya','Women Clothing'],['Kaftan','Men Clothing'],['Bags','Bags & Luggage'],['Watches','Jewelry & Accessories'],['Glasses','Jewelry & Accessories'],['Phones','Cell Phones & Accessories'],['Earbuds','Cell Phones & Accessories'],['Beauty','Beauty & Health'],['Perfume','Beauty & Health'],['Kids','Kids'],['Sports','Sports & Outdoors'],['Home','Home & Living'],['Sale','Discount']];
+document.querySelector('.circRow').innerHTML=subs.map((s,i)=>{let p=f.find(x=>x.category===s[1]||x.name.toLowerCase().includes(s[0].toLowerCase().slice(0,-1)))||f[i%f.length];return '<div class="circ" onclick="setCat(\''+s[1]+'\')"><img src="'+esc(p.image)+'">'+s[0]+'</div>'}).join('');
 }async function renderProducts(){
   renderCatRow();
   let q=(document.getElementById('searchInput').value||'').toLowerCase();
