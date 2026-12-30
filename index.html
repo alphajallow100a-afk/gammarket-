@@ -854,20 +854,31 @@ async function deleteMyProduct(id){
   await fetch(SUPABASE_URL+"/rest/v1/products?id=eq."+id,{method:"DELETE",headers:SUPA_H});
   closeModal('productDetailModal');renderMyProducts();renderProducts();
 }
-async function openProductDetail(id){
+let GM_PD_STACK=[];
+function pdBack(){GM_PD_STACK.pop();let prev=GM_PD_STACK[GM_PD_STACK.length-1];if(prev)openProductDetail(prev,true);else closeModal('productDetailModal')}
+async function openProductDetail(id,fromBack){ if(!fromBack&&GM_PD_STACK[GM_PD_STACK.length-1]!==id)GM_PD_STACK.push(id);
+  if(!document.getElementById('pdStyle')){let st=document.createElement('style');st.id='pdStyle';st.textContent='#productDetailModal.open{position:fixed;inset:0;background:#fff;z-index:9999;overflow-y:auto;display:block}#productDetailModal.open>*{width:100%!important;max-width:100%!important;max-height:none!important;margin:0!important;padding:0!important;border-radius:0!important}';document.head.appendChild(st)}
   let r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&id=eq."+id,{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
   let p=(await r.json())[0];if(!p)return alert('Product not found');
   let phone=p.seller_phone||p.merchant_phone||'',body=document.getElementById('productDetailBody');
-    let pc=getProductCountry(p,{});
+  let pc=getProductCountry(p,{});
+  let back='<div style="position:sticky;top:0;background:#fff;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 12px 10px"><button onclick="pdBack()" style="background:none;border:none;font-size:24px;cursor:pointer">←</button></div>';
   if(!isMyProduct(phone)){
-    body.innerHTML='<div class="ig-product-detail"><img src="'+esc(p.image)+'"><h3 style="margin:10px 0 4px">'+esc(p.title||p.name)+'</h3>'
-      +'<b style="color:#16a34a;font-size:20px">'+gmFmt(p.price,pc)+'</b>'
-      +'<p class="small">📍 '+esc(p.city||'')+' '+esc(countryInfo(pc)[1])+'</p>'
-      +'<p class="small">'+esc(normCat(p.category))+'</p>'
+    let sizes=p.sizes?String(p.sizes).split(',').map(s=>s.trim()).filter(Boolean):p.size_type==='shoes'||normCat(p.category)==='Shoes'?['39','40','41','42','43','44','45']:p.size_type==='cloth'||normCat(p.category)==='Men Clothing'||normCat(p.category)==='Women Clothing'?['S','M','L','XL','XXL']:p.size_type==='kaftan'?['S','M','L','XL','52','54','56','Custom']:[];
+    let all=filterProducts(await fetchApprovedProducts(),'All','');
+    let sim=all.filter(x=>String(x.id)!==String(p.id)&&normCat(x.category)===normCat(p.category));
+    if(sim.length<4)sim=sim.concat(all.filter(x=>String(x.id)!==String(p.id)&&!sim.includes(x)));
+    body.innerHTML=back+'<img src="'+esc(p.image)+'" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block">'
+      +'<div style="padding:14px"><b style="color:#16a34a;font-size:22px">'+gmFmt(p.price,pc)+'</b>'+(Number(p.old_price)>Number(p.price)?' <span class="oldPrice">'+gmFmt(p.old_price,pc)+'</span>':'')
+      +'<h3 style="margin:6px 0">'+esc(p.title||p.name)+'</h3>'
+      +(sizes.length?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="font-size:13px">Size:</span>'+sizes.map(s=>'<span style="border:1px solid #ddd;padding:5px 12px;border-radius:10px;font-size:13px">'+esc(s)+'</span>').join('')+'</div>':'')
+      +'<p class="small">🏪 '+esc(p.business_name||p.merchant_name||'')+'</p>'
+      +'<p class="small">📍 '+esc(p.city||'')+' '+esc(countryInfo(pc)[1])+' • '+esc(normCat(p.category))+'</p>'
       +'<button class="btnWhats" onclick="whatsappSeller(\''+phone+'\',\''+String(p.title||p.name).replace(/'/g,"\\'")+'\','+Number(p.price)+',\''+String(p.image).replace(/'/g,'')+'\',\''+pc+'\')">💬 WhatsApp Seller</button>'
-      +'<button class="btnGray btn" style="margin-top:8px" onclick="closeModal(\'productDetailModal\');openMerchantProfile(\''+phone+'\')">🏪 View Store</button></div>';
+      +'<button class="btnGray btn" style="margin-top:8px" onclick="GM_PD_STACK=[];closeModal(\'productDetailModal\');openMerchantProfile(\''+phone+'\')">🏪 View Store</button>'
+      +'<h3 style="margin:20px 0 10px">You May Also Like</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+sim.slice(0,20).map(productCard).join('')+'</div></div>';
   }else{
-    body.innerHTML='<img src="'+esc(p.image)+'" style="width:100%;border-radius:12px;max-height:240px;object-fit:cover">'
+    body.innerHTML=back+'<div style="padding:14px"><img src="'+esc(p.image)+'" style="width:100%;border-radius:12px;aspect-ratio:3/4;object-fit:cover">'
     +'<label class="small">Product Name</label><input id="epName" class="input" value="'+esc(p.title||p.name)+'">'
     +'<label class="small">Business Name</label><input id="epBiz" class="input" value="'+esc(p.business_name||'')+'">'
     +'<label class="small">Price</label><input id="epPrice" type="number" class="input" value="'+p.price+'">'
@@ -876,9 +887,10 @@ async function openProductDetail(id){
     +SELL_CATEGORIES.map(c=>'<option '+(normCat(p.category)===c?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select>'
     +'<p class="small">'+(p.approved?'✅ Approved - Live':'⏳ Pending Approval')+'</p>'
     +'<button class="btn" style="margin-top:10px" onclick="saveEditProduct(\''+p.id+'\')">💾 Save Changes</button>'
-    +'<button class="btnRed btn" style="margin-top:8px" onclick="deleteMyProduct(\''+p.id+'\')">Delete Product</button>';
+    +'<button class="btnRed btn" style="margin-top:8px" onclick="deleteMyProduct(\''+p.id+'\')">Delete Product</button></div>';
   }
   document.getElementById('productDetailModal').classList.add('open');
+  document.getElementById('productDetailModal').scrollTop=0;
 }
 async function saveEditProduct(id){
   let name=document.getElementById('epName').value.trim(),price=Number(document.getElementById('epPrice').value);
