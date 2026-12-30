@@ -2310,7 +2310,9 @@ setInterval(()=>{
   if(p&&p.textContent.trim().length<80)p.style.display='none';
  }
  let m=document.getElementById('mapList');
- if(m)m.style.display='none'; if(m&&m.parentElement&&m.parentElement.textContent.trim().length<250)m.parentElement.style.display='none';
+ if(m)m.style.display='none'; if(m&&m.parentElement&&m.parentElement.textContent.trim().length<250)m.parentElement.style.display='none'; let m2=document.getElementById('mapList2');
+ if(m2)m2.style.display='none';
+ if(m2&&m2.parentElement&&m2.parentElement.textContent.trim().length<250)m2.parentElement.style.display='none';
 },500);
 </script>
 </body>
