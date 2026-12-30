@@ -660,10 +660,12 @@ function setCatSub(s){catSub=s;renderCategories()}
 function subMatches(p,sub){
   if(sub==='View All'||sub==='New In'||sub==='Top Rated')return true;
   if(sub==='Sale')return Number(p.oldPrice)>Number(p.price);
-  let words=sub.toLowerCase().replace(/men|women|fashion|plus|size/g,'').split(/\s+/).filter(w=>w.length>2);
+  let syn={Tops:'shirt|top|tee|polo|hoodie',Denim:'jean|denim',Bottoms:'pant|trouser|short|jean',Shoes:'shoe|sneaker|jordan|nike|sandal|boot',Sneakers:'sneaker|jordan|nike|shoe',Sandals:'sandal|slipper',Dresses:'dress|gown',Bags:'bag|handbag|backpack',Watches:'watch',Glasses:'glass|sunglass',Phones:'phone|iphone|samsung',Earbuds:'earbud|airpod|headphone',Beauty:'beauty|cream|makeup',Perfume:'perfume|fragrance',Kids:'kid|child|baby',Sports:'sport|gym|football',Home:'home|kitchen|bed'};
   let text=(p.name+' '+p.category).toLowerCase();
+  if(syn[sub])return new RegExp(syn[sub]).test(text);
+  let words=sub.toLowerCase().replace(/men|women|fashion|plus|size/g,'').split(/\s+/).filter(w=>w.length>2);
   return words.some(w=>text.includes(w.replace(/s$/,'')));
-} 
+}
 async function renderCategories(){
 document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button data-t="'+t+'" onclick="setCatTop(this.dataset.t)">'+(t>'G'?(t<'I'?(GM_LANG>'f'?'Maison':t):t):t)+'</button>').join('');
  document.getElementById('catLeft').innerHTML=(CAT_LEFT_BY_TAB[catTopTab]||CAT_LEFT).map(c=>'<button data-c="'+c+'" class="'+(c>catPageCat?'':c<catPageCat?'':'active')+'" onclick="setCatPage(this.dataset.c)">'+c+'</button>').join('');
