@@ -1680,7 +1680,7 @@ openMerchantProfile=async function(phone){
 '<div style="position:relative">'
 +(cover?'<img src="'+cover+'" style="width:100vw;max-width:100vw;height:210px;object-fit:cover;border-radius:0;position:relative;left:50%;transform:translateX(-50%);margin-top:-72px;z-index:2;display:block">'
 :'<div style="width:100vw;max-width:100vw;height:170px;position:relative;left:50%;transform:translateX(-50%);margin-top:-72px;z-index:2;border-radius:0;background:linear-gradient(135deg,#16a34a,#0ea5e9)"></div>')
-+'<button onclick="showSection(\'home\')" style="position:fixed;top:52px;left:12px;width:40px;height:40px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:22px;z-index:9999">←</button>'+(!isMe?'<button onclick="openReportMenu(\''+(u.phone||phone)+'\')" style="position:fixed;z-index:9999;top:52px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:22px;font-weight:900">⋮</button>':'')
++'<button onclick="showSection(\'home\')" style="position:absolute;top:52px;left:12px;width:40px;height:40px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:22px;z-index:9999">←</button>'+(!isMe?'<button onclick="openReportMenu(\''+(u.phone||phone)+'\')" style="position:absolute;z-index:9999;top:52px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:22px;font-weight:900">⋮</button>':'')
 +'</div>'
 +'<div style="position:relative;z-index:5;text-align:left;padding:0 16px;margin-top:-45px"><img src="'+pic+'" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#fff">'
  +'<h2>'+esc(biz)+(verified?' <span style="color:#16a34a">✔</span>':'')+'</h2>'
