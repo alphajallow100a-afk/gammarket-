@@ -658,7 +658,7 @@ function subMatches(p,sub){
 async function renderCategories(){
 document.getElementById('catTopTabs').innerHTML=CAT_TABS.map(t=>'<button data-t="'+t+'" onclick="setCatTop(this.dataset.t)">'+(t>'G'?(t<'I'?(GM_LANG>'f'?'Maison':t):t):t)+'</button>').join('');
  document.getElementById('catLeft').innerHTML=(CAT_LEFT_BY_TAB[catTopTab]||CAT_LEFT).map(c=>'<button data-c="'+c+'" class="'+(c>catPageCat?'':c<catPageCat?'':'active')+'" onclick="setCatPage(this.dataset.c)">'+c+'</button>').join('');
-  let all=filterProducts(await fetchApprovedProducts(),catPageCat=='Just for You'?'':catPageCat,'');
+  let all=filterProducts(await fetchApprovedProducts(),catPageCat=='Just for You'?'All':catPageCat,'');
   if(catSub){
     let f=all.filter(p=>subMatches(p,catSub));
     document.getElementById('catRightTitle').innerHTML='<span onclick="setCatSub(\'\')" style="cursor:pointer">← </span>'+esc(catSub);
