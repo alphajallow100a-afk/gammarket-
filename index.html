@@ -2317,9 +2317,11 @@ setInterval(()=>{
 },500);
 </script>
 <script>
+let _stack=[],_cur='home',_origShow=showSection;
+showSection=function(id){if(id!==_cur){_stack.push(_cur);_cur=id}_origShow(id)};
 let _sx=0,_sy=0,_done=false;
 addEventListener('touchstart',e=>{_sx=e.touches[0].clientX;_sy=e.touches[0].clientY;_done=false},{passive:true});
-addEventListener('touchmove',e=>{let dx=e.touches[0].clientX-_sx,dy=Math.abs(e.touches[0].clientY-_sy);if(!_done&&dx>70&&dy<60){_done=true;showSection('home')}},{passive:true});
+addEventListener('touchmove',e=>{let dx=e.touches[0].clientX-_sx,dy=Math.abs(e.touches[0].clientY-_sy);if(!_done&&dx>70&&dy<60&&_stack.length){_done=true;_cur=_stack.pop();_origShow(_cur)}},{passive:true});
 </script>
 </body>
 </html>
