@@ -2316,16 +2316,16 @@ setInterval(()=>{
  if(m2&&m2.parentElement&&m2.parentElement.textContent.trim().length<250)m2.parentElement.style.display='none';
 },500);
 </script>
- <script>
+<script>
 let _stack=[],_cur={t:'sec',id:'home'},_restoring=false;
-let _origShow=showSection,_origOpen=openMerchantProfile,_origFollow=showFollowList,_origClose=closeModal;
+let _origShow=showSection,_origOpen=openMerchantProfile,_origFollow=openFollowList;
 function _push(){if(!_restoring)_stack.push(JSON.parse(JSON.stringify(_cur)))}
-showSection=function(id){if(_restoring)return _origShow(id);if(_cur.t==='sec'&&_cur.id===id)return _origShow(id);_push();_cur={t:'sec',id:id};_origShow(id)};
-openMerchantProfile=async function(phone){_push();_cur={t:'merchant',phone:phone};_restoring=true;try{return await _origOpen(phone)}finally{_restoring=false}};
-showFollowList=function(type){_push();_cur={t:'follow',phone:_cur.phone||(getCurrent()||{}).phone,followType:type};return _origFollow(type)};
-closeModal=function(id){if(id==='followListModal'&&_cur.t==='follow'&&!_restoring)_cur={t:'merchant',phone:_cur.phone};return _origClose(id)};
-async function _back(){if(!_stack.length)return;let s=_stack.pop();_restoring=true;_origClose('followListModal');if(s.t==='sec'){_cur=s;_origShow(s.id)}else if(s.t==='merchant'){_cur=s;await _origOpen(s.phone)}else if(s.t==='follow'){_cur=s;await _origOpen(s.phone);_origFollow(s.followType)}_restoring=false}
-function _target(){let m=document.getElementById('followListModal');if(m&&getComputedStyle(m).display!=='none'&&m.getClientRects().length)return m;let ids=['merchantSection','homeSection','categoriesSection','mapSec','sellSection','profileSection','collectionSection'];for(let id of ids){let e=document.getElementById(id);if(e&&!e.classList.contains('hidden')&&e.getClientRects().length)return e}return null}
+showSection=function(id){if(_restoring||id==='merchant')return _origShow(id);if(_cur.t==='sec'&&_cur.id===id)return _origShow(id);_push();_cur={t:'sec',id:id};try{fl.style.display='none'}catch(e){}return _origShow(id)};
+openMerchantProfile=async function(phone){if(!_restoring){_push();_cur={t:'merchant',phone:phone}}try{fl.style.display='none';fl.classList.remove('open')}catch(e){}_restoring=true;try{return await _origOpen(phone)}finally{_restoring=false}};
+openFollowList=function(type){if(!_restoring){_push();_cur={t:'follow',phone:(typeof GM_MERCHANT!=='undefined'&&GM_MERCHANT.phone)||_cur.phone,followType:type}}return _origFollow(type)};
+async function _back(){if(!_stack.length)return;let s=_stack.pop();_restoring=true;try{fl.style.display='none';fl.classList.remove('open')}catch(e){}_cur=s;if(s.t==='sec')_origShow(s.id);else if(s.t==='merchant')await _origOpen(s.phone);else if(s.t==='follow'){await _origOpen(s.phone);await _origFollow(s.followType)}_restoring=false}
+gmBack=function(){_back()};
+function _target(){try{if(fl&&getComputedStyle(fl).display!=='none')return fl}catch(e){}let ids=['merchantSection','homeSection','categoriesSection','mapSec','sellSection','profileSection','collectionSection'];for(let id of ids){let e=document.getElementById(id);if(e&&!e.classList.contains('hidden')&&e.getClientRects().length)return e}return null}
 let _sx=0,_sy=0,_el=null,_drag=false;
 addEventListener('touchstart',e=>{_sx=e.touches[0].clientX;_sy=e.touches[0].clientY;let n=e.target,_h=false;while(n&&n!==document.body){if(n.scrollWidth>n.clientWidth+20&&getComputedStyle(n).overflowX!=='visible'){_h=true;break}n=n.parentElement}_el=!_h&&_stack.length?_target():null;_drag=false},{passive:true});
 addEventListener('touchmove',e=>{if(!_el)return;let dx=e.touches[0].clientX-_sx,dy=Math.abs(e.touches[0].clientY-_sy);if(dx>8&&dx>dy)_drag=true;if(_drag&&dx>0){e.preventDefault();_el.style.transition='none';_el.style.transform='translateX('+dx+'px)';_el.style.boxShadow='-8px 0 24px rgba(0,0,0,.25)'}},{passive:false});
