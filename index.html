@@ -2316,12 +2316,18 @@ setInterval(()=>{
  if(m2&&m2.parentElement&&m2.parentElement.textContent.trim().length<250)m2.parentElement.style.display='none';
 },500);
 </script>
-<script>
-let _stack=[],_cur='home',_origShow=showSection;
-showSection=function(id){if(id!==_cur){_stack.push(_cur);_cur=id}_origShow(id)};
+ <script>
+let _stack=[],_cur={t:'sec',id:'home'},_restoring=false;
+let _origShow=showSection,_origOpen=openMerchantProfile,_origFollow=showFollowList,_origClose=closeModal;
+function _push(){if(!_restoring)_stack.push(JSON.parse(JSON.stringify(_cur)))}
+showSection=function(id){if(_cur.t==='sec'&&_cur.id===id)return _origShow(id);_push();_cur={t:'sec',id:id};_origShow(id)};
+openMerchantProfile=async function(phone){_push();_cur={t:'merchant',phone:phone};return _origOpen(phone)};
+showFollowList=function(type){_push();_cur={t:'follow',phone:_cur.phone,followType:type};return _origFollow(type)};
+closeModal=function(id){if(id==='followListModal'&&_cur.t==='follow'&&!_restoring)_cur={t:'merchant',phone:_cur.phone};return _origClose(id)};
+async function _back(){if(!_stack.length)return;let s=_stack.pop();_restoring=true;_origClose('followListModal');if(s.t==='sec'){_cur=s;_origShow(s.id)}else if(s.t==='merchant'){_cur=s;await _origOpen(s.phone)}else if(s.t==='follow'){_cur=s;await _origOpen(s.phone);_origFollow(s.followType)}_restoring=false}
 let _sx=0,_sy=0,_done=false;
 addEventListener('touchstart',e=>{_sx=e.touches[0].clientX;_sy=e.touches[0].clientY;_done=false},{passive:true});
-addEventListener('touchmove',e=>{let dx=e.touches[0].clientX-_sx,dy=Math.abs(e.touches[0].clientY-_sy);if(_done||dx<=70||dy>=60)return;_done=true;let m=document.getElementById('followListModal');if(m&&getComputedStyle(m).display!=='none'&&m.getClientRects().length){closeModal('followListModal');return}if(_stack.length){_cur=_stack.pop();_origShow(_cur)}},{passive:true});
+addEventListener('touchmove',e=>{let dx=e.touches[0].clientX-_sx,dy=Math.abs(e.touches[0].clientY-_sy);if(!_done&&dx>70&&dy<60){_done=true;_back()}},{passive:true});
 </script>
 </body>
 </html>
