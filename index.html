@@ -678,7 +678,7 @@ document.getElementById('catRightTitle').style.cssText='font-size:15px;font-weig
 let subs=CAT_SUBS[catPageCat]||(catPageCat==='All'?['Women','Curve','Kids','Men','Home','Beauty','Shoes','Bags','Electronics','Sale']:['View All','New In','Sale','Top Rated']);
 document.getElementById('catGrid').innerHTML=subs.map((s,i)=>{
 let p=all.find(x=>x.image&&(subMatches(x,s)||((x.category||'')+' '+(x.subcategory||x.sub||'')).toLowerCase().includes(s.toLowerCase().split(' ').pop())));
-    let img=p?'<img src="'+esc(p.image)+'">':'<div class="catIcon"></div>';return '<div class="catTile" onclick="setCatSub(\''+esc(s).replace(/'/g,"\\'")+'\')">'+img+'<b>'+esc(s)+'</b></div>';
+  let img=p?'<img src="'+esc(p.image)+'" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#f3f3f3;display:block">':'<div style="width:100%;aspect-ratio:1;border-radius:12px;background:#f3f3f3"></div>';return '<div onclick="setCatSub(\''+esc(s).replace(/'/g,"\\'")+'\')" style="text-align:center;cursor:pointer">'+img+'<b style="display:block;font-size:12px;margin-top:6px">'+esc(s)+'</b></div>';
   }).join('');
  document.getElementById('catEmpty').style.display='none';applyLang();
 }
