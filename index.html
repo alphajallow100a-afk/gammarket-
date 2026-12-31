@@ -2320,9 +2320,9 @@ setInterval(()=>{
 let _stack=[],_cur={t:'sec',id:'home'},_restoring=false;
 let _origShow=showSection,_origOpen=openMerchantProfile,_origFollow=showFollowList,_origClose=closeModal;
 function _push(){if(!_restoring)_stack.push(JSON.parse(JSON.stringify(_cur)))}
-showSection=function(id){if(_cur.t==='sec'&&_cur.id===id)return _origShow(id);_push();_cur={t:'sec',id:id};_origShow(id)};
-openMerchantProfile=async function(phone){_push();_cur={t:'merchant',phone:phone};return _origOpen(phone)};
-showFollowList=function(type){_push();_cur={t:'follow',phone:_cur.phone,followType:type};return _origFollow(type)};
+showSection=function(id){if(_restoring)return _origShow(id);if(_cur.t==='sec'&&_cur.id===id)return _origShow(id);_push();_cur={t:'sec',id:id};_origShow(id)};
+openMerchantProfile=async function(phone){_push();_cur={t:'merchant',phone:phone};_restoring=true;try{return await _origOpen(phone)}finally{_restoring=false}};
+showFollowList=function(type){_push();_cur={t:'follow',phone:_cur.phone||(getCurrent()||{}).phone,followType:type};return _origFollow(type)};
 closeModal=function(id){if(id==='followListModal'&&_cur.t==='follow'&&!_restoring)_cur={t:'merchant',phone:_cur.phone};return _origClose(id)};
 async function _back(){if(!_stack.length)return;let s=_stack.pop();_restoring=true;_origClose('followListModal');if(s.t==='sec'){_cur=s;_origShow(s.id)}else if(s.t==='merchant'){_cur=s;await _origOpen(s.phone)}else if(s.t==='follow'){_cur=s;await _origOpen(s.phone);_origFollow(s.followType)}_restoring=false}
 function _target(){let m=document.getElementById('followListModal');if(m&&getComputedStyle(m).display!=='none'&&m.getClientRects().length)return m;let ids=['merchantSection','homeSection','categoriesSection','mapSec','sellSection','profileSection','collectionSection'];for(let id of ids){let e=document.getElementById(id);if(e&&!e.classList.contains('hidden')&&e.getClientRects().length)return e}return null}
