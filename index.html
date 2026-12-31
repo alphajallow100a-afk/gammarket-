@@ -2316,10 +2316,10 @@ setInterval(()=>{
  if(m2&&m2.parentElement&&m2.parentElement.textContent.trim().length<250)m2.parentElement.style.display='none';
 },500);
 </script>
- <script>
+<script>
 let _sx=0,_sy=0;
 addEventListener('touchstart',e=>{_sx=e.touches[0].clientX;_sy=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-_sx,dy=Math.abs(e.changedTouches[0].clientY-_sy);let box=document.getElementById('merchantProfileBox');if(_sx<35&&dx>80&&dy<60&&box&&box.offsetParent)showSection('home')},{passive:true});
+addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-_sx,dy=Math.abs(e.changedTouches[0].clientY-_sy);let box=document.getElementById('merchantProfileBox');if(_sx<70&&dx>60&&dy<80&&box&&box.getClientRects().length)showSection('home')},{passive:true});
 </script>
 </body>
 </html>
