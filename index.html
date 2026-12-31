@@ -2319,12 +2319,9 @@ setInterval(()=>{
 <script>
 let _stack=[],_cur='home',_origShow=showSection;
 showSection=function(id){if(id!==_cur){_stack.push(_cur);_cur=id}_origShow(id)};
-let _ids={home:'homeSection',categories:'categoriesSection',mapSec:'mapSec',sell:'sellSection',profile:'profileSection',collection:'collectionSection',merchant:'merchantSection'};
-let _last='home';
-new MutationObserver(()=>{for(let k in _ids){let e=document.getElementById(_ids[k]);if(e&&!e.classList.contains('hidden')){if(k==='merchant'&&_last!=='merchant'){_stack.push(_last);_cur='merchant'}else if(k!=='merchant'){_last=k;_cur=k}}}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
 let _sx=0,_sy=0,_done=false;
 addEventListener('touchstart',e=>{_sx=e.touches[0].clientX;_sy=e.touches[0].clientY;_done=false},{passive:true});
-addEventListener('touchmove',e=>{let dx=e.touches[0].clientX-_sx,dy=Math.abs(e.touches[0].clientY-_sy);if(!_done&&dx>70&&dy<60&&_stack.length){_done=true;_cur=_stack.pop();_last=_cur;_origShow(_cur)}},{passive:true});
+addEventListener('touchmove',e=>{let dx=e.touches[0].clientX-_sx,dy=Math.abs(e.touches[0].clientY-_sy);if(_done||dx<=70||dy>=60)return;_done=true;let m=document.getElementById('followListModal');if(m&&getComputedStyle(m).display!=='none'&&m.getClientRects().length){closeModal('followListModal');return}if(_stack.length){_cur=_stack.pop();_origShow(_cur)}},{passive:true});
 </script>
 </body>
 </html>
