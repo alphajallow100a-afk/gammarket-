@@ -2318,14 +2318,16 @@ setInterval(()=>{
 </script>
 <script>
 let _stack=[],_cur={t:'sec',id:'home'},_restoring=false;
-let _origShow=showSection,_origOpen=openMerchantProfile,_origFollow=openFollowList;
+let _origShow=showSection,_origOpen=openMerchantProfile,_origFollow=openFollowList,_origShowFollow=showFollowList;
 function _push(){if(!_restoring)_stack.push(JSON.parse(JSON.stringify(_cur)))}
-showSection=function(id){if(_restoring||id==='merchant')return _origShow(id);if(_cur.t==='sec'&&_cur.id===id)return _origShow(id);_push();_cur={t:'sec',id:id};try{fl.style.display='none'}catch(e){}return _origShow(id)};
-openMerchantProfile=async function(phone){if(!_restoring){_push();_cur={t:'merchant',phone:phone}}try{fl.style.display='none';fl.classList.remove('open')}catch(e){}_restoring=true;try{return await _origOpen(phone)}finally{_restoring=false}};
-openFollowList=function(type){if(!_restoring){_push();_cur={t:'follow',phone:(typeof GM_MERCHANT!=='undefined'&&GM_MERCHANT.phone)||_cur.phone,followType:type}}return _origFollow(type)};
-async function _back(){if(!_stack.length)return;let s=_stack.pop();_restoring=true;try{fl.style.display='none';fl.classList.remove('open')}catch(e){}_cur=s;if(s.t==='sec')_origShow(s.id);else if(s.t==='merchant')await _origOpen(s.phone);else if(s.t==='follow'){await _origOpen(s.phone);await _origFollow(s.followType)}_restoring=false}
+function _closeLists(){try{fl.style.display='none';fl.classList.remove('open')}catch(e){}document.querySelectorAll('.modal.open').forEach(m=>{m.classList.remove('open');m.style.display=''})}
+showSection=function(id){if(_restoring||id==='merchant')return _origShow(id);if(_cur.t==='sec'&&_cur.id===id)return _origShow(id);_push();_cur={t:'sec',id:id};_closeLists();return _origShow(id)};
+openMerchantProfile=async function(phone){if(!_restoring){_push();_cur={t:'merchant',phone:phone}}_closeLists();_restoring=true;try{return await _origOpen(phone)}finally{_restoring=false}};
+openFollowList=function(type){if(!_restoring){_push();_cur={t:'follow',kind:'open',phone:(typeof GM_MERCHANT!=='undefined'&&GM_MERCHANT.phone)||_cur.phone,args:[].slice.call(arguments)}}return _origFollow.apply(null,arguments)};
+showFollowList=function(){if(!_restoring){_push();_cur={t:'follow',kind:'show',phone:_cur.phone,args:[].slice.call(arguments)}}return _origShowFollow.apply(null,arguments)};
+async function _back(){if(!_stack.length)return;let s=_stack.pop();_restoring=true;_closeLists();_cur=s;if(s.t==='sec')_origShow(s.id);else if(s.t==='merchant')await _origOpen(s.phone);else if(s.t==='follow'&&s.kind==='show')await _origShowFollow.apply(null,s.args);else if(s.t==='follow'){await _origOpen(s.phone);await _origFollow.apply(null,s.args)}_restoring=false}
 gmBack=function(){_back()};
-function _target(){try{if(fl&&getComputedStyle(fl).display!=='none')return fl}catch(e){}let ids=['merchantSection','homeSection','categoriesSection','mapSec','sellSection','profileSection','collectionSection'];for(let id of ids){let e=document.getElementById(id);if(e&&!e.classList.contains('hidden')&&e.getClientRects().length)return e}return null}
+function _target(){try{if(fl&&getComputedStyle(fl).display!=='none')return fl}catch(e){}let m=[...document.querySelectorAll('.modal.open')].find(e=>e.getClientRects().length);if(m)return m;let ids=['merchantSection','homeSection','categoriesSection','mapSec','sellSection','profileSection','collectionSection'];for(let id of ids){let e=document.getElementById(id);if(e&&!e.classList.contains('hidden')&&e.getClientRects().length)return e}return null}
 let _sx=0,_sy=0,_el=null,_drag=false;
 addEventListener('touchstart',e=>{_sx=e.touches[0].clientX;_sy=e.touches[0].clientY;let n=e.target,_h=false;while(n&&n!==document.body){if(n.scrollWidth>n.clientWidth+20&&getComputedStyle(n).overflowX!=='visible'){_h=true;break}n=n.parentElement}_el=!_h&&_stack.length?_target():null;_drag=false},{passive:true});
 addEventListener('touchmove',e=>{if(!_el)return;let dx=e.touches[0].clientX-_sx,dy=Math.abs(e.touches[0].clientY-_sy);if(dx>8&&dx>dy)_drag=true;if(_drag&&dx>0){e.preventDefault();_el.style.transition='none';_el.style.transform='translateX('+dx+'px)';_el.style.boxShadow='-8px 0 24px rgba(0,0,0,.25)'}},{passive:false});
