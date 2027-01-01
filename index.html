@@ -2317,15 +2317,17 @@ setInterval(()=>{
 },500);
 </script>
 <script>
-let _stack=[],_cur={t:'sec',id:'home'},_restoring=false;
+let _stack=[],_cur={t:'sec',id:'home'},_restoring=false,_cache={};
 let _origShow=showSection,_origOpen=openMerchantProfile,_origFollow=openFollowList,_origShowFollow=showFollowList;
 function _push(){if(!_restoring)_stack.push(JSON.parse(JSON.stringify(_cur)))}
 function _closeLists(){try{fl.style.display='none';fl.classList.remove('open')}catch(e){}document.querySelectorAll('.modal.open').forEach(m=>{m.classList.remove('open');m.style.display=''})}
+function _saveCache(phone){let b=document.getElementById('merchantProfileBox');if(b&&b.innerHTML&&!b.innerHTML.includes('Loading store'))_cache[phone]={html:b.innerHTML,gm:GM_MERCHANT}}
+async function _openCached(phone){if(_cache[phone]){_origShow('merchant');GM_MERCHANT=_cache[phone].gm;document.getElementById('merchantProfileBox').innerHTML=_cache[phone].html;return}await _origOpen(phone);_saveCache(phone)}
 showSection=function(id){if(_restoring||id==='merchant')return _origShow(id);if(_cur.t==='sec'&&_cur.id===id)return _origShow(id);_push();_cur={t:'sec',id:id};_closeLists();return _origShow(id)};
-openMerchantProfile=async function(phone){if(!_restoring){_push();_cur={t:'merchant',phone:phone}}_closeLists();_restoring=true;try{return await _origOpen(phone)}finally{_restoring=false}};
+openMerchantProfile=async function(phone){if(!_restoring){_push();_cur={t:'merchant',phone:phone}}_closeLists();_restoring=true;try{await _origOpen(phone);_saveCache(phone)}finally{_restoring=false}};
 openFollowList=function(type){if(!_restoring){_push();_cur={t:'follow',kind:'open',phone:(typeof GM_MERCHANT!=='undefined'&&GM_MERCHANT.phone)||_cur.phone,args:[].slice.call(arguments)}}return _origFollow.apply(null,arguments)};
 showFollowList=function(){if(!_restoring){_push();_cur={t:'follow',kind:'show',phone:_cur.phone,args:[].slice.call(arguments)}}return _origShowFollow.apply(null,arguments)};
-async function _back(){if(!_stack.length)return;let s=_stack.pop();_restoring=true;_closeLists();_cur=s;if(s.t==='sec')_origShow(s.id);else if(s.t==='merchant')await _origOpen(s.phone);else if(s.t==='follow'&&s.kind==='show')await _origShowFollow.apply(null,s.args);else if(s.t==='follow'){await _origOpen(s.phone);await _origFollow.apply(null,s.args)}_restoring=false}
+async function _back(){if(!_stack.length)return;let s=_stack.pop();_restoring=true;_closeLists();_cur=s;if(s.t==='sec')_origShow(s.id);else if(s.t==='merchant')await _openCached(s.phone);else if(s.t==='follow'&&s.kind==='show')await _origShowFollow.apply(null,s.args);else if(s.t==='follow'){await _openCached(s.phone);await _origFollow.apply(null,s.args)}_restoring=false}
 gmBack=function(){_back()};
 function _target(){try{if(fl&&getComputedStyle(fl).display!=='none')return fl}catch(e){}let m=[...document.querySelectorAll('.modal.open')].find(e=>e.getClientRects().length);if(m)return m;let ids=['merchantSection','homeSection','categoriesSection','mapSec','sellSection','profileSection','collectionSection'];for(let id of ids){let e=document.getElementById(id);if(e&&!e.classList.contains('hidden')&&e.getClientRects().length)return e}return null}
 let _sx=0,_sy=0,_el=null,_drag=false;
