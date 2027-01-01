@@ -2347,5 +2347,21 @@ if(!sessionStorage.getItem('gmSplash')){sessionStorage.setItem('gmSplash','1');
  setTimeout(()=>{clearInterval(iv);s.style.opacity='0';setTimeout(()=>s.remove(),450)},2000);
 }
 </script>
+ <script>
+/* Move Hide followers below WhatsApp */
+setInterval(()=>{
+ let phone=document.getElementById('editPhoneVal');
+ let hide=[...document.querySelectorAll('#editProfileModal *')].find(e=>
+  e.textContent.includes('Hide my followers') &&
+  ![...e.children].some(c=>c.textContent.includes('Hide my followers')));
+ if(!phone||!hide)return;
+ let ancestors=[];for(let a=phone;a;a=a.parentElement)ancestors.push(a);
+ let hideRow=hide;
+ while(hideRow.parentElement&&!ancestors.includes(hideRow.parentElement))hideRow=hideRow.parentElement;
+ let phoneRow=phone;
+ while(phoneRow.parentElement!==hideRow.parentElement)phoneRow=phoneRow.parentElement;
+ if(phoneRow.nextElementSibling!==hideRow)phoneRow.after(hideRow);
+},500);
+</script>
 </body>
 </html>
