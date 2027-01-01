@@ -2338,7 +2338,7 @@ addEventListener('touchmove',e=>{if(!_el)return;let dx=e.touches[0].clientX-_sx,
 addEventListener('touchend',e=>{if(!_el||!_drag)return;let dx=e.changedTouches[0].clientX-_sx,el=_el;_el=null;el.style.transition='transform .22s ease';if(dx>90){el.style.transform='translateX(100%)';setTimeout(()=>{el.style.transform='';el.style.boxShadow='';_back()},220)}else{el.style.transform='translateX(0)';setTimeout(()=>{el.style.transform='';el.style.boxShadow=''},230)}},{passive:true});
 </script>
 <script>
-if(true){
+if(!sessionStorage.getItem('gmSplash')){sessionStorage.setItem('gmSplash','1');
  let s=document.createElement('div');
  s.innerHTML='<span style="color:#16a34a">Gam</span>Market';
  s.style.cssText='position:fixed;inset:0;background:#fff;z-index:2147483647;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;letter-spacing:-1px;transition:opacity .4s';
