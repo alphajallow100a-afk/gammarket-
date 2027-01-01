@@ -384,5 +384,14 @@ Object.assign(FR,{
 '💰 Merchant Subscription: FREE 3 months, then D400 / $6 month 4-5, then D1,000 / $15 per month. 7 days grace, then products hidden + store locked until payment. Buyer free, no ID. Merchant verify ID before selling.':'💰 Abonnement commerçant : GRATUIT 3 mois, puis D400 / 6 $ mois 4-5, puis D1 000 / 15 $ par mois. 7 jours de grâce, puis produits cachés + boutique bloquée jusqu’au paiement. Acheteur gratuit, sans pièce d’identité. Le commerçant vérifie son identité avant de vendre.'
 });
 </script>
+  <script>
+setInterval(()=>{
+ if(localStorage.getItem('gm_lang')!=='fr')return;
+ document.querySelectorAll('div').forEach(e=>{
+  if(e.textContent.includes('Merchant Subscription:')&&e.textContent.includes('FREE 3 months'))
+   e.innerHTML='💰 <b>Abonnement commerçant :</b> GRATUIT 3 mois, puis D400 / 6 $ mois 4-5, puis D1 000 / 15 $ par mois. 7 jours de grâce, puis produits cachés + boutique bloquée jusqu’au paiement. Acheteur gratuit, sans pièce d’identité. Le commerçant vérifie son identité avant de vendre.';
+ });
+},800);
+</script>
 </body>
 </html>
