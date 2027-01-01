@@ -2347,35 +2347,5 @@ if(!sessionStorage.getItem('gmSplash')){sessionStorage.setItem('gmSplash','1');
  setTimeout(()=>{clearInterval(iv);s.style.opacity='0';setTimeout(()=>s.remove(),450)},2000);
 }
 </script>
-<script>
-/* Categories fix rows */
-setInterval(()=>{
- let tops=[...document.querySelectorAll('*')].find(e=>!e.children.length&&e.textContent.trim()==='Tops'&&e.offsetParent);
- if(!tops)return;
- let box=tops,items=null;
- while(box&&box!==document.body){
-  let kids=[...box.children].filter(c=>c.textContent.trim());
-  let flat=kids.flatMap(k=>[...k.children].filter(c=>c.textContent.trim()));
-  if(box.textContent.includes('Houses')&&flat.length>=20){items=flat;break;}
-  if(box.textContent.includes('Houses')&&kids.length>=20){items=kids;break;}
-  box=box.parentElement;
- }
- if(!items)return;
- items.forEach(it=>box.appendChild(it));
- [...box.children].forEach(c=>{if(!items.includes(c))c.style.display='none';});
- box.style.cssText+='display:grid!important;grid-template-columns:repeat(9,1fr)!important;overflow:hidden!important;gap:6px 2px!important;padding:8px 4px!important';
- items.forEach(it=>{
-  it.style.cssText+='width:auto!important;min-width:0!important;margin:0!important;text-align:center!important';
-  it.querySelectorAll('img,div').forEach(x=>{
-   if(x.tagName==='IMG'||x.children.length===0&&x.textContent.trim().length<3)
-    x.style.cssText+='width:36px!important;height:36px!important;margin:0 auto!important';
-  });
-  it.querySelectorAll('*').forEach(x=>{
-   if(!x.children.length&&x.textContent.trim().length>2)
-    x.style.cssText+='font-size:9px!important;white-space:nowrap!important;overflow:hidden!important';
-  });
- });
-},600);
-</script>
 </body>
 </html>
