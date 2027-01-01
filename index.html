@@ -2347,16 +2347,22 @@ if(!sessionStorage.getItem('gmSplash')){sessionStorage.setItem('gmSplash','1');
  setTimeout(()=>{clearInterval(iv);s.style.opacity='0';setTimeout(()=>s.remove(),450)},2000);
 }
 </script>
- <script>
-/* Categories 9+9+8 */
+<script>
+/* Categories fix rows */
 setInterval(()=>{
  let tops=[...document.querySelectorAll('*')].find(e=>!e.children.length&&e.textContent.trim()==='Tops'&&e.offsetParent);
  if(!tops)return;
- let box=tops;
- while(box&&box!==document.body&&!box.textContent.includes('Houses'))box=box.parentElement;
- if(!box||box===document.body)return;
- let items=[...box.children].filter(c=>c.textContent.trim());
- if(items.length<15)return;
+ let box=tops,items=null;
+ while(box&&box!==document.body){
+  let kids=[...box.children].filter(c=>c.textContent.trim());
+  let flat=kids.flatMap(k=>[...k.children].filter(c=>c.textContent.trim()));
+  if(box.textContent.includes('Houses')&&flat.length>=20){items=flat;break;}
+  if(box.textContent.includes('Houses')&&kids.length>=20){items=kids;break;}
+  box=box.parentElement;
+ }
+ if(!items)return;
+ items.forEach(it=>box.appendChild(it));
+ [...box.children].forEach(c=>{if(!items.includes(c))c.style.display='none';});
  box.style.cssText+='display:grid!important;grid-template-columns:repeat(9,1fr)!important;overflow:hidden!important;gap:6px 2px!important;padding:8px 4px!important';
  items.forEach(it=>{
   it.style.cssText+='width:auto!important;min-width:0!important;margin:0!important;text-align:center!important';
