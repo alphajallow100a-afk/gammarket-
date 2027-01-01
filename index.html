@@ -2337,14 +2337,15 @@ addEventListener('touchstart',e=>{_sx=e.touches[0].clientX;_sy=e.touches[0].clie
 addEventListener('touchmove',e=>{if(!_el)return;let dx=e.touches[0].clientX-_sx,dy=Math.abs(e.touches[0].clientY-_sy);if(dx>8&&dx>dy)_drag=true;if(_drag&&dx>0){e.preventDefault();_el.style.transition='none';_el.style.transform='translateX('+dx+'px)';_el.style.boxShadow='-8px 0 24px rgba(0,0,0,.25)'}},{passive:false});
 addEventListener('touchend',e=>{if(!_el||!_drag)return;let dx=e.changedTouches[0].clientX-_sx,el=_el;_el=null;el.style.transition='transform .22s ease';if(dx>90){el.style.transform='translateX(100%)';setTimeout(()=>{el.style.transform='';el.style.boxShadow='';_back()},220)}else{el.style.transform='translateX(0)';setTimeout(()=>{el.style.transform='';el.style.boxShadow=''},230)}},{passive:true});
 </script>
- <script>
+<script>
 if(true){
  let s=document.createElement('div');
  s.innerHTML='<span style="color:#16a34a">Gam</span>Market';
- s.style.cssText='position:fixed;inset:0;background:#fff;z-index:999999;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;letter-spacing:-1px;transition:opacity .4s';
+ s.style.cssText='position:fixed;inset:0;background:#fff;z-index:2147483647;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;letter-spacing:-1px;transition:opacity .4s';
  document.body.appendChild(s);
- setTimeout(()=>{s.style.opacity='0';setTimeout(()=>s.remove(),450)},2000);
- }
+ let iv=setInterval(()=>document.body.appendChild(s),100);
+ setTimeout(()=>{clearInterval(iv);s.style.opacity='0';setTimeout(()=>s.remove(),450)},2000);
+}
 </script>
 </body>
 </html>
