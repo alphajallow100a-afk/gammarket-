@@ -355,5 +355,21 @@ html,body{min-height:100dvh}
 body{display:flex;align-items:center;justify-content:center;margin:0}
 body>*{width:100%}
 </style>
+  <script>
+/* Login French translation */
+let FR={'Worldwide Marketplace 🌍 Buy near you, sell anywhere':'Marché mondial 🌍 Achetez près de chez vous, vendez partout','Login':'Connexion','Create Account':'Créer un compte','🌍 Your Country':'🌍 Votre pays','City / Town':'Ville','First Name':'Prénom','Last Name':'Nom','Date of Birth':'Date de naissance','Email Address *':'Adresse e-mail *','WhatsApp Number':'Numéro WhatsApp','Create Password':'Créer un mot de passe','Password':'Mot de passe','WhatsApp without +220':'WhatsApp sans +220','e.g. Sukuta, Dakar, London, New York':'ex. Sukuta, Dakar, Londres, New York','Welcome back':'Bon retour','Forgot password?':'Mot de passe oublié ?','Register':'S’inscrire','I am a Buyer':'Je suis acheteur','I am a Merchant':'Je suis commerçant','Business Name':'Nom de l’entreprise'};
+function toFrench(){
+ let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(w.nextNode()){let t=w.currentNode.textContent.trim();if(FR[t])w.currentNode.textContent=w.currentNode.textContent.replace(t,FR[t])}
+ document.querySelectorAll('[placeholder]').forEach(e=>{if(FR[e.placeholder])e.placeholder=FR[e.placeholder]});
+ document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&e.textContent.startsWith('Currency:'))e.textContent=e.textContent.replace('Currency:','Devise :').replace('WhatsApp code','Code WhatsApp')});
+}
+document.addEventListener('click',e=>{
+ if(e.target.textContent.includes('Français')){localStorage.setItem('gm_lang','fr');setTimeout(toFrench,100)}
+ if(e.target.textContent.includes('English')){localStorage.setItem('gm_lang','en');setTimeout(()=>location.reload(),100)}
+});
+if(localStorage.getItem('gm_lang')==='fr')setTimeout(toFrench,300);
+setInterval(()=>{if(localStorage.getItem('gm_lang')==='fr')toFrench()},1000);
+</script>
 </body>
 </html>
