@@ -2290,7 +2290,7 @@ function gmBack(){
   setTimeout(()=>GM_REPLAY=false,600);
 }
 document.addEventListener('click',function(ev){
-  if(ev.target.closest('input,textarea,select'))return;if(ev.clientX<80&&ev.clientY<140&&GM_HIST.length>1){ev.preventDefault();ev.stopPropagation();gmBack();return}
+  if(document.getElementById('productDetailModal').style.display==='flex')return;if(ev.clientX<80&&ev.clientY<140&&GM_HIST.length>1){ev.preventDefault();ev.stopPropagation();gmBack();return}
   let btn=ev.target.closest('button,a');let el=btn||ev.target.closest('div');if(!el)return;
   let txt=(el.textContent||'').trim(),oc=el.getAttribute&&el.getAttribute('onclick')||'';
   if(ev.clientY>innerHeight-110&&/^(🏠|📂|🗺️|➕|👤)?\s*(Home|Categories|Map|Sell|Profile)$/.test(txt))GM_RESET=true;
