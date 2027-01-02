@@ -178,8 +178,7 @@ button{font-family:inherit;cursor:pointer;border:none}
  <div class="catRow" id="catRow"></div>
 <div class="bannerCarousel" id="bannerCarousel">
 <div class="bannerTrack" id="bannerTrack">
-<div class="bannerSlide" onclick="showDiscount()"><small>GAMBIA • SENEGAL • ONE MARKETPLACE</small><h2>Everything You Need,<br><em>One Marketplace.</em></h2><p>Shop verified sellers across Gambia &amp; Senegal. Chat on WhatsApp, pay on delivery.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()">Shop Discounts →</button><div class="bannerRight">🛍️</div></div>
-<div class="bannerSlide slide2" onclick="showDiscount()"><small>🔥 DISCOUNT • LIMITED TIME</small><h2>Up to 20% OFF<br><em>Shoes &amp; Fashion.</em></h2><p>Tap to see all discounted products near you.</p><button class="bannerBtn" onclick="event.stopPropagation();showDiscount()">See Discounts →</button><div class="bannerRight">👟</div></div>
+<div class="bannerSlide slide1" onclick="let p=[...document.querySelectorAll('.product')].find(e=>e.textContent.includes('Original Watch'));if(p)p.click();else showDiscount()"><small>🔥 LIMITED TIME</small><h2>Up to 20% OFF</h2><p>Everything You Need, Shop Verified sellers across Gambia &amp; Senegal. Chat on WhatsApp, Pay on delivery.</p><button class="bannerBtn" onclick="event.stopPropagation();let p=[...document.querySelectorAll('.product')].find(e=>e.textContent.includes('Original Watch'));if(p)p.click();else showDiscount()">Shop Discounts</button></div>
 <div class="bannerSlide slide3" onclick="showSection('categories')"><small>📱 PHONES • ELECTRONICS</small><h2>Phones Under D5,000<br><em>Verified Sellers.</em></h2><p>Chat seller on WhatsApp. Pay on delivery.</p><button class="bannerBtn" onclick="event.stopPropagation();showSection('categories')">Categories →</button><div class="bannerRight">📱</div></div>
 </div>
 </div><div class="bannerDots" id="bannerDots"></div>
